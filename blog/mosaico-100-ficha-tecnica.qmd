@@ -1,0 +1,46 @@
+---
+title: "MOSAICO-100 — Ficha técnica y reproducción"
+description: "Enunciado, modelo de coste, certificados Lean y materiales de reproducción de MOSAICO-100."
+license: GFDL-1.3-or-later
+---
+
+**A. Peña · Investigador independiente**
+
+MOSAICO-100 representa la emisión de una máquina de registros mediante un sistema diofántico fijo. La comprobación de una asignación suministrada utiliza **100 operaciones aritméticas** en el modelo definido en el manuscrito. Esta ficha reúne la versión pública de los manuscritos, los certificados y las instrucciones para reproducir la comprobación.
+
+- [Manuscrito en español v0.4, texto de referencia (PDF)](https://github.com/lachenmann/mosaico-100/blob/0f48c26fcce143447b419c06d24ac574ebcee1b9/paper/mosaico-100-es.pdf) · [versión inglesa v0.2 (PDF)](https://github.com/lachenmann/mosaico-100/blob/0f48c26fcce143447b419c06d24ac574ebcee1b9/paper/mosaico-100-en.pdf).
+- [Fuentes LaTeX y suplementos](https://github.com/lachenmann/mosaico-100/tree/0f48c26fcce143447b419c06d24ac574ebcee1b9/latex) · [repositorio público](https://github.com/lachenmann/mosaico-100).
+- [Versión exacta de los materiales: `0f48c26`](https://github.com/lachenmann/mosaico-100/tree/0f48c26fcce143447b419c06d24ac574ebcee1b9).
+
+## Enunciado
+
+Para cualesquiera enteros positivos $e,p$, el programa de código $e$ emite $p$ si y sólo si existe una misma asignación de 45 testigos positivos que satisface las 28 igualdades de MOSAICO-100. La codificación de programas y la relación de emisión se definen en §2.1 del manuscrito. La presentación equivalente AM utiliza 145 testigos positivos y 128 igualdades.
+
+| Presentación | Testigos positivos | Igualdades | Sumas | Restas | Productos |
+|---|---:|---:|---:|---:|---:|
+| Original, con reutilización de resultados | 45 | 28 | 28 | 16 | 56 |
+| AM, sin reutilización de resultados calculados entre igualdades | 145 | 128 | 44 | 0 | 56 |
+
+Cada suma, resta o multiplicación de enteros cuesta una operación, cualquiera sea el tamaño de los operandos. Las constantes enteras fijas se admiten como entradas gratuitas. Las igualdades y la pertenencia al dominio positivo se exigen, pero su verificación queda fuera del recuento aritmético. La cota se refiere a comprobar una asignación y no acota el coste de encontrarla ni el número de operaciones de bits.
+
+## Qué certifica Lean
+
+[`H23.Terminal.certificado`](https://github.com/lachenmann/mosaico-100/blob/0f48c26fcce143447b419c06d24ac574ebcee1b9/es/v0.4/certificados/Certificado100.lean) verifica la equivalencia en ambos sentidos, el orden del circuito y el recuento original sobre los datos certificados. [El mapa de demostración](https://github.com/lachenmann/mosaico-100/blob/0f48c26fcce143447b419c06d24ac574ebcee1b9/es/v0.4/apendices/S6-MAPA-DE-DEMOSTRACION.md) indica qué declaraciones sostienen cada tramo, incluido el enlace con AM. [El suplemento AM-v1](https://github.com/lachenmann/mosaico-100/blob/0f48c26fcce143447b419c06d24ac574ebcee1b9/es/v0.4/certificados/ComposicionV1Claude.lean), aportado por Claude (Anthropic) durante la revisión externa y conservado fuera del sello histórico H100-3, enlaza el verificador AM-v1 con la emisión. Los terminales documentados sólo usan los axiomas estándar de Lean `propext`, `Classical.choice` y `Quot.sound`.
+
+La cota superior es 100 en cada uno de los dos modelos declarados. El mínimo exacto sigue abierto. La comparación histórica con Jones depende de la convención de coste. No se reclama prioridad. El puente hacia la demostrabilidad en cálculos finitarios efectivamente presentados se justifica en el manuscrito mediante un enumerador. La construcción general de ese enumerador no está íntegramente formalizada en Lean.
+
+## Cómo reproducirlo
+
+1. Obtén [la versión fija del repositorio](https://github.com/lachenmann/mosaico-100/tree/0f48c26fcce143447b419c06d24ac574ebcee1b9) y sigue [la guía de reproducción](https://github.com/lachenmann/mosaico-100/blob/0f48c26fcce143447b419c06d24ac574ebcee1b9/REPRODUCIR.md). El primer control verifica las huellas, los datos editoriales y el cotejo de la traducción, sin ejecutar Lean.
+2. Para recompilar desde las fuentes, usa Python 3.11 o posterior y Lean 4.36.0. La receta crea una carpeta de trabajo nueva. Puede necesitar bastante memoria.
+3. Contrasta el resultado con [el acta de la réplica en Windows](https://github.com/lachenmann/mosaico-100/blob/0f48c26fcce143447b419c06d24ac574ebcee1b9/ACTA-REPLICA-WINDOWS-v0.4.md) y [la documentación de los certificados](https://github.com/lachenmann/mosaico-100/blob/0f48c26fcce143447b419c06d24ac574ebcee1b9/es/v0.4/DISPONIBILIDAD-DATOS-Y-CODIGO.md). Hay recompilaciones desde cero documentadas en Linux y Windows. El lanzador que las integra en este repositorio todavía no cuenta con una ejecución completa propia documentada.
+
+Los datos públicos incluyen [el JSON del circuito original](https://github.com/lachenmann/mosaico-100/blob/0f48c26fcce143447b419c06d24ac574ebcee1b9/es/v0.4/artefactos/combinado-100.json), [el JSON de AM-v1](https://github.com/lachenmann/mosaico-100/blob/0f48c26fcce143447b419c06d24ac574ebcee1b9/es/v0.4/artefactos/MOSAICO-100-AM-v1.json) y [los registros de procedencia y huellas](https://github.com/lachenmann/mosaico-100/tree/0f48c26fcce143447b419c06d24ac574ebcee1b9/provenance). El repositorio contiene la selección de fuentes e insumos necesaria para su receta, no el ZIP histórico íntegro de H100-3.
+
+## Citación y licencias
+
+Para citar esta versión, indica A. Peña, *Un verificador diofántico universal de cien operaciones aritméticas mediante mosaicos*, manuscrito español v0.4, 27 de noviembre de 2026, y [la versión fija del repositorio](https://github.com/lachenmann/mosaico-100/tree/0f48c26fcce143447b419c06d24ac574ebcee1b9). Al citar la traducción, indica también la versión inglesa v0.2. Los PDF son manuscritos de trabajo publicados en abierto. La publicación no constituye arbitraje académico.
+
+El [manuscrito y la documentación original](https://github.com/lachenmann/mosaico-100/blob/0f48c26fcce143447b419c06d24ac574ebcee1b9/LICENSE-DOCUMENTATION.md) están bajo GNU FDL 1.3 o posterior. El [código original](https://github.com/lachenmann/mosaico-100/blob/0f48c26fcce143447b419c06d24ac574ebcee1b9/LICENSE-CODE.md) está bajo GNU GPLv3. Esta ficha original se distribuye bajo la misma licencia de documentación de MA. Los materiales de terceros conservan sus condiciones.
+
+[Volver al artículo de divulgación sobre Jones y MOSAICO-100](jones-100-operaciones.md).
