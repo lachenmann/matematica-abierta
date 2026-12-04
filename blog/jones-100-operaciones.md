@@ -38,7 +38,7 @@ Una demostración puede ocupar cientos de páginas. ¿Cómo podría comprobarse 
 
 La primera versión de este artículo presentaba S126, una construcción de 126 operaciones. Esta actualización incorpora **MOSAICO-100**: sus ecuaciones, el recuento preciso, la verificación formal y los límites del resultado. La cota histórica de cien operaciones se atribuye a James P. Jones. Nuestro trabajo ofrece una construcción independiente con sus artefactos y fuentes de reproducción; no establece una nueva prioridad histórica ni determina el mínimo posible.
 
-**Lectura técnica:** [paper en español — PDF](https://github.com/lachenmann/mosaico-100/blob/main/paper/mosaico-100-es.pdf) · [English paper — PDF](https://github.com/lachenmann/mosaico-100/blob/main/paper/mosaico-100-en.pdf) · [repositorio y reproducción](https://github.com/lachenmann/mosaico-100) · [PDF y fuentes LaTeX](https://github.com/lachenmann/mosaico-100/tree/main/paper).
+**Lectura técnica:** [Ficha técnica y reproducción](mosaico-100-ficha-tecnica.qmd) · [paper en español — PDF](https://github.com/lachenmann/mosaico-100/blob/main/paper/mosaico-100-es.pdf) · [English paper — PDF](https://github.com/lachenmann/mosaico-100/blob/main/paper/mosaico-100-en.pdf) · [repositorio y reproducción](https://github.com/lachenmann/mosaico-100) · [PDF y fuentes LaTeX](https://github.com/lachenmann/mosaico-100/tree/main/paper).
 
 Los manuscritos son borradores previos al envío, acompañados por sus suplementos. La disponibilidad pública de una prueba formal no equivale a arbitraje académico.
 
