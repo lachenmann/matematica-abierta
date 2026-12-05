@@ -9,9 +9,9 @@
 | Artículo | MA-ART-0021 |
 | Aplicación interactiva | MA-APP-0006 |
 | Lección | MA-LES-0005 |
-| Capítulo | MA-BCH-0447 |
+| Capítulo | MA-BCH-0464 |
 | Curso | MA-CRS-0002 |
-| Libro | MA-BOK-0018 |
+| Libro | MA-BOK-0019 |
 
 ## IDs asignados
 
@@ -674,3 +674,25 @@ Se conservan `MA-BOK-0016` y `MA-BCH-0396`–`MA-BCH-0418` para el alta anterior
 | MA-BCH-0416 | book-chapter | Física del universo: astronomía y astrofísica introductoria | `libros/otros/fisica-preuniversitaria/capitulo-21.md` | published; FP-C21 |
 | MA-BCH-0417 | book-chapter | Primer encuentro con la física moderna | `libros/otros/fisica-preuniversitaria/capitulo-22.md` | published; FP-C22 |
 | MA-BCH-0418 | book-chapter | Laboratorio de modelización, datos y problemas integradores | `libros/otros/fisica-preuniversitaria/capitulo-23.md` | published; FP-C23 |
+
+## Curso de matemáticas puras
+
+| ID | Tipo | Título | Ruta | Estado |
+|---|---|---|---|---|
+| MA-BOK-0018 | book | Curso de matemáticas puras | `libros/otros/curso-de-matematicas-puras/index.qmd` | published |
+| MA-BCH-0448 | book-chapter | Preliminares | `libros/otros/curso-de-matematicas-puras/preliminares.qmd` | published |
+| MA-BCH-0449 | book-chapter | Índice de la edición de 1921 | `libros/otros/curso-de-matematicas-puras/indice-de-1921.qmd` | published |
+| MA-BCH-0450 | book-chapter | Capítulo I. Variables reales | `libros/otros/curso-de-matematicas-puras/capitulo-01.qmd` | published |
+| MA-BCH-0451 | book-chapter | Capítulo II. Funciones de variables reales | `libros/otros/curso-de-matematicas-puras/capitulo-02.qmd` | published |
+| MA-BCH-0452 | book-chapter | Capítulo III. Números complejos | `libros/otros/curso-de-matematicas-puras/capitulo-03.qmd` | published |
+| MA-BCH-0453 | book-chapter | Capítulo IV. Límites de funciones de una variable entera positiva | `libros/otros/curso-de-matematicas-puras/capitulo-04.qmd` | published |
+| MA-BCH-0454 | book-chapter | Capítulo V. Límites de funciones de una variable continua. Funciones continuas y discontinuas | `libros/otros/curso-de-matematicas-puras/capitulo-05.qmd` | published |
+| MA-BCH-0455 | book-chapter | Capítulo VI. Derivadas e integrales | `libros/otros/curso-de-matematicas-puras/capitulo-06.qmd` | published |
+| MA-BCH-0456 | book-chapter | Capítulo VII. Teoremas adicionales del cálculo diferencial e integral | `libros/otros/curso-de-matematicas-puras/capitulo-07.qmd` | published |
+| MA-BCH-0457 | book-chapter | Capítulo VIII. Convergencia de series infinitas e integrales infinitas | `libros/otros/curso-de-matematicas-puras/capitulo-08.qmd` | published |
+| MA-BCH-0458 | book-chapter | Capítulo IX. Las funciones logarítmica y exponencial de una variable real | `libros/otros/curso-de-matematicas-puras/capitulo-09.qmd` | published |
+| MA-BCH-0459 | book-chapter | Capítulo X. Teoría general de las funciones logarítmica, exponencial y circulares | `libros/otros/curso-de-matematicas-puras/capitulo-10.qmd` | published |
+| MA-BCH-0460 | book-chapter | Apéndice I. Demostración de que toda ecuación tiene una raíz | `libros/otros/curso-de-matematicas-puras/apendice-a.qmd` | published |
+| MA-BCH-0461 | book-chapter | Apéndice II. Nota sobre problemas de límites dobles | `libros/otros/curso-de-matematicas-puras/apendice-b.qmd` | published |
+| MA-BCH-0462 | book-chapter | Apéndice III. Las funciones circulares | `libros/otros/curso-de-matematicas-puras/apendice-c.qmd` | published |
+| MA-BCH-0463 | book-chapter | Apéndice IV. El infinito en el análisis y la geometría | `libros/otros/curso-de-matematicas-puras/apendice-d.qmd` | published |

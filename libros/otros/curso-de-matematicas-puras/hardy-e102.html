@@ -1,0 +1,18 @@
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const context = document.getElementById('e102-en-contexto');
+  if (!context) return;
+  const item = [...document.querySelectorAll('.footnotes li[id^="fn"]')]
+    .find(note => /^Tacheck \(E102\)\./.test(note.textContent.trim()));
+  if (!item) return;
+  // Mantener el ancla y la numeración de las notas restantes.
+  const next = item.nextElementSibling;
+  if (next) next.value = Number(next.id.slice(2));
+  const note = document.createElement('div');
+  note.id = item.id;
+  note.setAttribute('role', 'doc-footnote');
+  note.append(...item.childNodes);
+  item.remove();
+  context.append(note);
+});
+</script>
