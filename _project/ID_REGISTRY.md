@@ -60,7 +60,7 @@
 | MA-ART-0015 | article | Cómo Newton obtuvo la serie del seno a partir del binomio | `blog/newton-serie-seno-binomio.qmd` | published; M01–M04 QA PASS |
 | MA-ART-0020 | article | Euler y el problema de Basilea: historia, derivación y consecuencias | `blog/euler-problema-de-basilea.qmd` | published; maestro Obsidian MA-ART-0020 v0.2.0; autorización 16-10-2026 |
 | MA-ART-0020-HIST | article | La prueba histórica de Euler del problema de Basilea | `blog/euler-basilea-prueba-historica.qmd` | published; complemento canónico de MA-ART-0020; autorización 16-10-2026 |
-| MA-ART-0032 | article | ¿Qué dice realmente Jámblico sobre Hipaso? | `blog/que-dice-realmente-jamblico-sobre-hipaso.qmd` | published; maestro Obsidian MA-ART-0032 v0.1.5; autorización 07-12-2026 |
+| MA-ART-0032 | article | ¿Qué dice realmente Jámblico sobre Hipaso? | `blog/que-dice-realmente-jamblico-sobre-hipaso.qmd` | published; maestro Obsidian MA-ART-0032 v0.2.4; autorización 07-12-2026 |
 | MA-APP-0001 | interactive-application | Laboratorio interactivo de la desigualdad triangular | `teoria/resultados/laboratorio-desigualdad-triangular.qmd` | review |
 | MA-APP-0002 | interactive-application | Laboratorio de Cauchy–Schwarz: del cuadrado a la geometría | `teoria/resultados/laboratorio-cauchy-schwarz.qmd` | published; canonical-web reconciliation + M11 publication QA PASS 2026-09-29 |
 | MA-APP-0003 | interactive-application | Laboratorio de cotas óptimas: recta, banda épsilon y disco | `assets/labs/MA-APP-0003-supremo-infimo.html` | published |
