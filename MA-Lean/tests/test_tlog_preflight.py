@@ -2,6 +2,7 @@
 import copy
 import importlib.util
 import json
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -13,8 +14,8 @@ spec.loader.exec_module(preflight)
 class TlogPreparationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.original = json.loads((ROOT / 'MA-Lean/mapeos/TLOG/inventory.json').read_text())
-        cls.units = json.loads((ROOT / 'MA-Lean/mapeos/TLOG/units.json').read_text())
+        cls.original = json.loads((ROOT / 'MA-Lean/mapeos/TLOG/inventory.json').read_text(encoding='utf-8'))
+        cls.units = json.loads((ROOT / 'MA-Lean/mapeos/TLOG/units.json').read_text(encoding='utf-8'))
     def check_mutation(self, mutate):
         data = copy.deepcopy(self.original)
         mutate(data)
@@ -23,6 +24,24 @@ class TlogPreparationTests(unittest.TestCase):
         result = preflight.validate(ROOT)
         self.assertTrue(result['preparation_valid'], result['errors'])
         self.assertFalse(result['formal_verification'])
+    def test_environment_line_endings_and_real_changes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for relative in ('MA-Lean/profiles/tlog.json', 'lean/lean-toolchain',
+                             'lean/lake-manifest.json'):
+                target = root / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes((ROOT / relative).read_bytes().replace(b'\r\n', b'\n'))
+            for newline in (b'\n', b'\r\n'):
+                for relative in ('lean/lean-toolchain', 'lean/lake-manifest.json'):
+                    target = root / relative
+                    target.write_bytes(target.read_bytes().replace(b'\r\n', b'\n').replace(b'\n', newline))
+                result = preflight.validate(root, inventory=self.original, units=self.units)
+                self.assertTrue(result['preparation_valid'], result['errors'])
+            target = root / 'lean/lean-toolchain'
+            target.write_bytes(b'leanprover/lean4:v0.0.0\n')
+            result = preflight.validate(root, inventory=self.original, units=self.units)
+            self.assertIn('environment changed: toolchain_file', result['errors'])
     def test_duplicate_identity(self):
         self.check_mutation(lambda d: d['entries'][1].update(id=d['entries'][0]['id']))
     def test_orphan(self):
