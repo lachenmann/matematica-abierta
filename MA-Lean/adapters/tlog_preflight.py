@@ -13,9 +13,9 @@ def sha(data: bytes) -> str:
 
 
 def validate(root: Path, source_root: Path | None = None, inventory=None, units=None):
-    profile = json.loads((root / 'MA-Lean/profiles/tlog.json').read_text())
-    inventory = inventory if inventory is not None else json.loads((root / 'MA-Lean/mapeos/TLOG/inventory.json').read_text())
-    units = units if units is not None else json.loads((root / 'MA-Lean/mapeos/TLOG/units.json').read_text())
+    profile = json.loads((root / 'MA-Lean/profiles/tlog.json').read_text(encoding='utf-8'))
+    inventory = inventory if inventory is not None else json.loads((root / 'MA-Lean/mapeos/TLOG/inventory.json').read_text(encoding='utf-8'))
+    units = units if units is not None else json.loads((root / 'MA-Lean/mapeos/TLOG/units.json').read_text(encoding='utf-8'))
     errors = []
     def require(condition, message):
         if not condition:
@@ -59,7 +59,7 @@ def validate(root: Path, source_root: Path | None = None, inventory=None, units=
         if source_root is not None:
             path = source_root / e['source']['file']
             if path.is_file():
-                original = path.read_text()
+                original = path.read_text(encoding='utf-8')
                 unit = original[e['source']['unit_start']:e['source']['unit_end']].rstrip() + '\n'
                 require(key in units and unit == units[key]['text'], 'source interval: ' + key)
             else:
@@ -75,7 +75,9 @@ def validate(root: Path, source_root: Path | None = None, inventory=None, units=
     require(profile['lean_root'] == 'lean' and profile['module_root'] == 'MatematicaAbierta.TLOG', 'shared library contract')
     for field, observed in [('toolchain_file', 'toolchain_sha256'), ('manifest', 'manifest_sha256')]:
         path = root / profile[field]
-        require(path.is_file() and sha(path.read_bytes()) == profile['observed_environment'][observed], 'environment changed: ' + field)
+        # Git may check these text files out as CRLF on Windows. Compare their
+        # canonical LF bytes while retaining every other byte in the audit.
+        require(path.is_file() and sha(path.read_bytes().replace(b'\r\n', b'\n')) == profile['observed_environment'][observed], 'environment changed: ' + field)
     return {'preparation_valid': not errors, 'formal_verification': False, 'results': len(ids), 'edges': total_edges, 'candidates': candidates, 'errors': errors}
 
 
