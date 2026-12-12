@@ -6,7 +6,11 @@
 
 El plan se calcula sobre todos los cambios desde la última base publicada y
 verificada. Si solo cambiaron el planificador, sus dos pruebas o este protocolo,
-se reutiliza la web. Los controles de publicación siguen activos.
+se reutiliza la web. En ese caso se ejecutan por separado los pasos de
+`pre-render` que preparan las descargas y figuras en el directorio de fuentes.
+Esos archivos quedan fuera de la caché del sitio y los controles también los
+verifican. Una instrucción de preparación desconocida devuelve el control a
+Quarto mediante una compilación limpia.
 
 - Una corrección de texto o fórmulas actualiza la página, los consumidores de
   fragmentos y los listados dinámicos. Las páginas con `listing: false` quedan

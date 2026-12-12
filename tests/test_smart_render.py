@@ -193,6 +193,20 @@ class PlannerTests(unittest.TestCase):
         self.edit("_orphan.md", "Original", "Corregido")
         self.assertEqual(smart.plan(self.root, self.base)["mode"], "full")
 
+    def test_reuse_prepares_source_files_without_rendering(self):
+        self.write("_quarto.yml", "project:\n  pre-render:\n    - python3 tools/materialize_fispm_downloads.py\n"
+                   "    - python3 tools/generate_sanmartin_web.py --check\n  resources:\n    - figures/**\n")
+        with patch.object(smart.subprocess, "run") as run:
+            smart.render(self.root, [])
+        self.assertEqual([c.args[0] for c in run.call_args_list],
+                         [["python3", "tools/materialize_fispm_downloads.py"],
+                          ["python3", "tools/generate_sanmartin_web.py", "--check"]])
+
+    def test_unsupported_hook_delegates_to_clean_build(self):
+        self.write("_quarto.yml", "project:\n  pre-render:\n    - prepare.sh\n")
+        with self.assertRaisesRegex(ValueError, "unsupported pre-render"):
+            smart.render(self.root, [])
+
     def test_source_unchanged_reuses(self):
         self.assertEqual(smart.plan(self.root, self.base)["mode"], "reuse")
 

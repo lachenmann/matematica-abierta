@@ -273,7 +273,30 @@ def plan(root, base):
             "images": sorted(images), "navbar": menu}
 
 
+def prepare_reused_checkout(root):
+    """QA also checks source-side downloads, which are outside the published cache."""
+    config = root / "_quarto.yml"
+    if not config.is_file():
+        return
+    lines = config.read_text(encoding="utf-8").splitlines()
+    if "  pre-render:" not in lines:
+        return
+    for line in lines[lines.index("  pre-render:") + 1:]:
+        if not line.strip():
+            continue
+        if not line.startswith("    "):
+            break
+        hook = re.fullmatch(r"    - (python3 tools/[a-zA-Z0-9_]+\.py(?: --check)?)", line)
+        if not hook:
+            raise ValueError("unsupported pre-render hook in reuse mode")
+        subprocess.run(hook[1].split(), cwd=root, check=True)
+
+
 def render(root, targets=None):
+    if targets == []:
+        # Quarto runs these hooks itself on incremental and full renders.
+        prepare_reused_checkout(root)
+        return
     commands = [["quarto", "render", target, "--no-clean"] for target in targets] if targets is not None else [["quarto", "render"]]
     for command in commands:
         print("Running:", " ".join(command), flush=True)
