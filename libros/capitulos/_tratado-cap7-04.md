@@ -2,7 +2,9 @@
 
 ### Teorema 7.4.1 — El supremo de una familia de cortaduras es su unión
 
-Sea $\mathcal A\subseteq\mathbb R_D$ una familia no vacía y acotada superiormente. Entonces $U_D(\mathcal A)$ es el supremo de $\mathcal A$ y, por la unicidad establecida en Proposición 0.7.8 — Unicidad de supremo e ínfimo, podemos escribir
+*Glosario: [supremo](../otros/tratado-de-analisis-glosario.md#gl-supremo)*
+
+Sea $\mathcal A\subseteq\mathbb R_D$ una familia no vacía y acotada superiormente. Entonces $U_D(\mathcal A)$ es el supremo de $\mathcal A$ y, por el corolario [0.7.9](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-notacion-sup-inf) (por la unicidad demostrada en la proposición [0.7.8](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-unicidad-supremo-infimo)), podemos escribir
 
 $$
 \boxed{\sup_D\mathcal A=\bigcup\mathcal A.}
@@ -10,78 +12,81 @@ $$
 
 **Demostración.**
 
-Por Proposición 7.3.1 — Unión de una familia no vacía y acotada, $U_D(\mathcal A)=\bigcup\mathcal A$ pertenece a $\mathbb R_D$.
+Por la proposición [7.3.1](#sec-ta-7-3), la unión $U:=U_D(\mathcal A)=\bigcup\mathcal A$ pertenece a $\mathbb R_D$. Verifiquemos las dos condiciones de [0.7.7](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-supremo-infimo).
 
-Primero es una cota superior. Si $\alpha\in\mathcal A$, entonces
+**Cota superior.** Sea $\alpha\in\mathcal A$. Si $q\in\alpha$, la propia $\alpha$ es un miembro de $\mathcal A$ que contiene a $q$. Luego $q\in U$. Por tanto, $\alpha\subseteq U$, es decir, $\alpha\leq_D U$.
 
-$$
-\alpha\subseteq\bigcup\mathcal A,
-$$
+**Minimalidad.** Sea $\gamma\in\mathbb R_D$ una cota superior de $\mathcal A$. Por la proposición [7.1.1](#sec-ta-7-1), toda $\alpha\in\mathcal A$ satisface $\alpha\subseteq\gamma$. Dado $q\in U$, existe $\alpha\in\mathcal A$ tal que $q\in\alpha$. Luego $q\in\gamma$. Así, $U\subseteq\gamma$ y por tanto $U\leq_D\gamma$.
 
-y por la definición del orden de Dedekind,
+Estas dos condiciones prueban que $U$ es un supremo de $\mathcal A$. Si $s$ es otro supremo, la minimalidad de cada uno da $U\leq_D s$ y $s\leq_D U$. Por doble inclusión, $s=U$. ∎
 
-$$
-\alpha\leq_D\bigcup\mathcal A.
-$$
+**La función supremo.** La unión está definida para cualquier familia de cortaduras. ¿Cuándo es a su vez una cortadura? Las hipótesis de [7.3.1](#sec-ta-7-3) son también necesarias. En efecto, si $\bigcup\mathcal A$ es una cortadura, $\mathcal A$ no puede ser vacía, pues entonces su unión sería vacía. Además, la unión misma es una cota superior de $\mathcal A$.
 
-Ahora sea $\gamma\in\mathbb R_D$ cualquier cota superior de $\mathcal A$. Por Proposición 7.1.1 — Caracterización conjuntista de las cotas superiores, toda $\alpha\in\mathcal A$ satisface $\alpha\subseteq\gamma$. Si $q\in\bigcup\mathcal A$, existe $\alpha\in\mathcal A$ con $q\in\alpha$, y por ello $q\in\gamma$. Así,
+Formamos por separación en $\mathcal P(\mathbb R_D)$ el dominio
 
 $$
-\bigcup\mathcal A\subseteq\gamma,
+\begin{aligned}
+\mathcal S_D:=\{\mathcal A\in\mathcal P(\mathbb R_D):{}&
+  \mathcal A\ne\varnothing\ \land{}\\
+ &\exists\beta\in\mathbb R_D\;
+   \forall\alpha\in\mathcal A\;(\alpha\subseteq\beta)\}.
+\end{aligned}
 $$
 
-es decir,
+Por separación en el producto cartesiano obtenemos el grafo
 
 $$
-\bigcup\mathcal A\leq_D\gamma.
+G_{\sup,D}:=\{\langle\mathcal A,s\rangle
+\in\mathcal S_D\times\mathbb R_D:s=\bigcup\mathcal A\}.
 $$
 
-Por tanto la unión es una cota superior menor o igual que cualquier otra cota superior: es el supremo. ∎
-
-La operación que repara la incompletitud racional resulta ser una de las operaciones conjuntistas más elementales:
+Para cada $\mathcal A\in\mathcal S_D$, la proposición [7.3.1](#sec-ta-7-3) asegura que $\langle\mathcal A,\bigcup\mathcal A\rangle$ pertenece al grafo. La igualdad que define el grafo determina la segunda coordenada de manera única. Por la regla de 0.6.3 bis obtenemos la función $\operatorname{Sup}_D:\mathcal S_D\to\mathbb R_D$, dada por el triple
 
 $$
-\boxed{\sup_D\mathcal A=\bigcup\mathcal A.}
+\begin{aligned}
+\operatorname{Sup}_D
+&:=\langle\mathcal S_D,\mathbb R_D,G_{\sup,D}\rangle\\
+&=\langle\mathcal S_D,\langle\mathbb R_D,G_{\sup,D}\rangle\rangle.
+\end{aligned}
 $$
 
-Para una familia dada que satisface las hipótesis, la fórmula del supremo es literalmente la unión. Esto debe distinguirse de un operador efectivo global. Puede definirse conjuntistamente, sobre el dominio apropiado de subconjuntos no vacíos y acotados de $\mathbb R_D$, una función canónica
+Para $\mathcal A\in\mathcal S_D$ y $s\in\mathbb R_D$, la definición de evaluación y el teorema que acabamos de demostrar dan
+
 $$
-\operatorname{Sup}_D(\mathcal A):=\bigcup\mathcal A,
+\begin{aligned}
+\operatorname{Sup}_D(\mathcal A)=s
+&\iff \langle\mathcal A,s\rangle\in G_{\sup,D}\\
+&\iff s=\bigcup\mathcal A\\
+&\iff s\text{ es un supremo de }\mathcal A.
+\end{aligned}
 $$
-sin Choice, porque el valor es único. Pero su existencia extensional sobre un dominio construido dentro de $\mathcal P(\mathbb R_D)$ no suministra por sí sola una representación computable de las familias ni un algoritmo uniforme de supremo.
+
+En la última equivalencia, la implicación de derecha a izquierda usa la antisimetría. Ningún paso exige elegir una cota para cada familia.
 
 ### Teorema 7.4.2 — Completitud del cuerpo de Dedekind
+
+*Glosario: [cuerpo ordenado completo](../otros/tratado-de-analisis-glosario.md#gl-cuerpo-ordenado-completo)*
 
 La estructura
 
 $$
-\boxed{(\mathbb R_D,+_D,\cdot_D,\leq_D)}
+\boxed{(\mathbb R_D,+_D,\cdot_D,0_D,1_D,\leq_D)}
 $$
 
 es un cuerpo ordenado completo.
 
 **Demostración.**
 
-Por Teorema 6.8.14 — El modelo de Dedekind es un cuerpo ordenado, $\mathbb R_D$ es un cuerpo ordenado. Sea $\mathcal A\subseteq\mathbb R_D$ no vacío y acotado superiormente. Teorema 7.4.1 — El supremo de una familia de cortaduras es su unión demuestra que
+Por el teorema 6.8.14, la estructura indicada es un cuerpo ordenado. Sea $\mathcal A$ un subconjunto cualquiera de $\mathbb R_D$ distinto del vacío y con una cota superior en $\mathbb R_D$. Por el teorema 7.4.1, posee un supremo en ese mismo cuerpo, a saber,
 
 $$
 \sup_D\mathcal A=\bigcup\mathcal A\in\mathbb R_D.
 $$
 
-Así, todo subconjunto no vacío y acotado superiormente de $\mathbb R_D$ posee supremo en $\mathbb R_D$. Ésta es exactamente la propiedad del supremo de Definición 4.6.1 — Propiedad del supremo y cuerpo ordenado completo. Por tanto,
+Esto prueba la propiedad del supremo de la definición [4.6.1](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-propiedad-supremo-cuerpo-completo). Por tanto, $\mathbb R_D$ es un cuerpo ordenado completo. ∎
 
-$$
-\boxed{\mathbb R_D\text{ es un cuerpo ordenado completo}.}
-$$
-
-∎
-
-> **Nota fundacional.** La completitud anterior cuantifica sobre todos los subconjuntos de $\mathbb R_D$ que satisfacen las hipótesis. Es una propiedad extensional clásica:
-> $$
-> \boxed{
-> \text{completitud plena}
-> \neq
-> \text{algoritmo uniforme de supremo}.
-> }
-> $$
-> El resultado no utiliza Choice, pero tampoco afirma que una familia arbitraria venga acompañada de una presentación efectiva.
+> **Nota fundacional.** En [7.3.1](#sec-ta-7-3) podemos conservar la hipótesis $\mathcal A\ne\varnothing$ sin extraer un miembro. Así se prueba que $\operatorname{Sup}_D$ está definida en todo $\mathcal S_D$ sin usar el tercero excluido. También podemos partir de la prueba clásica de [7.3.1](#sec-ta-7-3), que obtiene una cortadura de la familia y un racional de esa cortadura. En ambos casos, una vez que la unión es una cortadura, el mismo argumento de orden parcial prueba que es la menor cota superior.
+>
+> La conclusión de 7.4.2 incorpora la demostración clásica de que $\mathbb R_D$ es un cuerpo ordenado. En particular, en 5.4.2 se usó el tercero excluido para establecer la totalidad del orden.
+>
+> La completitud abarca todos los subconjuntos que satisfacen las dos hipótesis. La construcción en ZF prescinde del axioma de elección. Por sí sola no proporciona una representación efectiva de las familias ni un algoritmo uniforme para calcular sus supremos.
