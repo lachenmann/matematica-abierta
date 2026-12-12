@@ -1,269 +1,111 @@
 ## 5.5. La copia racional en el modelo de Dedekind {#sec-ta-5-5}
 
-Ya sabemos que cada racional $q\in\mathbb Q$ determina una cortadura $\delta_q$, y que $\mathbb R_D$ posee un orden total por inclusión. Ha llegado el momento de unir ambas construcciones.
-
-La idea es sencilla:
-
-$$
-q\longmapsto\delta_q.
-$$
-
-Pero no basta con una flecha informal. Debemos construir una función con dominio, codominio y grafo determinados, y después demostrar qué estructura conserva.
+Si $p<q$, todo racional menor que $p$ es también menor que $q$. Además, el propio $p$ pertenece a $\delta_q$ y queda fuera de $\delta_p$. Esta observación sugiere que la posición relativa de dos racionales puede leerse en sus secciones inferiores. Para precisarla, construyamos la función que asigna a cada racional su sección inferior.
 
 ### Definición 5.5.1 — Aplicación canónica de $\mathbb Q$ en $\mathbb R_D$
 
-Consideremos el subconjunto
+Formamos el producto cartesiano $\mathbb Q\times\mathbb R_D$ y definimos en él, por separación, el conjunto
 
 $$
-G_D\subseteq\mathbb Q\times\mathbb R_D
+G_D:=\{\langle q,\alpha\rangle\in\mathbb Q\times\mathbb R_D:
+\alpha=\delta_q\}.
 $$
 
-definido por
+Para cada $q\in\mathbb Q$, por la proposición [5.2.2](#sec-ta-5-2) se tiene $\delta_q\in\mathbb R_D$. Por tanto, $\langle q,\delta_q\rangle\in G_D$. Si también $\langle q,\alpha\rangle\in G_D$, la condición que define el grafo da $\alpha=\delta_q$. Así, a cada racional le corresponde una única cortadura en este grafo.
+
+De acuerdo con la definición [0.6.1](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-funcion) y la convención [0.3.5](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-tuplas-finitas), llamamos **aplicación canónica de Dedekind** al triple
 
 $$
-\boxed{
-G_D
-:=
-\{\langle q,\alpha\rangle\in\mathbb Q\times\mathbb R_D:\alpha=\delta_q\}.
-}
+\begin{aligned}
+\iota_D
+&:=\langle\mathbb Q,\mathbb R_D,G_D\rangle\\
+&=\langle\mathbb Q,\langle\mathbb R_D,G_D\rangle\rangle.
+\end{aligned}
 $$
 
-Este conjunto existe por Separación, una vez construido el producto cartesiano $\mathbb Q\times\mathbb R_D$.
-
-Para cada $q\in\mathbb Q$, Proposición 5.2.2 — Toda sección racional es una cortadura garantiza que $\delta_q\in\mathbb R_D$, de modo que existe al menos un $\alpha\in\mathbb R_D$ con
+Tenemos, pues,
 
 $$
-\langle q,\alpha\rangle\in G_D.
+\boxed{\iota_D:\mathbb Q\longrightarrow\mathbb R_D,
+\qquad \iota_D(q)=\delta_q.}
 $$
 
-Ese valor es único: si
+Esta construcción es un caso de la regla unívoca de 0.6.3 bis. La fórmula $\alpha=\delta_q$ determina por completo el valor en $q$, de modo que la formación del grafo prescinde del axioma de elección.
 
-$$
-\langle q,\alpha\rangle\in G_D
-\qquad\text{y}\qquad
-\langle q,\beta\rangle\in G_D,
-$$
-
-entonces
-
-$$
-\alpha=\delta_q=\beta.
-$$
-
-Por tanto $G_D$ es el grafo de una función con dominio $\mathbb Q$ y codominio $\mathbb R_D$.
-
-Definimos la aplicación canónica de Dedekind
-
-$$
-\boxed{
-\iota_D:\mathbb Q\longrightarrow\mathbb R_D
-}
-$$
-
-mediante
-
-$$
-\boxed{
-\iota_D(q):=\delta_q.
-}
-$$
-
-No hemos utilizado el axioma de elección: para cada $q$, el valor $\delta_q$ está determinado de manera única por una fórmula.
-
-Tampoco estamos identificando $q$ con $\delta_q$. Tenemos
-
-$$
-q\in\mathbb Q,
-$$
-
-mientras que
-
-$$
-\iota_D(q)=\delta_q\in\mathbb R_D.
-$$
-
-La relación entre ambos sistemas está mediada por $\iota_D$.
+Conviene distinguir el argumento de su imagen. El racional $q$ es una clase de pares de enteros con segunda coordenada no nula ([3.2.4](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-conjunto-numeros-racionales)). Su imagen $\iota_D(q)$ es el conjunto de los racionales estrictamente menores que $q$. En particular, el argumento $q$ queda fuera de su propia sección.
 
 ### Proposición 5.5.2 — Caracterización del orden mediante la aplicación canónica
 
-Para cualesquiera $p,q\in\mathbb Q$,
+Para cualesquiera $p,q\in\mathbb Q$ se cumple
 
 $$
-\boxed{
+\boxed{p\leq_{\mathbb Q}q
+\iff
+\iota_D(p)\leq_D\iota_D(q).}
+$$
+
+Por la definición del orden de Dedekind, esto equivale a
+
+$$
 p\leq_{\mathbb Q}q
-\quad\Longleftrightarrow\quad
-\iota_D(p)\leq_D\iota_D(q).
-}
-$$
-
-Equivalentemente,
-
-$$
-\boxed{
-p\leq_{\mathbb Q}q
-\quad\Longleftrightarrow\quad
+\iff
 \delta_p\subseteq\delta_q.
-}
 $$
 
 **Demostración.**
 
-Supongamos $p\leq q$. Si $r\in\delta_p$, entonces $r<p\leq q$ y, por transitividad entre $<$ y $\leq$,
+**Preservación.** Supongamos $p\leq q$ y sea $r\in\delta_p$. Entonces $r<p\leq q$. La transitividad da $r\leq q$. Si $r=q$, tendríamos $p\leq r$ y, por antisimetría, $p=r$, lo que contradice $r<p$. Luego $r<q$ y $r\in\delta_q$. Esto prueba la inclusión.
 
-$$
-r<q.
-$$
+**Reflexión.** Supongamos $\delta_p\subseteq\delta_q$. Por la proposición [3.7.6](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-tricotomia-decidible-racionales) se cumple una de las tres alternativas $p<q$, $p=q$ o $q<p$. Las dos primeras dan $p\leq q$. La tercera situaría a $q$ en $\delta_p$ y, por inclusión, en $\delta_q$. Esto exigiría $q<q$. Queda así excluida la tercera alternativa. ∎
 
-Así $r\in\delta_q$, luego $\delta_p\subseteq\delta_q$.
-
-Recíprocamente, supongamos $\delta_p\subseteq\delta_q$. La comparación racional decidible Proposición 3.7.6 — Tricotomía decidible de los racionales da $q<p$ o $p\leq q$. Si ocurriera $q<p$, entonces
-
-$$
-q\in\delta_p
-\qquad\text{pero}\qquad
-q\notin\delta_q,
-$$
-
-contradiciendo la inclusión. Por tanto $p\leq q$.
-
-Así,
-
-$$
-\boxed{
-p\leq_{\mathbb Q}q
-\iff
-\iota_D(p)\leq_D\iota_D(q).
-}
-$$
-
-∎
-
-La recíproca utiliza únicamente la comparación decidible de los racionales, no la totalidad clásica de las cortaduras.
+La comparación que interviene en la vuelta es la tricotomía racional de la proposición [3.7.6](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-tricotomia-decidible-racionales). La prueba prescinde del tercero excluido y de la totalidad del orden de las cortaduras. Cuando se dan nombres fraccionarios de $p$ y $q$, el comparador de [3.7.6](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-tricotomia-decidible-racionales) permite decidir la inclusión de sus secciones. Basta comprobar si el resultado es «menor» o «igual». Este procedimiento se aplica a secciones con los extremos racionales dados.
 
 ### Corolario 5.5.3 — $\iota_D$ es inyectiva y preserva y refleja el orden estricto
 
-La función
+La función $\iota_D:\mathbb Q\to\mathbb R_D$ es inyectiva y, para cualesquiera $p,q\in\mathbb Q$,
 
 $$
-\iota_D:\mathbb Q\to\mathbb R_D
-$$
-
-es inyectiva. Además, para cualesquiera $p,q\in\mathbb Q$,
-
-$$
-\boxed{
-p<_{\mathbb Q}q
-\quad\Longleftrightarrow\quad
-\iota_D(p)<_D\iota_D(q).
-}
+\boxed{p<_{\mathbb Q}q
+\iff
+\iota_D(p)<_D\iota_D(q).}
 $$
 
 **Demostración.**
 
-Supongamos primero
+Si $\iota_D(p)=\iota_D(q)$, cada sección está contenida en la otra. Aplicando la proposición 5.5.2 en ambos sentidos obtenemos $p\leq q$ y $q\leq p$. La antisimetría del orden racional da $p=q$, lo que prueba la inyectividad.
 
-$$
-\iota_D(p)=\iota_D(q).
-$$
+Supongamos $p<q$. Por la proposición 5.5.2 se tiene $\iota_D(p)\leq_D\iota_D(q)$. Como $p\ne q$, la inyectividad excluye que las imágenes sean iguales. Luego $\iota_D(p)<_D\iota_D(q)$.
 
-Entonces
+Recíprocamente, si $\iota_D(p)<_D\iota_D(q)$, la desigualdad débil entre las imágenes da $p\leq q$ por la proposición 5.5.2. Si $p=q$, las imágenes serían iguales. Por tanto, $p\ne q$ y $p<q$. ∎
 
-$$
-\iota_D(p)\leq_D\iota_D(q)
-\qquad\text{y}\qquad
-\iota_D(q)\leq_D\iota_D(p).
-$$
-
-Por Proposición 5.5.2 — Caracterización del orden mediante la aplicación canónica,
-
-$$
-p\leq q
-\qquad\text{y}\qquad
-q\leq p.
-$$
-
-La antisimetría del orden racional da $p=q$. Luego $\iota_D$ es inyectiva.
-
-Ahora, si $p<q$, entonces $p\leq q$ y $p\neq q$. Por Proposición 5.5.2 — Caracterización del orden mediante la aplicación canónica,
-
-$$
-\iota_D(p)\leq_D\iota_D(q),
-$$
-
-y por inyectividad
-
-$$
-\iota_D(p)\neq\iota_D(q).
-$$
-
-Por tanto
-
-$$
-\iota_D(p)<_D\iota_D(q).
-$$
-
-Recíprocamente, si
-
-$$
-\iota_D(p)<_D\iota_D(q),
-$$
-
-entonces $\iota_D(p)\leq_D\iota_D(q)$ y $\iota_D(p)\neq\iota_D(q)$. La primera condición da $p\leq q$ por Proposición 5.5.2 — Caracterización del orden mediante la aplicación canónica; la segunda implica $p\neq q$. Por definición del orden estricto asociado,
-
-$$
-p<q.
-$$
-
-∎
-
-Sólo ahora podemos llamar rigurosamente a $\iota_D$ una incrustación de órdenes. No es todavía una incrustación de cuerpos ordenados, porque aún no hemos construido suma ni producto sobre $\mathbb R_D$.
+Así, $\iota_D$ es una **incrustación de órdenes**. Para establecerlo ha bastado comparar secciones racionales, sin recurrir a la comparación de cortaduras arbitrarias ni al tercero excluido. La cuestión de cómo se comporta esta misma función respecto de la suma y del producto quedará para el capítulo siguiente, una vez definidas esas operaciones en $\mathbb R_D$.
 
 ### Corolario 5.5.4 — La copia racional no agota $\mathbb R_D$
 
-La aplicación
+La aplicación $\iota_D:\mathbb Q\to\mathbb R_D$ no es sobreyectiva. En particular,
 
 $$
-\iota_D:\mathbb Q\to\mathbb R_D
-$$
-
-no es sobreyectiva. En particular,
-
-$$
-\boxed{
-\iota_D[\mathbb Q]\subsetneq\mathbb R_D.
-}
+\boxed{\iota_D[\mathbb Q]\subsetneq\mathbb R_D.}
 $$
 
 **Demostración.**
 
-Por Proposición 5.3.2 — $\alpha_2$ es una cortadura de Dedekind,
+Por la definición de imagen de [0.6.9](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-imagen-preimagen) y la regla de evaluación de $\iota_D$,
 
 $$
-\alpha_2\in\mathbb R_D.
+\iota_D[\mathbb Q]
+=\{\alpha\in\mathbb R_D:
+\exists q\in\mathbb Q\;(\alpha=\delta_q)\}.
 $$
 
-Si $\iota_D$ fuera sobreyectiva, existiría $q\in\mathbb Q$ tal que
+Por la proposición [5.3.2](#sec-ta-5-3) se tiene $\alpha_2\in\mathbb R_D$. Si $\alpha_2$ perteneciera a la imagen, existiría un racional $q$ tal que $\alpha_2=\delta_q$, en contradicción con la proposición [5.3.3](#sec-ta-5-3). Tenemos, pues,
 
 $$
-\iota_D(q)=\alpha_2.
+\alpha_2\in\mathbb R_D
+\quad\text{y}\quad
+\alpha_2\notin\iota_D[\mathbb Q].
 $$
 
-Pero $\iota_D(q)=\delta_q$, de modo que
+Esto prueba a la vez que la imagen es un subconjunto propio del codominio y que la aplicación no es sobreyectiva. ∎
 
-$$
-\alpha_2=\delta_q,
-$$
-
-contradiciendo Proposición 5.3.3 — $\alpha_2$ no es una cortadura racional.
-
-Luego $\iota_D$ no es sobreyectiva. Como $\iota_D[\mathbb Q]\subseteq\mathbb R_D$ y $\alpha_2$ pertenece al segundo conjunto pero no al primero,
-
-$$
-\boxed{
-\iota_D[\mathbb Q]\subsetneq\mathbb R_D.
-}
-$$
-
-∎
-
-Ésta es la forma rigurosa en que la construcción de Dedekind amplía el sistema racional. La afirmación correcta no es una identidad conjuntista $\mathbb Q\subsetneq\mathbb R_D$, sino la existencia de una incrustación ordenada cuya imagen es un subconjunto propio de $\mathbb R_D$.
+La **copia racional** en el modelo de Dedekind es la imagen $\iota_D[\mathbb Q]$. En ella podemos recuperar todas las comparaciones entre racionales. La cortadura $\alpha_2$ muestra que, al pasar de esta copia al conjunto de todas las cortaduras, hemos ampliado estrictamente el sistema ordenado.

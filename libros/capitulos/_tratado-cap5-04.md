@@ -1,14 +1,12 @@
 ## 5.4. El orden de Dedekind {#sec-ta-5-4}
 
-Hasta ahora hemos tratado las cortaduras principalmente como subconjuntos de $\mathbb Q$. Si han de desempeñar el papel de números, necesitamos poder compararlas.
-
-La propia forma de la construcción sugiere cómo hacerlo. Una cortadura registra todos los racionales situados por debajo de cierta frontera. Si otra cortadura alcanza más lejos hacia la derecha, entonces todo racional que pertenece a la primera deberá pertenecer también a la segunda.
-
-La comparación natural es, por tanto, la inclusión.
+Al comparar dos cortaduras podemos preguntar qué racionales admite cada una. Si todo racional de la primera pertenece también a la segunda, el segmento inferior que describe la primera queda contenido en el que describe la segunda. Tomaremos esta inclusión como criterio de orden.
 
 ### Definición 5.4.1 — Orden de Dedekind
 
-Sean $\alpha,\beta\in\mathbb R_D$. Definimos
+*Glosario: [orden de Dedekind](../otros/tratado-de-analisis-glosario.md#gl-orden-dedekind)*
+
+Para $\alpha,\beta\in\mathbb R_D$ definimos
 
 $$
 \boxed{
@@ -18,9 +16,9 @@ $$
 }
 $$
 
-La relación $\leq_D$ se denominará orden de Dedekind.
+Llamaremos **orden de Dedekind** a esta relación. Para formarla como conjunto, separamos en $\mathbb R_D\times\mathbb R_D$ los pares $\langle\alpha,\beta\rangle$ para los que todo elemento de $\alpha$ pertenece a $\beta$.
 
-La inclusión ordena parcialmente cualquier familia de conjuntos, pero en general no la ordena totalmente. Dos subconjuntos arbitrarios pueden ser incomparables. Lo especial de las cortaduras es que su clausura hacia abajo, combinada con la totalidad del orden racional, impide que se crucen.
+En la familia de todos los subconjuntos de $\mathbb Q$ hay pares incomparables por inclusión. Por ejemplo, como $0_{\mathbb Q}\ne1_{\mathbb Q}$, ninguno de los conjuntos $\{0_{\mathbb Q}\}$ y $\{1_{\mathbb Q}\}$ está contenido en el otro. ¿Qué impide que ocurra lo mismo entre dos cortaduras?
 
 ### Teorema 5.4.2 — La inclusión ordena totalmente las cortaduras
 
@@ -28,73 +26,29 @@ La relación $\leq_D$ es un orden total sobre $\mathbb R_D$.
 
 **Demostración.**
 
-La reflexividad y la transitividad proceden directamente de las correspondientes propiedades de la inclusión. La antisimetría se sigue del criterio extensional por doble inclusión Teorema 0.2.4 — Criterio extensional por doble inclusión.
+Cada cortadura está contenida en sí misma. Si $\alpha\subseteq\beta$ y $\beta\subseteq\gamma$, todo elemento de $\alpha$ pertenece a $\beta$ y por tanto a $\gamma$. Tenemos así la reflexividad y la transitividad. Por el teorema 0.2.4, de $\alpha\subseteq\beta$ y $\beta\subseteq\alpha$ se sigue $\alpha=\beta$. Esto prueba la antisimetría.
 
-Queda demostrar la totalidad.
-
-Sean $\alpha,\beta\in\mathbb R_D$. Por lógica clásica, o bien
+**Qué nos dice un solo racional.** Sean $\alpha,\beta\in\mathbb R_D$. Supongamos que conocemos un racional $a\in\alpha$ tal que $a\notin\beta$. Veremos que
 
 $$
-\alpha\subseteq\beta,
-$$
-
-o bien
-
-$$
-\alpha\not\subseteq\beta.
-$$
-
-En el primer caso, $\alpha\leq_D\beta$.
-
-Supongamos entonces $\alpha\not\subseteq\beta$. Existe $a\in\alpha$ tal que
-
-$$
-a\notin\beta.
-$$
-
-Demostraremos que $\beta\subseteq\alpha$.
-
-Sea $b\in\beta$. Como el orden racional es total, tenemos
-
-$$
-b\leq a
-\qquad\text{o}\qquad
-a\leq b.
-$$
-
-Si $a\leq b$, no puede ser $a=b$, pues $b\in\beta$ y $a\notin\beta$. Por tanto $a<b$. Como $b\in\beta$ y $\beta$ es cerrada hacia abajo, se seguiría $a\in\beta$, contradicción.
-
-Debe cumplirse entonces
-
-$$
-b\leq a.
-$$
-
-Tampoco puede ser $b=a$, por la misma razón. Luego
-
-$$
-b<a.
-$$
-
-Como $a\in\alpha$ y $\alpha$ es cerrada hacia abajo,
-
-$$
-b\in\alpha.
-$$
-
-El elemento $b\in\beta$ era arbitrario, de modo que
-
-$$
+a\in\alpha\setminus\beta
+\quad\Longrightarrow\quad
 \beta\subseteq\alpha.
 $$
 
-Por tanto
+Sea $b\in\beta$. Por la tricotomía racional de [3.7.6](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-tricotomia-decidible-racionales), se cumple exactamente una de las relaciones
 
 $$
-\beta\leq_D\alpha.
+b<a,\qquad b=a,\qquad a<b.
 $$
 
-Hemos probado que para cualesquiera $\alpha,\beta\in\mathbb R_D$,
+La igualdad daría $a\in\beta$. Si $a<b$, la clausura inferior de $\beta$ daría también $a\in\beta$. Solo queda $b<a$. Ahora bien, $a\in\alpha$, de modo que la clausura inferior de $\alpha$ da $b\in\alpha$. Como $b$ era arbitrario, $\beta\subseteq\alpha$.
+
+**Comparación de dos cortaduras arbitrarias.** Aplicamos el tercero excluido a la afirmación $\alpha\subseteq\beta$. Si se cumple, tenemos $\alpha\leq_D\beta$.
+
+Supongamos que $\alpha\not\subseteq\beta$. Para aplicar el argumento anterior necesitamos un elemento de $\alpha\setminus\beta$. Si no hubiera ninguno, para cada $a\in\alpha$ sería imposible que $a\notin\beta$. Por lógica clásica tendríamos $a\in\beta$ y, por tanto, $\alpha\subseteq\beta$, contra lo supuesto. Concluimos clásicamente que existe tal elemento. Por lo ya probado, $\beta\leq_D\alpha$.
+
+En ambos casos obtenemos la disyunción
 
 $$
 \boxed{
@@ -104,31 +58,15 @@ $$
 }
 $$
 
-Así $\leq_D$ es un orden total. ∎
+Junto con las tres propiedades anteriores, esto prueba que el orden es total. ∎
 
-La totalidad no es una propiedad automática de la inclusión. Es consecuencia de la forma especial de los elementos de $\mathbb R_D$. Dos subconjuntos arbitrarios de $\mathbb Q$ pueden cruzarse; dos cortaduras no.
+La clausura inferior se usó dos veces, una en cada cortadura. Bastó esta propiedad para que un solo racional de $\alpha\setminus\beta$ determinara la inclusión inversa. La ausencia de máximo no intervino.
 
-En particular, un único testigo $a\in\alpha\setminus\beta$ fuerza ya
-
-$$
-\beta\subseteq\alpha.
-$$
-
-Obsérvese también que la comparabilidad utiliza únicamente la clausura inferior de las cortaduras y la totalidad del orden racional. La condición de ausencia de máximo no interviene en esta parte.
-
-> **Nota fundacional.** El resultado establece comparabilidad clásica de cualesquiera dos cortaduras. La prueba usa LEM sobre $\alpha\subseteq\beta$ y, desde $\alpha\not\subseteq\beta$, extrae clásicamente un testigo $a\in\alpha\setminus\beta$. Por tanto
-> $$
-> \boxed{
-> \text{comparabilidad clásica}
-> \neq
-> \text{procedimiento de comparación decidible}.
-> }
-> $$
-> Del mismo modo, la igualdad $\alpha=\beta$ está definida extensionalmente, pero no es decidible en general para cortaduras arbitrarias.
+> **Nota fundacional.** El argumento que parte de un testigo de la diferencia se apoya en la tricotomía de los racionales. La prueba de la comparabilidad de dos cortaduras arbitrarias usa además la lógica clásica al distinguir los casos de inclusión y al obtener el testigo si falla la inclusión. La posibilidad de comparar dos racionales dados por sus fracciones no suministra por sí sola un procedimiento para decidir la inclusión o la igualdad de dos cortaduras arbitrarias.
 
 ### Corolario 5.4.3 — El orden estricto es inclusión propia
 
-Para $\alpha,\beta\in\mathbb R_D$,
+Para $\alpha,\beta\in\mathbb R_D$ se tiene
 
 $$
 \boxed{
@@ -140,30 +78,32 @@ $$
 
 **Demostración.**
 
-Por Teorema 5.4.2 — La inclusión ordena totalmente las cortaduras, $\leq_D$ es un orden total. Su orden estricto asociado está definido por
+Del teorema 5.4.2 basta tomar las tres propiedades de orden parcial. Por la definición de orden estricto asociado (definición [0.7.2](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-orden-estricto)),
 
 $$
 \alpha<_D\beta
 \quad\Longleftrightarrow\quad
-\alpha\leq_D\beta
-\ \land\\
-\alpha\neq\beta.
+\alpha\leq_D\beta\ \land\ \alpha\ne\beta.
 $$
 
-Usando Definición 5.4.1 — Orden de Dedekind, esto equivale a
+Por la definición 5.4.1, el lado derecho equivale a
+
+$$
+\alpha\subseteq\beta\ \land\ \alpha\ne\beta.
+$$
+
+Esta es la definición de $\alpha\subsetneq\beta$ adoptada en [0.2.1](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-subconjunto). ∎
+
+También podemos caracterizar la inclusión propia mediante
 
 $$
 \alpha\subseteq\beta
-\ \land\\
-\alpha\neq\beta,
+\quad\text{y}\quad
+\beta\not\subseteq\alpha.
 $$
 
-es decir,
+En efecto, dada la primera inclusión, la inversa implicaría la igualdad por doble inclusión. Recíprocamente, si falla la inclusión inversa, la igualdad es imposible.
 
-$$
-\alpha\subsetneq\beta.
-$$
+> **Nota lógica.** Ni el corolario ni esta última caracterización requieren la parte del teorema 5.4.2 que establece la totalidad. Tampoco se ha necesitado obtener un elemento de $\beta\setminus\alpha$ a partir de la negación de la inclusión inversa.
 
-∎
-
-Hemos conseguido así algo conceptualmente decisivo. El conjunto $\mathbb R_D$ ya no es simplemente una colección de subconjuntos racionales: posee un orden total, y ese orden surge directamente de la manera en que una cortadura registra un segmento inferior de $\mathbb Q$.
+Queda por comprobar que, al comparar las secciones inferiores de dos racionales por inclusión, recuperamos precisamente el orden que ya teníamos en $\mathbb Q$.

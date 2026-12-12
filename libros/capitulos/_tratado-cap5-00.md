@@ -1,39 +1,15 @@
 ## 5.0. Convertir una frontera en un objeto {#sec-ta-5-0}
 
-El capítulo anterior aisló con precisión la deficiencia de $\mathbb Q$. Los racionales forman un cuerpo ordenado arquimediano y densamente ordenado, pero no son completos: existen subconjuntos no vacíos y acotados superiormente que carecen de supremo racional. El ejemplo conductor fue
+¿Podemos reconocer un racional si solo nos dicen qué racionales son estrictamente menores que él? Comparemos, por ejemplo, $1$ y $2$. El racional $3/2$ pertenece al lado inferior de $2$ y queda fuera del de $1$. En general, dados dos racionales distintos, cualquiera que esté estrictamente entre ellos permite distinguir sus lados inferiores. La densidad de $\mathbb Q$ asegura que siempre dispondremos de uno.
+
+¿Se puede proceder a la inversa? Dado un lado inferior, ¿habrá siempre un racional que lo determine? Consideremos de nuevo
 
 $$
-S_2=\{q\in\mathbb Q:0_{\mathbb Q}\leq q,\ q^2<2_{\mathbb Q}\}.
+S_2=\{q\in\mathbb Q:0_{\mathbb Q}\leq q\ \text{y}\ q^2<2_{\mathbb Q}\}.
 $$
 
-El problema no es que falten racionales entre racionales. El problema es que ciertas regiones inferiores del orden racional determinan fronteras que no están representadas por ningún racional.
+Sabemos que $S_2$ tiene cotas superiores racionales y que ninguna es la menor. Si reunimos sus elementos con todos los racionales negativos, podemos describir el lado inferior de la frontera que buscábamos sin haber encontrado un número que la ocupe.
 
-La idea de Dedekind consiste en cambiar el tipo de objeto que representará una posición numérica. En vez de buscar primero un punto nuevo que ocupe una frontera, tomaremos como objeto todo el lado inferior de la frontera. Así, una nueva posición quedará codificada por los racionales que se encuentran estrictamente por debajo de ella.
+La idea de Dedekind consiste en tomar el propio lado inferior como objeto matemático. Para llevarla a cabo tendremos que precisar qué subconjuntos de $\mathbb Q$ admitiremos y cómo compararemos dos de ellos. Para ello bastan los racionales, sus subconjuntos y las relaciones que ya conocemos.
 
-Esta estrategia tiene una ventaja fundacional decisiva: no presupone la existencia de números reales para construirlos. Los únicos objetos de partida serán racionales, subconjuntos de $\mathbb Q$ y relaciones ya construidas sobre $\mathbb Q$.
-
-Para evitar objetos patológicos exigiremos cuatro condiciones. El lado inferior deberá ser no vacío y propio, deberá contener todo racional situado por debajo de cualquiera de sus elementos y no deberá poseer un elemento máximo.
-
-La construcción de este capítulo seguirá la cadena
-
-$$
-\mathbb Q
-\longrightarrow
-\text{cortaduras}
-\longrightarrow
-\mathbb R_D
-\longrightarrow
-\text{orden por inclusión}
-\longrightarrow
-\iota_D:\mathbb Q\to\mathbb R_D.
-$$
-
-No adoptaremos en ningún momento, antes de demostrar la correspondiente incrustación, una identificación conjuntista de la forma
-
-$$
-\mathbb Q\subseteq\mathbb R_D.
-$$
-
-Los racionales y las cortaduras son objetos construidos de manera diferente. Su relación será establecida mediante una función canónica.
-
-Tampoco definiremos todavía suma ni producto de cortaduras. Al terminar este capítulo, $\mathbb R_D$ será un conjunto totalmente ordenado que contiene una copia ordenada propia de $\mathbb Q$, pero aún no habremos demostrado que sea un cuerpo ordenado ni que sea completo.
+Llamaremos **cortaduras** a los subconjuntos que satisfagan las condiciones de la sección siguiente. Al ordenarlos por inclusión obtendremos un conjunto totalmente ordenado $\mathbb R_D$. Cada racional determinará una cortadura y probaremos que, por este medio, los racionales forman una copia ordenada propia dentro de $\mathbb R_D$. La suma y el producto de cortaduras se estudiarán en el capítulo 6.

@@ -1,93 +1,28 @@
 ## 5.8. Hacia la aritmética de las cortaduras {#sec-ta-5-8}
 
-Hemos construido un conjunto totalmente ordenado que contiene una copia ordenada propia de $\mathbb Q$. Pero un sistema numérico requiere más que orden.
+¿Qué debería ser la suma de dos cortaduras $\alpha$ y $\beta$? Si ambas son secciones racionales, conocemos de antemano el resultado que buscamos. La suma de $\delta_p$ y $\delta_q$ tendrá que ser $\delta_{p+q}$. Pero esta regla deja sin definir, por ejemplo, la suma de $\alpha_2$ consigo misma.
 
-El problema del próximo capítulo será dotar a las cortaduras de operaciones algebraicas.
-
-No diremos simplemente que debemos “transportar” la suma y el producto racionales. Los elementos de
+Hay una operación que podemos ensayar con cualquier par de cortaduras. Formemos todas las sumas de un racional de la primera y uno de la segunda. Obtenemos el conjunto
 
 $$
-\mathbb R_D\setminus\iota_D[\mathbb Q]
+\{a+b:a\in\alpha,\ b\in\beta\}.
 $$
 
-no proceden de racionales. Debemos construir operaciones directamente sobre las cortaduras y demostrar después que, cuando se restringen a la copia racional, coinciden con las operaciones ya conocidas.
+Habrá que demostrar que este conjunto vuelve a ser una cortadura y que para dos secciones racionales da precisamente el resultado previsto.
 
-Para la suma, la intuición procede de los racionales
+El problema del opuesto muestra por qué hace falta comprobar las cuatro condiciones. Tomemos la sección $\delta_0$, formada por los racionales negativos. Al cambiar el signo de todos sus elementos obtenemos los racionales positivos. Ese conjunto contiene a $1$ y deja fuera a $0$, de modo que falla la clausura inferior. Si reflejamos respecto de cero los racionales del complemento de $\delta_0$, obtenemos todos los racionales menores o iguales que cero. Ahora la clausura inferior se cumple, pero el conjunto tiene un máximo. ¿Cómo excluir el máximo cuando lo haya sin suponer que la frontera sea racional?
 
-$$
-a+b,
-\qquad
-a\in\alpha,
-\quad
-b\in\beta.
-$$
-
-Pero una fórmula sugerente no será suficiente. Habrá que demostrar que el conjunto obtenido es nuevamente una cortadura: no vacío, propio, cerrado hacia abajo y sin máximo.
-
-Después habrá que identificar el elemento que desempeña el papel de cero y construir, para cada cortadura $\alpha$, una cortadura opuesta. Este último paso requerirá especial cuidado: invertir simplemente el signo de todos los elementos de una cortadura no produce automáticamente un lado inferior sin máximo.
-
-Una vez construida la estructura aditiva, abordaremos la multiplicación. También allí será necesario controlar los signos y probar que la operación permanece dentro de $\mathbb R_D$. Posteriormente construiremos los inversos multiplicativos de las cortaduras no nulas.
-
-El objetivo no será solamente obtener las leyes abstractas de cuerpo. Deberemos comprobar que las nuevas operaciones prolongan exactamente las racionales:
+En el capítulo 6 construiremos la suma, el cero y los opuestos. Después definiremos el producto, la unidad y los inversos de los elementos no nulos. Además de las leyes de cuerpo ordenado, deberemos verificar las identidades
 
 $$
-\boxed{
-\iota_D(p+q)
-=
-\iota_D(p)+_D\iota_D(q),
-}
+\begin{aligned}
+\iota_D(p+q)&=\iota_D(p)+_D\iota_D(q),\\
+\iota_D(pq)&=\iota_D(p)\cdot_D\iota_D(q),\\
+\iota_D(0_{\mathbb Q})&=0_D,\\
+\iota_D(1_{\mathbb Q})&=1_D.
+\end{aligned}
 $$
 
-$$
-\boxed{
-\iota_D(pq)
-=
-\iota_D(p)\cdot_D\iota_D(q),
-}
-$$
+Entonces sabremos que $\iota_D$ es una incrustación de cuerpos ordenados. Quedará para el capítulo 7 la pregunta que motivó la construcción. ¿Tiene supremo en $\mathbb R_D$ todo conjunto no vacío de cortaduras que esté acotado superiormente?
 
-así como
-
-$$
-\iota_D(0_{\mathbb Q})=0_D,
-\qquad
-\iota_D(1_{\mathbb Q})=1_D.
-$$
-
-Sólo entonces podremos promover $\iota_D$ desde una incrustación de órdenes a una incrustación de cuerpos ordenados.
-
-La siguiente etapa será, por tanto,
-
-$$
-\boxed{
-\text{Capítulo 6 — Aritmética de las cortaduras}.
-}
-$$
-
-Su programa será
-
-$$
-\mathbb R_D
-\longrightarrow
-\text{suma}
-\longrightarrow
-\text{opuestos}
-\longrightarrow
-\text{grupo aditivo}
-\longrightarrow
-\text{producto}
-\longrightarrow
-\text{inversos}
-\longrightarrow
-\text{cuerpo ordenado}.
-$$
-
-Sólo después de completar esa estructura volveremos al problema que originó toda la construcción:
-
-$$
-\boxed{
-\text{¿posee }\mathbb R_D\text{ la propiedad del supremo?}
-}
-$$
-
-Esa pregunta será la prueba definitiva de que la construcción de Dedekind ha reparado la deficiencia que encontramos en $\mathbb Q$.
+[Continuar con el capítulo 6 · Aritmética de las cortaduras](tratado-de-analisis-capitulo-6-aritmetica-de-las-cortaduras.md)
