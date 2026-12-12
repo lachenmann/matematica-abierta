@@ -117,6 +117,47 @@ class PlannerTests(unittest.TestCase):
         self.assertIsNone(smart.navbar_addition(sidebar, sidebar + extra))
         self.assertIsNone(smart.navbar_addition(config, config.replace("Inicio", "Inicio nuevo")))
 
+    def theme_fixture(self, fresh):
+        import hashlib
+        previous = ("base.d-print-none{display:none !important}}"
+                    ".a{x:1}@media print{.b{y:2}}"
+                    ".html-fill-container{display:flex;flex-direction:column}"
+                    ":root{--quarto-scss-export-x: 1;--quarto-scss-export-y: 2}")
+        original = "site_libs/bootstrap/bootstrap-" + "a"*32 + ".min.css"
+        self.write("_site/" + original, previous)
+        site = self.root / "_site"
+        base = {"site": smart.inventory(site)}
+        css = fresh(previous)
+        digest = hashlib.md5(css.encode(), usedforsecurity=False).hexdigest()
+        generated = f"site_libs/bootstrap/bootstrap-{digest}.min.css"
+        self.write("_site/" + generated, css)
+        self.write("_site/blog/n.html", f'<link href="../{generated}" rel="stylesheet" id="quarto-bootstrap">')
+        return site, base, original, generated
+
+    def test_retain_exact_published_cascade_after_bslib_reordering(self):
+        site, base, original, generated = self.theme_fixture(
+            lambda s: s.replace(".a{x:1}@media print{.b{y:2}}", "@media print{.b{y:2}}.a{x:1}")
+                       .replace("x: 1;--quarto-scss-export-y: 2", "y: 2;--quarto-scss-export-x: 1"))
+        smart.retain_published_themes(site, base, ["blog/n.qmd"])
+        self.assertFalse((site / generated).exists())
+        self.assertEqual(smart.sha(site / original), base["site"][original])
+        self.assertIn("../" + original, (site / "blog/n.html").read_text())
+
+    def test_real_theme_changes_require_clean_build(self):
+        for old, new in [("x:1", "x:2"), ("@media print", "@media screen"), ("base", "other"), ("x: 1", "x: 3")]:
+            with self.subTest(old=old):
+                site, base, original, generated = self.theme_fixture(lambda s: s.replace(old, new))
+                with self.assertRaisesRegex(ValueError, "theme content"):
+                    smart.retain_published_themes(site, base, ["blog/n.qmd"])
+                (site / generated).unlink()
+
+    def test_reject_unspecified_theme_reference(self):
+        site, base, original, generated = self.theme_fixture(
+            lambda s: s.replace(".a{x:1}@media print{.b{y:2}}", "@media print{.b{y:2}}.a{x:1}"))
+        self.write("_site/blog/n.html", f'<p>{generated}</p>')
+        with self.assertRaisesRegex(ValueError, "unexpected theme reference"):
+            smart.retain_published_themes(site, base, ["blog/n.qmd"])
+
     def test_new_images_must_match_their_source(self):
         self.write("a.svg", "<svg/>")
         self.write("_site/a.svg", "corrupt")

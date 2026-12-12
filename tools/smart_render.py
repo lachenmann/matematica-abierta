@@ -409,6 +409,72 @@ def propagate_menu(site, previous, decision, pages):
     return patched
 
 
+BOOTSTRAP = re.compile(r"site_libs/bootstrap/bootstrap-(dark-)?([0-9a-f]{32})\.min\.css")
+
+
+def theme_parts(css):
+    """Fingerprint Quarto 1.10.18 output, isolating the unordered bslib inputs."""
+    start = b".d-print-none{display:none !important}}"
+    end = b".html-fill-container{display:flex;flex-direction:column"
+    exports = b":root{--quarto-scss-export-"
+    if any(css.count(marker) != 1 for marker in (start, end, exports)) or not css.endswith(b"}"):
+        raise ValueError("unknown Quarto theme layout")
+    prefix, rest = css.split(start)
+    components, rest = rest.split(end)
+    suffix, variables = rest.split(exports)
+    # Keep every nested rule intact, including its media query and declarations.
+    rules, level, offset = [], 0, 0
+    for brace in re.finditer(rb"[{}]", components):
+        level += 1 if brace[0] == b"{" else -1
+        if level < 0:
+            raise ValueError("invalid bslib rule")
+        if level == 0:
+            rules.append(components[offset:brace.end()])
+            offset = brace.end()
+    properties = (b"--quarto-scss-export-" + variables[:-1]).split(b";")
+    if (not rules or offset != len(components)
+            or not all(p.startswith(b"--quarto-scss-export-") for p in properties)
+            or len({p.partition(b":")[0] for p in properties}) != len(properties)):
+        raise ValueError("unexpected bslib or export structure")
+    return prefix, sorted(rules), suffix, sorted(properties)
+
+
+def retain_published_themes(site, base, targets):
+    """Keep the published cascade when Quarto enumerates bslib files in another order."""
+    folder = site / "site_libs/bootstrap"
+    for path in folder.glob("bootstrap-*.min.css"):
+        name = path.relative_to(site).as_posix()
+        match = BOOTSTRAP.fullmatch(name)
+        if not match or name in base["site"]:
+            continue
+        candidates = [n for n in base["site"] if (m := BOOTSTRAP.fullmatch(n)) and m[1] == match[1]]
+        if len(candidates) != 1:
+            raise ValueError("ambiguous published theme")
+        old = candidates[0]
+        css = path.read_bytes()
+        if (sha(site / old) != base["site"][old]
+                or hashlib.md5(css, usedforsecurity=False).hexdigest() != match[2]
+                or theme_parts(css) != theme_parts((site / old).read_bytes())):
+            raise ValueError("theme content changed")
+        # CSS order matters. Reuse the exact old bytes and URLs on all new HTML.
+        link = re.compile(rb'(<link href="(?:\.\./|\./)*)' + re.escape(name.encode())
+                          + rb'(?="[^>]* id="quarto-bootstrap"[^>]*>)')
+        count = 0
+        for target in targets:
+            page = site / output(target)
+            html = page.read_bytes()
+            fixed, hits = link.subn(lambda m: m[1] + old.encode(), html)
+            if hits > 1 or path.name.encode() in fixed:
+                raise ValueError("unexpected theme reference")
+            if hits:
+                page.write_bytes(fixed)
+                count += hits
+        if not count:
+            raise ValueError("unreferenced theme output")
+        path.unlink()
+        print(f"Using published theme on {count} pages: {old}", flush=True)
+
+
 def check_preservation(root, base, targets, added=(), images=()):
     after = inventory(root / "_site")
     allowed = {"search.json", "sitemap.xml", "app/catalog-v1.json"}
@@ -497,6 +563,7 @@ def build(root, force_full=False, books=None):
                 (root / "_site/app").mkdir(exist_ok=True)
                 shutil.copy2(catalog, root / "_site/app/catalog-v1.json")
             validate_site(root, decision["targets"])
+            retain_published_themes(site, base, decision["targets"])
             check_preservation(root, base, decision["targets"], decision.get("added", []),
                                decision.get("images", []))
             if prior_indexes is not None:

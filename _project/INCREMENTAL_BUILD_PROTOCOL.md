@@ -55,6 +55,15 @@ completo vuelve a crearlos. No hay credenciales ni fuentes privadas en el cache.
 
 ## Verificación y retorno automático
 
+Quarto 1.10.18 puede leer en distinto orden los archivos de componentes de
+`bslib` en dos máquinas. Los nombres de las hojas de Bootstrap dependen del
+contenido. Si aparece otra hoja clara u oscura, se cotejan las reglas completas
+de los componentes, incluidas las consultas de medios, y las variables exportadas.
+El resto del CSS debe coincidir byte por byte. Si solo varía el orden de esos
+elementos, las páginas nuevas conservan las URL y los bytes de la versión
+publicada. Así se preserva el orden original de la cascada. Una regla distinta,
+un cambio en los estilos propios o una referencia ambigua exigen reconstrucción.
+
 Antes de propagar el menú se exige el inventario anterior más los HTML e
 imágenes previstos. Se compara el SHA-256 de cada imagen añadida con su fuente.
 Solo pueden cambiar los HTML seleccionados, búsqueda, sitemap y catálogo de la
