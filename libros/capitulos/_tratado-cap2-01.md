@@ -1,24 +1,30 @@
 ## 2.1. Diferencias formales {#sec-ta-2-1}
 
-Llamaremos [diferencia formal](../otros/tratado-de-analisis-glosario.md#gl-diferencia-formal) a un elemento de $\mathbb N\times\mathbb N$. Esta expresión es interpretativa: no introduce aún una operación de resta.
+Llamaremos [diferencia formal](../otros/tratado-de-analisis-glosario.md#gl-diferencia-formal) a cada elemento de $\mathbb N\times\mathbb N$. Escribiremos $(a,b)$ como abreviatura del par ordenado $\langle a,b\rangle$ del capítulo 0.
 
-Si $(a,b)$ es una diferencia formal, pensaremos heurísticamente en ella como «$a-b$». Dos pares $(a,b)$ y $(c,d)$ deben representar el mismo valor cuando la igualdad
-
-$$
-a-b=c-d
-$$
-
-sería válida en una aritmética donde la resta ya existiera. Trasladando todos los términos a sumas, la condición se convierte en
+Veamos qué ocurre al sumar un mismo natural $t$ a las dos coordenadas. Para cualquier $x\in\mathbb N$,
 
 $$
-a+d=b+c.
+b+x=a
+\quad\Longleftrightarrow\quad
+(b+t)+x=a+t.
 $$
 
-Ésta sí es una igualdad legítima en $\mathbb N$.
+En efecto, por asociatividad y conmutatividad, $(b+t)+x=(b+x)+t$. En un sentido basta sumar $t$ a ambos lados de la ecuación y en el otro se cancela $t$. Por ello queremos que $(a,b)$ y $(a+t,b+t)$ representen el mismo número.
+
+Para comparar $(a,b)$ con $(c,d)$, sumemos $d$ a las dos coordenadas del primer par y $b$ a las del segundo. Resultan los pares
+
+$$
+(a+d,b+d)
+\qquad\text{y}\qquad
+(c+b,d+b).
+$$
+
+Las segundas coordenadas ya coinciden. Las primeras coinciden si y solo si $a+d=b+c$. Esta condición puede comprobarse aun cuando ninguna de las ecuaciones de partida tenga solución natural.
 
 ### Definición 2.1.1 — Relación de equivalencia entera {#ta-relacion-equivalencia-entera}
 
-Sobre $\mathbb N\times\mathbb N$ definimos la [relación de equivalencia entera](../otros/tratado-de-analisis-glosario.md#gl-relacion-equivalencia-entera) $\sim_{\mathbb Z}$ por
+Definimos la [relación de equivalencia entera](../otros/tratado-de-analisis-glosario.md#gl-relacion-equivalencia-entera) $\sim_{\mathbb Z}$ sobre $\mathbb N\times\mathbb N$ por la condición
 
 $$
 \boxed{
@@ -28,52 +34,27 @@ a+d=b+c.
 }
 $$
 
-La notación $(a,b)$ es aquí una abreviatura tipográfica del par ordenado fijado en el capítulo fundacional.
+Si $P=\mathbb N\times\mathbb N$, esta condición separa en $P\times P$ los pares ordenados de diferencias formales que constituyen la relación.
 
-La definición anterior produce la noción correcta de igualdad entre diferencias formales sólo si realmente es una relación de equivalencia. Esto debe demostrarse antes de formar el cociente.
+En particular, $(a,b)\sim_{\mathbb Z}(a+t,b+t)$, pues $a+(b+t)=b+(a+t)$. La igualdad de las sumas cruzadas permite también distinguir diferencias formales cuyas ecuaciones carecen ambas de solución en $\mathbb N$. Por ejemplo, ni $1+x=0$ ni $S(1)+x=0$ tienen solución natural, pues una suma de naturales solo es cero cuando los dos sumandos son cero. Sin embargo, $(0,1)$ y $(0,S(1))$ no son equivalentes. La igualdad de las sumas cruzadas exigiría $S(1)=1$, lo cual es imposible porque $1\in S(1)$ y $1\notin 1$.
 
 ### Proposición 2.1.2 — $\sim_{\mathbb Z}$ es una relación de equivalencia {#ta-equivalencia-entera}
 
 La relación $\sim_{\mathbb Z}$ es reflexiva, simétrica y transitiva sobre $\mathbb N\times\mathbb N$.
 
-**Demostración.**  
-**Reflexividad.** Para $a,b\in\mathbb N$,
+**Demostración.**
+
+**Reflexividad.** Para todo $(a,b)\in\mathbb N\times\mathbb N$, la conmutatividad de la suma da $a+b=b+a$. Luego $(a,b)\sim_{\mathbb Z}(a,b)$.
+
+**Simetría.** Si $(a,b)\sim_{\mathbb Z}(c,d)$, entonces $a+d=b+c$. Por tanto,
 
 $$
-a+b=b+a
+c+b=b+c=a+d=d+a,
 $$
 
-por conmutatividad de la suma natural. Luego
+lo que significa que $(c,d)\sim_{\mathbb Z}(a,b)$.
 
-$$
-(a,b)\sim_{\mathbb Z}(a,b).
-$$
-
-**Simetría.** Si
-
-$$
-(a,b)\sim_{\mathbb Z}(c,d),
-$$
-
-entonces
-
-$$
-a+d=b+c.
-$$
-
-Por simetría de la igualdad,
-
-$$
-c+b=d+a,
-$$
-
-después de reordenar las sumas mediante conmutatividad. Por tanto
-
-$$
-(c,d)\sim_{\mathbb Z}(a,b).
-$$
-
-**Transitividad.** Supongamos
+**Transitividad.** Supongamos que
 
 $$
 (a,b)\sim_{\mathbb Z}(c,d)
@@ -81,42 +62,17 @@ $$
 (c,d)\sim_{\mathbb Z}(e,f).
 $$
 
-Entonces
+Las dos hipótesis dan $a+d=b+c$ y $c+f=d+e$. Queremos obtener $a+f=b+e$. Al sumar las dos igualdades aparecen en ambos miembros las dos coordenadas del par intermedio. La asociatividad y la conmutatividad permiten agruparlas del modo siguiente.
 
 $$
-a+d=b+c
+\begin{aligned}
+(a+f)+(c+d)
+  &=(a+d)+(c+f)\\
+  &=(b+c)+(d+e)\\
+  &=(b+e)+(c+d).
+\end{aligned}
 $$
 
-y
+Cancelando $c+d$ por la proposición 1.4.6, obtenemos $a+f=b+e$. Por tanto, $(a,b)\sim_{\mathbb Z}(e,f)$. ∎
 
-$$
-c+f=d+e.
-$$
-
-Sumando ambas igualdades y reordenando por asociatividad y conmutatividad,
-
-$$
-(a+f)+(c+d)=(b+e)+(c+d).
-$$
-
-La cancelación aditiva en $\mathbb N$ da
-
-$$
-a+f=b+e.
-$$
-
-Por definición,
-
-$$
-(a,b)\sim_{\mathbb Z}(e,f).
-$$
-
-Así $\sim_{\mathbb Z}$ es una relación de equivalencia. ∎
-
-La prueba merece una observación. En la transitividad no hemos escrito
-
-$$
-a-b=c-d=e-f,
-$$
-
-porque esas restas todavía no existen en el nivel objeto. Todo el argumento se realiza con las operaciones ya construidas en $\mathbb N$.
+La cancelación permite eliminar el término común sin efectuar ninguna resta.

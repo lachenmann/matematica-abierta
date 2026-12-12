@@ -1,16 +1,8 @@
 ## 2.9. Orden de los enteros {#sec-ta-2-9}
 
-No definiremos el orden de $\mathbb Z$ recurriendo a una noción previa de «número positivo» no construida. Utilizaremos la incrustación de $\mathbb N$ y la estructura aditiva ya demostrada.
+En los naturales, la desigualdad $m\leq n$ significa que podemos llegar de $m$ a $n$ sumando un natural. ¿Qué ocurriría si, para comparar dos enteros $x$ e $y$, pidiéramos tan solo que existiera un entero $z$ tal que $x+z=y$?
 
-La idea es la misma que en los naturales:
-
-$$
-m\leq n
-\iff
-\exists k\in\mathbb N\;(n=m+k).
-$$
-
-En $\mathbb Z$ diremos que $x$ precede a $y$ cuando la diferencia de $y$ respecto de $x$ es la imagen de algún natural.
+Por la proposición 2.4.6, la ecuación tiene solución para **todo** par de enteros. También podríamos pasar de $y$ a $x$ sumando un entero, aun cuando $x$ e $y$ fuesen distintos. Para distinguir los dos sentidos del recorrido, conservaremos la exigencia original. El sumando ha de ser un natural, ahora considerado como elemento de $\mathbb Z$ mediante la incrustación $\iota$.
 
 ### Definición 2.9.1 — Relación de orden entera {#ta-orden-entero-def}
 
@@ -20,14 +12,13 @@ Para $x,y\in\mathbb Z$ definimos
 
 $$
 \boxed{
-x\leq_{\mathbb Z} y
+x\leq_{\mathbb Z}y
 \iff
-\exists n\in\mathbb N\;
-\bigl(y=x+\iota(n)\bigr).
+\exists n\in\mathbb N\;\bigl(y=x+\iota(n)\bigr).
 }
 $$
 
-La relación acaba de ser definida; todavía debemos demostrar que es un orden total.
+Por separación en $\mathbb Z\times\mathbb Z$ obtenemos el conjunto de los pares $(x,y)$ que satisfacen esta condición. Así queda definida una relación sobre los enteros. Antes de probar que es un [orden total](../otros/tratado-de-analisis-glosario.md#gl-orden-total), veamos cómo reconocerla a partir de dos pares de naturales.
 
 ### Proposición 2.9.2 — Criterio de orden mediante representantes {#ta-orden-entero-representantes}
 
@@ -41,225 +32,119 @@ a+d\leq c+b.
 }
 $$
 
-El orden del miembro derecho es el orden ya construido en $\mathbb N$.
+La comparación de la derecha tiene lugar en $\mathbb N$.
 
-**Demostración.**  
-Supongamos primero
+**Demostración.**
 
-$$
-[(a,b)]\leq_{\mathbb Z}[(c,d)].
-$$
-
-Por definición existe $n\in\mathbb N$ tal que
+Fijemos $n\in\mathbb N$. Por la definición de la incrustación y la regla de la suma entera,
 
 $$
-[(c,d)]=[(a,b)]+\iota(n).
+\begin{aligned}
+[(a,b)]+\iota(n)
+&=[(a,b)]+[(n,0)]\\
+&=[(a+n,b)].
+\end{aligned}
 $$
 
-Por la fórmula de la suma y la definición de $\iota$,
+El criterio de igualdad de clases, seguido de la asociatividad y la conmutatividad de la suma natural, da las equivalencias
 
 $$
-[(c,d)]=[(a+n,b)].
+\begin{aligned}
+[(c,d)]=[(a+n,b)]
+&\iff c+b=d+(a+n)\\
+&\iff c+b=(a+d)+n.
+\end{aligned}
 $$
 
-El criterio de igualdad de clases da
+Para cada natural $n$, sumar $\iota(n)$ a $[(a,b)]$ da $[(c,d)]$ si y solo si sumar $n$ a $a+d$ da $c+b$. La existencia de tal $n$ expresa en el primer caso el orden entero y en el segundo el orden natural. ∎
 
-$$
-c+b=(a+n)+d.
-$$
+La relación se definió entre clases. Como el criterio vale para cualquier par de representantes de esas clases, la verdad de la desigualdad $a+d\leq c+b$ se conserva al cambiar los representantes, aunque cambien ambas sumas.
 
-Reordenando,
-
-$$
-c+b=(a+d)+n.
-$$
-
-Por definición del orden natural,
-
-$$
-a+d\leq c+b.
-$$
-
-Recíprocamente, supongamos
-
-$$
-a+d\leq c+b.
-$$
-
-Existe entonces $n\in\mathbb N$ tal que
-
-$$
-c+b=(a+d)+n.
-$$
-
-Por asociatividad y conmutatividad,
-
-$$
-c+b=(a+n)+d.
-$$
-
-El criterio de igualdad de clases produce
-
-$$
-[(c,d)]=[(a+n,b)].
-$$
-
-Pero
-
-$$
-[(a+n,b)]
-=
-[(a,b)]+[(n,0)]
-=
-[(a,b)]+\iota(n).
-$$
-
-Por definición,
-
-$$
-[(a,b)]\leq_{\mathbb Z}[(c,d)].
-$$
-
-∎
-
-Esta caracterización muestra, en particular, que el orden es independiente de los representantes. No se ha definido una condición sobre pares para luego confiar en que descienda al cociente: el orden se definió directamente en $\mathbb Z$, y ahora hemos demostrado el criterio equivalente sobre cualquier representación.
-
-> **Nota de decidibilidad.** Para representantes $[(a,b)]$ y $[(c,d)]$, tanto la igualdad como el orden entero se reducen a comparaciones de naturales:
->
-> $$
-> [(a,b)]=[(c,d)]\iff a+d=b+c,
-> $$
->
-> $$
-> [(a,b)]\leq_{\mathbb Z}[(c,d)]\iff a+d\leq c+b.
-> $$
->
-> Como igualdad y orden en $\mathbb N$ son decidibles por la Proposición 1.6.7, igualdad y orden en $\mathbb Z$ son decidibles sobre estos nombres finitos.
+> **Nota de decidibilidad.** Para comparar dos enteros dados por $(a,b)$ y $(c,d)$ basta calcular $a+d$ y $c+b$. La igualdad de las dos sumas equivale a la igualdad de las clases, pues $b+c=c+b$. Al comparar las sumas obtenemos también el orden de las clases. Si las cuatro componentes se dan mediante el cero y el sucesor, los dos cálculos son finitos y podemos aplicar la proposición 1.6.7.
 
 ### Teorema 2.9.3 — El orden entero es total {#ta-orden-entero-total}
 
-La relación $\leq_{\mathbb Z}$ es un [orden total](../otros/tratado-de-analisis-glosario.md#gl-orden-total) sobre $\mathbb Z$.
+La relación $\leq_{\mathbb Z}$ es un orden total sobre $\mathbb Z$.
 
-**Demostración.**  
-**Reflexividad.** Como
+**Demostración.**
 
-$$
-\iota(0)=0_{\mathbb Z},
-$$
+**Reflexividad.** Para todo entero $x$ se tiene $x=x+0_{\mathbb Z}=x+\iota(0)$. El natural $0$ prueba que $x\leq_{\mathbb Z}x$.
 
-para todo $x\in\mathbb Z$,
+**Transitividad.** Supongamos que $x\leq_{\mathbb Z}y$ e $y\leq_{\mathbb Z}z$. Existen $m,n\in\mathbb N$ tales que $y=x+\iota(m)$ y $z=y+\iota(n)$. Por asociatividad y por la preservación de la suma,
 
 $$
-x=x+0_{\mathbb Z}=x+\iota(0).
+\begin{aligned}
+z&=(x+\iota(m))+\iota(n)\\
+ &=x+(\iota(m)+\iota(n))\\
+ &=x+\iota(m+n).
+\end{aligned}
 $$
 
-Luego $x\leq_{\mathbb Z}x$.
+Luego $x\leq_{\mathbb Z}z$.
 
-**Transitividad.** Si $x\leq_{\mathbb Z}y$ y $y\leq_{\mathbb Z}z$, existen $m,n\in\mathbb N$ tales que
-
-$$
-y=x+\iota(m),
-\qquad
-z=y+\iota(n).
-$$
-
-Entonces
-
-$$
-z=x+\iota(m)+\iota(n)=x+\iota(m+n),
-$$
-
-porque $\iota$ preserva la suma. Así $x\leq_{\mathbb Z}z$.
-
-**Antisimetría.** Supongamos $x\leq_{\mathbb Z}y$ y $y\leq_{\mathbb Z}x$. Existen $m,n\in\mathbb N$ con
-
-$$
-y=x+\iota(m),
-\qquad
-x=y+\iota(n).
-$$
-
-Sustituyendo,
+**Antisimetría.** Si $x\leq_{\mathbb Z}y$ e $y\leq_{\mathbb Z}x$, existen $m,n\in\mathbb N$ tales que $y=x+\iota(m)$ y $x=y+\iota(n)$. El cálculo anterior, con $z=x$, da
 
 $$
 x=x+\iota(m+n).
 $$
 
-Sumando $-x$ y usando la inyectividad de $\iota$,
+Sumando $-x$ a la izquierda en ambos miembros, obtenemos $\iota(0)=0_{\mathbb Z}=\iota(m+n)$. Como $\iota$ es inyectiva, $m+n=0$. La propiedad de la suma nula en $\mathbb N$ implica $m=n=0$. Por tanto, $y=x+\iota(0)=x$.
+
+**Totalidad.** Sean $x=[(a,b)]$ e $y=[(c,d)]$. Por la proposición 1.6.7, los naturales $a+d$ y $c+b$ son comparables. Por la proposición 2.9.2,
 
 $$
-m+n=0.
+\begin{aligned}
+a+d\leq c+b&\iff x\leq_{\mathbb Z}y,\\
+c+b\leq a+d&\iff y\leq_{\mathbb Z}x.
+\end{aligned}
 $$
 
-La suma nula en $\mathbb N$ da $m=n=0$, y por tanto $y=x$.
+En la segunda línea hemos intercambiado los dos representantes. Se cumple, pues, $x\leq_{\mathbb Z}y$ o $y\leq_{\mathbb Z}x$. Con ello quedan demostradas las cuatro propiedades del orden total. ∎
 
-**Totalidad.** Sean
-
-$$
-x=[(a,b)],
-\qquad
-y=[(c,d)].
-$$
-
-Por totalidad del orden natural, al menos una de
+Usaremos el [orden estricto asociado](../otros/tratado-de-analisis-glosario.md#gl-orden-estricto) en el sentido de la definición 0.7.2. Para $x,y\in\mathbb Z$,
 
 $$
-a+d\leq c+b,
-\qquad
-c+b\leq a+d
+x<_{\mathbb Z}y
+\iff
+x\leq_{\mathbb Z}y\ \text{y}\ x\neq y.
 $$
-
-se cumple. Por la Proposición 2.9.2, esto equivale a $x\leq_{\mathbb Z}y$ o $y\leq_{\mathbb Z}x$. ∎
-
-A partir de este teorema, $<_{\mathbb Z}$ es el [orden estricto asociado](../otros/tratado-de-analisis-glosario.md#gl-orden-estricto) a $\leq_{\mathbb Z}$.
 
 ### Proposición 2.9.4 — Compatibilidad del orden con suma y producto {#ta-orden-entero-compatible}
 
-Para $x,y,z\in\mathbb Z$:
-
-1. si $x\leq_{\mathbb Z}y$, entonces
-   $$
-   x+z\leq_{\mathbb Z}y+z;
-   $$
-2. si $x\leq_{\mathbb Z}y$ y $0_{\mathbb Z}\leq_{\mathbb Z}z$, entonces
-   $$
-   xz\leq_{\mathbb Z}yz.
-   $$
-
-**Demostración.**  
-Si $x\leq_{\mathbb Z}y$, existe $n\in\mathbb N$ tal que
+Sean $x,y,z\in\mathbb Z$. Si $x\leq_{\mathbb Z}y$, entonces
 
 $$
-y=x+\iota(n).
+x+z\leq_{\mathbb Z}y+z.
 $$
 
-Entonces
+Si además $0_{\mathbb Z}\leq_{\mathbb Z}z$, entonces
 
 $$
-y+z=(x+\iota(n))+z=(x+z)+\iota(n),
+xz\leq_{\mathbb Z}yz.
 $$
 
-por asociatividad y conmutatividad. Así $x+z\leq_{\mathbb Z}y+z$.
+**Demostración.**
 
-Supongamos además $0_{\mathbb Z}\leq_{\mathbb Z}z$. Por definición existe $m\in\mathbb N$ tal que
-
-$$
-z=0_{\mathbb Z}+\iota(m)=\iota(m).
-$$
-
-Por distributividad,
+Tomemos $n\in\mathbb N$ tal que $y=x+\iota(n)$. Por asociatividad y conmutatividad,
 
 $$
-yz=(x+\iota(n))z=xz+\iota(n)z.
+y+z=(x+\iota(n))+z=(x+z)+\iota(n).
 $$
 
-Como $z=\iota(m)$ y $\iota$ preserva productos,
+El mismo $n$ sirve para comparar $x+z$ con $y+z$.
+
+Supongamos ahora que $0_{\mathbb Z}\leq_{\mathbb Z}z$. Esto significa que existe $m\in\mathbb N$ tal que $z=0_{\mathbb Z}+\iota(m)=\iota(m)$. Por la distributividad y la preservación del producto por $\iota$,
 
 $$
-\iota(n)z=\iota(nm).
+\begin{aligned}
+yz&=(x+\iota(n))z\\
+  &=xz+\iota(n)z\\
+  &=xz+\iota(n)\iota(m)\\
+  &=xz+\iota(nm).
+\end{aligned}
 $$
 
-Luego $yz=xz+\iota(nm)$ y, por definición, $xz\leq_{\mathbb Z}yz$. ∎
+Como $nm$ es un natural, $xz\leq_{\mathbb Z}yz$. ∎
 
 ### Proposición 2.9.5 — La incrustación preserva y refleja el orden {#ta-incrustacion-preserva-orden}
 
@@ -273,14 +158,15 @@ m\leq n
 }
 $$
 
-**Demostración.**  
-Si $m\leq n$, existe $k\in\mathbb N$ tal que $n=m+k$. Aplicando $\iota$ y usando preservación de suma,
+**Demostración.**
+
+Si $m\leq n$, existe $k\in\mathbb N$ tal que $n=m+k$. Aplicamos $\iota$ y obtenemos
 
 $$
-\iota(n)=\iota(m)+\iota(k),
+\iota(n)=\iota(m+k)=\iota(m)+\iota(k).
 $$
 
-de modo que $\iota(m)\leq_{\mathbb Z}\iota(n)$.
+Por tanto, $\iota(m)\leq_{\mathbb Z}\iota(n)$.
 
 Recíprocamente, si $\iota(m)\leq_{\mathbb Z}\iota(n)$, existe $k\in\mathbb N$ tal que
 
@@ -288,63 +174,67 @@ $$
 \iota(n)=\iota(m)+\iota(k)=\iota(m+k).
 $$
 
-La inyectividad de $\iota$ da $n=m+k$, y por definición del orden natural, $m\leq n$. ∎
+La inyectividad de $\iota$ da $n=m+k$, es decir, $m\leq n$. ∎
 
-La incrustación canónica preserva ahora $0$, $1$, suma, producto y orden. Éste es el sentido preciso en que la aritmética natural vive dentro de la aritmética entera.
+Así, tanto si comparamos dos naturales antes de aplicar $\iota$ como si comparamos sus imágenes en $\mathbb Z$, obtenemos la misma respuesta. Falta precisar cómo se distinguen los tres resultados posibles de la comparación de dos enteros cualesquiera.
 
 ### Corolario 2.9.6 — Tricotomía decidible en $\mathbb Z$ {#ta-tricotomia-enteros}
 
 *Glosario: [tricotomía](../otros/tratado-de-analisis-glosario.md#gl-tricotomia)*
 
-Para cualesquiera $x,y\in\mathbb Z$, exactamente una de las siguientes alternativas es verdadera:
+Para cualesquiera $x,y\in\mathbb Z$ se cumple exactamente una de las tres relaciones
 
 $$
 x<_{\mathbb Z}y,
-\qquad
-x=y,
-\qquad
-y<_{\mathbb Z}x.
+\qquad x=y,
+\qquad y<_{\mathbb Z}x.
 $$
 
-Además, la alternativa correcta es decidible a partir de representantes finitos de $x$ e $y$.
+Dados representantes finitos de $x$ e $y$, se puede decidir cuál de las tres se cumple.
 
-**Demostración.**  
-Escribamos
+**Demostración.**
 
-$$
-x=[(a,b)],
-\qquad
-y=[(c,d)].
-$$
-
-La tricotomía decidible de los naturales aplicada a
+Sean $x=[(a,b)]$ e $y=[(c,d)]$. Escribamos
 
 $$
-a+d
-\qquad\text{y}\qquad
-c+b
+u:=a+d,\qquad v:=c+b.
 $$
 
-determina exactamente una de las relaciones
+Por la proposición 1.6.7 se cumple exactamente una de las relaciones $u<v$, $u=v$ o $v<u$.
+
+Por la proposición 2.2.4 y la conmutatividad de la suma natural, tenemos $x=y\iff u=v$. Por la proposición 2.9.2, $x\leq_{\mathbb Z}y\iff u\leq v$ y, al intercambiar los representantes, $y\leq_{\mathbb Z}x\iff v\leq u$.
+
+Para el orden estricto combinamos cada una de estas dos equivalencias con $x\neq y\iff u\neq v$, que se sigue de la proposición 2.2.4. Aplicando la definición 0.7.2, obtenemos
 
 $$
-a+d<c+b,
-\qquad
-a+d=c+b,
-\qquad
-c+b<a+d.
+\begin{aligned}
+x<_{\mathbb Z}y&\iff u<v,\\
+x=y&\iff u=v,\\
+y<_{\mathbb Z}x&\iff v<u.
+\end{aligned}
 $$
 
-Por el criterio de igualdad de clases y la Proposición 2.9.2, estas tres alternativas equivalen respectivamente a
+La tricotomía natural prueba a la vez que una de las tres relaciones entre enteros se cumple y que las otras dos quedan excluidas.
+
+**Independencia de los representantes.** Supongamos que $(a',b')\sim_{\mathbb Z}(a,b)$ y $(c',d')\sim_{\mathbb Z}(c,d)$. Los pares nuevos representan los mismos enteros $x$ e $y$. Al aplicar las tres equivalencias a los nuevos representantes, la comparación de $u'=a'+d'$ con $v'=c'+b'$ vuelve a determinar cuál de las tres relaciones se cumple entre $x$ e $y$. Si las dos comparaciones dieran respuestas distintas, se cumplirían dos relaciones mutuamente excluyentes para los mismos enteros. Por tanto, la respuesta es independiente de ambos representantes.
+
+**Procedimiento.** A partir de los cuatro naturales dados mediante el cero y el sucesor, calculamos las dos sumas por recursión y aplicamos el procedimiento finito de comparación de naturales. Las tres equivalencias justifican la respuesta en cada caso. ∎
+
+**Ejemplo.** En este cálculo los numerales habituales abrevian los sucesores iterados de $0$. Así, $2=S(1)$, $3=S(2)$ y así sucesivamente.
+
+Comparemos los enteros $x=[(0,5)]$ e $y=[(1,3)]$. Las sumas que debemos comparar son $0+3=3$ y $1+5=6$. Como $3<6$, obtenemos $x<_{\mathbb Z}y$.
+
+Cambiemos a la vez los dos representantes. Tenemos
 
 $$
-x<_{\mathbb Z}y,
-\qquad
-x=y,
-\qquad
-y<_{\mathbb Z}x.
+\begin{aligned}
+(0,5)&\sim_{\mathbb Z}(3,8)
+  &&\text{porque }0+8=5+3,\\
+(1,3)&\sim_{\mathbb Z}(7,9)
+  &&\text{porque }1+9=3+7.
+\end{aligned}
 $$
 
-La exclusión mutua se hereda de la tricotomía natural, y el procedimiento es finito porque sólo requiere suma y comparación decidible en $\mathbb N$. ∎
+Las sumas son ahora $3+9=12$ y $7+8=15$. Como $12<15$, volvemos a obtener $x<_{\mathbb Z}y$.
 
----
+La distinción entre existencia y cálculo es importante aquí. En la demostración de la tricotomía usamos la existencia de representantes de las dos clases dadas. Para ejecutar la comparación debemos disponer de los dos pares de naturales en forma efectiva. La prueba no proporciona un algoritmo que extraiga un representante de una descripción conjuntista arbitraria de una clase.

@@ -1,106 +1,64 @@
 ## 2.10. Qué hemos construido {#sec-ta-2-10}
 
-La construcción partió únicamente de $\mathbb N$, sus operaciones y la infraestructura conjuntista del Capítulo 0. El objeto obtenido es
+El conjunto de los enteros es el cociente
 
 $$
-\boxed{
-\mathbb Z=(\mathbb N\times\mathbb N)/{\sim_{\mathbb Z}},
-}
+\boxed{\mathbb Z=(\mathbb N\times\mathbb N)/{\sim_{\mathbb Z}}},
 $$
 
 donde
 
 $$
 (a,b)\sim_{\mathbb Z}(c,d)
-\iff
-a+d=b+c.
+\iff a+d=b+c.
 $$
 
-Sobre este cociente hemos definido
+Si escribimos $x=[(a,b)]$ e $y=[(c,d)]$, las operaciones se calculan mediante las fórmulas
 
 $$
-[(a,b)]+[(c,d)]=[(a+c,b+d)],
+\begin{aligned}
+x+y&=[(a+c,b+d)],\\
+-x&=[(b,a)],\\
+xy&=[(ac+bd,ad+bc)].
+\end{aligned}
 $$
 
-$$
--[(a,b)]=[(b,a)],
-$$
+El problema planteado al comienzo del capítulo ha quedado resuelto. Dados $x,z\in\mathbb Z$, la ecuación $x+y=z$ tiene una única solución para $y$, a saber,
 
 $$
-[(a,b)][(c,d)]
-=
-[(ac+bd,ad+bc)].
+\boxed{y=z-x=z+(-x).}
 $$
 
-La sustracción se define por
+La función $\iota=\iota_{\mathbb N}^{\mathbb Z}$ lleva cada natural $n$ a la clase $[(n,0)]$. Es inyectiva y, para $m,n\in\mathbb N$, satisface
 
 $$
-x-y=x+(-y),
+\begin{aligned}
+\iota(0)&=0_{\mathbb Z},&
+\iota(1)&=1_{\mathbb Z},\\
+\iota(m+n)&=\iota(m)+\iota(n),&
+\iota(mn)&=\iota(m)\iota(n).
+\end{aligned}
 $$
 
-y toda ecuación
-
-$$
-x+y=z
-$$
-
-posee una única solución.
-
-La función canónica
-
-$$
-\iota_{\mathbb N}^{\mathbb Z}(n)=[(n,0)]
-$$
-
-es inyectiva y satisface
-
-$$
-\iota(0)=0_{\mathbb Z},
-\qquad
-\iota(1)=1_{\mathbb Z},
-$$
-
-$$
-\iota(m+n)=\iota(m)+\iota(n),
-$$
-
-$$
-\iota(mn)=\iota(m)\iota(n).
-$$
-
-El orden entero está definido por
+La imagen de esta función permite describir el orden entero. Pasar de $x$ a un entero mayor o igual que él equivale a sumarle la imagen de algún natural. Así,
 
 $$
 x\leq_{\mathbb Z}y
 \iff
-\exists n\in\mathbb N\;
-\bigl(y=x+\iota(n)\bigr),
+\exists n\in\mathbb N\;\bigl(y=x+\iota(n)\bigr).
 $$
 
-y puede reconocerse sobre representantes mediante
+Para $x=[(a,b)]$ e $y=[(c,d)]$, basta comparar dos sumas de naturales. En efecto,
 
 $$
 [(a,b)]\leq_{\mathbb Z}[(c,d)]
-\iff
-a+d\leq c+b.
+\iff a+d\leq c+b.
 $$
 
-Además,
+Al aplicar este criterio a los pares $(m,0)$ y $(n,0)$ obtenemos
 
 $$
-m\leq n
-\iff
-\iota(m)\leq_{\mathbb Z}\iota(n).
+m\leq n\iff\iota(m)\leq_{\mathbb Z}\iota(n).
 $$
 
-En consecuencia, $\mathbb Z$ es un dominio de integridad totalmente ordenado y la incrustación $\iota$ preserva la estructura aritmética construida en $\mathbb N$.
-
-Conviene subrayar lo que no hemos hecho. No hemos declarado que
-
-$$
-\mathbb N\subseteq\mathbb Z.
-$$
-
-Los dos sistemas siguen siendo, conjuntísticamente, objetos diferentes. Lo que hemos construido es una incrustación canónica que justifica una futura convención de identificación con la imagen cuando esa convención resulte útil y sea declarada explícitamente.
-
----
+Hemos construido un dominio de integridad totalmente ordenado. Dentro de él, $\iota[\mathbb N]\subseteq\mathbb Z$ reproduce la suma, el producto y el orden de $\mathbb N$. Si en adelante identificamos un natural con su imagen, lo haremos mediante esta incrustación.
