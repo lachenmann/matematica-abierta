@@ -34,7 +34,7 @@ Sea $F$ un cuerpo y sean $x,y,r\in F$. Entonces:
 3. si $r\neq0_F$ y $rx=ry$, entonces $x=y$;
 4. si $xy=0_F$, entonces $x=0_F$ o $y=0_F$.
 
-Además, sin utilizar la disyunción del punto 4, se tiene la forma negativa constructivamente más fuerte:
+También se puede probar directamente, sin recurrir a la disyunción del punto 4, que
 
 $$
 \boxed{
@@ -86,7 +86,7 @@ $$
 xy=0_F\Longrightarrow x=0_F\lor y=0_F.
 $$
 
-La dependencia clásica se concentra únicamente en esta conversión disyuntiva. La forma negativa anterior coincide con la interfaz constructivamente más robusta que emplearemos cuando no sea necesaria la disyunción. ∎
+En esta demostración usamos el tercero excluido para obtener la disyunción del punto 4. La disyunción implica la forma negativa por sí sola. En efecto, si ambos factores son distintos de cero, cada una de las dos alternativas conduce a contradicción. La prueba directa de la forma negativa evita esa distinción de casos. ∎
 
 ### Lema 4.1.3 — Cálculo elemental de signos en un cuerpo ordenado {#ta-calculo-signos-cuerpo-ordenado}
 

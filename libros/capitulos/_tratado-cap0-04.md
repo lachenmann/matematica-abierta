@@ -1,14 +1,12 @@
 ## 0.4. Relaciones {#sec-ta-0-4}
 
-El producto cartesiano reúne todos los pares posibles entre dos conjuntos. Una relación selecciona algunos de esos pares. Esta observación convierte una noción aparentemente nueva en una construcción conjuntista ya controlada: relacionar elementos de $A$ con elementos de $B$ será simplemente especificar un subconjunto de $A\times B$.
-
-Esta perspectiva es la que permitirá tratar, con un mismo lenguaje, equivalencias, órdenes y grafos funcionales.
+Una vez formado el producto $A\times B$, podemos precisar qué pares de elementos de $A$ y $B$ están relacionados. Basta indicar un subconjunto de ese producto. Con esta misma definición estudiaremos las relaciones de equivalencia, los grafos de las funciones y las relaciones de orden.
 
 ### Definición 0.4.1 — Relación binaria {#ta-relacion-binaria}
 
 *Glosario: [relación binaria](../otros/tratado-de-analisis-glosario.md#gl-relacion-binaria)*
 
-Una relación binaria de $A$ en $B$ es un conjunto
+Dados dos conjuntos $A$ y $B$, una relación binaria de $A$ en $B$ es un conjunto
 
 $$
 R\subseteq A\times B.
@@ -27,8 +25,6 @@ como abreviatura de
 $$
 \langle a,b\rangle\in R.
 $$
-
----
 
 ### Definición 0.4.2 — Dominio y recorrido de una relación {#ta-dominio-recorrido-relacion}
 
@@ -50,9 +46,7 @@ $$
 \{b\in B:\exists a\in A\;(aRb)\}.
 $$
 
-Usaremos `ran` para recorrido de una relación y reservaremos `im` para la imagen de un subconjunto bajo una función.
-
----
+Escribiremos $\operatorname{ran}R$ para el recorrido de la relación $R$. En §0.6.9 introduciremos la notación $f[X]$ para la imagen de un subconjunto por una función.
 
 ### Definición 0.4.3 — Relación inversa {#ta-relacion-inversa}
 
@@ -66,7 +60,7 @@ R^{-1}
 \{\langle b,a\rangle\in B\times A:aRb\}.
 $$
 
----
+Esta escritura abrevia una separación sobre pares. Para expresar la condición que debe cumplir un elemento $p$ de $B\times A$, lo escribimos como $p=\langle b,a\rangle$ y exigimos que $aRb$. El teorema característico del par ordenado garantiza que las coordenadas quedan determinadas por $p$.
 
 ### Definición 0.4.4 — Composición de relaciones {#ta-composicion-relaciones}
 
@@ -80,7 +74,7 @@ R\subseteq A\times B,
 S\subseteq B\times C.
 $$
 
-Definimos la composición $S$ después de $R$ por
+Definimos la composición de $S$ después de $R$ por
 
 $$
 S\circ R
@@ -91,11 +85,10 @@ S\circ R
 \}.
 $$
 
-La dirección de la composición se leerá de derecha a izquierda, igual que para funciones.
-
----
+La composición se lee de derecha a izquierda. El elemento $b$ que enlaza $a$ con $c$ pertenece al conjunto intermedio $B$.
 
 ### Proposición 0.4.5 — Tipo de la inversa y de la composición
+
 Si $R\subseteq A\times B$ y $S\subseteq B\times C$, entonces
 
 $$
@@ -110,23 +103,19 @@ $$
 
 **Demostración.**
 
-Ambas inclusiones forman parte de las condiciones definitorias de las Definiciones 0.4.3 y 0.4.4: cada construcción se obtiene por separación dentro del producto cartesiano correspondiente. ∎
-
----
+En la definición 0.4.3 y la definición 0.4.4, cada relación se obtiene por separación dentro del producto cartesiano correspondiente. De ahí ambas inclusiones. ∎
 
 ### Definición 0.4.6 — Propiedades de una relación {#ta-propiedades-relacion}
 
 *Glosario: [reflexividad](../otros/tratado-de-analisis-glosario.md#gl-reflexividad) · [simetría](../otros/tratado-de-analisis-glosario.md#gl-simetria) · [antisimetría](../otros/tratado-de-analisis-glosario.md#gl-antisimetria) · [transitividad](../otros/tratado-de-analisis-glosario.md#gl-transitividad) · [totalidad](../otros/tratado-de-analisis-glosario.md#gl-totalidad)*
 
-Sea $R$ una relación sobre $A$.
+Sea $R$ una relación sobre $A$. En las condiciones siguientes se entiende que las variables $a,b,c$ recorren $A$ y que las implicaciones han de valer para todos los valores de esas variables.
 
 - $R$ es reflexiva si $\forall a\in A,\ aRa$.
 - $R$ es simétrica si $aRb\Rightarrow bRa$.
 - $R$ es antisimétrica si $(aRb\land bRa)\Rightarrow a=b$.
 - $R$ es transitiva si $(aRb\land bRc)\Rightarrow aRc$.
-- $R$ es total o conexa si para cualesquiera $a,b\in A$, $aRb$ o $bRa$.
-
----
+- $R$ es total o conexa si para cualesquiera $a,b\in A$ se cumple $aRb$ o $bRa$, incluso cuando $a=b$.
 
 ### Definición 0.4.7 — Relación de equivalencia {#ta-relacion-equivalencia}
 

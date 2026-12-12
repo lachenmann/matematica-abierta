@@ -1,39 +1,45 @@
 ## 0.1. Lenguaje lógico y axiomas conjuntistas disponibles
 
-Antes de construir objetos matemáticos conviene precisar qué parte de la maquinaria se admite y qué parte deberá demostrarse. La distinción es esencial en un tratado que pretende construir los sistemas numéricos desde fundamentos explícitos: si una propiedad se apoya en un axioma de ZF, queremos poder decir cuál; si se obtiene de definiciones anteriores, queremos verla aparecer como resultado interno.
+Al demostrar que cierto conjunto existe, tendremos que precisar de dónde procede. A veces bastará identificar el axioma que garantiza su existencia. Otras veces habrá que construir primero un conjunto que contenga todos los objetos buscados y separar luego los que cumplan la condición deseada.
 
-Esta sección no pretende convertir el tratado en un curso de lógica o teoría de conjuntos. Su función es más austera: fijar el suelo sobre el que caminaremos. A partir de ese suelo, las construcciones posteriores deberán justificarse dentro del propio desarrollo.
+Fijemos, pues, el lenguaje en que formularemos las demostraciones y los principios de la teoría de conjuntos de Zermelo y Fraenkel (ZF) que admitimos como punto de partida.
 
 ### Convención 0.1.1 — Metanivel y nivel objeto {#ta-metanivel-nivel-objeto}
 
 *Glosario: [metanivel](../otros/tratado-de-analisis-glosario.md#gl-metanivel) · [nivel objeto](../otros/tratado-de-analisis-glosario.md#gl-nivel-objeto)*
 
-Distinguiremos permanentemente:
+En todo el tratado distinguiremos dos niveles.
 
-1. el metanivel, en el que hablamos de fórmulas, demostraciones, variables, definiciones y dependencias;
-2. el nivel objeto, en el que las variables recorren conjuntos.
+1. En el **metanivel** hablamos de fórmulas, demostraciones, variables, definiciones y dependencias.
+2. En el **nivel objeto** las variables recorren conjuntos.
 
-Los numerales usados para numerar capítulos, secciones o resultados pertenecen al metanivel editorial hasta que los números naturales hayan sido construidos.
-
----
+La numeración de capítulos, secciones y resultados pertenece al metanivel editorial. Podemos, por ejemplo, remitir al capítulo 1 antes de haber construido los números naturales.
 
 ### Convención 0.1.2 — Lógica ambiente {#ta-logica-ambiente}
 
 *Glosario: [lógica clásica](../otros/tratado-de-analisis-glosario.md#gl-logica-clasica)*
 
-Se trabaja en lógica clásica de primer orden con igualdad. Se permiten, entre otros, modus ponens, introducción y eliminación usual de cuantificadores, sustitución de iguales, contrapositiva, reducción al absurdo y tercero excluido.
+Trabajaremos en lógica clásica de primer orden con igualdad. Usaremos las reglas habituales de inferencia, entre ellas el *modus ponens*, la introducción y la eliminación de cuantificadores y la sustitución de iguales. También podremos razonar por contraposición o por reducción al absurdo y recurrir al principio del tercero excluido.
 
-La igualdad `=` es lógica y primitiva. La pertenencia $\in$ es el único símbolo no lógico primitivo del lenguaje conjuntista.
+La igualdad $=$ es lógica y primitiva. La pertenencia $\in$ es el único símbolo no lógico primitivo del lenguaje conjuntista.
+
+Escribiremos $x\notin A$ y $x\ne y$ para negar $x\in A$ y $x=y$, respectivamente. Las expresiones $\forall x\in A\,\varphi(x)$ y $\exists x\in A\,\varphi(x)$ abrevian, en ese orden,
+
+$$
+\forall x\,(x\in A\rightarrow\varphi(x)),
+\qquad
+\exists x\,(x\in A\land\varphi(x)).
+$$
+
+Escribimos $\exists!\,x\,\varphi(x)$ cuando existe un $x$ que satisface $\varphi$ y cualquier otro objeto que la satisfaga es igual a él. En $\exists!\,x\in A\,\varphi(x)$, tanto la existencia como la unicidad se entienden dentro de $A$. El signo $:=$ introduce una definición.
 
 No registraremos como resultados del tratado las tautologías puramente lógicas.
 
----
-
-### 0.1.1. Inventario axiomático {#ta-zf}
+### Inventario axiomático {#ta-zf}
 
 *Glosario: [ZF](../otros/tratado-de-analisis-glosario.md#gl-zf)*
 
-Los axiomas siguientes son fundamento admitido, no teoremas del tratado. Se los reproduce aquí para que las dependencias de las construcciones posteriores sean visibles.
+El inventario que sigue permitirá reconocer qué axiomas intervienen en cada construcción. Los esquemas de separación y de reemplazo admiten parámetros conjuntistas. En ambos esquemas, la variable que designa el conjunto cuya existencia se afirma no debe figurar libre en la fórmula que lo determina.
 
 #### Extensionalidad {#ta-axioma-extensionalidad}
 
@@ -50,7 +56,7 @@ $$
 
 #### Par
 
-Para cualesquiera conjuntos $a,b$ existe un conjunto $P$ cuyos elementos son exactamente $a$ y $b$:
+Para cualesquiera conjuntos $a,b$ existe un conjunto $P$ cuyos elementos son exactamente $a$ y $b$.
 
 $$
 \forall a\,\forall b\,\exists P\,\forall x
@@ -59,7 +65,7 @@ $$
 
 #### Unión
 
-Para todo conjunto $A$ existe un conjunto $U$ tal que
+Para todo conjunto $A$ existe un conjunto $U$ tal que, para todo $x$,
 
 $$
 x\in U
@@ -67,9 +73,11 @@ x\in U
 \exists B\,(B\in A\land x\in B).
 $$
 
+Por extensionalidad, esta condición determina un único $U$. Lo llamaremos **unión** de $A$ y lo denotaremos por $\bigcup A$.
+
 #### Conjunto potencia
 
-Para todo conjunto $A$ existe un conjunto $P$ tal que
+Para todo conjunto $A$ existe un conjunto $P$ tal que, para todo $X$,
 
 $$
 X\in P
@@ -79,7 +87,7 @@ $$
 
 #### Esquema de separación
 
-Dado un conjunto $A$ y una fórmula $\varphi(x)$, existe un conjunto $B$ tal que
+Dados un conjunto $A$ y una fórmula $\varphi(x)$, existe un conjunto $B$ tal que, para todo $x$,
 
 $$
 x\in B
@@ -89,11 +97,17 @@ $$
 
 #### Esquema de reemplazo
 
-Si una fórmula $\varphi(x,y)$ determina para cada $x\in A$ un único $y$, entonces la colección de esos valores $y$ es un conjunto.
+Si para cada $x$ de un conjunto $A$ hay un único $y$ que satisface $\varphi(x,y)$, existe el conjunto de todos esos valores de $y$. En símbolos,
+
+$$
+\forall x\in A\;\exists!\,y\;\varphi(x,y)
+\;\Longrightarrow\;
+\exists B\;\forall y\,\bigl(y\in B\leftrightarrow\exists x\in A\;\varphi(x,y)\bigr).
+$$
 
 #### Infinito
 
-Usaremos en el capítulo 1 el axioma de infinito. Para evitar utilizar anticipadamente el símbolo $\varnothing$, puede expresarse en una forma equivalente adecuada a este tratado:
+Formulamos el axioma de infinito en el lenguaje primitivo, de modo que podamos leerlo antes de introducir la notación del conjunto vacío.
 
 $$
 \exists I\Bigl[
@@ -109,27 +123,22 @@ y\in I\land
 \Bigr].
 $$
 
-En este capítulo utilizaremos de este axioma únicamente su consecuencia inmediata de que existe al menos un conjunto.
+Para este capítulo basta saber que el axioma garantiza la existencia de al menos un conjunto. En el capítulo 1 nos serviremos de la condición completa.
 
 #### Fundación
 
-El axioma de fundación está disponible por pertenecer a ZF, pero ningún resultado de este capítulo dependerá de él.
-
----
+El axioma de fundación pertenece a ZF. Afirma que todo conjunto que tenga algún elemento contiene uno con el que no comparte elemento alguno. En este capítulo no necesitaremos invocarlo.
 
 ### Notación 0.1.3 — Separación restringida {#ta-separacion-restringida}
 
 *Glosario: [separación restringida](../otros/tratado-de-analisis-glosario.md#gl-separacion-restringida)*
 
-Cuando $A$ es un conjunto y $P(x)$ una propiedad, escribiremos
+Si $A$ es un conjunto y $P(x)$ una condición expresada por una fórmula, escribiremos
 
 $$
 \{x\in A:P(x)\}
 $$
 
-para el subconjunto de $A$ cuya existencia garantiza separación.
+para designar el conjunto de los elementos de $A$ que satisfacen $P$. Su existencia se sigue del esquema de separación y su unicidad, de la extensionalidad.
 
-Esta notación no autoriza expresiones irrestrictas de la forma $\{x:P(x)\}$ sin un conjunto ambiente previamente disponible.
-
----
-
+El conjunto ambiente $A$ acota la construcción. El esquema de separación por sí solo no permite formar $\{x:P(x)\}$ sin disponer de tal conjunto.

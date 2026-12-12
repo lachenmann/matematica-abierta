@@ -1,37 +1,36 @@
 ## 0.8. Resumen de notación {#sec-ta-0-8}
 
-Las decisiones activas de notación introducidas en este capítulo son:
+La tabla reúne las convenciones de este capítulo.
 
-| símbolo / forma | significado adoptado | decisión normativa |
-|---|---|---|
-| $x\in A$ | pertenencia | símbolo primitivo de la teoría de conjuntos |
-| $A\subseteq B$ | inclusión no estricta | $\subset$ no se usará ambiguamente para inclusión propia |
-| $A\subsetneq B$ | inclusión propia | requiere $A\subseteq B$ y $A\ne B$ |
-| $\{x\in A:P(x)\}$ | separación restringida | prohibido omitir el conjunto ambiente sin justificación |
-| $\varnothing$ | conjunto vacío | sólo después de la Proposición 0.2.5 |
-| $\{a,b\}$, $\{a\}$ | par no ordenado, singleton | reservadas llaves para conjuntos |
-| $A\cup B$ | unión | estándar |
-| $A\cap B$ | intersección | estándar |
-| $A\setminus B$ | diferencia de conjuntos | se descarta $A-B$ para evitar colisión algebraica |
-| $\mathcal P(A)$ | conjunto potencia | se descarta $2^A$ en la fase fundacional |
-| $\langle a,b\rangle$ | par ordenado de Kuratowski | paréntesis $(a,b)$ quedarán disponibles para intervalos y tuplas informales posteriores |
-| $A\times B$ | producto cartesiano | estándar |
-| $aRb$ | $\langle a,b\rangle\in R$ | notación infija permitida cuando la relación lo aconseje |
-| $\operatorname{dom}R$ | dominio de relación | se descarta $D(R)$ |
-| $\operatorname{ran}R$ | recorrido de relación | $im$ se reserva para funciones/subconjuntos |
-| $R^{-1}$ | relación inversa | no presupone funcionalidad |
-| $S\circ R$ | composición: primero $R$, luego $S$ | lectura de derecha a izquierda |
-| $[a]_\sim$ | clase de equivalencia | se admite $[a]$ sólo con relación inequívoca |
-| $A/{\sim}$ | conjunto cociente | barras inclinadas sólo tras definir la equivalencia |
-| $f:A\to B$ | función con dominio y codominio explícitos | el codominio forma parte de la identidad de $f$ |
-| $f(a)$ | evaluación | reservada a elementos del dominio |
-| $f[X]$ | imagen directa de subconjunto | corchetes distinguen imagen de evaluación |
-| $f^{-1}[Y]$ | preimagen de subconjunto | no requiere que $f$ sea biyectiva |
-| $f^{-1}$ | función inversa | sólo tras probar biyectividad |
-| $B^A$ | conjunto de funciones $A\to B$ | dominio en el exponente |
-| $(x_i)_{i\in I}$ | familia indexada | formalmente una función con dominio $I$ |
-| $\leq$ | orden no estricto | relación primaria en la teoría del orden |
-| $<$ | orden estricto asociado | definido por $a\le b$ y $a\ne b$ |
-| $\sup S$, $\inf S$ | supremo, ínfimo | sólo cuando la existencia haya sido demostrada |
-
----
+| Símbolo | Significado | Convención de uso |
+| --- | --- | --- |
+| $x\in A$ | Pertenencia | Símbolo primitivo del lenguaje conjuntista. |
+| $A\subseteq B$ | Inclusión | Admite la igualdad. Se evita la notación ambigua $\subset$. |
+| $A\subsetneq B$ | Inclusión propia | Exige $A\subseteq B$ y $A\ne B$. |
+| $\{x\in A:P(x)\}$ | Separación restringida | Se especifica el conjunto ambiente. |
+| $\varnothing$ | Conjunto vacío | Su existencia y unicidad se demuestran en §0.2.5. |
+| $\{a,b\}$, $\{a\}$ | Par no ordenado y conjunto unitario | Las llaves delimitan conjuntos. |
+| $A\cup B$ | Unión | Basta pertenecer a uno de los dos conjuntos. |
+| $A\cap B$ | Intersección | Se exige la pertenencia a ambos. |
+| $A\setminus B$ | Diferencia de conjuntos | Se evita $A-B$ para reservar el signo de sustracción. |
+| $\mathcal P(A)$ | Conjunto potencia | Sus elementos son los subconjuntos de $A$. Se evita aquí la escritura $2^A$. |
+| $\langle a,b\rangle$ | Par ordenado de Kuratowski | Los paréntesis quedan disponibles para otros usos, entre ellos los intervalos. |
+| $A\times B$ | Producto cartesiano | La primera componente pertenece a $A$ y la segunda a $B$. |
+| $aRb$ | Relación entre $a$ y $b$ | Abrevia $\langle a,b\rangle\in R$. |
+| $\operatorname{dom}R$ | Dominio de una relación | Conjunto de las primeras componentes. |
+| $\operatorname{ran}R$ | Recorrido de una relación | Conjunto de las segundas componentes. |
+| $R^{-1}$ | Relación inversa | Se intercambian las componentes de cada par. |
+| $S\circ R$ | Composición de relaciones | Se aplica primero $R$ y después $S$. |
+| $[a]_\sim$ | Clase de equivalencia | Se admite $[a]$ cuando la relación es inequívoca. |
+| $A/{\sim}$ | Conjunto cociente | Se requiere una relación de equivalencia sobre $A$. |
+| $f:A\to B$ | Función de $A$ en $B$ | El dominio, el codominio y el grafo determinan la función. |
+| $f(a)$ | Evaluación | Se exige $a\in A$. |
+| $f[X]$ | Imagen directa | Para $X\subseteq A$, se tiene $f[X]\subseteq B$. |
+| $f^{-1}[Y]$ | Preimagen | Para $Y\subseteq B$, se define aun cuando $f$ no sea biyectiva. |
+| $f^{-1}$ | Función inversa | Se requiere la biyectividad de $f$. |
+| $B^A$ | Conjunto de funciones de $A$ en $B$ | El dominio figura en el exponente. |
+| $\pi_{\sim}$ | Proyección canónica | A cada elemento de $A$ le asigna su clase en $A/{\sim}$. |
+| $(x_i)_{i\in I}$ | Familia indexada | Es una función de dominio $I$. |
+| $\leq$ | Orden no estricto | Relación de la que se parte para definir el orden estricto. |
+| $<$ | Orden estricto asociado | $a<b$ equivale a $a\leq b$ y $a\ne b$. |
+| $\sup S$, $\inf S$ | Supremo e ínfimo | Cada símbolo requiere la existencia del extremo correspondiente. |

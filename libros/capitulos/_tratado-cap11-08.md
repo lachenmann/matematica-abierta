@@ -1,24 +1,24 @@
 ## 11.8. Compatibilidad con $\mathbb Q$ {#sec-ta-11-8}
 
-La biyección $\Phi$ ya compara globalmente los dos modelos de los reales. Falta comprobar que esa comparación no desplaza la aritmética racional situada dentro de cada uno. Puesto que ambas construcciones partieron del mismo cuerpo $\mathbb Q$ pero introdujeron sus copias mediante aplicaciones distintas,
+En cada construcción partimos del mismo cuerpo $\mathbb Q$. Para incorporar los racionales a los dos modelos empleamos las aplicaciones
 
 $$
 \iota_C:\mathbb Q\longrightarrow\mathbb R_C,
 \qquad
-\iota_D:\mathbb Q\longrightarrow\mathbb R_D,
+\iota_D:\mathbb Q\longrightarrow\mathbb R_D.
 $$
 
-la afirmación correcta no es una identificación literal de elementos, sino la conmutatividad del triángulo
+Queremos comprobar que el recorrido
 
 $$
 \mathbb Q
 \xrightarrow{\ \iota_C\ }
 \mathbb R_C
 \xrightarrow{\ \Phi\ }
-\mathbb R_D,
+\mathbb R_D
 $$
 
-es decir,
+produce el mismo resultado que la aplicación directa $\iota_D$. En otros términos, queremos probar que
 
 $$
 \Phi\circ\iota_C=\iota_D.
@@ -56,7 +56,7 @@ $$
 
 son elementos de $\mathbb R_D$ y, por tanto, subconjuntos de $\mathbb Q$. Para probar que son la misma cortadura basta comparar sus elementos.
 
-Sea $r\in\mathbb Q$. Por la traza racional de $\Phi$, Lema 11.4.1 — Traza racional de $\Phi(x)$,
+Sea $r\in\mathbb Q$. Por la traza racional de $\Phi$ (lema 11.4.1),
 
 $$
 r\in\Phi(\iota_C(q))
@@ -64,7 +64,7 @@ r\in\Phi(\iota_C(q))
 \iota_C(r)<_C\iota_C(q).
 $$
 
-La preservación y reflexión del orden racional por $\iota_C$, Proposición 9.9.5 — Preservación y reflexión del orden racional, transforma esta condición en
+Como $\iota_C$ preserva y refleja el orden racional (proposición 9.9.5), esta condición equivale a
 
 $$
 \iota_C(r)<_C\iota_C(q)
@@ -80,7 +80,7 @@ r<q
 r\in\delta_q,
 $$
 
-y Definición 5.5.1 — Aplicación canónica de $\mathbb Q$ en $\mathbb R_D$ define precisamente
+y la definición 5.5.1 define precisamente
 
 $$
 \iota_D(q)=\delta_q.
@@ -94,7 +94,7 @@ r\in\Phi(\iota_C(q))
 r\in\iota_D(q).
 $$
 
-El criterio extensional Teorema 0.2.4 — Criterio extensional por doble inclusión da entonces
+El criterio extensional (teorema 0.2.4) da entonces
 
 $$
 \Phi(\iota_C(q))=\iota_D(q).
@@ -108,7 +108,7 @@ $$
 \iota_D
 $$
 
-tienen dominio $\mathbb Q$, codominio $\mathbb R_D$ y coinciden en cada argumento. Por Definición 0.6.4 — Identidad y composición de funciones y el criterio de igualdad de funciones Proposición 0.6.3 — Criterio de igualdad de funciones,
+tienen dominio $\mathbb Q$, codominio $\mathbb R_D$ y coinciden en cada argumento. Sus grafos son, pues, iguales. Por la definición 0.6.4 y la proposición 0.6.3,
 
 $$
 \Phi\circ\iota_C=\iota_D.
@@ -116,8 +116,4 @@ $$
 
 ∎
 
-> **Independencia lógica de §11.7.** La prueba no utiliza Teorema 11.7.6 — Sobreyectividad de $\Phi$ ni Corolario 11.7.7 — Biyectividad de la aplicación canónica. En particular, la compatibilidad con $\mathbb Q$ no se obtiene escogiendo preimágenes mediante la sobreyectividad: es una consecuencia directa de la definición de $\Phi$, de su traza racional y de la manera en que cada modelo incorpora el orden de $\mathbb Q$.
-
-La correspondencia canónica no sólo preserva ya las operaciones y el orden y es biyectiva; además fija exactamente la base racional desde la cual fueron construidos ambos modelos. Esto prepara el último paso: empaquetar todas esas propiedades en una sola afirmación estructural, sin confundir por ello los conjuntos subyacentes.
-
-------
+> **Independencia lógica de §11.7.** Para establecer la compatibilidad con $\mathbb Q$ bastan la traza racional y las propiedades de las dos incrustaciones. La prueba prescinde del teorema 11.7.6 y del corolario 11.7.7.

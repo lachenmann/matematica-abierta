@@ -1,23 +1,7 @@
 ## 0.9. Cierre deductivo del capítulo {#sec-ta-0-9}
 
-Con este capítulo quedan disponibles, sin recurrir todavía a ningún sistema numérico:
+Podemos reconstruir ahora la cadena de dependencias del capítulo. Las operaciones conjuntistas permiten formar pares ordenados y productos cartesianos. Al tomar subconjuntos de esos productos obtenemos relaciones. Podemos invertirlas y componerlas. Las relaciones de equivalencia, en particular, descomponen un conjunto en clases y dan lugar al conjunto cociente.
 
-1. inclusión y operaciones conjuntistas elementales;
-2. pares ordenados con su teorema característico;
-3. productos cartesianos;
-4. relaciones, inversas y composiciones;
-5. relaciones de equivalencia;
-6. clases, particiones y conjuntos cociente;
-7. funciones con dominio y codominio explícitos;
-8. composición, identidad, biyectividad e inversa;
-9. imágenes y preimágenes;
-10. conjuntos de funciones y familias indexadas;
-11. el principio de definición sobre clases;
-12. preórdenes, órdenes parciales y totales;
-13. cotas, máximos, mínimos, supremos e ínfimos.
+Al fijar el dominio, el codominio y un grafo que asigna a cada elemento del dominio un único valor en el codominio, obtenemos una función. Disponemos de la identidad y la composición, de la inversa de una biyección, de las imágenes y preimágenes, de los conjuntos de funciones y de las familias indexadas. El principio de definición sobre clases enlaza las funciones con los cocientes. Si una función toma el mismo valor en todos los elementos de cada clase, induce una única función en el cociente.
 
-Ninguno de estos objetos presupone $\mathbb N$, $\mathbb Z$, $\mathbb Q$ o $\mathbb R$.
-
-El siguiente capítulo podrá comenzar legítimamente con el axioma de infinito y la construcción del menor conjunto inductivo.
-
----
+Otras condiciones sobre las relaciones dan lugar a los preórdenes y a los órdenes parciales y totales. Con ellas podemos formular las preguntas acerca de cotas, máximos, mínimos, supremos e ínfimos sin presuponer todavía ningún sistema numérico.

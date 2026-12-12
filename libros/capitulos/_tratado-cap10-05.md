@@ -784,13 +784,13 @@ En consecuencia, $\mathbb R_C$ tiene la propiedad del supremo.
 
 **Demostración.**
 
-Como $A$ es no vacío, fijemos un único elemento
+Como $A$ es no vacío, fijemos un elemento
 
 $$
 a\in A.
 $$
 
-Como $A$ está acotado superiormente, fijemos una única cota superior
+Como $A$ está acotado superiormente, fijemos una cota superior
 
 $$
 u\in\mathbb R_C.

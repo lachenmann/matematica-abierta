@@ -1,14 +1,14 @@
 ## 0.6. Funciones {#sec-ta-0-6}
 
-Una función puede describirse informalmente como una regla que asigna a cada entrada una única salida. Para el desarrollo posterior necesitamos una versión más precisa: una función debe ser un objeto matemático identificable, con dominio y codominio determinados y con un grafo que registre todas sus asignaciones.
+El grafo de una función reúne los pares formados por cada argumento y su valor. ¿Basta conocer esos pares para saber cuál es el codominio? Si una función toma todos sus valores en $B$, también los toma en cualquier conjunto que contenga a $B$. El grafo permite recuperar el recorrido, pero deja abierta la elección del codominio.
 
-Esta decisión tendrá consecuencias reales. Dos funciones con los mismos pares entrada–salida pero codominios distintos no serán idénticas en nuestro formalismo. A cambio obtenemos una noción de función cuyo tipo está siempre explícito y que puede manipularse enteramente dentro de ZF.
+En este tratado el dominio y el codominio formarán parte de la función, junto con su grafo. Esta convención permitirá precisar, en particular, qué significa que una función sea sobreyectiva.
 
 ### Definición 0.6.1 — Función como dominio, codominio y grafo {#ta-funcion}
 
 *Glosario: [función](../otros/tratado-de-analisis-glosario.md#gl-funcion) · [dominio de una función](../otros/tratado-de-analisis-glosario.md#gl-dominio-funcion) · [codominio](../otros/tratado-de-analisis-glosario.md#gl-codominio) · [grafo de una función](../otros/tratado-de-analisis-glosario.md#gl-grafo-funcion)*
 
-Una función $f$ de $A$ en $B$ es el dato
+Una función $f$ de $A$ en $B$ es un triple
 
 $$
 f=\langle A,B,G_f\rangle,
@@ -30,8 +30,6 @@ $$
 
 El conjunto $A$ es el dominio, $B$ el codominio y $G_f$ el grafo.
 
----
-
 ### Notación 0.6.2 — Flecha y evaluación {#ta-flecha-evaluacion}
 
 Para una función con dominio $A$ y codominio $B$, escribiremos
@@ -46,15 +44,15 @@ $$
 f(a).
 $$
 
-La expresión $f(a)$ es abreviatura de una relación de pertenencia al grafo; no es una operación primitiva.
+Así, para $a\in A$ y $b\in B$,
 
-> **Nota fundacional.** La definición anterior fija una función como objeto extensional: dominio, codominio y grafo determinan completamente la aplicación. Esto no proporciona, por sí solo, un procedimiento efectivo para obtener $f(a)$ a partir de una codificación de $a$. Mantendremos explícita la distinción
->
-> $$
-> \boxed{\text{función conjuntista}\neq\text{algoritmo de evaluación}.}
-> $$
+$$
+f(a)=b\quad\Longleftrightarrow\quad\langle a,b\rangle\in G_f.
+$$
 
----
+La expresión $f(a)$ designa un elemento de $B$. Es la igualdad $f(a)=b$ la que abrevia una afirmación de pertenencia al grafo.
+
+> **Nota fundacional.** La existencia y la unicidad del valor de $f$ en $a$ justifican la notación $f(a)$. Para calcular ese valor a partir de un código de $a$ hace falta, además, un procedimiento efectivo de evaluación.
 
 ### Proposición 0.6.3 — Criterio de igualdad de funciones {#ta-igualdad-funciones}
 
@@ -72,24 +70,78 @@ $$
 f=g
 $$
 
-si y sólo si
+si y solo si
 
 $$
 A=C,\qquad B=D,\qquad G_f=G_g.
 $$
 
-**Demostración.**  
-La afirmación se sigue del criterio característico del par ordenado aplicado recursivamente a la codificación de triples fijada en el Capítulo 0. ∎
+**Demostración.**
 
-**Escolio.** El codominio forma parte de la identidad de una función. Dos aplicaciones con el mismo grafo y dominios iguales, pero codominios distintos, son formalmente funciones distintas.
+La afirmación se sigue del criterio característico del par ordenado aplicado dos veces a la codificación de triples fijada en la convención 0.3.5. ∎
 
----
+**Escolio.** Consideremos los triples
+
+$$
+\langle\varnothing,\varnothing,\varnothing\rangle
+\qquad\text{y}\qquad
+\langle\varnothing,\{\varnothing\},\varnothing\rangle.
+$$
+
+Los dos triples definen funciones, pues el dominio vacío no contiene ningún elemento al que haya que asignar un valor. Las funciones tienen el mismo grafo y son distintas porque $\varnothing\ne\{\varnothing\}$.
+
+### Proposición 0.6.3 bis — Definición de funciones por una regla unívoca {#ta-regla-univoca}
+
+Sean $A$ y $B$ conjuntos y sea $\varphi(x,y)$ una fórmula, que puede contener parámetros, tal que
+
+$$
+\forall a\in A\;\exists!\,b\in B\;\varphi(a,b).
+$$
+
+Entonces existe una única función $f:A\to B$ tal que
+
+$$
+\boxed{\varphi(a,f(a))\qquad(a\in A).}
+$$
+
+Su grafo es
+
+$$
+G_f=\{\langle a,b\rangle\in A\times B:\varphi(a,b)\}.
+$$
+
+**Demostración.**
+
+Por separación en $A\times B$ (proposición 0.3.7) existe el conjunto
+
+$$
+G:=\{\langle a,b\rangle\in A\times B:\varphi(a,b)\}.
+$$
+
+Por hipótesis, para cada $a\in A$ hay un único $b\in B$ tal que $\langle a,b\rangle\in G$. Por la definición 0.6.1, el triple $f:=\langle A,B,G\rangle$, codificado según la convención 0.3.5, es una función de $A$ en $B$. Como $\langle a,f(a)\rangle\in G$, se cumple $\varphi(a,f(a))$ para todo $a\in A$.
+
+Sea $f':A\to B$ otra función que satisface $\varphi(a,f'(a))$ para todo $a\in A$. Por la unicidad supuesta, $f'(a)=f(a)$ para cada $a\in A$. Por tanto, para $\langle a,b\rangle\in A\times B$,
+
+$$
+\begin{aligned}
+\langle a,b\rangle\in G_{f'}
+&\iff b=f'(a)\\
+&\iff b=f(a)\\
+&\iff\langle a,b\rangle\in G.
+\end{aligned}
+$$
+
+Ambos grafos están contenidos en $A\times B$, de modo que son iguales por extensionalidad. Por la proposición 0.6.3, se sigue que $f=f'$. ∎
+
+**Observación.** Como ocurre con el esquema de separación, el enunciado anterior tiene una instancia para cada fórmula $\varphi$. Cuando $\varphi(a,b)$ expresa que $b=t(a)$ y hemos demostrado que $t(a)$ designa un único elemento de $B$ para cada $a\in A$, escribiremos simplemente $f(a):=t(a)$.
+
+La segunda parte de la demostración proporciona un criterio que usaremos a menudo. **Dos funciones con el mismo dominio y el mismo codominio son iguales si coinciden en cada punto de su dominio.**
 
 ### Definición 0.6.4 — Identidad y composición de funciones {#ta-identidad-composicion-funciones}
 
 *Glosario: [función identidad](../otros/tratado-de-analisis-glosario.md#gl-funcion-identidad) · [composición de funciones](../otros/tratado-de-analisis-glosario.md#gl-composicion-funciones)*
 
-Para un conjunto $A$, definimos la función identidad
+Para un conjunto $A$, la proposición 0.6.3 bis, aplicada a la fórmula $y=x$, define la función identidad
 
 $$
 \operatorname{id}_A:A\to A,
@@ -105,21 +157,27 @@ f:A\to B,
 g:B\to C,
 $$
 
-definimos
+a cada $a\in A$ le corresponde un único valor $f(a)\in B$ y a este, a su vez, un único valor $g(f(a))\in C$. La misma proposición permite definir la composición
 
 $$
-g\circ f:A\to C
-$$
-
-por
-
-$$
+g\circ f:A\to C,
+\qquad
 (g\circ f)(a):=g(f(a)).
 $$
 
-Su grafo coincide con la composición relacional de los grafos correspondientes.
+Su grafo es la composición relacional de los grafos de $f$ y $g$ (definición 0.4.4). En efecto, para $\langle a,c\rangle\in A\times C$,
 
----
+$$
+\begin{aligned}
+\langle a,c\rangle\in G_{g\circ f}
+&\iff c=g(f(a))\\
+&\iff \exists b\in B\,\bigl(\langle a,b\rangle\in G_f
+                    \land\langle b,c\rangle\in G_g\bigr)\\
+&\iff \langle a,c\rangle\in G_g\circ G_f,
+\end{aligned}
+$$
+
+pues el único $b$ con $\langle a,b\rangle\in G_f$ es $f(a)$.
 
 ### Proposición 0.6.5 — Asociatividad y leyes de identidad {#ta-asociatividad-identidad-funciones}
 
@@ -145,7 +203,8 @@ $$
 f\circ\operatorname{id}_A=f.
 $$
 
-**Demostración.**  
+**Demostración.**
+
 Las funciones comparadas tienen, en cada igualdad, el mismo dominio y codominio. Para cada $a\in A$,
 
 $$
@@ -156,9 +215,13 @@ h(g(f(a)))
 [(h\circ g)\circ f](a).
 $$
 
-Por unicidad de los valores, sus grafos coinciden; por la Proposición 0.6.3, las funciones son iguales. Las leyes de identidad se prueban del mismo modo. ∎
+Asimismo,
 
----
+$$
+(\operatorname{id}_B\circ f)(a)=f(a)=(f\circ\operatorname{id}_A)(a).
+$$
+
+Las tres identidades se siguen del criterio de igualdad puntual que dedujimos de la proposición 0.6.3 en la observación posterior a la proposición 0.6.3 bis. ∎
 
 ### Definición 0.6.6 — Inyectividad, sobreyectividad y biyectividad {#ta-inyectiva-sobreyectiva-biyectiva}
 
@@ -166,15 +229,13 @@ Por unicidad de los valores, sus grafos coinciden; por la Proposición 0.6.3, la
 
 Sea $f:A\to B$.
 
-- $f$ es inyectiva si $f(a)=f(a')\Rightarrow a=a'$.
+- $f$ es inyectiva si, para cualesquiera $a,a'\in A$, la igualdad $f(a)=f(a')$ implica $a=a'$.
 - $f$ es sobreyectiva si para todo $b\in B$ existe $a\in A$ tal que $f(a)=b$.
 - $f$ es biyectiva si es inyectiva y sobreyectiva.
 
----
-
 ### Teorema 0.6.7 — Caracterización de las funciones invertibles {#ta-funciones-invertibles}
 
-Una función $f:A\to B$ es biyectiva si y sólo si existe una función $g:B\to A$ tal que
+Una función $f:A\to B$ es biyectiva si y solo si existe una función $g:B\to A$ tal que
 
 $$
 g\circ f=\operatorname{id}_A
@@ -184,8 +245,9 @@ $$
 
 En tal caso, $g$ es única.
 
-**Demostración.**  
-Supongamos primero que $f$ es biyectiva. Para cada $b\in B$, por sobreyectividad existe $a\in A$ con $f(a)=b$; por inyectividad, tal $a$ es único. Definimos
+**Demostración.**
+
+Supongamos primero que $f$ es biyectiva. Para cada $b\in B$, la sobreyectividad garantiza la existencia de algún $a\in A$ con $f(a)=b$, y la inyectividad garantiza su unicidad. Definimos por separación
 
 $$
 G_g
@@ -193,7 +255,7 @@ G_g
 \{\langle b,a\rangle\in B\times A:f(a)=b\}.
 $$
 
-Este conjunto existe por separación y determina una función $g:B\to A$. Por construcción,
+Este grafo es la relación inversa $(G_f)^{-1}$ (definición 0.4.3). La existencia y la unicidad que acabamos de comprobar hacen de $g=\langle B,A,G_g\rangle$ una función de $B$ en $A$. Por construcción,
 
 $$
 g(f(a))=a
@@ -205,7 +267,7 @@ $$
 f(g(b))=b
 $$
 
-para todo $b\in B$. Luego las dos composiciones son las identidades correspondientes.
+para todo $b\in B$. Como en cada caso coinciden los dominios, los codominios y los valores, las dos composiciones son las identidades correspondientes.
 
 Recíprocamente, supongamos que existe $g$ con ambas identidades. Si $f(a)=f(a')$, aplicando $g$ obtenemos
 
@@ -237,9 +299,7 @@ g\circ(f\circ g')
 g',
 $$
 
-usando la Proposición 0.6.5. ∎
-
----
+usando la proposición 0.6.5. ∎
 
 ### Notación 0.6.8 — Función inversa {#ta-funcion-inversa}
 
@@ -251,11 +311,9 @@ $$
 f^{-1}:B\to A
 $$
 
-la única función cuya existencia garantiza el Teorema 0.6.7.
+la única función cuya existencia garantiza el teorema 0.6.7.
 
-El símbolo $f^{-1}$ no se utilizará para una función antes de demostrar que $f$ es biyectiva. Para relaciones, $R^{-1}$ conserva el significado fijado en la sección de relaciones binarias.
-
----
+El símbolo $f^{-1}$ designará una función solo una vez probada la biyectividad de $f$. Para relaciones, $R^{-1}$ conserva el significado de la definición 0.4.3.
 
 ### Definición 0.6.9 — Imagen y preimagen {#ta-imagen-preimagen}
 
@@ -279,9 +337,7 @@ f^{-1}[Y]
 \{a\in A:f(a)\in Y\}.
 $$
 
-Los corchetes distinguen estas operaciones sobre subconjuntos de la evaluación $f(a)$ y, en el caso biyectivo, de la función inversa $f^{-1}$.
-
----
+Ambos conjuntos existen por separación. Escribimos $f[X]$ para la imagen del subconjunto $X$ y $f(a)$ para el valor en el punto $a$. La preimagen $f^{-1}[Y]$ está definida para **toda** función $f:A\to B$, incluso cuando $f$ carece de inversa. Si $f$ es biyectiva, la preimagen de $Y$ coincide con la imagen directa de $Y$ por la función inversa, pues $f(a)=b$ equivale entonces a $a=f^{-1}(b)$.
 
 ### Proposición 0.6.10 — Leyes elementales de preimagen {#ta-leyes-preimagen}
 
@@ -307,7 +363,8 @@ f^{-1}[B\setminus Y]
 A\setminus f^{-1}[Y].
 $$
 
-**Demostración.**  
+**Demostración.**
+
 Para la primera igualdad, sea $a\in A$. Entonces
 
 $$
@@ -320,9 +377,19 @@ a\in f^{-1}[Y\cup Z]
 \end{aligned}
 $$
 
-Por extensionalidad, los conjuntos son iguales. Las otras dos identidades se prueban mediante la misma cadena de equivalencias. ∎
+Para la intersección basta sustituir en la cadena anterior la unión por la intersección y la disyunción por la conjunción. Para el complemento usamos que $f(a)\in B$ siempre que $a\in A$. Así,
 
----
+$$
+\begin{aligned}
+a\in f^{-1}[B\setminus Y]
+&\iff f(a)\in B\setminus Y\\
+&\iff f(a)\notin Y\\
+&\iff a\notin f^{-1}[Y]\\
+&\iff a\in A\setminus f^{-1}[Y].
+\end{aligned}
+$$
+
+En cada igualdad los dos conjuntos son subconjuntos de $A$ y tienen los mismos elementos. La conclusión se sigue por extensionalidad. ∎
 
 ### Definición 0.6.11 — Conjunto de funciones {#ta-conjunto-funciones}
 
@@ -336,16 +403,15 @@ $$
 
 el conjunto de todas las funciones $f:A\to B$.
 
-La notación recuerda la convención habitual de que el dominio aparece en el exponente.
-
----
+El dominio aparece en el exponente. La proposición siguiente justifica que esta notación designa un conjunto.
 
 ### Proposición 0.6.12 — Existencia de $B^A$ {#ta-existencia-conjunto-funciones}
 
-Para cualesquiera conjuntos $A,B$, $B^A$ existe como conjunto.
+Para cualesquiera conjuntos $A$ y $B$, existe el conjunto $B^A$.
 
-**Demostración.**  
-Por la existencia del producto cartesiano, $A\times B$ es un conjunto y, por conjunto potencia,
+**Demostración.**
+
+Por la proposición 0.3.7, $A\times B$ es un conjunto y, por conjunto potencia,
 
 $$
 \mathcal P(A\times B)
@@ -387,22 +453,24 @@ T
 \right\}.
 $$
 
-Separamos ahora dentro de $T$ aquellos triples $\langle A,B,G\rangle$ cuyo tercer componente satisface
+Dentro de $T$ separamos los triples $\langle A,B,G\rangle$ cuyo tercer componente satisface
 
 $$
 \forall a\in A\;\exists!b\in B\;
 \langle a,b\rangle\in G.
 $$
 
-El subconjunto resultante existe por separación y, por la Definición 0.6.1, es exactamente $B^A$. ∎
+El subconjunto resultante existe por separación y, por la definición 0.6.1, es exactamente $B^A$. ∎
 
-> **Nota fundacional.** Esta construcción no necesita Reemplazo: conjunto potencia, par, unión y separación bastan para obtener un conjunto ambiente que contiene todas las funciones $A\to B$. Tampoco interviene Choice: no seleccionamos una función de una familia de conjuntos; formamos la totalidad extensional de los grafos que satisfacen una propiedad definible.
+> **Nota fundacional.** La cota $\mathcal P(\mathcal P(V))$ permite reunir todos los triples que representan funciones de $A$ en $B$ sin recurrir al esquema de reemplazo. La construcción tampoco requiere el axioma de elección. La existencia de $B^A$ como conjunto es compatible con que sea vacío.
+
+Por ejemplo, $B^\varnothing$ tiene exactamente un elemento, el triple $\langle\varnothing,B,\varnothing\rangle$, pues el único subconjunto de $\varnothing\times B$ es el vacío. En cambio, si $A$ tiene algún elemento, $\varnothing^A=\varnothing$, ya que ese elemento tendría que recibir un valor en el conjunto vacío.
 
 ### Definición 0.6.13 — Proyección canónica de un cociente {#ta-proyeccion-canonica}
 
 *Glosario: [proyección canónica](../otros/tratado-de-analisis-glosario.md#gl-proyeccion-canonica)*
 
-Sea $\sim$ una relación de equivalencia sobre $A$. Definimos
+Sea $\sim$ una relación de equivalencia sobre $A$. Para cada $a\in A$, la clase $[a]$ pertenece a $A/{\sim}$ (proposición 0.5.2 y definición 0.5.7). La proposición 0.6.3 bis, aplicada a la fórmula $C=[x]$, define
 
 $$
 \pi_{\sim}:A\to A/{\sim},
@@ -411,8 +479,6 @@ $$
 $$
 
 Cuando la relación sea inequívoca, escribiremos simplemente $\pi$.
-
----
 
 ### Proposición 0.6.14 — Sobreyectividad de la proyección canónica {#ta-sobreyectividad-proyeccion}
 
@@ -424,20 +490,19 @@ $$
 
 es sobreyectiva.
 
-**Demostración.**  
+**Demostración.**
+
 Sea $C\in A/{\sim}$. Por la definición del cociente existe $a\in A$ tal que $C=[a]$. Entonces
 
 $$
 \pi_{\sim}(a)=[a]=C.
 $$
 
-Por la definición de sobreyectividad, $\pi_{\sim}$ es sobreyectiva. ∎
+Por la definición 0.6.6, $\pi_{\sim}$ es sobreyectiva. ∎
 
----
+Cada clase tiene algún representante. ¿Cuándo podemos definir el valor de una función en la clase $[a]$ mediante una expresión que depende de $a$?
 
-La proyección es sobreyectiva: toda clase tiene al menos un representante. Esto plantea el problema que aparecerá repetidamente en los próximos capítulos. Supongamos que sabemos calcular una cantidad a partir de un representante $a$. ¿Cuándo ese cálculo define realmente una función de la clase $[a]$ y no depende de la representación elegida?
-
-La respuesta es: exactamente cuando el cálculo toma el mismo valor sobre representantes equivalentes. El teorema siguiente formaliza esa idea y será nuestra herramienta básica de buena definición sobre cocientes.
+Es necesario que los representantes equivalentes den el mismo valor, pues representan la misma clase. El teorema siguiente muestra que esta condición también basta. La prueba forma el grafo directamente, sin fijar un representante de cada clase.
 
 ### Teorema 0.6.15 — Principio de definición sobre clases {#ta-definicion-sobre-clases}
 
@@ -469,30 +534,24 @@ $$
 \overline{\varphi}\circ\pi_{\sim}=\varphi.
 $$
 
-Equivalente y sugestivamente,
+Por la definición de la composición y el criterio de igualdad puntual, esta identidad equivale a
 
 $$
-\overline{\varphi}([a])=\varphi(a).
+\overline{\varphi}([a])=\varphi(a)
+\qquad(a\in A).
 $$
 
-**Demostración.**  
-**Existencia.** Definamos una relación $G$ sobre $(A/{\sim})\times B$ por
+**Demostración.**
+
+**Existencia.** Por separación en $(A/{\sim})\times B$ formamos una relación $G$ de $A/{\sim}$ en $B$. Para $C\in A/{\sim}$ y $b\in B$, ponemos
 
 $$
 \langle C,b\rangle\in G
+\quad\Longleftrightarrow\quad
+\exists a\in A\;\bigl(C=[a]\land b=\varphi(a)\bigr).
 $$
 
-si y sólo si existe $a\in A$ tal que
-
-$$
-C=[a]
-\qquad\text{y}\qquad
-b=\varphi(a).
-$$
-
-Debemos demostrar que $G$ es funcional y total sobre $A/{\sim}$.
-
-Sea $C\in A/{\sim}$. Por definición del cociente, existe $a\in A$ con $C=[a]$; entonces $\langle C,\varphi(a)\rangle\in G$. Por tanto existe al menos un valor.
+Sea $C\in A/{\sim}$. Por definición del cociente existe $a\in A$ con $C=[a]$. Entonces $\langle C,\varphi(a)\rangle\in G$, de modo que a cada clase le corresponde al menos un valor.
 
 Supongamos ahora que
 
@@ -500,13 +559,13 @@ $$
 C=[a]=[a']
 $$
 
-y que los valores propuestos son $\varphi(a)$ y $\varphi(a')$. Por el [Lema 0.5.3 — Igualdad de clases](#ta-igualdad-clases), $a\sim a'$. La hipótesis de constancia sobre clases da
+y que los valores propuestos son $\varphi(a)$ y $\varphi(a')$. Por el [lema 0.5.3](#ta-igualdad-clases), $a\sim a'$. La hipótesis de constancia sobre clases da
 
 $$
 \varphi(a)=\varphi(a').
 $$
 
-Por tanto el valor es único. Así $G$ es el grafo de una función $\overline{\varphi}:A/{\sim}\to B$.
+El valor es, pues, único y $G$ es el grafo de una función $\overline{\varphi}:A/{\sim}\to B$.
 
 Para todo $a\in A$,
 
@@ -518,9 +577,9 @@ $$
 \varphi(a),
 $$
 
-de modo que las dos funciones son iguales.
+de modo que las dos funciones de $A$ en $B$ son iguales.
 
-**Unicidad.** Si $\psi:A/{\sim}\to B$ satisface $\psi\circ\pi_{\sim}=\varphi$, sea $C\in A/{\sim}$. Por sobreyectividad de $\pi_{\sim}$, existe $a\in A$ con $C=\pi_{\sim}(a)$. Entonces
+**Unicidad.** Si $\psi:A/{\sim}\to B$ satisface $\psi\circ\pi_{\sim}=\varphi$, sea $C\in A/{\sim}$. Por sobreyectividad de $\pi_{\sim}$ (proposición 0.6.14), existe $a\in A$ con $C=\pi_{\sim}(a)$. Entonces
 
 $$
 \psi(C)
@@ -536,9 +595,7 @@ $$
 
 Por el criterio de igualdad de funciones, $\psi=\overline{\varphi}$. ∎
 
-> **Regla operativa.** Toda definición posterior sobre $\mathbb Z$, $\mathbb Q$ o $\mathbb R_C$ que use representantes será una aplicación concreta de este principio o contendrá una prueba equivalente de buena definición.
-
----
+> **Regla operativa.** Para definir una función sobre clases mediante representantes, comprobaremos que el resultado permanece invariable al sustituir un representante por otro equivalente. Si el valor es a su vez una clase, bastará demostrar que los dos resultados representan la misma clase, es decir, que son equivalentes.
 
 ### Definición 0.6.16 — Familia indexada {#ta-familia-indexada}
 
@@ -558,12 +615,12 @@ $$
 
 en lugar de la función $x$, con $x_i:=x(i)$.
 
-Si $U$ es un conjunto y la familia toma valores en $\mathcal P(U)$, escribiremos $(A_i)_{i\in I}$ y definiremos
+Sea ahora $A:I\to\mathcal P(U)$ una familia de subconjuntos de un conjunto $U$. Escribimos $A_i=A(i)$ y denotamos por $G_A$ el grafo de $A$. Definimos
 
 $$
 \bigcup_{i\in I}A_i
 :=
-\bigcup \operatorname{ran}(A),
+\bigcup \operatorname{ran}(G_A),
 $$
 
 y
@@ -574,6 +631,12 @@ $$
 \{x\in U:\forall i\in I\;(x\in A_i)\}.
 $$
 
-Para $I=\varnothing$, esta última definición da $\bigcap_{i\in I}A_i=U$; por ello el conjunto ambiente $U$ forma parte de la convención.
+Si $I=\varnothing$, el recorrido de $G_A$ es vacío y la condición universal de la segunda definición se cumple para todo $x\in U$. En consecuencia,
 
----
+$$
+\bigcup_{i\in\varnothing}A_i=\varnothing,
+\qquad
+\bigcap_{i\in\varnothing}A_i=U.
+$$
+
+Por esta razón, al hablar de la intersección de una familia vacía de conjuntos especificaremos siempre el conjunto ambiente.

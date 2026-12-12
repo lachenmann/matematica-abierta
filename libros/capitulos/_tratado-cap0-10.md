@@ -1,10 +1,10 @@
 ## 0.10. Hacia los números naturales {#sec-ta-0-10}
 
-El lenguaje lógico y conjuntista necesario ya está disponible. Hemos construido los objetos que permitirán trabajar con relaciones, funciones, cocientes y órdenes sin presuponer todavía ningún sistema numérico.
+El axioma de infinito nos dará un conjunto inductivo. ¿Cómo aislar, a partir de él, los elementos que necesitaremos para construir los números naturales?
 
-El paso siguiente será distinto: por primera vez construiremos un sistema numérico propiamente tal. A partir del axioma de infinito aislaremos un conjunto inductivo mínimo, que denotaremos por $\omega$; una vez demostrada su independencia del conjunto inductivo inicial, definiremos $\mathbb N:=\omega$ y mostraremos que posee la estructura esperada de los números naturales. Sólo después de esa construcción se introducirán, mediante recursión, la suma y la multiplicación.
+En el capítulo siguiente tomaremos la intersección de todos los subconjuntos inductivos del conjunto dado. Demostraremos que esa intersección es inductiva y que es la misma cualquiera que sea el conjunto inductivo de partida. Una vez establecida esta independencia, podremos definir $\mathbb N:=\omega$, donde $\omega$ designa el menor conjunto inductivo.
 
-Así comienza la primera cadena aritmética del tratado:
+La inducción nos permitirá demostrar propiedades de todos los naturales. La recursión nos permitirá definir funciones sobre ellos y, en particular, construir la suma y la multiplicación. Con la suma podremos definir el orden.
 
 $$
 \text{infinito}
@@ -13,9 +13,7 @@ $$
 \longrightarrow
 \text{recursión}
 \longrightarrow
-+,\cdot,\leq.
++,\ \cdot,\ \leq.
 $$
 
-::: {.callout-tip title="Siguiente capítulo"}
-Con esta sección queda completo el Capítulo 0 — Fundamento lógico y conjuntista. La publicación progresiva continuará con el Capítulo 1 — Los números naturales, comenzando por el axioma de infinito, los conjuntos inductivos y la construcción de $\omega$.
-:::
+[Continuar con el capítulo 1 · Los números naturales](tratado-de-analisis-capitulo-1-los-numeros-naturales.md)

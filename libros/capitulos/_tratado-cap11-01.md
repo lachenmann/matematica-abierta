@@ -6,9 +6,9 @@ $$
 a=(a_n)_{n\in\mathbb N}\in\mathcal C_{\mathbb Q}.
 $$
 
-Si $a$ tuviera un límite $L$, la cortadura correspondiente debería contener exactamente los racionales $q$ situados estrictamente por debajo de $L$. Como no podemos mencionar todavía tal $L$, sustituiremos la desigualdad $q<L$ por una condición que pueda leerse directamente sobre la sucesión: $q$ debe quedar, a partir de cierto índice, separado por un margen racional positivo de todos los términos de $a$.
+Por el lema 10.4.5, la sucesión de términos $\iota_C(a_n)$ converge en $\mathbb R_C$ a la clase $[a]_C$. Queremos reconocer, a partir de los términos racionales de $a$, qué racionales $q$ satisfacen $\iota_C(q)<_C[a]_C$.
 
-Esta condición reproduce exactamente el criterio de orden estricto ya demostrado para las clases de Cauchy, pero se formula primero en el nivel de representantes.
+El criterio de orden estricto del capítulo 9 sugiere la condición adecuada. A partir de cierto índice, todos los términos de $a$ deben superar a $q$ por un mismo margen racional positivo.
 
 ### Definición 11.1.1 — Lado inferior asociado a una sucesión racional de Cauchy
 
@@ -42,9 +42,21 @@ q\in\mathcal L_C(a)
 q+\varepsilon<a_n.
 $$
 
-El conjunto $\mathcal L_C(a)$ existe por Separación sobre $\mathbb Q$. La fórmula sólo utiliza la aritmética y el orden racionales ya construidos, la sucesión $a$ y cuantificación sobre $\mathbb N$.
+El conjunto $\mathcal L_C(a)$ existe por Separación sobre $\mathbb Q$. La condición solo cuantifica sobre $\mathbb Q$ y $\mathbb N$ y utiliza la evaluación de $a$, la suma racional y los órdenes de ambos conjuntos.
 
-La presencia del margen $\varepsilon>0$ es esencial. Exigir simplemente que $q<a_n$ eventualmente no sería estable frente a perturbaciones nulas: una sucesión puede oscilar alrededor de una frontera sin mantenerse de un solo lado. El margen positivo expresa que $q$ se encuentra estrictamente por debajo de la posición asintótica representada por $a$.
+**Por qué hace falta un margen.** Volvamos a los intervalos de la bisección de §8.7. Denotemos por $u_n$ y $v_n$ sus extremos inferior y superior. Comparemos las dos sucesiones
+
+$$
+d_n=v_n-u_n=2_{\mathbb Q}^{-n},
+\qquad
+z_n=0_{\mathbb Q}.
+$$
+
+En efecto, la anchura inicial vale uno y cada bisección la reduce a la mitad. Por los lemas 8.7.4 y 8.7.5, las anchuras son positivas y convergen a cero. Las sucesiones $d$ y $z$ son nulas y, por la proposición 9.2.2, ambas son de Cauchy. Su diferencia es $d$, que converge a cero. Por consiguiente, son equivalentes.
+
+Para $q=0_{\mathbb Q}$, la desigualdad $q<d_n$ se cumple en todos los índices, mientras que $q<z_n$ no se cumple en ninguno. Si exigiéramos solo la desigualdad estricta a partir de cierto índice, dos representantes de la misma clase darían respuestas distintas.
+
+Con el margen positivo, el cero queda fuera de ambos lados inferiores. En efecto, dado $\varepsilon>0$, para todo $n$ suficientemente grande tenemos $d_n<\varepsilon$. Por ello es imposible que $0_{\mathbb Q}+\varepsilon<d_n$ en toda una cola de la sucesión.
 
 ### Proposición 11.1.2 — Caracterización mediante el orden de $\mathbb R_C$
 
@@ -60,19 +72,19 @@ $$
 
 **Demostración.**
 
-Fijemos $a\in\mathcal C_{\mathbb Q}$ y $q\in\mathbb Q$. La sucesión constante $\underline q$ pertenece a $\mathcal C_{\mathbb Q}$ por Proposición 8.4.4 — Las sucesiones constantes son de Cauchy, y por definición de la incrustación de Cauchy,
+Fijemos $a\in\mathcal C_{\mathbb Q}$ y $q\in\mathbb Q$. La sucesión constante $\underline q$ pertenece a $\mathcal C_{\mathbb Q}$ por la proposición 8.4.4, y por definición de la incrustación de Cauchy,
 
 $$
 \iota_C(q)=[\underline q]_C.
 $$
 
-Por Proposición 9.8.6 — Criterio de separación eventual para el orden estricto,
+Por la proposición 9.8.6,
 
 $$
 [\underline q]_C<_C[a]_C
 $$
 
-si y sólo si existen $\varepsilon\in\mathbb Q$ y $N\in\mathbb N$ tales que
+si y solo si existen $\varepsilon\in\mathbb Q$ y $N\in\mathbb N$ tales que
 
 $$
 0<\varepsilon
@@ -93,7 +105,7 @@ $$
 q+\varepsilon<a_n,
 $$
 
-que es exactamente, por Definición 11.1.1 — Lado inferior asociado a una sucesión racional de Cauchy, la afirmación
+que es exactamente, por la definición 11.1.1, la afirmación
 
 $$
 q\in\mathcal L_C(a).
@@ -109,7 +121,7 @@ $$
 
 ∎
 
-> **Nota conceptual.** La proposición no redefine $\mathcal L_C(a)$ mediante $\mathbb R_C$. La definición permanece enteramente racional; el resultado demuestra después que esa condición racional coincide con estar por debajo de la clase $[a]_C$ en el cuerpo de Cauchy.
+> **Nota conceptual.** La definición de $\mathcal L_C(a)$ se formula enteramente en términos racionales. La proposición permite leer esa condición en el orden del cuerpo de Cauchy.
 
 ### Proposición 11.1.3 — El lado inferior de Cauchy es una cortadura de Dedekind
 
@@ -129,7 +141,7 @@ $$
 
 **Demostración.**
 
-Fijemos $a\in\mathcal C_{\mathbb Q}$. Por Teorema 8.6.3 — Toda sucesión racional de Cauchy es acotada, existe $B\in\mathbb Q$ con
+Fijemos $a\in\mathcal C_{\mathbb Q}$. Por el teorema 8.6.3, existe $B\in\mathbb Q$ con
 
 $$
 0_{\mathbb Q}\le B
@@ -142,13 +154,13 @@ $$
 \qquad(n\in\mathbb N).
 $$
 
-Por Proposición 4.2.2 — Propiedades elementales del valor absoluto, para todo $n$,
+Por la proposición 4.2.2, para todo $n$,
 
 $$
 -B\le a_n\le B.
 $$
 
-Verificaremos directamente las cuatro condiciones de Definición 5.1.1 — Cortadura de Dedekind para $\mathcal L_C(a)$.
+Verificaremos directamente las cuatro condiciones de la definición 5.1.1 para $\mathcal L_C(a)$.
 
 **1. No vaciedad.** Definamos
 
@@ -173,7 +185,7 @@ q_-+\varepsilon
 \le a_n
 $$
 
-para todo $n$. Por Definición 11.1.1 — Lado inferior asociado a una sucesión racional de Cauchy,
+para todo $n$. Por la definición 11.1.1,
 
 $$
 q_-\in\mathcal L_C(a).
@@ -185,7 +197,7 @@ $$
 \mathcal L_C(a)\neq\varnothing.
 $$
 
-**2. Propiedad.** Definamos
+**2. Existencia de un racional exterior.** Definamos
 
 $$
 q_+:=B+1_{\mathbb Q}.
@@ -234,7 +246,7 @@ r\in\mathcal L_C(a),
 s<r.
 $$
 
-Por Definición 11.1.1 — Lado inferior asociado a una sucesión racional de Cauchy existen $\varepsilon>0$ y $N$ tales que
+Por la definición 11.1.1 existen $\varepsilon>0$ y $N$ tales que
 
 $$
 r+\varepsilon<a_n
@@ -290,7 +302,7 @@ a_n
 \qquad(n\ge N).
 $$
 
-Por Definición 11.1.1 — Lado inferior asociado a una sucesión racional de Cauchy,
+Por la definición 11.1.1,
 
 $$
 s\in\mathcal L_C(a).
@@ -298,7 +310,7 @@ $$
 
 Así ningún elemento de $\mathcal L_C(a)$ es máximo.
 
-Se cumplen las cuatro condiciones de una cortadura de Dedekind. Por Definición 5.1.3 — Conjunto subyacente del modelo de Dedekind,
+Se cumplen las cuatro condiciones de una cortadura de Dedekind. Por la definición 5.1.3,
 
 $$
 \mathcal L_C(a)\in\mathbb R_D.
@@ -306,11 +318,11 @@ $$
 
 ∎
 
-> **Nota fundacional.** La prueba ya no usa la densidad global de $\mathbb Q$ en $\mathbb R_C$. Todo se obtiene directamente de la acotación de la sucesión de Cauchy y de márgenes racionales explícitos. Los testigos utilizados son locales para la sucesión o el racional fijados; no interviene Choice.
+> **Nota fundacional.** La acotación de la sucesión y los márgenes racionales explícitos bastan para la prueba. Los testigos se obtienen para la sucesión o el racional fijados. Así se prescinde tanto de la densidad de la copia racional en $\mathbb R_C$ como del axioma de elección.
 
 ### Definición 11.1.4 — Aplicación de representantes de Cauchy a cortaduras
 
-Por Proposición 11.1.3 — El lado inferior de Cauchy es una cortadura de Dedekind, para cada $a\in\mathcal C_{\mathbb Q}$ el conjunto $\mathcal L_C(a)$ pertenece a $\mathbb R_D$. Definimos entonces
+Por la proposición 11.1.3, para cada $a\in\mathcal C_{\mathbb Q}$ el conjunto $\mathcal L_C(a)$ pertenece a $\mathbb R_D$. Definimos entonces
 
 $$
 \boxed{
@@ -336,15 +348,9 @@ G_{\Lambda_C}
 \right\}.
 $$
 
-El producto cartesiano existe, y el subconjunto indicado se obtiene por Separación. Para cada $a\in\mathcal C_{\mathbb Q}$ existe exactamente una $\alpha\in\mathbb R_D$ que satisface la condición, pues $\mathcal L_C(a)$ es un conjunto unívocamente determinado por Definición 11.1.1 — Lado inferior asociado a una sucesión racional de Cauchy y pertenece a $\mathbb R_D$ por Proposición 11.1.3 — El lado inferior de Cauchy es una cortadura de Dedekind. Por tanto $G_{\Lambda_C}$ es el grafo de una función.
+El producto cartesiano existe, y el subconjunto indicado se obtiene por Separación. Para cada $a\in\mathcal C_{\mathbb Q}$ existe exactamente una $\alpha\in\mathbb R_D$ que satisface la condición, pues $\mathcal L_C(a)$ es un conjunto unívocamente determinado por la definición 11.1.1 y pertenece a $\mathbb R_D$ por la proposición 11.1.3. Por tanto $G_{\Lambda_C}$ es el grafo de una función.
 
-Todavía no hemos construido una función
-
-$$
-\mathbb R_C\to\mathbb R_D.
-$$
-
-La función $\Lambda_C$ tiene como dominio las sucesiones representantes, no sus clases. Antes de descenderla al cociente debemos probar la afirmación decisiva:
+El dominio de $\Lambda_C$ es $\mathcal C_{\mathbb Q}$. Para que la aplicación induzca una función sobre el cociente debemos probar que
 
 $$
 a\sim_C b
@@ -352,4 +358,4 @@ a\sim_C b
 \Lambda_C(a)=\Lambda_C(b).
 $$
 
-Éste es exactamente el problema de §11.2.
+De ello nos ocuparemos en la sección siguiente.

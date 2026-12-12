@@ -1,10 +1,8 @@
 ## 0.3. Pares ordenados y productos cartesianos {#sec-ta-0-3}
 
-Los conjuntos ordinarios no recuerdan posiciones: $\{a,b\}=\{b,a\}$. Esa simetría es adecuada cuando sólo importa qué elementos están presentes, pero resulta insuficiente en cuanto queremos distinguir una primera y una segunda coordenada. Una relación entre $a$ y $b$, el valor de una función en un argumento o un punto de un producto cartesiano requieren precisamente esa distinción.
+La igualdad $\{a,b\}=\{b,a\}$ se sigue de la extensionalidad. El par no ordenado deja así sin respuesta una pregunta que será decisiva al estudiar las funciones. Si conocemos un argumento y el valor que le corresponde, ¿cómo distinguir en el par cuál es el argumento y cuál el valor?
 
-Por ello construiremos ahora, usando únicamente conjuntos ya disponibles, un objeto que codifique el orden de dos componentes. La prueba decisiva no será la definición misma, sino demostrar que dos pares ordenados son iguales exactamente cuando coinciden sus primeras componentes y coinciden sus segundas componentes.
-
-Una vez obtenido ese criterio, podremos utilizar pares ordenados sin volver continuamente a su implementación conjuntista.
+La construcción de Kuratowski permite recuperar el orden de los dos componentes a partir de un conjunto. Probaremos que dos pares así construidos son iguales si y solo si coinciden sus primeras coordenadas y también sus segundas.
 
 ### Definición 0.3.1 — Par ordenado de Kuratowski {#ta-par-ordenado-kuratowski}
 
@@ -20,9 +18,8 @@ $$
 }
 $$
 
----
-
 ### Lema 0.3.2 — Igualdad de singletons
+
 Para cualesquiera conjuntos $a,c$,
 
 $$
@@ -31,21 +28,21 @@ $$
 a=c.
 $$
 
-**Demostración.**  
+**Demostración.**
+
 Si $a=c$, los singletons son iguales por sustitución.
 
-Recíprocamente, si $\{a\}=\{c\}$, entonces $a\in\{a\}=\{c\}$, de modo que $a=c$. ∎
-
----
+Recíprocamente, si $\{a\}=\{c\}$, entonces $a\in\{c\}$ y, por tanto, $a=c$. ∎
 
 ### Lema 0.3.3 — Igualdad de pares no ordenados
+
 Para cualesquiera conjuntos $a,b,c,d$,
 
 $$
 \{a,b\}=\{c,d\}
 $$
 
-si y sólo si
+si y solo si
 
 $$
 (a=c\land b=d)
@@ -53,20 +50,18 @@ $$
 (a=d\land b=c).
 $$
 
-**Demostración.**  
+**Demostración.**
+
 Supongamos $\{a,b\}=\{c,d\}$. Como $a$ pertenece al miembro izquierdo, $a=c$ o $a=d$.
 
-Si $a=c$, entonces $b\in\{c,d\}$, así que $b=c$ o $b=d$. Si $b=d$, obtenemos la primera alternativa. Si $b=c=a$, la igualdad $\{a,b\}=\{a\}=\{c,d\}$ fuerza $d=a=b$, y ambas alternativas son entonces verdaderas.
+Si $a=c$, de $b\in\{c,d\}$ se sigue que $b=c$ o $b=d$. Cuando $b=d$ obtenemos la primera alternativa. Si $b=c$, tenemos $a=b=c$. Entonces $d\in\{a,b\}=\{a\}$ y los cuatro conjuntos coinciden.
 
-El caso $a=d$ es simétrico.
+Si $a=d$, el mismo argumento, con $c$ y $d$ intercambiados, da la segunda alternativa.
 
 La recíproca se obtiene por sustitución y extensionalidad. ∎
 
----
-
-<span id="ta-thm-00002"></span>
-
 ### Teorema 0.3.4 — Teorema característico del par ordenado
+
 Para cualesquiera conjuntos $a,b,c,d$,
 
 $$
@@ -75,8 +70,9 @@ $$
 (a=c\ \text{y}\ b=d).
 $$
 
-**Demostración.**  
-La implicación de derecha a izquierda es inmediata por sustitución en la Definición 0.3.1.
+**Demostración.**
+
+La implicación de derecha a izquierda es inmediata por sustitución en la definición 0.3.1.
 
 Para la recíproca, supongamos
 
@@ -86,7 +82,7 @@ $$
 \bigl\{\{c\},\{c,d\}\bigr\}.
 $$
 
-Por el Lema 0.3.3, ocurre una de dos posibilidades.
+Al aplicar el lema 0.3.3 obtenemos dos casos que pueden coincidir.
 
 **Caso 1.**
 
@@ -96,7 +92,7 @@ $$
 \{a,b\}=\{c,d\}.
 $$
 
-Por el Lema 0.3.2, $a=c$. Sustituyendo en la segunda igualdad, $\{a,b\}=\{a,d\}$. Si $b\neq a$, el elemento $b$ del miembro izquierdo debe ser $d$, de modo que $b=d$; si $b=a$, la igualdad obliga igualmente a $d=a=b$. Por tanto $b=d$.
+Por el lema 0.3.2, $a=c$. La segunda igualdad se reduce a $\{a,b\}=\{a,d\}$. Otra aplicación del lema 0.3.3 da $b=d$ o bien $a=d$ y $b=a$. En cualquier caso, $b=d$.
 
 **Caso 2.**
 
@@ -106,17 +102,17 @@ $$
 \{a,b\}=\{c\}.
 $$
 
-La primera igualdad implica $c=d=a$, pues $\{c,d\}$ tiene un único elemento. La segunda implica $a=b=c$. Luego nuevamente $a=c$ y $b=d$.
+Como $c,d\in\{a\}$, tenemos $c=d=a$. La segunda igualdad da $a=b=c$.
 
 En ambos casos, $a=c$ y $b=d$. ∎
 
----
+Para reconocer la igualdad de dos pares bastará en adelante comparar sus coordenadas. La codificación de Kuratowski volverá a intervenir en las pruebas de existencia de §0.3.7 y §0.6.12. Su forma concreta nos permitirá hallar conjuntos que contengan, en un caso, todos los pares de un producto cartesiano y, en el otro, todos los triples que representan funciones entre dos conjuntos dados.
 
 ### Convención 0.3.5 — Tuplas finitas {#ta-tuplas-finitas}
 
 *Glosario: [tupla finita](../otros/tratado-de-analisis-glosario.md#gl-tupla-finita)*
 
-Las tuplas finitas de longitud mayor que dos se codificarán mediante pares ordenados anidados. Salvo que se indique otra cosa,
+Para cada longitud fija mayor que dos, codificaremos las tuplas mediante pares ordenados anidados a la derecha. En particular,
 
 $$
 \langle a,b,c\rangle
@@ -124,9 +120,7 @@ $$
 \langle a,\langle b,c\rangle\rangle.
 $$
 
-Esta codificación es representacional y no se atribuirá contenido matemático a la forma concreta de anidación.
-
----
+Al aplicar dos veces el teorema anterior, vemos que dos triples son iguales si y solo si coinciden sus tres coordenadas. Para cualquier otra longitud fija se procede del mismo modo, descomponiendo un par cada vez.
 
 ### Definición 0.3.6 — Producto cartesiano {#ta-producto-cartesiano}
 
@@ -140,23 +134,21 @@ A\times B
 \{\langle a,b\rangle:a\in A,\ b\in B\}.
 $$
 
-La expresión anterior es todavía una descripción. La existencia conjuntista del objeto se establece en la proposición siguiente.
-
----
-
-<span id="ta-pro-00006"></span>
+Por ahora, esta expresión describe los objetos que queremos reunir. Falta demostrar que forman un conjunto.
 
 ### Proposición 0.3.7 — Existencia del producto cartesiano
+
 Para cualesquiera conjuntos $A$ y $B$, $A\times B$ existe como conjunto.
 
-**Demostración.**  
+**Demostración.**
+
 Sea
 
 $$
 U:=A\cup B.
 $$
 
-Si $a\in A$ y $b\in B$, entonces $a,b\in U$. Por tanto,
+Si $a\in A$ y $b\in B$, la ley de pertenencia de la unión da $a,b\in U$. Por tanto,
 
 $$
 \{a\}\subseteq U,
@@ -199,5 +191,3 @@ p=\langle a,b\rangle
 $$
 
 que existe por separación. ∎
-
----
