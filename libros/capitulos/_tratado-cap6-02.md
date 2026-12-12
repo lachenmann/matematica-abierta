@@ -5,35 +5,37 @@
 Definimos
 
 $$
-\boxed{
-0_D:=\iota_D(0_{\mathbb Q})=\delta_{0_{\mathbb Q}}
-=\{q\in\mathbb Q:q<0_{\mathbb Q}\}.
-}
+\boxed{0_D:=\iota_D(0_{\mathbb Q})=\delta_{0_{\mathbb Q}}
+=\{q\in\mathbb Q:q<0_{\mathbb Q}\}.}
 $$
 
-El racional $0_{\mathbb Q}$ y la cortadura $0_D$ siguen siendo objetos distintos; la igualdad relevante es $\iota_D(0_{\mathbb Q})=0_D$.
+Por 5.2.2, $0_D$ es una cortadura y es distinta del racional $0_{\mathbb Q}$. Cada elemento de $0_D$ es estrictamente negativo. Si al sumar uno de estos elementos a un racional obtenemos siempre un racional menor, ¿cómo puede la suma de una cortadura con $0_D$ devolver la misma cortadura?
 
 ### Proposición 6.2.2 — El cero de Dedekind es neutro para la suma
 
 Para toda $\alpha\in\mathbb R_D$,
 
 $$
-\boxed{
-\alpha+_D0_D=\alpha=0_D+_D\alpha.
-}
+\boxed{\alpha+_D0_D=\alpha=0_D+_D\alpha.}
 $$
 
 **Demostración.**
 
-Demostremos primero $\alpha+_D0_D=\alpha$.
+Dados $a\in\alpha$ y $b\in0_D$, tenemos $b<0$. Por las leyes de la suma racional,
 
-Si $x\in\alpha+_D0_D$, existen $a\in\alpha$ y $b<0$ tales que $x=a+b$. Entonces $x<a$, de modo que la clausura inferior de $\alpha$ da $x\in\alpha$. Así $\alpha+_D0_D\subseteq\alpha$.
+$$
+a+b=b+a<a.
+$$
 
-Recíprocamente, sea $x\in\alpha$. Como $\alpha$ no tiene máximo, existe $a\in\alpha$ con $x<a$. Pongamos $b:=x-a$. Entonces $b<0$, por lo que $b\in0_D$, y $x=a+b$. Así $x\in\alpha+_D0_D$.
+La clausura inferior de $\alpha$ da las dos inclusiones $\alpha+_D0_D\subseteq\alpha$ y $0_D+_D\alpha\subseteq\alpha$.
 
-La igualdad $0_D+_D\alpha=\alpha$ se prueba del mismo modo, pero sin invocar conmutatividad: si $x=b+a$ con $b<0$ y $a\in\alpha$, entonces $x<a$; para la inclusión inversa, dado $x\in\alpha$ elegimos $a\in\alpha$ con $x<a$ y escribimos $x=(x-a)+a$ con $x-a\in0_D$.
+Para las inclusiones inversas fijemos $x\in\alpha$. Como $\alpha$ carece de máximo, hay un $a\in\alpha$ mayor que $x$. La diferencia $b=x-a$ es negativa y, por tanto, pertenece a $0_D$. Las dos representaciones
 
-Por doble inclusión obtenemos ambas identidades. ∎
+$$
+x=a+b=b+a
+$$
+
+muestran que $x$ pertenece a ambas sumas. ∎
 
 ### Corolario 6.2.3 — Compatibilidad del cero con la copia racional
 
@@ -45,4 +47,4 @@ $$
 
 **Demostración.**
 
-Es exactamente la definición de $0_D$. ∎
+Por definición, ambos miembros son la sección inferior de $0_{\mathbb Q}$. ∎

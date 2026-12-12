@@ -1,31 +1,13 @@
 ## 6.0. Del orden a la aritmética {#sec-ta-6-0}
 
-El capítulo anterior construyó el conjunto $\mathbb R_D$ de todas las cortaduras de Dedekind de $\mathbb Q$, lo ordenó mediante inclusión y estableció una incrustación de órdenes
+¿Qué racionales pertenecen a la suma de dos cortaduras? Empecemos por dos secciones racionales. Si $a<p$ y $b<q$, entonces $a+b<p+q$. Si todo racional menor que $p+q$ admite una descomposición de este tipo, podremos describir $\delta_{p+q}$ a partir de $\delta_p$ y de $\delta_q$.
+
+El capítulo anterior mostró que la aplicación
 
 $$
-\iota_D:\mathbb Q\longrightarrow\mathbb R_D.
+\iota_D:\mathbb Q\longrightarrow\mathbb R_D,\qquad p\longmapsto\delta_p,
 $$
 
-Sabemos además que
+preserva y refleja el orden y que $\iota_D[\mathbb Q]\subsetneq\mathbb R_D$. Consideremos dos cortaduras cualesquiera, aun cuando ninguna sea una sección racional. ¿Forman una cortadura todas las sumas de un elemento de la primera con uno de la segunda?
 
-$$
-\iota_D[\mathbb Q]\subsetneq\mathbb R_D.
-$$
-
-Hemos obtenido, por tanto, nuevas posiciones en el orden; todavía debemos convertirlas en un sistema numérico. Para ello construiremos directamente sobre $\mathbb R_D$ las operaciones algebraicas. No supondremos números reales previamente existentes para transportar su aritmética a las cortaduras. La dirección lógica será
-
-$$
-\boxed{
-\text{definir candidatos}
-\longrightarrow
-\text{probar clausura}
-\longrightarrow
-\text{definir operaciones}
-\longrightarrow
-\text{probar las leyes algebraicas}.
-}
-$$
-
-Sólo después comprobaremos que las operaciones así construidas prolongan exactamente las de $\mathbb Q$ mediante $\iota_D$.
-
-La suma es el primer caso y el más transparente: si $\alpha$ y $\beta$ representan dos fronteras, la frontera suma debe estar determinada por las sumas racionales $a+b$ con $a\in\alpha$ y $b\in\beta$.
+Esta pregunta indica cómo construiremos la aritmética de $\mathbb R_D$. Para cada operación describiremos un subconjunto de $\mathbb Q$ y probaremos que satisface las cuatro condiciones de una cortadura. Una vez definida la operación en su dominio, estudiaremos sus leyes y su compatibilidad con $\iota_D$. Los cálculos de partida se harán en $\mathbb Q$.
