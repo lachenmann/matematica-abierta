@@ -60,6 +60,8 @@ Si $a=d$, el mismo argumento, con $c$ y $d$ intercambiados, da la segunda altern
 
 La recíproca se obtiene por sustitución y extensionalidad. ∎
 
+<span id="ta-thm-00002"></span>
+
 ### Teorema 0.3.4 — Teorema característico del par ordenado
 
 Para cualesquiera conjuntos $a,b,c,d$,
@@ -135,6 +137,8 @@ A\times B
 $$
 
 Por ahora, esta expresión describe los objetos que queremos reunir. Falta demostrar que forman un conjunto.
+
+<span id="ta-pro-00006"></span>
 
 ### Proposición 0.3.7 — Existencia del producto cartesiano
 

@@ -138,6 +138,8 @@ $$
 
 La primera expresión exhibe el conjunto ambiente en el que se efectúa la separación. La segunda abrevia la misma construcción.
 
+<span id="ta-pro-00010"></span>
+
 ### Proposición 0.5.8 — Existencia del cociente
 
 $A/{\sim}$ existe como conjunto y satisface
