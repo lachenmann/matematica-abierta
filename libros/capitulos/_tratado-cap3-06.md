@@ -1,52 +1,35 @@
 ## 3.6. Inversos multiplicativos {#sec-ta-3-6}
 
-La multiplicación racional ya posee unidad, pero todavía falta la propiedad que distingue a un cuerpo de un anillo conmutativo: todo elemento no nulo debe admitir un inverso multiplicativo. Para construirlo rigurosamente necesitamos saber primero cuándo una clase fraccionaria es cero y comprobar después que invertir numerador y denominador no depende del representante elegido.
+Para obtener una fracción cuyo producto con $a/b$ sea la unidad, la regla del producto sugiere intercambiar las dos coordenadas. El antiguo numerador pasa a ser el denominador. Debemos saber, por tanto, para qué clases es posible hacer el intercambio y si la clase resultante depende del par de partida.
 
 ### Proposición 3.6.1 — Criterio de nulidad de una fracción {#ta-criterio-nulidad-fraccion}
 
-Para $(a,b)\in D_{\mathbb Q}$,
+Para todo $(a,b)\in D_{\mathbb Q}$ se tiene
 
 $$
-\boxed{
-\frac ab=0_{\mathbb Q}
-\iff
-a=0_{\mathbb Z}.
-}
+\boxed{\frac ab=0_{\mathbb Q}\iff a=0_{\mathbb Z}.}
 $$
 
-**Demostración.**  
-Por el [criterio de igualdad de racionales](#ta-criterio-igualdad-racionales),
+**Demostración.**
+
+Por el [criterio de igualdad de racionales](#ta-criterio-igualdad-racionales), escribiendo $0$ y $1$ por los enteros correspondientes,
 
 $$
 \frac ab=\frac01
-\iff
+\quad\Longleftrightarrow\quad
 a\cdot1=b\cdot0.
 $$
 
-Las leyes de la unidad dan $a\cdot1=a$. Para el otro miembro, por distributividad,
-
-$$
-b\cdot0
-=
-b(0+0)
-=
-b0+b0,
-$$
-
-y la cancelación aditiva implica $b0=0$. Por tanto la igualdad cruzada equivale exactamente a $a=0$. ∎
+El miembro izquierdo de la igualdad entera vale $a$. El derecho vale $0$, pues $b\cdot0=b(0+0)=b\cdot0+b\cdot0$ y podemos cancelar un sumando común. Así, la igualdad de las clases equivale a $a=0_{\mathbb Z}$. ∎
 
 ### Definición 3.6.2 — Racionales no nulos {#ta-racionales-no-nulos}
 
 *Glosario: [racionales no nulos](../otros/tratado-de-analisis-glosario.md#gl-racionales-no-nulos)*
 
-Definimos
+Por separación en $\mathbb Q$ formamos el conjunto de los racionales no nulos
 
 $$
-\boxed{
-\mathbb Q_{\neq0}
-:=
-\{q\in\mathbb Q:q\neq0_{\mathbb Q}\}.
-}
+\mathbb Q_{\neq0}:=\{q\in\mathbb Q:q\ne 0_{\mathbb Q}\}.
 $$
 
 ### Proposición 3.6.3 — Construcción del recíproco {#ta-construccion-reciproco}
@@ -60,243 +43,147 @@ $$
 tal que, para toda representación $q=a/b$ de un racional no nulo,
 
 $$
-\boxed{
-\operatorname{inv}(q)=\frac ba.
-}
+\boxed{\operatorname{inv}(q)=\frac ba.}
 $$
 
-**Demostración.**  
-Sea
+**Demostración.**
+
+Restrinjamos primero el conjunto de representantes a
 
 $$
-q=\frac ab\neq0_{\mathbb Q}.
+D_{\mathbb Q}^{*}:=\{(a,b)\in D_{\mathbb Q}:a\ne 0_{\mathbb Z}\}.
 $$
 
-Por la Proposición 3.6.1, $a\neq0_{\mathbb Z}$, de modo que $(b,a)\in D_{\mathbb Q}$ y $b/a$ está definido. Además $b\neq0_{\mathbb Z}$, pues $(a,b)\in D_{\mathbb Q}$; por el mismo criterio de nulidad, el racional $b/a$ es no nulo.
+Sea $q\in\mathbb Q_{\neq0}$. Por sobreyectividad de la proyección, existe un par $(a,b)\in D_{\mathbb Q}$ tal que $q=a/b$. Por la proposición [3.6.1](#ta-criterio-nulidad-fraccion), el numerador $a$ es no nulo, de modo que $(a,b)\in D_{\mathbb Q}^{*}$. El intercambio produce un par de ese mismo conjunto, pues $b$ también es no nulo. Por la proposición [3.6.1](#ta-criterio-nulidad-fraccion), $b/a\in\mathbb Q_{\neq0}$.
 
-Debemos comprobar que el valor no depende del representante. Si
-
-$$
-\frac ab=\frac cd,
-$$
-
-entonces, por el [criterio de igualdad de racionales](#ta-criterio-igualdad-racionales),
+Si $(c,d)$ es otro representante de $q$, también pertenece a $D_{\mathbb Q}^{*}$. El [criterio de igualdad](#ta-criterio-igualdad-racionales) da
 
 $$
-ad=bc.
-$$
-
-Para las fracciones invertidas necesitamos
-
-$$
-bc=ad,
-$$
-
-que es la misma igualdad. Por tanto
-
-$$
+\frac ab=\frac cd
+\quad\Longrightarrow\quad
+ad=bc
+\quad\Longrightarrow\quad
+bc=ad
+\quad\Longrightarrow\quad
 \frac ba=\frac dc.
 $$
 
-Podemos entonces definir el grafo
+La igualdad cruzada que necesitamos después del intercambio es la misma que teníamos antes, leída en sentido inverso.
+
+Formamos por separación el grafo
 
 $$
-G
-=
-\left\{
-\langle q,r\rangle\in
+G=\left\{\langle q,r\rangle\in
 \mathbb Q_{\neq0}\times\mathbb Q_{\neq0}:
-\exists(a,b)\in D_{\mathbb Q}\;
-\left(q=\frac ab\land r=\frac ba\right)
-\right\}.
+\exists(a,b)\in D_{\mathbb Q}^{*}\;
+\left(q=\frac ab\land r=\frac ba\right)\right\}.
 $$
 
-Este conjunto existe por separación. Lo anterior demuestra que para cada $q\in\mathbb Q_{\neq0}$ existe un único $r\in\mathbb Q_{\neq0}$ con $\langle q,r\rangle\in G$. Por tanto $G$ es el grafo de la función requerida.
-
-Obsérvese que no hemos elegido un representante de cada clase: la definición utiliza todos los representantes posibles y la buena definición demuestra que todos producen el mismo valor. ∎
+Para cada $q$ del dominio, la existencia de un representante proporciona un valor $r$ y la comparación de dos representantes demuestra su unicidad. Así, $\langle\mathbb Q_{\neq0},\mathbb Q_{\neq0},G\rangle$ es una función con la propiedad enunciada. Cualquier otra función con el mismo dominio, el mismo codominio y esa propiedad coincide con ella en cada $q$ y, por la proposición [0.6.3](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-igualdad-funciones), es la misma función. En esta construcción basta la existencia de un representante para cada argumento considerado por separado. ∎
 
 ### Notación 3.6.4 — Recíproco {#ta-reciproco-racional}
 
 *Glosario: [recíproco racional](../otros/tratado-de-analisis-glosario.md#gl-reciproco-racional)*
 
-Para $q\in\mathbb Q_{\neq0}$ escribiremos
+Llamamos **recíproco** de $q\in\mathbb Q_{\neq0}$ al racional
 
 $$
 q^{-1}:=\operatorname{inv}(q).
 $$
 
-Así, si $a\neq0$ y $b\neq0$,
+En particular, si $a$ y $b$ son enteros no nulos,
 
 $$
-\boxed{
-\left(\frac ab\right)^{-1}
-=
-\frac ba.
-}
+\boxed{\left(\frac ab\right)^{-1}=\frac ba.}
 $$
 
 ### Proposición 3.6.5 — Ley del inverso multiplicativo {#ta-ley-inverso-multiplicativo-racional}
 
-Para todo $q\in\mathbb Q_{\neq0}$,
+Para todo $q\in\mathbb Q_{\neq0}$ se tiene
 
 $$
-\boxed{
 qq^{-1}=1_{\mathbb Q}=q^{-1}q.
-}
 $$
 
-**Demostración.**  
-Escribamos $q=a/b$ con $a,b\neq0$. Entonces
+**Demostración.**
+
+Escribamos $q=a/b$, donde $a$ y $b$ son enteros no nulos. Su producto $ba$ es no nulo, y
 
 $$
-qq^{-1}
-=
-\frac ab\frac ba
-=
-\frac{ab}{ba}.
+qq^{-1}=\frac ab\cdot\frac ba=\frac{ab}{ba}.
 $$
 
-Por conmutatividad de la multiplicación entera,
+La conmutatividad y la ley de la unidad en $\mathbb Z$ dan
 
 $$
-\frac{ab}{ba}
-=
-\frac{1_{\mathbb Z}}{1_{\mathbb Z}}
-=
-1_{\mathbb Q},
+(ab)1_{\mathbb Z}=ab=ba=(ba)1_{\mathbb Z}.
 $$
 
-pues el [criterio de igualdad de racionales](#ta-criterio-igualdad-racionales) exige precisamente
-
-$$
-(ab)1=(ba)1.
-$$
-
-La igualdad $q^{-1}q=1_{\mathbb Q}$ se sigue de la conmutatividad del producto racional. ∎
+Esta es precisamente la [igualdad cruzada](#ta-criterio-igualdad-racionales) que identifica $ab/ba$ con $1_{\mathbb Z}/1_{\mathbb Z}$. Por tanto, $qq^{-1}=1_{\mathbb Q}$. La conmutatividad del producto racional da $q^{-1}q=1_{\mathbb Q}$. ∎
 
 ### Definición 3.6.6 — División racional {#ta-division-racional}
 
 *Glosario: [división racional](../otros/tratado-de-analisis-glosario.md#gl-division-racional)*
 
-Para $x\in\mathbb Q$ y $y\in\mathbb Q_{\neq0}$ definimos
+Definimos la división como la función de $\mathbb Q\times\mathbb Q_{\neq0}$ en $\mathbb Q$ dada por
 
 $$
-\boxed{
-\frac{x}{y}:=xy^{-1}.
-}
+\boxed{\frac{x}{y}:=xy^{-1}.}
 $$
 
-La barra de fracción tiene ahora dos usos compatibles. Cuando $a,b\in\mathbb Z$ y $b\neq0$, la notación de clase $a/b$ introducida en §3.2 coincide con la división entre los racionales canónicamente asociados a $a$ y $b$.
+Para cada par del dominio, el recíproco de $y$ y el producto de $x$ por ese recíproco están unívocamente determinados. El numerador $x$ puede ser cero.
 
-En efecto, por la [inyectividad de la incrustación canónica](#ta-incrustacion-entera-preserva-aritmetica),
-
-$$
-\jmath(b)\neq0_{\mathbb Q},
-$$
-
-y la construcción del recíproco da
+Hasta aquí, para $a,b\in\mathbb Z$ con $b\ne 0_{\mathbb Z}$, la barra de $a/b$ designaba la clase del par $(a,b)$ según la notación [3.2.5](#ta-clases-racionales-notacion-fraccionaria). Comprobemos que esa clase es el cociente de las imágenes de $a$ y $b$. Como $\jmath$ [es inyectiva](#ta-incrustacion-entera-preserva-aritmetica),
 
 $$
-\jmath(b)^{-1}
-=
-\left(\frac b1\right)^{-1}
-=
-\frac1b.
+\jmath(b)\ne\jmath(0_{\mathbb Z})=0_{\mathbb Q}.
 $$
 
-Por tanto
+Así, $\jmath(b)$ admite recíproco. Escribiendo $1$ por $1_{\mathbb Z}$ en las fracciones, obtenemos
 
 $$
-\boxed{
-\frac{\jmath(a)}{\jmath(b)}
-=
-\frac a1\cdot\frac1b
-=
-\frac ab.
-}
+\jmath(b)^{-1}=\left(\frac b1\right)^{-1}=\frac1b
+$$
+
+y, en consecuencia,
+
+$$
+\boxed{\frac{\jmath(a)}{\jmath(b)}
+=\frac a1\cdot\frac1b=\frac ab.}
 $$
 
 ### Convención 3.6.7 — Terminología de cuerpo {#ta-convencion-cuerpo}
 
 *Glosario: [cuerpo](../otros/tratado-de-analisis-glosario.md#gl-cuerpo)*
 
-Llamaremos cuerpo a un anillo conmutativo $F$ con
-
-$$
-0_F\neq1_F
-$$
-
-tal que todo elemento no nulo de $F$ posee un inverso multiplicativo.
+Llamamos **cuerpo** a un anillo conmutativo $F$ en el que $0_F\ne 1_F$ y todo elemento no nulo posee un inverso multiplicativo.
 
 ### Teorema 3.6.8 — $\mathbb Q$ es un cuerpo {#ta-q-es-cuerpo}
 
-Con las operaciones construidas,
+Con las operaciones construidas, el sistema
 
 $$
-\boxed{
 (\mathbb Q,+,\cdot,0_{\mathbb Q},1_{\mathbb Q})
-\text{ es un cuerpo}.
-}
 $$
 
-**Demostración.**  
-La [Proposición 3.3.8](#ta-grupo-aditivo-racional) establece que $(\mathbb Q,+,0_{\mathbb Q})$ es un grupo abeliano. La [Proposición 3.4.5](#ta-leyes-multiplicativas-distributivas-racionales) proporciona asociatividad y conmutatividad del producto, unidad y distributividad. La [Proposición 3.4.6](#ta-cero-uno-racionales-distintos) demuestra
+es un cuerpo.
 
-$$
-0_{\mathbb Q}\neq1_{\mathbb Q},
-$$
+**Demostración.**
 
-y la Proposición 3.6.5 proporciona un inverso multiplicativo para todo racional no nulo. Son exactamente las condiciones de la Convención 3.6.7. ∎
+Por la proposición [3.3.8](#ta-grupo-aditivo-racional), la suma hace de $\mathbb Q$ un grupo abeliano. Por la proposición [3.4.5](#ta-leyes-multiplicativas-distributivas-racionales), el producto es asociativo y conmutativo, tiene por unidad a $1_{\mathbb Q}$ y distribuye sobre la suma por ambos lados. Obtenemos así un anillo conmutativo.
+
+Por la proposición [3.4.6](#ta-cero-uno-racionales-distintos), los elementos $0_{\mathbb Q}$ y $1_{\mathbb Q}$ son distintos. Por la proposición [3.6.5](#ta-ley-inverso-multiplicativo-racional), cada racional no nulo tiene un inverso multiplicativo. Se cumplen, pues, todas las condiciones de la convención [3.6.7](#ta-convencion-cuerpo). ∎
 
 ### Corolario 3.6.9 — Ausencia de divisores de cero en $\mathbb Q$ {#ta-sin-divisores-cero-racionales}
 
-Si
+Sean $x,y\in\mathbb Q$. Si $xy=0_{\mathbb Q}$, entonces $x=0_{\mathbb Q}$ o $y=0_{\mathbb Q}$.
+
+**Demostración.**
+
+Escribamos $x=a/b$ e $y=c/d$, con $b,d$ enteros no nulos. La hipótesis da
 
 $$
-xy=0_{\mathbb Q},
+\frac{ac}{bd}=xy=0_{\mathbb Q}.
 $$
 
-entonces
-
-$$
-\boxed{
-x=0_{\mathbb Q}
-\quad\text{o}\quad
-y=0_{\mathbb Q}.
-}
-$$
-
-**Demostración.**  
-Primero derivamos la absorción multiplicativa del cero a partir de las leyes ya probadas. Para todo $u\in\mathbb Q$,
-
-$$
-u0_{\mathbb Q}
-=
-u(0_{\mathbb Q}+0_{\mathbb Q})
-=
-u0_{\mathbb Q}+u0_{\mathbb Q}.
-$$
-
-Cancelando aditivamente $u0_{\mathbb Q}$ obtenemos
-
-$$
-u0_{\mathbb Q}=0_{\mathbb Q}.
-$$
-
-Si $x\neq0_{\mathbb Q}$, multiplicamos $xy=0_{\mathbb Q}$ por $x^{-1}$:
-
-$$
-y
-=
-1_{\mathbb Q}y
-=
-x^{-1}(xy)
-=
-x^{-1}0_{\mathbb Q}
-=
-0_{\mathbb Q}.
-$$
-
-Por tanto $x=0_{\mathbb Q}$ o $y=0_{\mathbb Q}$. ∎
-
----
+Por la proposición [3.6.1](#ta-criterio-nulidad-fraccion), se tiene $ac=0_{\mathbb Z}$. Como en $\mathbb Z$ no hay divisores de cero (proposición [2.8.3](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-ausencia-divisores-cero-enteros)), resulta $a=0_{\mathbb Z}$ o $c=0_{\mathbb Z}$. Una nueva aplicación de la proposición [3.6.1](#ta-criterio-nulidad-fraccion) da $x=0_{\mathbb Q}$ en el primer caso e $y=0_{\mathbb Q}$ en el segundo. ∎
