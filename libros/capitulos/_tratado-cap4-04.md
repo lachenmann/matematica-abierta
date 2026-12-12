@@ -1,48 +1,48 @@
 ## 4.4. Propiedad arquimediana {#sec-ta-4-4}
 
-En $\mathbb Q$ demostramos que los naturales canónicos alcanzan por encima de cualquier racional. La formulación abstracta requiere primero la [aplicación canónica de numerales naturales](#ta-numerales-naturales-cuerpo-ordenado) construida en §4.1.
+El capítulo anterior mostró que, dado cualquier racional, hay un natural cuya imagen lo supera. La aplicación canónica de numerales naturales $\nu_F$ permite plantear la misma pregunta en cualquier cuerpo ordenado. ¿Hasta dónde se llega sumando la unidad del cuerpo a partir de cero?
 
 ### Definición 4.4.1 — Cuerpo ordenado arquimediano {#ta-cuerpo-ordenado-arquimediano}
 
 *Glosario: [propiedad arquimediana](../otros/tratado-de-analisis-glosario.md#gl-propiedad-arquimediana)*
 
-Un cuerpo ordenado $F$ es arquimediano si para todo $x\in F$ existe $n\in\mathbb N$ tal que
+Un cuerpo ordenado $F$ es **arquimediano** si para todo $x\in F$ existe $n\in\mathbb N$ tal que
 
 $$
-\boxed{
-x<\nu_F(n).
-}
+\boxed{x<\nu_F(n).}
 $$
 
-Ésta es la formulación primaria y positiva de la propiedad.
+Si se cumple esta condición, ningún $x\in F$ puede ser cota superior de $\nu_F[\mathbb N]$, pues algún numeral lo supera.
 
-En la lógica clásica del tratado equivale a afirmar que la imagen $\nu_F[\mathbb N]$ no está acotada superiormente en $F$. Esta equivalencia utiliza negación de cuantificadores y no se tomará como identidad constructiva entre ambas formulaciones.
+Recíprocamente, supongamos que la imagen carece de cota superior. Fijado $x\in F$, es falso que $\nu_F(n)\leq x$ para todo $n\in\mathbb N$. Por negación clásica del cuantificador universal, existe $n$ para el cual $\nu_F(n)\leq x$ es falso. La totalidad del orden da $x\leq\nu_F(n)$ y la igualdad queda excluida. Así, $x<\nu_F(n)$.
+
+La equivalencia con la falta de cota superior utiliza, en esta segunda dirección, la lógica clásica. Tomaremos como definición la formulación que da directamente la existencia de $n$.
 
 ### Proposición 4.4.2 — Caracterización por recíprocos pequeños {#ta-arquimedianidad-reciprocos}
 
-Un cuerpo ordenado $F$ es arquimediano si y sólo si para todo $\varepsilon>0$ existe $n\in\mathbb N$, $n\neq0$, tal que
+Un cuerpo ordenado $F$ es arquimediano si y solo si para todo $\varepsilon\in F$ con $\varepsilon>0$ existe $n\in\mathbb N$, $n\neq0$, tal que
 
 $$
-\boxed{
-0<\nu_F(n)^{-1}<\varepsilon.
-}
+\boxed{0<\nu_F(n)^{-1}<\varepsilon.}
 $$
 
 **Demostración.**
 
-Supongamos primero que $F$ es arquimediano y sea $\varepsilon>0$. Por el [Lema 4.1.3](#ta-calculo-signos-cuerpo-ordenado), $\varepsilon^{-1}>0$. Existe $n$ con
+Observemos primero que $n\neq0$ basta para que el recíproco de $\nu_F(n)$ esté definido. En efecto, $\nu_F$ es inyectiva y $\nu_F(0)=0_F$, luego $\nu_F(n)\neq0_F$.
+
+Supongamos que $F$ es arquimediano. Dado $\varepsilon>0$, por el lema [4.1.3](#ta-calculo-signos-cuerpo-ordenado) tenemos $\varepsilon^{-1}>0$. Tomemos un natural $n$ cuyo numeral supere ese recíproco. Entonces
 
 $$
-\varepsilon^{-1}<\nu_F(n).
+0<\varepsilon^{-1}<\nu_F(n).
 $$
 
-El miembro derecho es positivo, de modo que $n\neq0$. Al invertir la desigualdad entre positivos,
+Como $\nu_F(0)=0_F$, necesariamente $n\neq0$. Al tomar recíprocos entre elementos positivos se invierte el orden y obtenemos
 
 $$
-0<\nu_F(n)^{-1}<\varepsilon.
+0<\nu_F(n)^{-1}<(\varepsilon^{-1})^{-1}=\varepsilon.
 $$
 
-Recíprocamente, supongamos la propiedad de recíprocos pequeños y sea $x\in F$. Por totalidad positiva del orden,
+Recíprocamente, supongamos que existen recíprocos de numerales positivos tan pequeños como se quiera. Sea $x\in F$. Antes de tomar recíprocos, comparemos $x$ con la unidad. Por totalidad,
 
 $$
 x\leq1_F
@@ -50,49 +50,44 @@ x\leq1_F
 1_F\leq x.
 $$
 
-En el primer caso, la [Proposición 4.1.6](#ta-aritmetica-orden-numerales) aplicada a $1<2$ da
+Si $x\leq1_F$, basta el numeral de $2=S(1)$. Como $1\in S(1)$, por [1.6.12](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-orden-estricto-pertenencia) se tiene $1<2$ en los naturales. Luego, por la proposición [4.1.6](#ta-aritmetica-orden-numerales),
 
 $$
-1_F=\nu_F(1)<\nu_F(2),
+x\leq1_F=\nu_F(1)<\nu_F(2).
 $$
 
-y por transitividad
-
-$$
-x<\nu_F(2).
-$$
-
-En el segundo caso, $0<1_F\leq x$, luego $x>0$ y el [Lema 4.1.3](#ta-calculo-signos-cuerpo-ordenado) da $x^{-1}>0$. Aplicamos la hipótesis a $\varepsilon=x^{-1}$ y obtenemos $n\neq0$ con
+Si $1_F\leq x$, de $0_F<1_F$ se sigue $0_F<x$. Por el apartado 6 del lema [4.1.3](#ta-calculo-signos-cuerpo-ordenado) tenemos $x^{-1}>0$. Aplicando la hipótesis a $\varepsilon=x^{-1}$, obtenemos un natural $n\neq0$ tal que
 
 $$
 0<\nu_F(n)^{-1}<x^{-1}.
 $$
 
-Como ambos inversos son positivos, la inversión del orden entre positivos, demostrada en el [Lema 4.1.3](#ta-calculo-signos-cuerpo-ordenado), produce
+Ambos términos son positivos. Al invertirlos por el apartado 7 del lema [4.1.3](#ta-calculo-signos-cuerpo-ordenado), resulta
 
 $$
 x=(x^{-1})^{-1}
 <
 (\nu_F(n)^{-1})^{-1}
-=
-\nu_F(n).
+=\nu_F(n).
 $$
 
-En ambos casos existe un numeral estrictamente mayor que $x$. Por tanto $F$ es arquimediano. ∎
+En ambos casos hemos encontrado un numeral estrictamente mayor que $x$. ∎
 
 ### Proposición 4.4.3 — La formulación abstracta coincide con la arquimedianidad ya probada en $\mathbb Q$ {#ta-arquimedianidad-q-coincide}
 
-Para $F=\mathbb Q$, la aplicación $\nu_F$ de la [Definición 4.1.5](#ta-numerales-naturales-cuerpo-ordenado) coincide con la [incrustación canónica $\nu_{\mathbb N}^{\mathbb Q}$](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-incrustacion-natural-nq) construida en el Capítulo 3. En consecuencia, $\mathbb Q$ es arquimediano en el sentido de la Definición 4.4.1.
+Para $F=\mathbb Q$, la aplicación $\nu_F$ de la definición [4.1.5](#ta-numerales-naturales-cuerpo-ordenado) coincide con la incrustación canónica $\nu_{\mathbb N}^{\mathbb Q}$ construida en la definición [3.8.1](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-incrustacion-natural-nq). En consecuencia, $\mathbb Q$ es arquimediano en el sentido de la definición [4.4.1](#ta-cuerpo-ordenado-arquimediano).
 
 **Demostración.**
 
-Ambas funciones toman $0$ en $0_{\mathbb Q}$. Además, para $n\in\mathbb N$,
+Las dos funciones tienen dominio $\mathbb N$ y codominio $\mathbb Q$. Para probar su igualdad basta comprobar que la incrustación del capítulo anterior satisface las ecuaciones que definen por recursión a $\nu_F$.
+
+Por definición de la suma natural y de la unidad, para cada $n\in\mathbb N$ se tiene
 
 $$
-S(n)=n+1
+n+1=n+S(0)=S(n+0)=S(n).
 $$
 
-por la definición recursiva de la suma natural. Como el [Corolario 3.8.2](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-propiedades-incrustacion-natural-nq) afirma que $\nu_{\mathbb N}^{\mathbb Q}$ preserva suma y unidad,
+Por el corolario [3.8.2](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-propiedades-incrustacion-natural-nq) la incrustación preserva el cero, la suma y la unidad. En particular, $\nu_{\mathbb N}^{\mathbb Q}(0)=0_{\mathbb Q}$ y
 
 $$
 \begin{aligned}
@@ -103,14 +98,12 @@ $$
 \end{aligned}
 $$
 
-Por la unicidad del [Teorema 1.3.7 — Teorema de recursión sobre $\mathbb N$](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-teorema-recursion-naturales), esta función coincide con $\nu_F$.
+Por la unicidad que garantiza el teorema [1.3.7](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-teorema-recursion-naturales), ambas funciones coinciden.
 
-Finalmente, el [Teorema 3.8.5 — $\mathbb Q$ es arquimediano](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-q-arquimediano) afirma que para todo $q\in\mathbb Q$ existe $n\in\mathbb N$ con
+Finalmente, por el teorema [3.8.5](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-q-arquimediano), dado $q\in\mathbb Q$ existe $n\in\mathbb N$ tal que
 
 $$
-q<\nu_{\mathbb N}^{\mathbb Q}(n)=\nu_F(n),
+q<\nu_{\mathbb N}^{\mathbb Q}(n)=\nu_F(n).
 $$
 
-que es exactamente la condición de la Definición 4.4.1. ∎
-
----
+Esta es precisamente la condición de la definición [4.4.1](#ta-cuerpo-ordenado-arquimediano). ∎

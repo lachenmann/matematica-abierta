@@ -7,7 +7,7 @@ content-type: book-chapter
 book-id: MA-BOK-0003
 status: published
 date-created: 2026-09-15
-date-modified: 2026-09-19
+date-modified: 2026-12-12
 areas:
   - fundamentos
   - analisis

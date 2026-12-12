@@ -1,8 +1,3 @@
 ## 4.10. Notas bibliográficas {#sec-ta-4-10}
 
-Este capítulo no importa ningún teorema externo. Las demostraciones son internas al desarrollo del tratado.
-
-- Landau permanece como contraste para la disciplina axiomática de los sistemas numéricos y la transición hacia los reales.
-- Tao sirve como contraste para la estructura de cuerpos ordenados, arquimedianidad y propiedad del supremo.
-- Garling orienta especialmente la continuidad entre cuerpos ordenados completos y el análisis real posterior.
-- Conway será la referencia arquitectónica principal para la construcción de Dedekind que comienza en el capítulo siguiente.
+Las demostraciones de este capítulo utilizan los resultados desarrollados en el tratado. Para comparar la presentación axiomática de los sistemas numéricos y el paso a los reales puede consultarse a Landau. Tao ofrece otra exposición de los cuerpos ordenados, la propiedad arquimediana y la propiedad del supremo. En Garling puede seguirse el paso de la teoría de los cuerpos ordenados completos al análisis real. La organización de la construcción por cortaduras del capítulo siguiente toma como referencia principal a Conway.
