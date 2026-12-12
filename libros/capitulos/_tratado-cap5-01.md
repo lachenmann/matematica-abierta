@@ -2,51 +2,36 @@
 
 ### Definición 5.1.1 — Cortadura de Dedekind
 
-Una cortadura de Dedekind es un subconjunto $\alpha\subseteq\mathbb Q$ que satisface las cuatro condiciones siguientes:
+*Glosario: [cortadura de Dedekind](../otros/tratado-de-analisis-glosario.md#gl-cortadura-dedekind)*
 
-1. **no vaciedad:**
-   $$
-   \alpha\neq\varnothing;
-   $$
-2. **propiedad:**
-   $$
-   \alpha\neq\mathbb Q;
-   $$
-3. **clausura inferior:** si $r\in\alpha$ y $s<r$, entonces $s\in\alpha$;
-4. **ausencia de máximo:** para todo $r\in\alpha$ existe $s\in\alpha$ tal que
-   $$
-   r<s.
-   $$
+Una **cortadura de Dedekind** es un subconjunto $\alpha\subseteq\mathbb Q$ que satisface las cuatro condiciones siguientes.
 
-La primera condición es necesaria porque el conjunto vacío satisfaría vacuamente la clausura inferior y la ausencia de máximo. La segunda excluye a $\mathbb Q$ mismo, que también es cerrado hacia abajo y, por densidad, carece de máximo.
+1. **No vaciedad.** Se cumple $\alpha\neq\varnothing$.
+2. **Subconjunto propio.** Se cumple $\alpha\neq\mathbb Q$.
+3. **Clausura inferior.** Si $r\in\alpha$ y $s\in\mathbb Q$ cumple $s<r$, entonces $s\in\alpha$.
+4. **Ausencia de máximo.** Para cada $r\in\alpha$ existe $s\in\alpha$ tal que $r<s$.
 
-La tercera condición expresa que una cortadura contiene con cada racional todos los racionales situados por debajo de él. La cuarta garantiza que el lado inferior no posee un último racional.
+Las dos últimas condiciones describen la forma del lado inferior. Con cada elemento han de pertenecerle todos los racionales menores, y siempre se ha de poder avanzar desde él hasta un elemento mayor sin salir del conjunto.
 
-Conviene distinguir esta última propiedad de la ausencia de cota superior. Una cortadura puede estar acotada superiormente en $\mathbb Q$ y, sin embargo, no poseer máximo. Lo que excluimos es un último elemento del propio lado inferior.
+¿Por qué se necesitan las dos primeras condiciones? En el conjunto vacío la clausura inferior y la ausencia de máximo se cumplen vacuamente. Ambas parten de un elemento del conjunto. También $\mathbb Q$ las satisface, pues contiene a todo racional y, dado $r\in\mathbb Q$, tenemos $r<r+1_{\mathbb Q}$. Debemos excluir ambos extremos.
 
-Finalmente, la condición
+Conviene distinguir un máximo de una cota superior. Si $u\in\mathbb Q$ queda fuera de $\alpha$, entonces
 
 $$
-\forall r\in\alpha\;\exists s\in\alpha\;(r<s)
+r<u\qquad\text{para todo }r\in\alpha.
 $$
 
-no exige escoger simultáneamente un $s$ para cada $r$. Es una afirmación puramente existencial y no utiliza el axioma de elección.
+En efecto, $u=r$ daría $u\in\alpha$, y $u<r$ daría la misma conclusión por clausura inferior. Por tricotomía solo queda $r<u$. Así, cada racional exterior es una cota superior estricta de la cortadura. Un máximo tendría que pertenecer a ella, y la cuarta condición lo impide.
 
-> **Nota fundacional.** La definición anterior es la definición clásica que utilizaremos en el tratado. Sus dos primeras condiciones están formuladas negativamente:
+> **Nota fundacional.** Las condiciones $\alpha\neq\varnothing$ y $\alpha\neq\mathbb Q$ están formuladas negativamente. En lógica clásica podemos obtener de ellas dos testigos
+>
 > $$
-> \alpha\neq\varnothing,
-> \qquad
-> \alpha\neq\mathbb Q.
+> a\in\alpha,\qquad u\in\mathbb Q\setminus\alpha.
 > $$
-> En lógica clásica permiten obtener, cuando una demostración lo necesita, un testigo interior $a\in\alpha$ y un testigo exterior $u\in\mathbb Q\setminus\alpha$. Constructivamente deben distinguirse:
-> $$
-> \boxed{
-> \alpha\neq\varnothing\;\not\equiv\;\exists a\in\alpha,
-> \qquad
-> \alpha\neq\mathbb Q\;\not\equiv\;\exists u\notin\alpha.
-> }
-> $$
-> No modificaremos aquí la noción clásica de cortadura. Más adelante, en la capa constructiva/efectiva, se aislarán datos positivos como habitabilidad interior/exterior y localización (*locatedness*).
+>
+> En efecto, si ningún racional perteneciera a $\alpha$, tendríamos $\alpha=\varnothing$. Si ninguno quedara fuera, por tercero excluido aplicado a la pertenencia de cada racional tendríamos $\mathbb Q\subseteq\alpha$ y, por tanto, $\alpha=\mathbb Q$. En ambos casos pasamos clásicamente de la imposibilidad de que falte el testigo a su existencia. Cuando se dispone de los testigos desde el principio, las desigualdades de conjuntos se siguen directamente.
+>
+> La cuarta condición afirma que para cada $r\in\alpha$ existe un elemento mayor en $\alpha$. No pide una función que elija simultáneamente tales elementos. En particular, al formularla no se usa el axioma de elección.
 
 ### Proposición 5.1.2 — Existencia del conjunto de todas las cortaduras
 
@@ -54,59 +39,36 @@ Existe un conjunto cuyos elementos son exactamente las cortaduras de Dedekind de
 
 **Demostración.**
 
-Como $\mathbb Q$ es un conjunto, el axioma del conjunto potencia proporciona $\mathcal P(\mathbb Q)$.
+Cada candidato es un subconjunto de $\mathbb Q$. El axioma del conjunto potencia proporciona, pues, un conjunto en el que se encuentran todos los candidatos, a saber, $\mathcal P(\mathbb Q)$.
 
-Para $\alpha\in\mathcal P(\mathbb Q)$, sea $\Phi(\alpha)$ la fórmula
+Para $\alpha\in\mathcal P(\mathbb Q)$, escribamos $\Phi(\alpha)$ para la conjunción de las cuatro condiciones de 5.1.1. Las dos últimas se expresan mediante las fórmulas
 
 $$
 \begin{aligned}
-\Phi(\alpha)\iff{}&
-\alpha\neq\varnothing
-\ \land\\
-\alpha\neq\mathbb Q\\
-&\land\\
-\forall r\in\alpha\;\forall s\in\mathbb Q\,(s<r\Rightarrow s\in\alpha)\\
-&\land\\
-\forall r\in\alpha\;\exists s\in\alpha\,(r<s).
+&\forall r\in\alpha\;\forall s\in\mathbb Q\;
+  (s<r\Rightarrow s\in\alpha),\\
+&\forall r\in\alpha\;\exists s\in\alpha\;(r<s).
 \end{aligned}
 $$
 
-Por Separación existe entonces
+El orden que figura en ambas es el de los racionales. Podemos, por tanto, formar por separación el conjunto
 
 $$
-\mathcal D
-:=
-\{\alpha\in\mathcal P(\mathbb Q):\Phi(\alpha)\}.
+\mathcal D:=\{\alpha\in\mathcal P(\mathbb Q):\Phi(\alpha)\}.
 $$
 
-Por construcción, los elementos de $\mathcal D$ son exactamente las cortaduras de Dedekind.
+Todo elemento de $\mathcal D$ es una cortadura por las condiciones impuestas. Recíprocamente, toda cortadura pertenece a $\mathcal P(\mathbb Q)$ y satisface $\Phi$, luego pertenece a $\mathcal D$. ∎
 
-Es importante que la definición se realice dentro del conjunto ambiente $\mathcal P(\mathbb Q)$. No hemos apelado a una colección irrestricta de todos los objetos que satisfacen cierta propiedad. ∎
-
-> **Nota fundacional.** La construcción de $\mathbb R_D$ es extensional y perfectamente determinada en ZF:
-> $$
-> \mathbb R_D=\{\alpha\in\mathcal P(\mathbb Q):\Phi(\alpha)\}.
-> $$
-> Pero conjunto potencia + Separación producen la totalidad clásica de todas las cortaduras; no proporcionan una codificación finita, una enumeración efectiva ni un procedimiento uniforme para decidir, dada una cortadura arbitraria $\alpha$ y un racional $q$, si $q\in\alpha$.
+> **Nota fundacional.** La construcción determina exactamente qué conjuntos pertenecen a $\mathcal D$. Por sí sola no da un nombre finito a cada cortadura ni una enumeración efectiva de todas ellas. Tampoco proporciona un procedimiento uniforme para decidir si un racional dado pertenece a una cortadura arbitraria.
 
 ### Definición 5.1.3 — Conjunto subyacente del modelo de Dedekind
 
-Definimos
+*Glosario: [real de Dedekind](../otros/tratado-de-analisis-glosario.md#gl-real-dedekind)*
+
+Denotaremos por $\mathbb R_D$ el conjunto de todas las cortaduras de Dedekind,
 
 $$
-\boxed{
-\mathbb R_D:=\mathcal D.
-}
+\boxed{\mathbb R_D:=\mathcal D.}
 $$
 
-Equivalentemente,
-
-$$
-\mathbb R_D
-=
-\{\alpha\subseteq\mathbb Q:\alpha\text{ es una cortadura de Dedekind}\}.
-$$
-
-Un elemento de $\mathbb R_D$ será llamado real de Dedekind o, cuando queramos recordar su representación concreta, simplemente cortadura.
-
-Esta terminología no anticipa todavía estructura algebraica ni completitud. En esta etapa sólo hemos construido el conjunto subyacente del modelo.
+Llamaremos **real de Dedekind** a cada uno de sus elementos. Por ahora solo disponemos del conjunto subyacente. Aún hemos de definir su orden y sus operaciones y demostrar que tiene la propiedad del supremo.

@@ -1,99 +1,43 @@
 ## 5.6. Qué hemos construido {#sec-ta-5-6}
 
-Podemos ahora precisar exactamente qué se ha obtenido y, con igual importancia, qué falta todavía por construir.
-
-Partimos únicamente del cuerpo ordenado racional y consideramos ciertos subconjuntos de $\mathbb Q$: los lados inferiores no vacíos, propios, cerrados hacia abajo y sin elemento máximo.
-
-El conjunto de todos ellos fue definido como
+Al comenzar el capítulo buscábamos cómo describir una frontera para la que faltaba un racional. Ahora podemos situarla entre dos racionales conocidos. Recordemos que
 
 $$
-\boxed{
-\mathbb R_D
-=
-\{\alpha\subseteq\mathbb Q:\alpha\text{ es una cortadura de Dedekind}\}.
-}
-$$
-
-Su existencia se obtuvo enteramente dentro de ZF mediante conjunto potencia y Separación. No fue necesario escoger representantes ni utilizar el axioma de elección.
-
-Después vimos que cada racional $q$ determina una cortadura
-
-$$
-\delta_q=\{r\in\mathbb Q:r<q\}.
-$$
-
-Las cortaduras racionales no agotan el nuevo conjunto. A partir de $S_2$ construimos
-
-$$
-\alpha_2\in\mathbb R_D
-$$
-
-y demostramos
-
-$$
-\forall q\in\mathbb Q,
+\left(\frac75\right)^2=\frac{49}{25}<2,
 \qquad
-\alpha_2\neq\delta_q.
+\left(\frac{10}{7}\right)^2=\frac{100}{49}>2.
 $$
 
-Ordenamos luego las cortaduras mediante inclusión:
+Así, $7/5$ pertenece a $\alpha_2$ y $10/7$ queda fuera de ella. En el orden de las cortaduras esto se traduce en las inclusiones estrictas
 
 $$
-\boxed{
+\boxed{\delta_{7/5}\subsetneq\alpha_2
+\subsetneq\delta_{10/7}.}
+$$
+
+En efecto, por clausura inferior, $\alpha_2$ contiene a todos los racionales menores que $7/5$. Contiene además al propio $7/5$, que no pertenece a $\delta_{7/5}$. En el otro extremo, cada elemento de $\alpha_2$ es menor que $10/7$, pues este racional es exterior a la cortadura. La segunda inclusión también es estricta, ya que por [5.3.3](#sec-ta-5-3) ninguna sección racional coincide con $\alpha_2$.
+
+La construcción se hizo dentro de $\mathcal P(\mathbb Q)$. Por separación reunimos en $\mathbb R_D$ los subconjuntos de $\mathbb Q$ que cumplen las cuatro condiciones de [5.1.1](#sec-ta-5-1). La inclusión define allí el orden
+
+$$
 \alpha\leq_D\beta
 \iff
 \alpha\subseteq\beta.
-}
 $$
 
-La clausura inferior y la totalidad del orden racional fuerzan que este orden sea total.
+Para demostrar la totalidad de este orden distinguimos en [5.4.2](#sec-ta-5-4) los casos en que una cortadura está incluida en la otra y en que hay un racional que pertenece solo a la primera. En el paso de la falta de inclusión a la existencia de ese racional interviene la lógica clásica. No hubo que escoger a la vez un racional para cada par de cortaduras.
 
-Finalmente construimos
-
-$$
-\iota_D:\mathbb Q\longrightarrow\mathbb R_D,
-\qquad
-\iota_D(q)=\delta_q,
-$$
-
-y demostramos que preserva y refleja el orden:
+La aplicación $\iota_D(q)=\delta_q$ sitúa en este conjunto una copia de los racionales. Es inyectiva y, para cualesquiera $p,q\in\mathbb Q$, se cumple
 
 $$
-\boxed{
-p\leq_{\mathbb Q}q
-\iff
-\iota_D(p)\leq_D\iota_D(q).
-}
+\begin{aligned}
+p\leq q &\iff \iota_D(p)\leq_D\iota_D(q),\\
+p<q &\iff \iota_D(p)<_D\iota_D(q).
+\end{aligned}
 $$
 
-En particular, $\iota_D$ es inyectiva y
+Para estas comparaciones basta el orden racional. El ejemplo inicial nos da ahora un elemento concreto de $\mathbb R_D$ que queda fuera de la imagen de $\iota_D$. Hemos obtenido una extensión ordenada propia de $\mathbb Q$.
 
-$$
-p<_{\mathbb Q}q
-\iff
-\iota_D(p)<_D\iota_D(q).
-$$
+**Alcance del cálculo.** Si se dan fracciones que representan a $r$ y a $q$, podemos decidir si $r\in\delta_q$. Con una fracción que represente a $r$ también podemos decidir si $r\in\alpha_2$. En ambos casos se conserva la respuesta al cambiar las fracciones por otras equivalentes. Saber que dos cortaduras cualesquiera son comparables deja abierta una pregunta distinta. ¿Con qué datos y por qué procedimiento podríamos decidir cuál de las dos está incluida en la otra?
 
-Además,
-
-$$
-\boxed{
-\iota_D[\mathbb Q]\subsetneq\mathbb R_D.
-}
-$$
-
-Hasta este punto hemos obtenido una extensión ordenada de $\mathbb Q$:
-
-$$
-\boxed{
-(\mathbb Q,\leq_{\mathbb Q})
-\hookrightarrow
-(\mathbb R_D,\leq_D).
-}
-$$
-
-Todavía no hemos construido sobre $\mathbb R_D$ el cero, el uno, la suma, los opuestos, el producto ni los inversos. Por ello no podemos afirmar que $\mathbb R_D$ sea un cuerpo ordenado.
-
-Tampoco hemos demostrado todavía la propiedad del supremo. En consecuencia, no podemos afirmar aún que $\mathbb R_D$ sea completo.
-
-La construcción del número real de Dedekind continúa.
+**Nota de verificación.** El [cotejo de las declaraciones de Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/CIERRE-C05.md) identifica las pruebas de corrección de ambos procedimientos de pertenencia cuando se suministran los datos fraccionarios.
