@@ -1,400 +1,267 @@
 ## 3.9. Incompletitud de $\mathbb Q$ {#sec-ta-3-9}
 
-La densidad y la propiedad arquimediana muestran que $\mathbb Q$ es un sistema ordenado extraordinariamente rico, pero no muestran que todo corte producido por el orden corresponda a un racional. Para exhibir una falla concreta de completitud estudiaremos el lugar que debería ocupar una raíz cuadrada positiva de $2$.
+Entre dos racionales distintos siempre hay otro racional. ¿Basta esta propiedad para que todo subconjunto no vacío de $\mathbb Q$ acotado superiormente tenga una menor cota superior en $\mathbb Q$?
 
-No presupondremos la existencia de tal raíz. Primero demostraremos que ningún racional puede tener cuadrado igual a $2$; después construiremos un subconjunto racional acotado que no posee supremo racional.
+Estudiaremos la pregunta mediante la comparación de los cuadrados racionales con $2$. Primero probaremos que ningún racional tiene cuadrado igual a $2$. Después veremos qué ocurre cuando buscamos la menor cota superior de los racionales no negativos cuyo cuadrado es menor que $2$. En ambos argumentos trabajaremos sin presuponer que la ecuación $x^2=2$ tenga solución en algún sistema más amplio.
 
 ### Notación 3.9.1 — El número dos en los tres sistemas {#ta-numero-dos-tres-sistemas}
 
-Definimos
+En los naturales ponemos
 
 $$
-2_{\mathbb N}:=S(1)=1+1,
+2_{\mathbb N}:=S(1)=1+1.
 $$
+
+La última igualdad se sigue de la definición de la suma, pues $1+S(0)=S(1+0)=S(1)$. En los enteros y en los racionales ponemos
 
 $$
 2_{\mathbb Z}:=\iota_{\mathbb N}^{\mathbb Z}(2_{\mathbb N}),
+\qquad
+2_{\mathbb Q}:=\jmath_{\mathbb Z}^{\mathbb Q}(2_{\mathbb Z})
+              =\nu_{\mathbb N}^{\mathbb Q}(2_{\mathbb N}).
 $$
 
-y
+Las incrustaciones preservan la unidad y la suma. Así, en cada sistema, $2$ es la suma de la unidad consigo misma y $2x=x+x$ por distributividad. Omitiremos el subíndice cuando el contexto determine el sistema. Esta abreviatura conserva la distinción entre un número y su imagen.
 
-$$
-2_{\mathbb Q}:=\jmath_{\mathbb Z}^{\mathbb Q}(2_{\mathbb Z}).
-$$
-
-Mientras no se adopten convenciones explícitas de identificación, los subíndices recuerdan el sistema al que pertenece cada objeto. Cuando el tipo sea inequívoco dentro de una fórmula o argumento, podremos omitir el subíndice correspondiente; esa omisión será tipográfica y no una identificación conjuntista.
-
-### Definición 3.9.2 — Paridad natural {#ta-paridad-natural}
-
-*Glosario: [paridad natural](../otros/tratado-de-analisis-glosario.md#gl-paridad-natural)*
-
-Un natural $n$ es par si existe $k\in\mathbb N$ tal que
-
-$$
-n=2_{\mathbb N}k.
-$$
-
-Es impar si existe $k\in\mathbb N$ tal que
-
-$$
-n=2_{\mathbb N}k+1.
-$$
-
-### Lema 3.9.3 — Dicotomía de paridad {#ta-dicotomia-paridad}
-
-Todo $n\in\mathbb N$ es exactamente una de estas dos cosas: par o impar.
-
-**Demostración.**  
-Demostramos por inducción la afirmación conjunta «$n$ es par o impar, pero no ambas cosas».
-
-Para $n=0$, tenemos $0=2_{\mathbb N}\cdot0$, así que $0$ es par. No puede ser impar: una igualdad $0=2k+1$ expresaría $0$ como sucesor, contradiciendo las propiedades de Peano.
-
-Supongamos la afirmación para $n$.
-
-**Caso 1: $n$ es par.** Escribimos $n=2k$. Entonces $S(n)=2k+1$, por lo que $S(n)$ es impar. Supongamos que también fuera par: $S(n)=2r$. No puede ser $r=0$, porque un sucesor no es $0$. Como todo natural no nulo es sucesor, $r=S(t)$ para algún $t$. Usando las leyes de la aritmética natural,
-
-$$
-2r=2S(t)=S(2t+1).
-$$
-
-De $S(n)=S(2t+1)$ y la inyectividad del sucesor se sigue $n=2t+1$, de modo que $n$ sería impar, contradicción.
-
-**Caso 2: $n$ es impar.** Escribimos
-
-$$
-n=2k+1=S(2k).
-$$
-
-Entonces
-
-$$
-S(n)=S(S(2k))=2S(k),
-$$
-
-por lo que $S(n)$ es par. Si también fuera impar, existiría $r$ con $S(n)=2r+1=S(2r)$. La inyectividad del sucesor daría $n=2r$, haciendo par a $n$, contradicción.
-
-Por inducción, la dicotomía es válida para todo natural. ∎
-
-### Lema 3.9.4 — Si un cuadrado natural es par, su raíz es par {#ta-cuadrado-par-raiz-par}
-
-Si $n\in\mathbb N$ y $n^2$ es par, entonces $n$ es par.
-
-**Demostración.**  
-Por el Lema 3.9.3, $n$ es par o impar. Supongamos que fuera impar:
-
-$$
-n=2k+1.
-$$
-
-Entonces, expandiendo con distributividad,
-
-$$
-\begin{aligned}
-n^2
-&=(2k+1)^2\\
-&=(2k)^2+2(2k)+1\\
-&=2\bigl(2k^2+2k\bigr)+1.
-\end{aligned}
-$$
-
-Así $n^2$ sería impar. Pero por hipótesis es par, contradiciendo la exclusión mutua del Lema 3.9.3. Por tanto $n$ es par. ∎
-
-### Teorema 3.9.5 — No existe una raíz cuadrada racional de $2$ {#ta-no-raiz-racional-dos}
-
-No existe $q\in\mathbb Q$ tal que
-
-$$
-\boxed{q^2=2_{\mathbb Q}.}
-$$
-
-**Demostración.**  
-Supongamos que existe $q$ con $q^2=2_{\mathbb Q}$. Por el [Lema 3.7.1](#ta-representante-denominador-positivo) podemos escribir
-
-$$
-q=\frac a{\iota(n)}
-$$
-
-con $n\neq0$. El numerador $a$ no puede ser $0_{\mathbb Z}$, pues entonces $q^2=0_{\mathbb Q}\neq2_{\mathbb Q}$.
-
-Por la [forma normal con signo de los enteros](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-forma-normal-signo), existe $m\in\mathbb N$, $m\neq0$, tal que
-
-$$
-a=\iota(m)
-\qquad\text{o}\qquad
-a=-\iota(m).
-$$
-
-En ambos casos $a^2=\iota(m^2)$. El [criterio de igualdad racional](#ta-criterio-igualdad-racionales) aplicado a $q^2=2_{\mathbb Q}$, junto con que $\iota$ preserva productos y es inyectiva, da
-
-$$
-\boxed{m^2=2n^2.}
-$$
-
-Probaremos por inducción fuerte sobre $n$ la afirmación $P(n)$:
-
-> si $n\neq0$, no existe $m\neq0$ tal que $m^2=2n^2$.
-
-Fijemos $n$ y supongamos $P(s)$ para todo $s<n$. Supongamos, buscando contradicción, que existen $n,m\neq0$ con
-
-$$
-m^2=2n^2.
-$$
-
-Entonces $m^2$ es par; por el Lema 3.9.4, $m$ es par. Escribimos
-
-$$
-m=2r.
-$$
-
-Como $m\neq0$, también $r\neq0$. Sustituyendo y cancelando el factor $2$ mediante la [cancelación multiplicativa en $\mathbb Z$](#ta-cancelacion-multiplicativa-enteros) después de aplicar la incrustación natural, obtenemos
-
-$$
-2r^2=n^2.
-$$
-
-Por tanto $n^2$ es par y el Lema 3.9.4 da
-
-$$
-n=2s
-$$
-
-con $s\neq0$. Sustituyendo y cancelando nuevamente,
-
-$$
-r^2=2s^2.
-$$
-
-Además $s<n$. En efecto, como $s\neq0$, el teorema de predecesor da $s=S(t)$ para algún $t$, y
-
-$$
-n=2s=s+s=s+S(t).
-$$
-
-Por el Lema 1.6.11 — Incremento positivo, $s\in n$, y el Teorema 1.6.12 — Orden estricto y pertenencia concluye $s<n$.
-
-La hipótesis inductiva $P(s)$ prohíbe entonces la existencia del testigo no nulo $r$ con $r^2=2s^2$. Contradicción.
-
-Por la [inducción fuerte constructivamente demostrada](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-induccion-fuerte), $P(n)$ vale para todo $n$. Esto contradice la pareja no nula $m,n$ obtenida de $q$. Por tanto no existe racional cuyo cuadrado sea $2_{\mathbb Q}$. ∎
-
-### Lema 3.9.6 — Estricta monotonía del cuadrado en los racionales no negativos {#ta-monotonia-cuadrado-no-negativos}
-
-Si
-
-$$
-0_{\mathbb Q}\leq x<y,
-$$
-
-entonces
-
-$$
-\boxed{x^2<y^2.}
-$$
-
-**Demostración.**  
-De $x<y$, la compatibilidad del orden con la suma aplicada a $-x$ da $0_{\mathbb Q}\leq y-x$. Si $y-x=0_{\mathbb Q}$, sumando $x$ se obtendría $y=x$, contradicción. Por tanto $0<y-x$.
-
-Como $0\leq x<y$, también $0<y$ y por tanto $0<y+x$. La [positividad del producto de racionales positivos](#ta-positividad-escalamiento-estricto-q) da
-
-$$
-0<(y-x)(y+x).
-$$
-
-Por las leyes del cuerpo,
-
-$$
-(y-x)(y+x)=y^2-x^2.
-$$
-
-Así $0<y^2-x^2$. En particular $x^2\leq y^2$. Si fueran iguales, la diferencia sería $0$, contradicción. Luego $x^2<y^2$. ∎
-
-### Definición 3.9.7 — El conjunto racional asociado a $x^2<2$ {#ta-conjunto-s2}
-
-Definimos
-
-$$
-\boxed{
-S_2:=\left\{q\in\mathbb Q:0_{\mathbb Q}\leq q\ \text{y}\ q^2<2_{\mathbb Q}\right\}.
-}
-$$
-
-El conjunto existe por separación.
-
-### Proposición 3.9.8 — $S_2$ es no vacío y está acotado superiormente {#ta-s2-no-vacio-acotado}
-
-El conjunto $S_2$ contiene a $1_{\mathbb Q}$ y $2_{\mathbb Q}$ es una cota superior de $S_2$.
-
-**Demostración.**  
-Como $0<1<2$ en $\mathbb N$ y la [incrustación natural](#ta-propiedades-incrustacion-natural-nq) preserva el orden,
+En $\mathbb N$ tenemos $0<1<2$, pues cada natural pertenece a su sucesor. La incrustación del corolario [3.8.2](#ta-propiedades-incrustacion-natural-nq) da, en particular,
 
 $$
 0_{\mathbb Q}<1_{\mathbb Q}<2_{\mathbb Q}.
 $$
 
-Además $1_{\mathbb Q}^2=1_{\mathbb Q}<2_{\mathbb Q}$, por lo que $1_{\mathbb Q}\in S_2$.
+### Definición 3.9.2 — Paridad natural {#ta-paridad-natural}
 
-Sea ahora $q\in S_2$. Supongamos, buscando contradicción, que $2_{\mathbb Q}\leq q$. Tenemos $0<2_{\mathbb Q}$ y $0\leq q$. La compatibilidad multiplicativa del orden produce sucesivamente
+*Glosario: [paridad natural](../otros/tratado-de-analisis-glosario.md#gl-paridad-natural)*
+
+Un natural $n$ es **par** si existe $k\in\mathbb N$ tal que $n=2k$. Es **impar** si existe $k\in\mathbb N$ tal que $n=2k+1$.
+
+### Lema 3.9.3 — Dicotomía de paridad {#ta-dicotomia-paridad}
+
+Todo natural es par o impar y ningún natural tiene ambas propiedades.
+
+**Demostración.**
+
+Probaremos las dos afirmaciones en una misma inducción. Usaremos las identidades
 
 $$
-2_{\mathbb Q}^2\leq2_{\mathbb Q}q\leq q^2.
+S(2k)=2k+1,\qquad
+S(2k+1)=(2k+1)+1=2k+2=2S(k).
 $$
 
-Por otra parte, como $1_{\mathbb Q}<2_{\mathbb Q}$ y $2_{\mathbb Q}>0$, el escalamiento estricto por un factor positivo da
+La primera se sigue de $S(x)=x+1$. Para la segunda agrupamos las dos unidades y aplicamos la distributividad a $2(k+1)$.
+
+El cero es par, pues $0=2\cdot0$. Si fuera impar, tendríamos $0=2k+1=S(2k)$ para algún $k$, en contradicción con la proposición [1.2.4](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-cero-no-sucesor).
+
+Supongamos que $n$ tiene exactamente una de las dos propiedades.
+
+**Si $n$ es par**, escribimos $n=2k$. Entonces $S(n)=2k+1$ es impar. Si además $S(n)=2r$, tendríamos $r\ne0$, pues $S(n)\ne0$. Por el teorema [1.2.7](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-predecesor-natural) existe $t$ tal que $r=S(t)$. Resultaría
 
 $$
-2_{\mathbb Q}=1_{\mathbb Q}2_{\mathbb Q}<2_{\mathbb Q}2_{\mathbb Q}=2_{\mathbb Q}^2.
+S(n)=2S(t)=S(2t+1).
 $$
 
-Por tanto $2_{\mathbb Q}<q^2$, contradiciendo $q^2<2_{\mathbb Q}$. Luego $q<2_{\mathbb Q}$, y en particular $q\leq2_{\mathbb Q}$. Así $2_{\mathbb Q}$ es cota superior. ∎
+La inyectividad del sucesor daría $n=2t+1$, en contradicción con la hipótesis de inducción.
+
+**Si $n$ es impar**, escribimos $n=2k+1$. Entonces $S(n)=2S(k)$ es par. Si también fuera impar, tendríamos $S(n)=2r+1=S(2r)$ para algún $r$. Por inyectividad, $n=2r$, de nuevo en contradicción con la hipótesis de inducción.
+
+En ambos casos el sucesor tiene exactamente una de las dos propiedades. La inducción concluye la prueba. ∎
+
+### Lema 3.9.4 — Si un cuadrado natural es par, su raíz es par {#ta-cuadrado-par-raiz-par}
+
+Si $n\in\mathbb N$ y $n^2$ es par, entonces $n$ es par.
+
+**Demostración.**
+
+Por el lema [3.9.3](#ta-dicotomia-paridad), $n$ es par o impar. En el segundo caso, $n=2k+1$ para algún natural $k$. Al distribuir los productos obtenemos
+
+$$
+\begin{aligned}
+n^2&=(2k+1)(2k+1)\\
+   &=(2k)^2+2k+2k+1\\
+   &=2(2k^2+2k)+1.
+\end{aligned}
+$$
+
+El natural $2k^2+2k$ atestiguaría que $n^2$ es impar. Esto contradice la hipótesis de que $n^2$ es par, por la exclusión mutua demostrada en el lema [3.9.3](#ta-dicotomia-paridad). Queda el caso en que $n$ es par. ∎
+
+### Teorema 3.9.5 — No existe una raíz cuadrada racional de $2$ {#ta-no-raiz-racional-dos}
+
+No existe $q\in\mathbb Q$ tal que $q^2=2_{\mathbb Q}$.
+
+**Demostración.**
+
+Supongamos que $q^2=2_{\mathbb Q}$. Por el lema [3.7.1](#ta-representante-denominador-positivo) podemos escribir
+
+$$
+q=\frac{a}{\iota(n)},\qquad a\in\mathbb Z,\quad n\in\mathbb N,\quad n\ne0.
+$$
+
+Aquí $\iota$ es la incrustación de los naturales en los enteros. Si $a=0_{\mathbb Z}$, el criterio de nulidad de una fracción daría $q=0_{\mathbb Q}$ y, por tanto, $q^2=0_{\mathbb Q}$, en contradicción con $2_{\mathbb Q}>0_{\mathbb Q}$.
+
+**Paso a los naturales.** Por la forma normal con signo de los enteros, existe un natural $m\ne0$ tal que $a=\iota(m)$ o $a=-\iota(m)$. En el primer caso, $\iota$ preserva el producto y por eso $a^2=\iota(m^2)$. En el segundo, el cálculo de la proposición [2.8.3](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-ausencia-divisores-cero-enteros) da $[(0,m)]\,[(0,m)]=[(m^2,0)]$. Así, también en este caso $a^2=\iota(m^2)$.
+
+Al escribir $q^2=2_{\mathbb Q}$ en términos de los representantes obtenemos
+
+$$
+\frac{a^2}{\iota(n)^2}=\frac{2_{\mathbb Z}}{1_{\mathbb Z}}.
+$$
+
+Por el [criterio de igualdad racional](#ta-criterio-igualdad-racionales), $a^2=2_{\mathbb Z}\,\iota(n)^2$. Así, $\iota(m^2)=\iota(2n^2)$ y la inyectividad de $\iota$ da
+
+$$
+\boxed{m^2=2n^2.}
+$$
+
+**Descenso en el denominador.** A partir de una solución con $m,n\ne0$ obtendremos otra con denominador estrictamente menor. De este modo la prueba servirá para cualquier representante de $q$, sin exigir que la fracción esté reducida.
+
+Sea $P(n)$ la afirmación de que, si $n\ne0$, ningún natural $m\ne0$ satisface $m^2=2n^2$. Fijemos $n$ y supongamos $P(s)$ para todo $s<n$. Para demostrar $P(n)$, tomemos $n\ne0$ y supongamos que $m\ne0$ cumple la igualdad.
+
+Como $m^2$ es par, el lema [3.9.4](#ta-cuadrado-par-raiz-par) da $m=2r$ con $r\ne0$. Al sustituir obtenemos
+
+$$
+2(2r^2)=(2r)^2=2n^2.
+$$
+
+Podemos cancelar el factor $2$ en una igualdad natural $2u=2v$. En efecto, al aplicar $\iota$ resulta $2_{\mathbb Z}\,\iota(u)=2_{\mathbb Z}\,\iota(v)$. Puesto que $2_{\mathbb N}\ne0$ y $\iota$ es inyectiva y preserva el cero, $2_{\mathbb Z}\ne0_{\mathbb Z}$. Por la cancelación multiplicativa en $\mathbb Z$ del lema [3.1.1](#ta-cancelacion-multiplicativa-enteros) obtenemos $\iota(u)=\iota(v)$ y, por inyectividad, $u=v$.
+
+Así pues, $2r^2=n^2$. Ahora $n^2$ es par y el lema [3.9.4](#ta-cuadrado-par-raiz-par) da $n=2s$ con $s\ne0$. Al sustituir y volver a cancelar obtenemos
+
+$$
+2r^2=(2s)^2=2(2s^2)
+\quad\Longrightarrow\quad
+r^2=2s^2.
+$$
+
+Falta comprobar que el denominador ha disminuido. Como $s\ne0$, por el teorema [1.2.7](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-predecesor-natural) existe $t$ con $s=S(t)$. De aquí
+
+$$
+n=2s=s+s=s+S(t).
+$$
+
+Por el lema [1.6.11](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-incremento-positivo) se cumple $s\in n$ y por el teorema [1.6.12](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-orden-estricto-pertenencia) resulta $s<n$. La igualdad $r^2=2s^2$, con $r,s\ne0$, contradice entonces $P(s)$. Esto demuestra $P(n)$ bajo la hipótesis inductiva.
+
+Por la inducción fuerte del corolario [1.6.15](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-induccion-fuerte), $P(n)$ vale para todo natural $n$. En particular, excluye la solución que obtuvimos de $q$. ∎
+
+### Lema 3.9.6 — Estricta monotonía del cuadrado en los racionales no negativos {#ta-monotonia-cuadrado-no-negativos}
+
+Si $x,y\in\mathbb Q$ y $0_{\mathbb Q}\leq x<y$, entonces $x^2<y^2$.
+
+**Demostración.**
+
+Al sumar $-x$ a $x\leq y$ obtenemos $0\leq y-x$. La igualdad implicaría $x=y$ al sumar $x$ a ambos miembros. Por tanto, $0<y-x$. Además, $0\leq x<y$ da $0<y$ y $y\leq y+x$, de donde $0<y+x$.
+
+Por el lema [3.7.10](#ta-positividad-escalamiento-estricto-q), el producto de estos dos factores es positivo. Al desarrollarlo queda
+
+$$
+0<(y-x)(y+x)=y^2-x^2.
+$$
+
+Sumando $x^2$ obtenemos $x^2\leq y^2$. La igualdad anularía la diferencia que acabamos de probar positiva. Luego $x^2<y^2$. ∎
+
+### Definición 3.9.7 — El conjunto racional asociado a $x^2<2$ {#ta-conjunto-s2}
+
+Definimos por separación en $\mathbb Q$ el conjunto
+
+$$
+\boxed{
+S_2=\left\{q\in\mathbb Q:
+0_{\mathbb Q}\leq q\ \text{y}\ q^2<2_{\mathbb Q}
+\right\}.
+}
+$$
+
+La condición de pertenencia solo exige comparar racionales. Podemos, pues, estudiar las cotas de $S_2$ sin disponer de una raíz cuadrada de $2$.
+
+### Proposición 3.9.8 — $S_2$ es no vacío y está acotado superiormente {#ta-s2-no-vacio-acotado}
+
+Se cumple $1_{\mathbb Q}\in S_2$ y $2_{\mathbb Q}$ es una cota superior de $S_2$.
+
+**Demostración.**
+
+Por la [incrustación natural](#ta-propiedades-incrustacion-natural-nq) tenemos $0<1<2$ en $\mathbb Q$. Como $1^2=1<2$, se sigue que $1\in S_2$.
+
+Multiplicando $1<2$ por el factor positivo $2$ obtenemos $2<2^2$. Sea ahora $q\in S_2$. Si $2\leq q$, podemos multiplicar esta desigualdad primero por $2$ y después por $q$, pues ambos son no negativos. Así,
+
+$$
+2<2^2\leq 2q\leq q^2,
+$$
+
+lo que contradice $q^2<2$. Por tricotomía racional, $q<2$. En particular, $q\leq2$ para todo $q\in S_2$. ∎
 
 ### Teorema 3.9.9 — $S_2$ no posee supremo racional {#ta-s2-sin-supremo-racional}
 
 *Glosario: [incompletitud de $\mathbb Q$](../otros/tratado-de-analisis-glosario.md#gl-incompletitud-racionales)*
 
-El subconjunto $S_2\subseteq\mathbb Q$ es no vacío y está acotado superiormente, pero no existe $s\in\mathbb Q$ tal que
+El conjunto $S_2$ es no vacío y está acotado superiormente en $\mathbb Q$. Ningún racional es su supremo.
+
+**Demostración.**
+
+Por la proposición [3.9.8](#ta-s2-no-vacio-acotado), $1\in S_2$ y $2$ es una cota superior. Supongamos que $s\in\mathbb Q$ es el supremo de $S_2$. Según la definición [0.7.7](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-supremo-infimo), $s$ debe cumplir dos condiciones.
+
+1. Para todo $x\in S_2$ se tiene $x\leq s$.
+2. Para toda cota superior $u\in\mathbb Q$ de $S_2$ se tiene $s\leq u$.
+
+La primera condición da $1\leq s$, de modo que $s>0$. Por el teorema [3.9.5](#ta-no-raiz-racional-dos) sabemos que $s^2\ne2$. La tricotomía decidible de los racionales (proposición [3.7.6](#ta-tricotomia-decidible-racionales)) deja dos posibilidades. Si $s^2<2$, buscaremos un elemento de $S_2$ mayor que $s$. Si $2<s^2$, buscaremos una cota superior menor que $s$.
+
+Para decidir cuánto podemos aumentar o disminuir $s$, observemos que
 
 $$
-\boxed{s=\sup S_2.}
+(s+h)^2-s^2=h(2s+h),\qquad
+s^2-(s-h)^2=h(2s-h).
 $$
 
-**Demostración.**  
-La no vacuidad y acotación fueron demostradas en la Proposición 3.9.8. Supongamos que existe $s=\sup S_2$.
-
-Como $1_{\mathbb Q}\in S_2$, tenemos $1_{\mathbb Q}\leq s$. En particular $s>0$. Por el Teorema 3.9.5,
+En cada caso llamaremos $\delta$ a la diferencia positiva entre $s^2$ y $2$. Queremos que la variación del cuadrado sea menor que $\delta$. Para ello tomaremos
 
 $$
-s^2\neq2_{\mathbb Q}.
+D:=2(s+1),\qquad h:=\frac{\delta}{D}.
 $$
 
-Como $s^2\neq2_{\mathbb Q}$ y la [tricotomía racional es decidible](#ta-tricotomia-decidible-racionales), quedan exactamente dos casos.
+Por el lema [3.7.10](#ta-positividad-escalamiento-estricto-q), $D>0$ y su recíproco es positivo. Luego $h>0$ y $hD=\delta$. Bastará comparar el segundo factor de cada producto con $D$.
 
-**Caso 1: $s^2<2$.** Definimos
-
-$$
-\delta:=2-s^2>0
-$$
-
-y
+**Primer caso.** Supongamos $s^2<2$ y tomemos $\delta=2-s^2$. Al multiplicar $1\leq s$ por $s\geq0$ obtenemos $s\leq s^2$. Así, $1\leq s^2$ y
 
 $$
-h:=\frac{\delta}{2(s+1)}.
+0<\delta\leq1<s+1<2(s+1)=D.
 $$
 
-Como $s\geq1$, tenemos $s+1>0$, y el denominador $2(s+1)$ es positivo; su recíproco es positivo, de modo que $h>0$.
-
-Además $s\geq1$ y $s\geq0$. Multiplicando $1\leq s$ por el factor no negativo $s$ obtenemos $s\leq s^2$. Junto con $1\leq s$ resulta $1\leq s^2$, y por tanto
+La última desigualdad estricta se obtiene multiplicando $1<2$ por $s+1>0$. Al multiplicar $\delta<D$ por $D^{-1}$ resulta $h<1$. Por tanto,
 
 $$
-0<\delta=2-s^2\leq1.
+2s+h<2s+1<2s+2=D.
 $$
 
-Asimismo, $s\geq1$ implica $s+1>1$, de donde
+Multiplicando por $h>0$ hallamos $h(2s+h)<hD=\delta$. De aquí
 
 $$
-1<s+1<2(s+1).
+(s+h)^2=s^2+h(2s+h)<s^2+\delta=2.
 $$
 
-En consecuencia,
+Como $s+h>s>0$, tenemos un elemento de $S_2$ mayor que $s$. Falla la primera condición.
+
+**Segundo caso.** Supongamos $2<s^2$ y tomemos $\delta=s^2-2$. Esta vez necesitamos asegurar que $s-h$ siga siendo positivo. Puesto que $0<s$ y $s<s+1<D$, se cumple
 
 $$
-0<\delta\leq1<2(s+1).
+0<\delta<s^2<s(s+1)<sD.
 $$
 
-Multiplicando por el recíproco positivo de $2(s+1)$ obtenemos $0<h<1$. Entonces
+Al multiplicar por $D^{-1}$ obtenemos $h<s$. Así, $0<s-h<s$. Además,
 
 $$
-2s+h<2s+1<2(s+1).
+2s-h<2s<2s+2=D.
 $$
 
-Multiplicando por $h>0$,
+Al multiplicar por $h>0$ obtenemos $h(2s-h)<hD=\delta$. Por consiguiente,
 
 $$
-h(2s+h)<2h(s+1)=\delta.
+(s-h)^2=s^2-h(2s-h)>s^2-\delta=2.
 $$
 
-Por consiguiente,
+Sea $x\in S_2$. Si $s-h<x$, como $s-h>0$, la monotonía estricta del cuadrado del lema [3.9.6](#ta-monotonia-cuadrado-no-negativos) daría
 
 $$
-\begin{aligned}
-(s+h)^2
-&=s^2+2sh+h^2\\
-&=s^2+h(2s+h)\\
-&<s^2+\delta\\
-&=2.
-\end{aligned}
+2<(s-h)^2<x^2<2.
 $$
 
-Además $s+h>s\geq0$. Por tanto $s+h\in S_2$, contradiciendo que $s$ sea cota superior.
+Por tricotomía, $x\leq s-h$. Esto vale para todo $x\in S_2$, de modo que $s-h$ es una cota superior estrictamente menor que $s$. Falla la segunda condición.
 
-**Caso 2: $2<s^2$.** Definimos
-
-$$
-\delta:=s^2-2>0
-$$
-
-y nuevamente
-
-$$
-h:=\frac{\delta}{2(s+1)}.
-$$
-
-Como antes, $h>0$. Además, como $2>0$, $\delta=s^2-2<s^2$. De $s<s+1$ y $s>0$, el escalamiento estricto da
-
-$$
-s^2<s(s+1).
-$$
-
-Como $s(s+1)>0$ y $1<2$, otro escalamiento estricto produce
-
-$$
-s(s+1)<2s(s+1).
-$$
-
-Por transitividad,
-
-$$
-\delta<2s(s+1).
-$$
-
-El factor $2(s+1)$ es positivo, y también lo es su recíproco. Multiplicando por ese recíproco obtenemos
-
-$$
-h<s.
-$$
-
-Así $s-h>0$. Ahora
-
-$$
-2s-h<2s<2(s+1),
-$$
-
-y al multiplicar por $h>0$,
-
-$$
-h(2s-h)<2h(s+1)=\delta.
-$$
-
-Por tanto
-
-$$
-\begin{aligned}
-(s-h)^2
-&=s^2-2sh+h^2\\
-&=s^2-h(2s-h)\\
-&>s^2-\delta\\
-&=2.
-\end{aligned}
-$$
-
-Afirmamos que $s-h$ es todavía una cota superior de $S_2$. Sea $x\in S_2$. Si $x>s-h$, entonces $0\leq s-h<x$, y el Lema 3.9.6 daría
-
-$$
-(s-h)^2<x^2<2,
-$$
-
-contradiciendo $(s-h)^2>2$. Luego todo $x\in S_2$ satisface $x\leq s-h$. Así $s-h$ es una cota superior de $S_2$ estrictamente menor que $s$, contradiciendo que $s$ sea la menor cota superior.
-
-Ambos casos son imposibles. Por tanto $S_2$ no tiene supremo en $\mathbb Q$. ∎
-
-Este resultado identifica el problema que obligará a construir los números reales. El fallo de $\mathbb Q$ no consiste en una pobreza local —entre dos racionales siempre hay otro— ni en falta de alcance arquimediano. Consiste en que ciertos subconjuntos no vacíos y acotados superiormente determinan una frontera que no pertenece al propio sistema.
-
----
+Quedan excluidas las dos posibilidades. Por tanto, $S_2$ carece de supremo en $\mathbb Q$. ∎

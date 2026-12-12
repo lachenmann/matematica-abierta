@@ -1,43 +1,39 @@
 ## 3.1. Lemas enteros preparatorios {#sec-ta-3-1}
 
-La construcción racional exige cancelar factores enteros no nulos y comparar desigualdades después de multiplicar por enteros positivos. Estas propiedades se siguen de la estructura obtenida en el capítulo anterior, pero todavía no han sido aisladas como resultados formales. Lo hacemos ahora.
+Para deshacer la multiplicación de una igualdad por un entero basta que el factor sea distinto de cero. Para hacer lo mismo con una desigualdad y conservar su sentido, usaremos un factor positivo. Veamos de dónde procede esta diferencia.
 
 ### Lema 3.1.1 — Cancelación multiplicativa en $\mathbb Z$ {#ta-cancelacion-multiplicativa-enteros}
 
 *Glosario: [cancelación multiplicativa](../otros/tratado-de-analisis-glosario.md#gl-cancelacion-multiplicativa)*
 
-Sean $r,x,y\in\mathbb Z$. Si $r\neq0_{\mathbb Z}$ y
+Sean $r,x,y\in\mathbb Z$. Si $r\neq 0_{\mathbb Z}$ y $rx=ry$, entonces $x=y$.
+
+**Demostración.**
+
+Primero observemos que
 
 $$
-rx=ry,
+r0_{\mathbb Z}
+=r(0_{\mathbb Z}+0_{\mathbb Z})
+=r0_{\mathbb Z}+r0_{\mathbb Z}.
 $$
 
-entonces $x=y$.
-
-**Demostración.**  
-De $rx=ry$ obtenemos, sumando $-(ry)$,
+Al sumar a ambos miembros el opuesto de $r0_{\mathbb Z}$ obtenemos $r0_{\mathbb Z}=0_{\mathbb Z}$. Ahora usamos la distributividad y la hipótesis $rx=ry$ para calcular
 
 $$
-rx-ry=0_{\mathbb Z}.
+\begin{aligned}
+r(x-y)&=rx+r(-y)\\
+      &=ry+r(-y)\\
+      &=r(y+(-y))\\
+      &=r0_{\mathbb Z}=0_{\mathbb Z}.
+\end{aligned}
 $$
 
-Por distributividad,
-
-$$
-r(x-y)=0_{\mathbb Z}.
-$$
-
-Como $\mathbb Z$ carece de divisores de cero por la [Proposición 2.8.3](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-ausencia-divisores-cero-enteros) y $r\neq0_{\mathbb Z}$, se sigue
-
-$$
-x-y=0_{\mathbb Z}.
-$$
-
-Sumando $y$ a ambos lados, $x=y$. ∎
+El anillo $\mathbb Z$ es un dominio de integridad (teorema [2.8.4](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-dominio-integridad-enteros)). En particular, por la proposición [2.8.3](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-ausencia-divisores-cero-enteros), al menos uno de los dos factores debe ser cero. Como el primer factor $r$ es distinto de cero, $x-y=0_{\mathbb Z}$. Sumando $y$ a ambos miembros obtenemos $x=y$. ∎
 
 ### Lema 3.1.2 — Invariancia del orden entero por traslación {#ta-invariancia-orden-traslacion-enteros}
 
-Para $x,y,z\in\mathbb Z$,
+Para cualesquiera $x,y,z\in\mathbb Z$,
 
 $$
 \boxed{
@@ -47,30 +43,21 @@ x+z\leq_{\mathbb Z}y+z.
 }
 $$
 
-**Demostración.**  
-La implicación directa es la compatibilidad del orden con la suma demostrada en la [Proposición 2.9.4](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-orden-entero-compatible). Recíprocamente, si
+**Demostración.**
 
-$$
-x+z\leq_{\mathbb Z}y+z,
-$$
+Si $x\leq_{\mathbb Z}y$, por la proposición [2.9.4](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-orden-entero-compatible) podemos sumar $z$ a ambos miembros y obtener $x+z\leq_{\mathbb Z}y+z$.
 
-sumamos $-z$ a ambos miembros mediante la misma compatibilidad:
+Recíprocamente, si $x+z\leq_{\mathbb Z}y+z$, la misma propiedad permite sumar $-z$ a ambos miembros. Así,
 
 $$
 (x+z)+(-z)\leq_{\mathbb Z}(y+z)+(-z).
 $$
 
-Las leyes del grupo aditivo reducen esta desigualdad a $x\leq_{\mathbb Z}y$. ∎
+Por asociatividad, en cada miembro aparece la suma $z+(-z)=0_{\mathbb Z}$. Queda $x\leq_{\mathbb Z}y$. ∎
 
 ### Lema 3.1.3 — Escalamiento por un entero positivo {#ta-escalamiento-entero-positivo}
 
-Sean $x,y,r\in\mathbb Z$ con
-
-$$
-0_{\mathbb Z}<_{\mathbb Z}r.
-$$
-
-Entonces
+Sean $x,y,r\in\mathbb Z$ con $0_{\mathbb Z}<_{\mathbb Z}r$. Entonces
 
 $$
 \boxed{
@@ -80,61 +67,53 @@ xr\leq_{\mathbb Z}yr.
 }
 $$
 
-**Demostración.**  
-Como $0_{\mathbb Z}<r$, tenemos $0_{\mathbb Z}\leq r$. La implicación directa es la compatibilidad multiplicativa del orden establecida en la [Proposición 2.9.4](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-orden-entero-compatible).
+**Demostración.**
 
-Supongamos ahora $xr\leq yr$. Por totalidad del orden entero, demostrada en el [Teorema 2.9.3](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-orden-entero-total), $x\leq y$ o $y\leq x$. Si $x\leq y$, terminamos. Si $y\leq x$, la compatibilidad multiplicativa da
+La hipótesis de positividad proporciona dos datos. Tenemos $0_{\mathbb Z}\leq_{\mathbb Z}r$ y $r\neq0_{\mathbb Z}$.
+
+Por el primero, si $x\leq_{\mathbb Z}y$, la compatibilidad del orden con el producto (proposición [2.9.4](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-orden-entero-compatible)) da $xr\leq_{\mathbb Z}yr$.
+
+Supongamos ahora que $xr\leq_{\mathbb Z}yr$. Por el teorema [2.9.3](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-orden-entero-total), el orden entero es total. Por tanto, $x\leq_{\mathbb Z}y$ o $y\leq_{\mathbb Z}x$. En el primer caso ya tenemos la conclusión. En el segundo, al multiplicar por $r$ obtenemos
 
 $$
-yr\leq xr.
+yr\leq_{\mathbb Z}xr.
 $$
 
-La antisimetría implica $xr=yr$. Por conmutatividad del producto entero, esta igualdad equivale a $rx=ry$. Como $r\neq0_{\mathbb Z}$, el Lema 3.1.1 permite cancelar el factor izquierdo $r$ y da $x=y$; en particular $x\leq y$. ∎
+Las dos desigualdades dan $xr=yr$ por antisimetría. Por conmutatividad, $rx=ry$. Aquí interviene el segundo dato. Como $r\neq0_{\mathbb Z}$, por el lema [3.1.1](#ta-cancelacion-multiplicativa-enteros) podemos cancelar $r$. Así, $x=y$ y, en particular, $x\leq_{\mathbb Z}y$. ∎
 
 ### Lema 3.1.4 — Producto de enteros positivos {#ta-producto-enteros-positivos}
 
-Si
+Sean $x,y\in\mathbb Z$. Si $0_{\mathbb Z}<_{\mathbb Z}x$ y $0_{\mathbb Z}<_{\mathbb Z}y$, entonces
 
 $$
-0_{\mathbb Z}<x
-\qquad\text{y}\qquad
-0_{\mathbb Z}<y,
+0_{\mathbb Z}<_{\mathbb Z}xy.
 $$
 
-entonces
+**Demostración.**
+
+Por distributividad,
 
 $$
-0_{\mathbb Z}<xy.
+0_{\mathbb Z}y
+=(0_{\mathbb Z}+0_{\mathbb Z})y
+=0_{\mathbb Z}y+0_{\mathbb Z}y.
 $$
 
-**Demostración.**  
-Primero verificamos la absorción del cero que utilizaremos en la comparación. Por distributividad,
+Al sumar a ambos miembros el opuesto de $0_{\mathbb Z}y$ obtenemos $0_{\mathbb Z}y=0_{\mathbb Z}$.
+
+Como $0_{\mathbb Z}\leq_{\mathbb Z}y$, por la proposición [2.9.4](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-orden-entero-compatible) podemos multiplicar $0_{\mathbb Z}\leq_{\mathbb Z}x$ por $y$ y obtener
 
 $$
-(0_{\mathbb Z}+0_{\mathbb Z})y
-=
-0_{\mathbb Z}y+0_{\mathbb Z}y.
+0_{\mathbb Z}=0_{\mathbb Z}y\leq_{\mathbb Z}xy.
 $$
 
-Como $0_{\mathbb Z}+0_{\mathbb Z}=0_{\mathbb Z}$, la cancelación aditiva en el grupo entero da
-
-$$
-0_{\mathbb Z}y=0_{\mathbb Z}.
-$$
-
-De $0\leq x$ y $0\leq y$, la compatibilidad multiplicativa del orden aplicada a $0\leq x$ y al factor no negativo $y$ produce
-
-$$
-0_{\mathbb Z}y\leq xy,
-$$
-
-y por la identidad recién demostrada obtenemos $0_{\mathbb Z}\leq xy$. Además $x\neq0$ y $y\neq0$, por lo que la [ausencia de divisores de cero](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-ausencia-divisores-cero-enteros) implica $xy\neq0$. Por la definición del orden estricto asociado, $0<xy$. ∎
+Además, $x$ e $y$ son distintos de cero. Por la ausencia de divisores de cero (proposición [2.8.3](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-ausencia-divisores-cero-enteros)), $xy\neq0_{\mathbb Z}$. Esto prueba que la desigualdad es estricta. ∎
 
 ### Notación 3.1.5 — Enteros no nulos {#ta-enteros-no-nulos}
 
 *Glosario: [enteros no nulos](../otros/tratado-de-analisis-glosario.md#gl-enteros-no-nulos)*
 
-Definimos
+Escribiremos
 
 $$
 \mathbb Z_{\neq0}
@@ -142,7 +121,7 @@ $$
 \{b\in\mathbb Z:b\neq0_{\mathbb Z}\}.
 $$
 
-Este conjunto existe por separación.
+Este conjunto se obtiene por separación en $\mathbb Z$.
 
 ### Definición 3.1.6 — Conjunto de representantes racionales {#ta-conjunto-representantes-racionales}
 
@@ -158,16 +137,14 @@ D_{\mathbb Q}
 }
 $$
 
-Un elemento $(a,b)\in D_{\mathbb Q}$ se llamará representante fraccionario. El segundo componente es, por definición, no nulo.
+Llamaremos representante fraccionario a cada elemento $(a,b)$ de $D_{\mathbb Q}$. El primer componente puede ser cualquier entero, incluido el cero. El segundo puede ser positivo o negativo, pero debe ser distinto de cero.
 
 ### Notación 3.1.7 — Cuadrado {#ta-notacion-cuadrado}
 
-Siempre que $x$ pertenezca a un sistema numérico en el que la multiplicación ya haya sido construida, escribiremos
+En todo sistema numérico en el que ya hayamos definido el producto, escribiremos
 
 $$
 \boxed{x^2:=x\cdot x.}
 $$
 
-Esta convención introduce únicamente el cuadrado. Las potencias naturales generales se definirán más adelante, cuando su construcción sea necesaria; no se las presupone aquí.
-
----
+Para formar el cuadrado de $x$ basta multiplicar $x$ por sí mismo. Definiremos las potencias de exponente natural más adelante.

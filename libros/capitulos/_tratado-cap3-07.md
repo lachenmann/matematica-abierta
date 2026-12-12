@@ -1,275 +1,184 @@
 ## 3.7. Orden racional {#sec-ta-3-7}
 
-La fórmula de comparación
+En los ejemplos de esta sección, los numerales positivos designan las imágenes de los naturales por $\iota$.
+
+Para comparar dos racionales conviene empezar por el signo de los denominadores. Consideremos, por ejemplo, las dos escrituras
 
 $$
-\frac ab\leq\frac cd
-\quad\Longleftrightarrow\quad
-ad\leq bc
+\frac{-2}{3}=\frac{4}{-6}
 $$
 
-es correcta cuando los denominadores $b$ y $d$ son positivos. Sin esa hipótesis, multiplicar cruzadamente puede invertir el sentido del orden. Por eso no introduciremos el orden racional hasta demostrar que toda clase admite representantes con denominador positivo y que la comparación cruzada es independiente de tales representantes.
+y formemos en cada caso los productos cruzados con $1/4$. Con la primera escritura obtenemos $(-2)\cdot4<3\cdot1$. Con la segunda obtenemos $4\cdot4>(-6)\cdot1$. El racional es el mismo, pero la desigualdad entre los productos se ha invertido.
+
+Usaremos siempre denominadores positivos al comparar. Para que esta regla dé un orden sobre las clases, debemos probar que toda clase admite una escritura de ese tipo y que la comparación da el mismo resultado al cambiar ambas escrituras.
 
 ### Lema 3.7.1 — Representante con denominador positivo {#ta-representante-denominador-positivo}
 
 Para todo $q\in\mathbb Q$ existen $a\in\mathbb Z$ y $n\in\mathbb N$ con $n\neq0$ tales que
 
 $$
-q=\frac{a}{\iota_{\mathbb N}^{\mathbb Z}(n)}
+q
+=
+\frac{a}{\iota_{\mathbb N}^{\mathbb Z}(n)}
 $$
 
 y
 
 $$
-0_{\mathbb Z}<\iota_{\mathbb N}^{\mathbb Z}(n).
+0_{\mathbb Z}
+<
+\iota_{\mathbb N}^{\mathbb Z}(n).
 $$
 
-**Demostración.**  
-Tome una representación $q=a/b$ con $b\neq0$. Por la [forma normal con signo de los enteros](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-forma-normal-signo), existe un único $n\neq0$ tal que
+**Demostración.**
+
+Escribamos $q=a/b$ con $b\neq0_{\mathbb Z}$ y abreviemos $\iota_{\mathbb N}^{\mathbb Z}$ por $\iota$. Por la forma normal con signo (teorema [2.8.1](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-forma-normal-signo)), existe un único natural $n\neq0$ tal que
 
 $$
-b=\iota(n)
-\qquad\text{o}\qquad
-b=-\iota(n).
+b=\iota(n)\qquad\text{o}\qquad b=-\iota(n).
 $$
 
-Como $0\leq n$ en $\mathbb N$ y $n\neq0$, la definición del orden estricto da $0<n$. La [incrustación natural en los enteros](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-incrustacion-preserva-orden) proporciona
-
-$$
-\iota(0)\leq_{\mathbb Z}\iota(n),
-$$
-
-mientras que la inyectividad de $\iota$ y $n\neq0$ dan $\iota(n)\neq\iota(0)$. Como $\iota(0)=0_{\mathbb Z}$, concluimos
+En $\mathbb N$ se cumple $0\leq n$. Por la proposición [2.9.5](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-incrustacion-preserva-orden) se sigue que $\iota(0)\leq_{\mathbb Z}\iota(n)$. La inyectividad de $\iota$ (proposición [2.7.2](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-incrustacion-preserva-aritmetica)) excluye la igualdad. Como $\iota(0)=0_{\mathbb Z}$, la definición de orden estricto (definición [0.7.2](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-orden-estricto)) da
 
 $$
 0_{\mathbb Z}<\iota(n).
 $$
 
-Si $b=\iota(n)$, ya terminamos. Si $b=-\iota(n)$, entonces
+En particular, al tomar $n=1$ obtenemos $0_{\mathbb Z}<1_{\mathbb Z}$.
+
+Si $b=\iota(n)$, la escritura inicial sirve. Si $b=-\iota(n)$, tomamos los opuestos de ambos términos. Por distributividad y conmutatividad,
 
 $$
-\frac ab=\frac{-a}{-b}=\frac{-a}{\iota(n)},
+ab+a(-b)=a(b+(-b))=0,\qquad
+ab+b(-a)=b(a+(-a))=0.
 $$
 
-porque $a(-b)=b(-a)$ en el anillo conmutativo $\mathbb Z$. Así toda clase admite una representación con denominador positivo de la forma indicada. ∎
+La unicidad del opuesto de $ab$ da $a(-b)=b(-a)$, que es precisamente la igualdad cruzada que necesitamos. Como $-b=\iota(n)$, resulta
+
+$$
+\frac ab=\frac{-a}{-b}=\frac{-a}{\iota(n)}.
+$$
+
+∎
 
 ### Lema 3.7.2 — Invariancia de la comparación cruzada {#ta-invariancia-comparacion-cruzada}
 
-Supongamos
+Supongamos que
 
 $$
-\frac ab=\frac{a'}{b'},
-\qquad
-\frac cd=\frac{c'}{d'},
+\frac ab=\frac{a'}{b'},\qquad
+\frac cd=\frac{c'}{d'}
 $$
 
-con
+y que los cuatro denominadores son positivos. Entonces
 
 $$
-0<b,\quad0<b',\quad0<d,\quad0<d'
+\boxed{ad\leq bc\iff a'd'\leq b'c'.}
 $$
 
-en $\mathbb Z$. Entonces
+**Demostración.**
+
+La igualdad de las primeras fracciones da $ab'=ba'$ y la de las segundas da $cd'=dc'$. Para usar ambas identidades, multiplicamos los productos cruzados originales por $b'd'$. Al reagrupar obtenemos
 
 $$
-\boxed{
+\begin{aligned}
+(ad)(b'd')&=(ab')dd'=(ba')dd'=(bd)(a'd'),\\
+(bc)(b'd')&=bb'(cd')=bb'(dc')=(bd)(b'c').
+\end{aligned}
+$$
+
+Los factores $b'd'$ y $bd$ son positivos por el lema [3.1.4](#ta-producto-enteros-positivos). El escalamiento por $b'd'$ conserva y refleja el orden por el lema [3.1.3](#ta-escalamiento-entero-positivo). Las identidades anteriores dan entonces
+
+$$
+\begin{aligned}
 ad\leq bc
-\iff
-a'd'\leq b'c'.
-}
+&\iff (ad)(b'd')\leq(bc)(b'd')\\
+&\iff (bd)(a'd')\leq(bd)(b'c').
+\end{aligned}
 $$
 
-**Demostración.**  
-Las igualdades de fracciones dan
-
-$$
-ab'=ba',
-\qquad
-cd'=dc'.
-$$
-
-Supongamos $ad\leq bc$. Como $b'd'>0$ por el [producto de enteros positivos](#ta-producto-enteros-positivos), el [escalamiento por un entero positivo](#ta-escalamiento-entero-positivo) permite multiplicar la desigualdad por $b'd'$ sin alterar su sentido:
-
-$$
-ad\,b'd'\leq bc\,b'd'.
-$$
-
-Usando las dos igualdades anteriores y reordenando factores,
-
-$$
-bd(a'd')\leq bd(b'c').
-$$
-
-Como $bd>0$, aplicamos la implicación inversa del mismo lema de escalamiento y obtenemos
-
-$$
-a'd'\leq b'c'.
-$$
-
-La recíproca se obtiene intercambiando los pares primados y no primados. ∎
+La última desigualdad equivale a $a'd'\leq b'c'$ por el lema [3.1.3](#ta-escalamiento-entero-positivo) aplicado a $bd$. ∎
 
 ### Definición 3.7.3 — Orden racional {#ta-orden-racional}
 
 *Glosario: [orden racional](../otros/tratado-de-analisis-glosario.md#gl-orden-racional)*
 
-Para $q,r\in\mathbb Q$ definimos
+Dados $q,r\in\mathbb Q$, escribimos $q\leq_{\mathbb Q}r$ si existen enteros $a,b,c,d$ tales que
 
 $$
-\boxed{q\leq_{\mathbb Q}r}
+q=\frac ab,\qquad r=\frac cd,\qquad
+b>0,\qquad d>0,\qquad ad\leq_{\mathbb Z}bc.
 $$
 
-si existen representaciones
-
-$$
-q=\frac ab,
-\qquad
-r=\frac cd,
-$$
-
-con $0<b$ y $0<d$, tales que
-
-$$
-ad\leq_{\mathbb Z}bc.
-$$
-
-El lema anterior garantiza que la condición no depende de cuáles representantes con denominador positivo se utilicen.
+Los pares $\langle q,r\rangle$ que cumplen esta condición forman, por separación en $\mathbb Q\times\mathbb Q$, la relación $\leq_{\mathbb Q}$. El lema [3.7.1](#ta-representante-denominador-positivo) garantiza que siempre disponemos de escrituras con denominador positivo. El lema [3.7.2](#ta-invariancia-comparacion-cruzada) permite comprobar la condición en cualquiera de ellas.
 
 ### Proposición 3.7.4 — Criterio práctico de orden {#ta-criterio-practico-orden-racional}
 
-Sean
+Sean $q=a/b$ y $r=c/d$, con $b,d>0$. Entonces
 
 $$
-q=\frac ab,
-\qquad
-r=\frac cd
+\boxed{q\leq_{\mathbb Q}r\iff ad\leq_{\mathbb Z}bc.}
 $$
 
-representaciones con $0<b$ y $0<d$. Entonces
+**Demostración.**
 
-$$
-\boxed{
-q\leq_{\mathbb Q}r
-\iff
-ad\leq_{\mathbb Z}bc.
-}
-$$
-
-**Demostración.**  
-La implicación de derecha a izquierda es la definición. Para la recíproca, si $q\leq_{\mathbb Q}r$, la definición proporciona alguna pareja de representantes positivos para la cual vale la desigualdad cruzada. El Lema 3.7.2 transporta esa desigualdad a las representaciones positivas dadas. ∎
+Si $ad\leq bc$, las fracciones dadas satisfacen la definición. Recíprocamente, si $q\leq_{\mathbb Q}r$, existen escrituras con denominadores positivos para las que vale la desigualdad cruzada. Por el lema [3.7.2](#ta-invariancia-comparacion-cruzada) también vale para las fracciones dadas. ∎
 
 ### Teorema 3.7.5 — El orden racional es total {#ta-orden-racional-total}
 
 La relación $\leq_{\mathbb Q}$ es un orden total sobre $\mathbb Q$.
 
-**Demostración.**  
-Por el Lema 3.7.1, todo racional admite representación con denominador positivo.
+**Demostración.**
 
-**Reflexividad.** Si $q=a/b$ con $b>0$, entonces $ab=ba$, luego $ab\leq ba$ y $q\leq_{\mathbb Q}q$.
-
-**Antisimetría.** Sean
+Por el lema [3.7.1](#ta-representante-denominador-positivo) podemos escribir
 
 $$
-q=\frac ab,
-\qquad
-r=\frac cd,
-\qquad
-b,d>0,
+q=\frac ab,\qquad r=\frac cd,\qquad s=\frac ef,\qquad b,d,f>0.
 $$
 
-y supongamos $q\leq r$ y $r\leq q$. Por la Proposición 3.7.4,
+**Reflexividad.** La igualdad $ab=ba$ da $ab\leq ba$, de donde $q\leq q$.
+
+**Antisimetría.** Si $q\leq r$ y $r\leq q$, el criterio la proposición [3.7.4](#ta-criterio-practico-orden-racional) da $ad\leq bc$ y $bc\leq ad$. Por antisimetría en $\mathbb Z$ se sigue que $ad=bc$, y por la proposición [3.2.6](#ta-criterio-igualdad-racionales) tenemos $q=r$.
+
+**Transitividad.** Si $q\leq r$ y $r\leq s$, tenemos $ad\leq bc$ y $cf\leq de$. Para que aparezca el mismo término en ambas desigualdades, multiplicamos la primera por $f$ y la segunda por $b$. Como ambos factores son positivos, el lema [3.1.3](#ta-escalamiento-entero-positivo) da
 
 $$
-ad\leq bc
-\qquad\text{y}\qquad
-bc\leq ad.
+adf\leq bcf\leq bde.
 $$
 
-La antisimetría en $\mathbb Z$ da $ad=bc$, y el [criterio de igualdad de racionales](#ta-criterio-igualdad-racionales) implica $q=r$.
+Los extremos satisfacen $d(af)\leq d(be)$. Como $d>0$, podemos cancelar $d$ por el lema [3.1.3](#ta-escalamiento-entero-positivo) y obtenemos $af\leq be$. Por la proposición [3.7.4](#ta-criterio-practico-orden-racional) concluimos que $q\leq s$.
 
-**Transitividad.** Sean
+**Totalidad.** En $\mathbb Z$ se cumple $ad\leq bc$ o $bc\leq ad$. Por la proposición [3.7.4](#ta-criterio-practico-orden-racional), en el primer caso $q\leq r$ y en el segundo $r\leq q$. ∎
 
-$$
-q=\frac ab,\qquad
-r=\frac cd,\qquad
-s=\frac ef
-$$
-
-con $b,d,f>0$, y supongamos $q\leq r$ y $r\leq s$. Entonces
-
-$$
-ad\leq bc,
-\qquad
-cf\leq de.
-$$
-
-Como $f>0$, el Lema 3.1.3 da $adf\leq bcf$. Como $b>0$, $bcf\leq bde$. Por transitividad,
-
-$$
-adf\leq bde.
-$$
-
-Reordenando,
-
-$$
-d(af)\leq d(be).
-$$
-
-Como $d>0$, el Lema 3.1.3 permite cancelar el factor positivo y obtenemos $af\leq be$. Por la Proposición 3.7.4, $q\leq s$.
-
-**Totalidad.** Para representaciones positivas $q=a/b$ y $r=c/d$, la totalidad del orden entero aplicada a $ad$ y $bc$ da
-
-$$
-ad\leq bc
-\qquad\text{o}\qquad
-bc\leq ad.
-$$
-
-Por la Proposición 3.7.4, esto equivale a $q\leq r$ o $r\leq q$. ∎
-
-Desde ahora, $<_{\mathbb Q}$ denota el orden estricto asociado a $\leq_{\mathbb Q}$.
+En adelante, $<_{\mathbb Q}$ denota el orden estricto asociado en el sentido de la definición [0.7.2](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-orden-estricto). Así, $q<r$ significa que $q\leq r$ y $q\neq r$.
 
 ### Proposición 3.7.6 — Tricotomía decidible de los racionales {#ta-tricotomia-decidible-racionales}
 
 *Glosario: [tricotomía](../otros/tratado-de-analisis-glosario.md#gl-tricotomia)*
 
-Para cualesquiera $q,r\in\mathbb Q$, exactamente una de las relaciones
+Dados $q,r\in\mathbb Q$, se cumple exactamente una de las tres relaciones
 
 $$
-q<_{\mathbb Q}r,
-\qquad
-q=r,
-\qquad
-r<_{\mathbb Q}q
+q<_{\mathbb Q}r,\qquad q=r,\qquad r<_{\mathbb Q}q.
 $$
 
-se cumple. Además, la alternativa correcta es decidible a partir de representantes fraccionarios finitos.
+A partir de nombres fraccionarios finitos de $q$ y $r$ se puede decidir cuál de las tres se cumple. La respuesta permanece invariable al sustituir ambos nombres por otros equivalentes.
 
-**Demostración.**  
-Por el Lema 3.7.1, tomemos representaciones
+**Demostración.**
 
-$$
-q=\frac ab,
-\qquad
-r=\frac cd,
-\qquad
-0<b,
-\quad
-0<d.
-$$
-
-La [tricotomía decidible de los enteros](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-tricotomia-enteros) determina exactamente una de
+Por el lema [3.7.1](#ta-representante-denominador-positivo) podemos escribir $q=a/b$ y $r=c/d$ con $b,d>0$. La tricotomía decidible de los enteros (corolario [2.9.6](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-tricotomia-enteros)) da exactamente una de las alternativas
 
 $$
-ad<bc,
-\qquad
-ad=bc,
-\qquad
-bc<ad.
+ad<bc,\qquad ad=bc,\qquad bc<ad.
 $$
 
-Si $ad=bc$, el criterio de igualdad racional da $q=r$. Si $ad<bc$, entonces $ad\leq bc$, de modo que la Proposición 3.7.4 da $q\leq r$; además el criterio de igualdad excluye $q=r$, por lo que $q<r$. El tercer caso es simétrico.
+Por la proposición [3.2.6](#ta-criterio-igualdad-racionales) la igualdad central equivale a $q=r$. Si $ad<bc$, tenemos $ad\leq bc$, de modo que la proposición [3.7.4](#ta-criterio-practico-orden-racional) da $q\leq r$. Además, $ad\neq bc$ excluye que $q=r$ por la proposición [3.2.6](#ta-criterio-igualdad-racionales). Así, $q<r$ por la definición [0.7.2](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-orden-estricto). Al intercambiar las fracciones obtenemos $r<q$ cuando $bc<ad$. Las tres respuestas se excluyen entre sí por la definición de orden estricto y la antisimetría. Como los nombres equivalentes designan las mismas clases, el resultado es independiente de los dos nombres elegidos.
 
-Todas las operaciones involucradas —producto entero, comparación entera y comparación cruzada— son efectivas sobre los nombres finitos construidos en los capítulos 2 y 3. ∎
+Para ejecutar la comparación partimos de dos fracciones dadas, cada una con su numerador y su denominador representados por pares de naturales. Comparamos cada denominador con cero. Si es negativo, cambiamos el signo de ambos términos de esa fracción, intercambiando las coordenadas de cada par como en [2.4.2](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-opuesto-enteros). La igualdad con cero queda excluida por la condición de denominador no nulo. Con los denominadores ya positivos calculamos los productos cruzados mediante [2.5.1](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-producto-diferencias-formales) y los comparamos mediante [2.9.6](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-tricotomia-enteros). Todo el cálculo se hace sobre pares de naturales. ∎
+
+**Ejemplo.** Para $(-2)/3$ y $1/4$ obtenemos $-8<3$. Cambiemos simultáneamente las escrituras por $4/(-6)$ y $(-3)/(-12)$. Al pasar a denominadores positivos obtenemos $(-4)/6$ y $3/12$. Los productos cruzados son ahora $-48$ y $18$. Ha cambiado el cálculo, pero la primera clase sigue siendo menor que la segunda.
+
+La existencia de representantes basta para demostrar la tricotomía de las clases. El procedimiento descrito necesita que se proporcionen los nombres finitos de entrada.
 
 ### Corolario 3.7.7 — Criterio estricto de comparación cruzada {#ta-criterio-estricto-orden-racional}
 
@@ -283,189 +192,114 @@ ad<_{\mathbb Z}bc.
 }
 $$
 
-**Demostración.**  
+**Demostración.**
+
 Por definición del orden estricto,
 
 $$
 \frac ab<\frac cd
+\iff
+\left(\frac ab\leq\frac cd\ \land\ \frac ab\neq\frac cd\right).
 $$
 
-significa simultáneamente
-
-$$
-\frac ab\leq\frac cd
-\qquad\text{y}\qquad
-\frac ab\neq\frac cd.
-$$
-
-Por la Proposición 3.7.4, la primera condición equivale a $ad\leq bc$; por el criterio de igualdad racional, la segunda equivale a $ad\neq bc$. Juntas son exactamente $ad<bc$ en el orden estricto asociado de $\mathbb Z$. La recíproca es la misma cadena de equivalencias leída de derecha a izquierda. ∎
+Por la proposición [3.7.4](#ta-criterio-practico-orden-racional), la primera condición equivale a $ad\leq bc$. Por la proposición [3.2.6](#ta-criterio-igualdad-racionales), la segunda equivale a $ad\neq bc$. Su conjunción significa precisamente $ad<bc$. ∎
 
 ### Proposición 3.7.8 — Compatibilidad del orden con las operaciones {#ta-orden-racional-compatible-operaciones}
 
-Para $x,y,z\in\mathbb Q$:
+Para $x,y,z\in\mathbb Q$ se cumplen las dos implicaciones siguientes.
 
-1. si $x\leq y$, entonces
-   $$
-   x+z\leq y+z;
-   $$
-2. si $x\leq y$ y $0_{\mathbb Q}\leq z$, entonces
-   $$
-   xz\leq yz.
-   $$
+1. Si $x\leq y$, entonces $x+z\leq y+z$.
+2. Si $x\leq y$ y $0_{\mathbb Q}\leq z$, entonces $xz\leq yz$.
 
-**Demostración.**  
-Escribamos
+**Demostración.**
+
+Sean
 
 $$
-x=\frac ab,\qquad
-y=\frac cd,\qquad
-z=\frac ef
+x=\frac ab,\qquad y=\frac cd,\qquad z=\frac ef,\qquad b,d,f>0.
 $$
 
-con $b,d,f>0$. La hipótesis $x\leq y$ equivale a $ad\leq bc$.
+La hipótesis $x\leq y$ equivale a $ad\leq bc$. En las dos comparaciones que siguen, los denominadores serán $bf$ y $df$, ambos positivos.
 
-Para la suma,
-
-$$
-x+z=\frac{af+be}{bf},
-\qquad
-y+z=\frac{cf+de}{df}.
-$$
-
-Los denominadores son positivos. Como $f^2>0$, de $ad\leq bc$ obtenemos
+**Traslación.** Las sumas tienen las escrituras
 
 $$
-adf^2\leq bcf^2.
+x+z=\frac{af+be}{bf},\qquad y+z=\frac{cf+de}{df}.
 $$
 
-Sumando $bdef$ a ambos miembros,
+Al desarrollar los productos cruzados aparece el mismo sumando $bdef$ en ambos miembros. Como $f^2>0$, podemos multiplicar $ad\leq bc$ por $f^2$ y sumar $bdef$ para obtener
 
 $$
-adf^2+bdef\leq bcf^2+bdef.
+\begin{aligned}
+(af+be)(df)&=adf^2+bdef\\
+            &\leq bcf^2+bdef\\
+            &=(bf)(cf+de).
+\end{aligned}
 $$
 
-Esto es, tras factorizar,
+Por la proposición [3.7.4](#ta-criterio-practico-orden-racional) concluimos que $x+z\leq y+z$.
+
+**Multiplicación.** Supongamos ahora que $0_{\mathbb Q}\leq z$. Al comparar $0/1$ con $e/f$ podemos usar el criterio de orden, pues $1_{\mathbb Z}>0$ por la prueba del lema [3.7.1](#ta-representante-denominador-positivo) y $f>0$. Obtenemos $0_{\mathbb Z}f\leq e$. Por distributividad y cancelación aditiva, $0_{\mathbb Z}f=0_{\mathbb Z}$, como en el lema [3.1.4](#ta-producto-enteros-positivos). Por tanto, $0\leq e$ y, al multiplicar por $f$ mediante la proposición [2.9.4](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-orden-entero-compatible), resulta $0\leq ef$.
+
+Las fracciones que debemos comparar son
 
 $$
-(af+be)(df)\leq(bf)(cf+de),
+xz=\frac{ae}{bf},\qquad yz=\frac{ce}{df}.
 $$
 
-y por la Proposición 3.7.4 concluimos $x+z\leq y+z$.
-
-Supongamos además $0_{\mathbb Q}\leq z$. Como $0_{\mathbb Q}=0/1$ y $f>0$, el criterio de orden da $0\leq e$.
-
-Para justificar $0\leq ef$, primero observamos que la distributividad entera y la cancelación aditiva dan $0_{\mathbb Z}f=0_{\mathbb Z}$. Entonces la compatibilidad multiplicativa del orden entero, aplicada a $0\leq e$ y al factor no negativo $f$, produce
+Multiplicamos $ad\leq bc$ por el factor no negativo $ef$ mediante la proposición [2.9.4](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-orden-entero-compatible) y reordenamos los factores. Así obtenemos
 
 $$
-0_{\mathbb Z}=0_{\mathbb Z}f\leq ef.
+(ae)(df)=(ad)(ef)\leq(bc)(ef)=(bf)(ce),
 $$
 
-Multiplicando ahora $ad\leq bc$ por el entero no negativo $ef$,
-
-$$
-adef\leq bcef.
-$$
-
-Pero
-
-$$
-xz=\frac{ae}{bf},
-\qquad
-yz=\frac{ce}{df},
-$$
-
-y la desigualdad anterior es precisamente
-
-$$
-(ae)(df)\leq(bf)(ce).
-$$
-
-Luego $xz\leq yz$. ∎
+lo que prueba $xz\leq yz$, también cuando $z=0$. ∎
 
 ### Proposición 3.7.9 — La incrustación $\mathbb Z\to\mathbb Q$ preserva y refleja el orden {#ta-incrustacion-zq-preserva-refleja-orden}
 
-Para $a,c\in\mathbb Z$,
+Para cualesquiera $a,c\in\mathbb Z$ se tiene
 
 $$
-\boxed{
-a\leq_{\mathbb Z}c
-\iff
-\jmath(a)\leq_{\mathbb Q}\jmath(c).
-}
+\boxed{a\leq_{\mathbb Z}c\iff\jmath(a)\leq_{\mathbb Q}\jmath(c).}
 $$
 
-**Demostración.**  
-El entero $1_{\mathbb Z}$ es positivo. En $\mathbb N$ tenemos $0<1$. Por la preservación del orden de la incrustación natural en los enteros,
+**Demostración.**
 
-$$
-\iota(0)\leq_{\mathbb Z}\iota(1),
-$$
+Recordemos por qué el denominador común de $\jmath(a)$ y $\jmath(c)$ es positivo. De $0<1$ en $\mathbb N$ y la proposición [2.9.5](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-incrustacion-preserva-orden) se sigue que $\iota(0)\leq_{\mathbb Z}\iota(1)$. La inyectividad de $\iota$ (proposición [2.7.2](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-incrustacion-preserva-aritmetica)) excluye la igualdad. Como $\iota(0)=0_{\mathbb Z}$ e $\iota(1)=1_{\mathbb Z}$, por la definición [0.7.2](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-orden-estricto) tenemos $0_{\mathbb Z}<1_{\mathbb Z}$.
 
-y por la inyectividad de $\iota$ estos dos enteros son distintos. Como $\iota(0)=0_{\mathbb Z}$ e $\iota(1)=1_{\mathbb Z}$, resulta
-
-$$
-0_{\mathbb Z}<1_{\mathbb Z}.
-$$
-
-Por tanto las representaciones
-
-$$
-\jmath(a)=\frac a1,
-\qquad
-\jmath(c)=\frac c1
-$$
-
-tienen denominador positivo. La Proposición 3.7.4 da
+Podemos, por tanto, aplicar la proposición [3.7.4](#ta-criterio-practico-orden-racional) a las fracciones de denominador uno. Así,
 
 $$
 \jmath(a)\leq\jmath(c)
-\iff
-a\cdot1\leq1\cdot c
-\iff
-a\leq c.
+\iff\frac a1\leq\frac c1
+\iff a\cdot1\leq1\cdot c
+\iff a\leq c.
 $$
 
 ∎
 
 ### Lema 3.7.10 — Positividad y escalamiento estricto en $\mathbb Q$ {#ta-positividad-escalamiento-estricto-q}
 
-En $\mathbb Q$:
+En $\mathbb Q$ se cumplen las tres propiedades siguientes.
 
-1. si $0<x$ y $0<y$, entonces $0<xy$;
-2. si $0<x$, entonces $0<x^{-1}$;
-3. si $x<y$ y $0<z$, entonces $xz<yz$.
+1. Si $0<x$ y $0<y$, entonces $0<xy$.
+2. Si $0<x$, entonces $0<x^{-1}$.
+3. Si $x<y$ y $0<z$, entonces $xz<yz$.
 
-**Demostración.**  
-Para (1), de $0\leq x$ y $0\leq y$, la Proposición 3.7.8 da $0\leq xy$. Si $xy=0$, el [Corolario 3.6.9](#ta-sin-divisores-cero-racionales) implicaría $x=0$ o $y=0$, contradicción. Luego $0<xy$.
+**Demostración.**
 
-Para (2), sea $x>0$. El inverso $x^{-1}$ no es cero, porque $xx^{-1}=1_{\mathbb Q}\neq0_{\mathbb Q}$. Si no fuera positivo, la tricotomía daría $x^{-1}<0$. En particular $x^{-1}\leq0$. Como $0\leq x$, la compatibilidad multiplicativa aplicada a $x^{-1}\leq0$ produce
+Recordemos que $0t=0$ para todo racional $t$. En efecto, de $(0+0)t=0t+0t$ se obtiene $0t=0$ por cancelación aditiva.
 
-$$
-x^{-1}x\leq0_{\mathbb Q}x.
-$$
+**Producto.** Si $0<x$ y $0<y$, por la proposición [3.7.8](#ta-orden-racional-compatible-operaciones) tenemos $0=0y\leq xy$. Si $xy=0$, por el corolario [3.6.9](#ta-sin-divisores-cero-racionales) tendríamos $x=0$ o $y=0$. Ambas posibilidades están excluidas, luego $0<xy$.
 
-El miembro izquierdo es $1_{\mathbb Q}$. Además, por distributividad y cancelación aditiva,
+**Inverso.** Sea $0<x$. Si $x^{-1}\leq0$, al multiplicar por $x$ tendríamos
 
 $$
-0_{\mathbb Q}x=0_{\mathbb Q},
+1_{\mathbb Q}=x^{-1}x\leq0_{\mathbb Q}x=0_{\mathbb Q}.
 $$
 
-de modo que $1_{\mathbb Q}\leq0_{\mathbb Q}$.
+Pero $0<1$ en $\mathbb N$ y, por la proposición [2.9.5](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-incrustacion-preserva-orden) y la inyectividad de $\iota$ (proposición [2.7.2](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-incrustacion-preserva-aritmetica)), también $0_{\mathbb Z}<1_{\mathbb Z}$. Como $\jmath$ preserva el cero y la unidad por [3.5.2](#ta-incrustacion-entera-preserva-aritmetica), la reflexión del orden en la proposición [3.7.9](#ta-incrustacion-zq-preserva-refleja-orden) convertiría $1_{\mathbb Q}\leq0_{\mathbb Q}$ en $1_{\mathbb Z}\leq0_{\mathbb Z}$, una contradicción.
 
-Por otra parte, como $0<1$ en $\mathbb N$, la preservación e inyectividad de la incrustación natural dan $0_{\mathbb Z}<1_{\mathbb Z}$; aplicando la Proposición 3.7.9 y la definición del orden estricto obtenemos
+Queda excluido, pues, $x^{-1}\leq0$. Por totalidad, $0\leq x^{-1}$ y la igualdad es imposible. Así, $0<x^{-1}$.
 
-$$
-0_{\mathbb Q}<1_{\mathbb Q},
-$$
-
-contradicción. Por tanto $0<x^{-1}$.
-
-Para (3), la Proposición 3.7.8 da $xz\leq yz$. Si hubiera igualdad, entonces
-
-$$
-(y-x)z=0_{\mathbb Q}.
-$$
-
-Como $x<y$, tenemos $y-x\neq0_{\mathbb Q}$; además $z\neq0_{\mathbb Q}$. Esto contradice la ausencia de divisores de cero en $\mathbb Q$. Por tanto $xz\neq yz$, y así $xz<yz$. ∎
-
----
+**Escalamiento estricto.** Si $x<y$ y $0<z$, por la proposición [3.7.8](#ta-orden-racional-compatible-operaciones) tenemos $xz\leq yz$. La igualdad daría $(y-x)z=0$. Por el corolario [3.6.9](#ta-sin-divisores-cero-racionales) y $z\neq0$ se seguiría que $y-x=0$, de donde $x=y$, en contradicción con $x<y$. Por tanto, $xz<yz$. ∎
