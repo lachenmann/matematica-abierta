@@ -7,7 +7,7 @@ content-type: book-chapter
 book-id: MA-BOK-0003
 status: published
 date-created: 2026-09-19
-date-modified: 2026-09-19
+date-modified: 2026-12-12
 areas:
   - fundamentos
   - analisis
@@ -30,6 +30,8 @@ license: GFDL-1.3-or-later
 *Parte I — Fundamentos y construcción de los reales*
 
 ---
+
+{{< include _tratado-cap11-00.md >}}
 
 {{< include _tratado-cap11-01.md >}}
 

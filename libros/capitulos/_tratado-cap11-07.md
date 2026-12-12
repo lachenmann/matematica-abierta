@@ -1,6 +1,6 @@
 ## 11.7. Sobreyectividad {#sec-ta-11-7}
 
-La inyectividad demuestra que dos elementos distintos del modelo de Cauchy no pueden producir la misma cortadura. Falta la dirección opuesta: dada una cortadura arbitraria
+Dada una cortadura arbitraria
 
 $$
 \alpha\in\mathbb R_D,
@@ -8,9 +8,9 @@ $$
 
 debemos construir un elemento de $\mathbb R_C$ cuya imagen por $\Phi$ sea exactamente $\alpha$.
 
-Aquí aparece un riesgo fundacional real. El lema de aproximación racional de la frontera (Lema 6.3.1 — Aproximación racional de la frontera) afirma que, para cada precisión racional positiva $h$, existe algún $a\in\alpha$ tal que $a+h\notin\alpha$. Elegir uno de esos $a$ para cada precisión de una sucesión produciría una familia numerable de elecciones. Aunque cada elección aislada es inocua, efectuar todas simultáneamente sin una regla definible introduciría precisamente la clase de Choice silencioso que el tratado ha evitado.
+Por el lema 6.3.1, para cada precisión racional positiva $h$ existe algún $a\in\alpha$ tal que $a+h\notin\alpha$. Para formar una sucesión necesitamos especificar un aproximante para cada una de las precisiones que vamos a emplear. ¿Cómo hacerlo sin invocar el axioma de elección numerable?
 
-La solución ya está disponible en nuestra infraestructura: $e_{\mathbb Q}:\mathbb N\to\mathbb Q$ es una enumeración racional canónica y sobreyectiva. En vez de escoger un aproximante arbitrario, tomaremos el primero según esa enumeración que satisfaga la condición de frontera. El buen orden de $\mathbb N$ convierte así una existencia en una selección funcional determinada.
+En el capítulo 10 fijamos una enumeración sobreyectiva $e_{\mathbb Q}:\mathbb N\to\mathbb Q$. Tomaremos el primer término de esa enumeración que satisfaga la condición de frontera.
 
 ### Definición 11.7.1 — Selector canónico de frontera de Dedekind
 
@@ -20,20 +20,20 @@ $$
 K_D(\alpha,h)
 :=
 \left\{
-k\in\mathbb N:
- e_{\mathbb Q}(k)\in\alpha
- \ \land\\
- e_{\mathbb Q}(k)+h\notin\alpha
+\begin{array}{l}
+k\in\mathbb N:\ e_{\mathbb Q}(k)\in\alpha\\[1mm]
+\qquad\land\ e_{\mathbb Q}(k)+h\notin\alpha
+\end{array}
 \right\}.
 $$
 
-Por Lema 6.3.1 — Aproximación racional de la frontera existe $a\in\alpha$ tal que $a+h\notin\alpha$. Como $e_{\mathbb Q}$ es sobreyectiva por Proposición 10.2.6 — La enumeración racional es sobreyectiva, existe $k\in\mathbb N$ con
+Por el lema 6.3.1 existe $a\in\alpha$ tal que $a+h\notin\alpha$. Como $e_{\mathbb Q}$ es sobreyectiva por la proposición 10.2.6, existe $k\in\mathbb N$ con
 
 $$
 e_{\mathbb Q}(k)=a,
 $$
 
-de modo que $k\in K_D(\alpha,h)$. Por el principio de buen orden Teorema 1.6.13 — Principio de buen orden, $K_D(\alpha,h)$ posee un elemento mínimo, y éste es único por Proposición 0.7.6 — Unicidad de máximo y mínimo. Denotemos localmente ese mínimo por $m_D(\alpha,h)$.
+de modo que $k\in K_D(\alpha,h)$. Por el buen orden de $\mathbb N$ (teorema 1.6.13), este conjunto tiene un mínimo, único por la proposición 0.7.6. Lo denotaremos por $m_D(\alpha,h)$.
 
 Definimos entonces
 
@@ -66,11 +66,11 @@ $$
 
 Conjuntistamente, los conjuntos $K_D(\alpha,h)$ se obtienen por Separación dentro de $\mathbb N$, y el grafo de $\operatorname{sel}_D$ se obtiene por Separación dentro de $(\mathbb R_D\times\mathbb Q)\times\mathbb Q$. La totalidad del orden racional separa de manera exhaustiva los casos $0<h$ y $h\le0$.
 
-La definición no escoge un elemento de cada conjunto $K_D(\alpha,h)$: el buen orden de $\mathbb N$ determina un único índice mínimo. Ésta es la diferencia entre una familia de elecciones y un selector definible.
+Para $h>0$ puede haber muchos racionales $a\in\alpha$ tales que $a+h\notin\alpha$. Lo que determina unívocamente el valor del selector es el menor índice admisible en la enumeración fijada. Esta regla permite efectuar todas las selecciones sin recurrir al axioma de elección.
 
-> **Nota fundacional.** La canonicidad anterior es extensional. Para una cortadura arbitraria no está disponible en general una decisión de
+> **Nota fundacional.** Para localizar el primer índice admisible mediante una búsqueda sucesiva haría falta poder decidir, para cada $k$, si
 > $$ e_{\mathbb Q}(k)\in\alpha \quad\text{y}\quad e_{\mathbb Q}(k)+h\notin\alpha. $$
-> Por tanto, que exista un índice mínimo único no implica que ese índice sea computablemente localizable. El selector resuelve el problema de Choice, no el de efectividad.
+> Para una cortadura arbitraria no disponemos de tal procedimiento. La existencia y unicidad del mínimo no bastan para concluir que podamos calcularlo.
 
 ### Proposición 11.7.2 — Corrección del selector de frontera
 
@@ -86,7 +86,7 @@ $$
 
 **Demostración.**
 
-Por Definición 11.7.1 — Selector canónico de frontera de Dedekind, el índice $m_D(\alpha,h)$ pertenece a $K_D(\alpha,h)$. Desplegando la definición de este conjunto,
+Por la definición 11.7.1, el índice $m_D(\alpha,h)$ pertenece a $K_D(\alpha,h)$. Desplegando la definición de este conjunto,
 
 $$
 e_{\mathbb Q}\bigl(m_D(\alpha,h)\bigr)\in\alpha
@@ -118,7 +118,7 @@ h_n
 \bigl(\nu_{\mathbb N}^{\mathbb Q}(n)+1_{\mathbb Q}\bigr)^{-1}.
 $$
 
-Es la misma función racional de precisión construida en Definición 10.3.1 — Escala racional canónica; usamos aquí la letra local $h$ para no reactivar fuera de su alcance la notación $\lambda_n$ del Capítulo 10.
+Esta es la escala racional de la definición 10.3.1, que aquí denotamos por $(h_n)_{n\in\mathbb N}$.
 
 Para cada $\alpha\in\mathbb R_D$ definimos la sucesión racional
 
@@ -133,7 +133,7 @@ $$
 }
 $$
 
-La funcionalidad de $\operatorname{sel}_D$ determina unívocamente todos los términos. Por tanto la asignación
+Una vez fijada $\alpha$, el selector determina un único término para cada $n$. El grafo de la sucesión se obtiene por Separación en $\mathbb N\times\mathbb Q$. Por tanto, la asignación
 
 $$
 \boxed{
@@ -144,7 +144,7 @@ $$
 
 es una función. Su grafo puede obtenerse por Separación dentro de $\mathbb R_D\times\mathbb Q^{\mathbb N}$.
 
-No se ha elegido una sucesión de aproximantes: cada término es el valor de una función previamente determinada. El grafo se obtiene por Separación dentro del producto ya existente; no se necesita Reemplazo en esta construcción concreta.
+De este modo, la misma regla determina todos los términos de todas las sucesiones. Para construir los grafos han bastado los productos disponibles y la Separación, sin recurrir a Reemplazo.
 
 ### Proposición 11.7.4 — La sucesión canónica es de Cauchy
 
@@ -165,7 +165,7 @@ $$
 a_n:=\bigl(\operatorname{seq}_D(\alpha)\bigr)_n.
 $$
 
-La fórmula que define $h_n$ coincide con la escala de Definición 10.3.1 — Escala racional canónica; por Proposición 10.3.2 — Positividad y nulidad de la escala canónica,
+Por la definición 10.3.1 y la proposición 10.3.2,
 
 $$
 0<h_n
@@ -180,7 +180,7 @@ N\le n
 h_n<\varepsilon.
 $$
 
-Por Proposición 11.7.2 — Corrección del selector de frontera, para todo $n$,
+Por la proposición 11.7.2, para todo $n$,
 
 $$
 a_n\in\alpha
@@ -196,7 +196,7 @@ h_m<\varepsilon,
 h_n<\varepsilon.
 $$
 
-Como $a_m\in\alpha$ y $a_n+h_n\notin\alpha$, el lema Lema 6.1.1 — Todo punto exterior domina una cortadura aplicado al punto exterior $a_n+h_n$ da
+Como $a_m\in\alpha$ y $a_n+h_n\notin\alpha$, al aplicar el lema 6.1.1 al punto exterior $a_n+h_n$ obtenemos
 
 $$
 a_m<a_n+h_n,
@@ -220,19 +220,28 @@ $$
 -\varepsilon<a_m-a_n<\varepsilon.
 $$
 
-Por la caracterización epsilon-local de la distancia racional Proposición 8.2.3 — Caracterización $\varepsilon$-local de la distancia racional,
+Por la proposición 8.2.3, esto significa que
 
 $$
 d_{\mathbb Q}(a_m,a_n)<\varepsilon.
 $$
 
-Esto vale para cualesquiera $m,n\ge N$. Por Definición 8.4.1 — Sucesión racional de Cauchy, $(a_n)$ es de Cauchy, y por Definición 8.4.2 — Conjunto de las sucesiones racionales de Cauchy,
+Esto vale para cualesquiera $m,n\ge N$. Por la definición 8.4.1, $(a_n)$ es de Cauchy, y por la definición 8.4.2,
 
 $$
 \operatorname{seq}_D(\alpha)\in\mathcal C_{\mathbb Q}.
 $$
 
 ∎
+
+**Restricción del codominio.** Acabamos de probar que el grafo de $\operatorname{seq}_D$ está contenido en $\mathbb R_D\times\mathcal C_{\mathbb Q}$. Podemos, pues, conservar el dominio y el grafo y restringir el codominio al conjunto de las sucesiones racionales de Cauchy. Escribiremos
+
+$$
+\widehat{\operatorname{seq}}_D
+:=\langle\mathbb R_D,\mathcal C_{\mathbb Q},G_{\operatorname{seq}_D}\rangle.
+$$
+
+Para toda cortadura $\alpha$ se tiene $\widehat{\operatorname{seq}}_D(\alpha)=\operatorname{seq}_D(\alpha)$. Según la definición 0.6.1, el codominio forma parte del triple que define la función. Ahora podemos componer $\widehat{\operatorname{seq}}_D$ con la proyección $\pi_{\sim_C}$.
 
 ### Proposición 11.7.5 — Recuperación exacta de la cortadura
 
@@ -254,11 +263,11 @@ $$
 a_n:=\bigl(\operatorname{seq}_D(\alpha)\bigr)_n.
 $$
 
-Por Proposición 11.7.4 — La sucesión canónica es de Cauchy, esta sucesión pertenece a $\mathcal C_{\mathbb Q}$, de modo que Definición 11.1.1 — Lado inferior asociado a una sucesión racional de Cauchy puede aplicarse a ella.
+Por la proposición 11.7.4, esta sucesión pertenece a $\mathcal C_{\mathbb Q}$, de modo que la definición 11.1.1 puede aplicarse a ella.
 
 Demostraremos las dos inclusiones.
 
-**Primera inclusión: $\alpha\subseteq\mathcal L_C(\operatorname{seq}_D(\alpha))$.** Sea $q\in\alpha$. Como una cortadura no tiene máximo, Definición 5.1.1 — Cortadura de Dedekind proporciona localmente un racional $r\in\alpha$ tal que
+**Primera inclusión: $\alpha\subseteq\mathcal L_C(\operatorname{seq}_D(\alpha))$.** Sea $q\in\alpha$. Como una cortadura no tiene máximo, la definición 5.1.1 proporciona localmente un racional $r\in\alpha$ tal que
 
 $$
 q<r.
@@ -284,19 +293,19 @@ $$
 r-\varepsilon=q+\varepsilon.
 $$
 
-Por la nulidad de la escala explícita, Proposición 10.3.2 — Positividad y nulidad de la escala canónica proporciona $N\in\mathbb N$ tal que, para todo $n\ge N$,
+Por la nulidad de la escala explícita, la proposición 10.3.2 proporciona $N\in\mathbb N$ tal que, para todo $n\ge N$,
 
 $$
 h_n<\varepsilon.
 $$
 
-Fijemos uno de esos $n$. Por Proposición 11.7.2 — Corrección del selector de frontera,
+Fijemos uno de esos $n$. Por la proposición 11.7.2,
 
 $$
 a_n+h_n\notin\alpha.
 $$
 
-Como $r\in\alpha$, Lema 6.1.1 — Todo punto exterior domina una cortadura aplicado al punto exterior $a_n+h_n$ da
+Como $r\in\alpha$, el lema 6.1.1 aplicado al punto exterior $a_n+h_n$ da
 
 $$
 r<a_n+h_n.
@@ -314,7 +323,7 @@ $$
 q+\varepsilon<a_n.
 $$
 
-La definición Definición 11.1.1 — Lado inferior asociado a una sucesión racional de Cauchy implica
+Por la definición 11.1.1, concluimos que
 
 $$
 q\in\mathcal L_C\bigl(\operatorname{seq}_D(\alpha)\bigr).
@@ -326,7 +335,7 @@ $$
 q\in\mathcal L_C\bigl(\operatorname{seq}_D(\alpha)\bigr).
 $$
 
-Por Definición 11.1.1 — Lado inferior asociado a una sucesión racional de Cauchy, existen $\varepsilon>0$ y $N\in\mathbb N$ tales que
+Por la definición 11.1.1, existen $\varepsilon>0$ y $N\in\mathbb N$ tales que
 
 $$
 q+\varepsilon<a_n
@@ -338,13 +347,13 @@ $$
 q<a_N.
 $$
 
-Por Proposición 11.7.2 — Corrección del selector de frontera,
+Por la proposición 11.7.2,
 
 $$
 a_N\in\alpha.
 $$
 
-Como $\alpha$ es cerrada hacia abajo (Definición 5.1.1 — Cortadura de Dedekind),
+Como $\alpha$ es cerrada hacia abajo (definición 5.1.1),
 
 $$
 q<a_N\in\alpha
@@ -360,7 +369,7 @@ $$
 \alpha.
 $$
 
-Por extensionalidad (Teorema 0.2.4 — Criterio extensional por doble inclusión),
+Por extensionalidad (teorema 0.2.4),
 
 $$
 \mathcal L_C\bigl(\operatorname{seq}_D(\alpha)\bigr)
@@ -370,7 +379,7 @@ $$
 
 ∎
 
-> **Nota fundacional.** La segunda inclusión ya no se prueba por contrapositiva. Una vez construida la sucesión canónica, la recuperación de la cortadura usa directamente un término interior $a_N$ y la clausura inferior. La clasicidad de la dirección Dedekind $\to$ Cauchy permanece concentrada en la construcción previa de Definición 11.7.1 — Selector canónico de frontera de Dedekind, no en esta recuperación.
+> **Nota fundacional.** Una vez dada la sucesión con sus propiedades de frontera, las dos inclusiones se obtienen directamente. En particular, para la segunda bastan el término $a_N$ y la clausura inferior. El recurso a la lógica clásica en la selección de los aproximantes se ha hecho explícito en la definición 11.7.1.
 >
 
 ### Teorema 11.7.6 — Sobreyectividad de $\Phi$
@@ -402,7 +411,7 @@ $$
 
 **Demostración.**
 
-Sea $\alpha\in\mathbb R_D$. Por Proposición 11.7.4 — La sucesión canónica es de Cauchy,
+Sea $\alpha\in\mathbb R_D$. Por la proposición 11.7.4,
 
 $$
 \operatorname{seq}_D(\alpha)\in\mathcal C_{\mathbb Q},
@@ -418,7 +427,7 @@ $$
 
 pertenece a $\mathbb R_C$.
 
-La fórmula característica de $\Phi$ sobre clases de Cauchy (Proposición 11.3.2 — Caracterización universal de $\Phi$) da
+La fórmula característica de $\Phi$ sobre clases de Cauchy (proposición 11.3.2) da
 
 $$
 \Phi(x_\alpha)
@@ -426,13 +435,13 @@ $$
 \mathcal L_C\bigl(\operatorname{seq}_D(\alpha)\bigr).
 $$
 
-Por Proposición 11.7.5 — Recuperación exacta de la cortadura, el miembro derecho es exactamente $\alpha$. Por tanto
+Por la proposición 11.7.5, el miembro derecho es exactamente $\alpha$. Por tanto
 
 $$
 \Phi(x_\alpha)=\alpha.
 $$
 
-Como $\alpha$ era arbitraria, todo elemento de $\mathbb R_D$ posee una preimagen. Por Definición 0.6.6 — Inyectividad, sobreyectividad y biyectividad, $\Phi$ es sobreyectiva. ∎
+Como $\alpha$ era arbitraria, todo elemento de $\mathbb R_D$ posee una preimagen. Por la definición 0.6.6, $\Phi$ es sobreyectiva. ∎
 
 ### Corolario 11.7.7 — Biyectividad de la aplicación canónica
 
@@ -447,8 +456,6 @@ $$
 
 **Demostración.**
 
-Proposición 11.6.1 — Igualdad de imágenes e inyectividad de $\Phi$ demuestra que $\Phi$ es inyectiva y Teorema 11.7.6 — Sobreyectividad de $\Phi$ demuestra que es sobreyectiva. Por Definición 0.6.6 — Inyectividad, sobreyectividad y biyectividad, es biyectiva. ∎
+La proposición 11.6.1 demuestra que $\Phi$ es inyectiva y el teorema 11.7.6 demuestra que es sobreyectiva. Por la definición 0.6.6, es biyectiva. ∎
 
-La comparación ha alcanzado ahora un punto decisivo: $\Phi$ preserva suma, producto y orden, y además establece una correspondencia uno a uno y sobre entre los dos conjuntos subyacentes. Seguimos sin identificarlos literalmente: una clase de sucesiones de Cauchy continúa siendo un objeto conjuntista distinto de una cortadura de Dedekind.
-
-Aunque la biyectividad ya permitiría considerar la función inversa mediante Teorema 0.6.7 — Caracterización de las funciones invertibles, no necesitaremos todavía activar una notación nueva para ella. Mantendremos Notación 11.9.2 — Inversa de la comparación canónica libre hasta la conclusión estructural del capítulo, donde el isomorfismo completo será empaquetado formalmente.
+Ya sabemos que $\Phi$ es biyectiva y preserva la suma, el producto y el orden. Por el teorema 0.6.7 admite una función inversa. Antes de describirla conviene precisar qué ocurre con los racionales.

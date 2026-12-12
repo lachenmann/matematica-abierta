@@ -257,9 +257,7 @@ $$
 
 ∎
 
-> apartness de los factores. Sólo usa el preorder asintótico, acotación racional y decisiones de signo
-> para términos racionales individuales. Por ello no hereda la clasicidad de Lema 9.7.2 — Separación eventual respecto de cero ni de la
-> totalidad de $\mathbb R_C$. Tampoco utiliza Choice.
+> **Nota fundacional.** La prueba no distingue entre $x=0_C$ y $x\neq 0_C$, ni exige que los factores estén separados de cero por un margen positivo. Utiliza el preorden asintótico, la acotación racional y la comparación con cero de términos racionales individuales. Por ello prescinde del lema 9.7.2, de la totalidad del orden de $\mathbb R_C$ y del axioma de elección.
 
 ### Teorema 9.10.3 — $\mathbb R_C$ es un cuerpo ordenado
 
