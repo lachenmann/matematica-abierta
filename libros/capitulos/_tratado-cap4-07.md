@@ -1,10 +1,10 @@
 ## 4.7. Formulaciones equivalentes de completitud {#sec-ta-4-7}
 
-La propiedad del supremo no es la única manera puramente ordenada de expresar que no existen huecos. En este punto ya disponemos de suficiente teoría para demostrar dos equivalencias que no requieren todavía sucesiones ni límites.
+Si $A$ tiene supremo, este se encuentra entre cada elemento de $A$ y cada cota superior de $A$. ¿Qué ocurriría si, en lugar de tomar todas las cotas superiores, nos dieran solo algunas? Podría haber más de un punto entre los dos conjuntos. Veremos que la existencia de al menos uno en todos los casos caracteriza la completitud.
 
 ### Definición 4.7.1 — Propiedad de separación {#ta-propiedad-separacion}
 
-Diremos que un cuerpo ordenado $F$ tiene la propiedad de separación si, siempre que $A,B\subseteq F$ sean no vacíos y satisfagan
+Un cuerpo ordenado $F$ tiene la **propiedad de separación** si se cumple la siguiente condición. Dados dos subconjuntos no vacíos $A,B\subseteq F$ tales que
 
 $$
 a\leq b
@@ -20,132 +20,121 @@ a\leq c\leq b
 \text{para todo }a\in A,\ b\in B.
 $$
 
-No llamamos todavía a $(A,B)$ una cortadura. La definición formal de cortadura de Dedekind se reservará para el capítulo siguiente.
+Llamaremos a $c$ un *separador* de $A$ y $B$. Las desigualdades admiten la igualdad. Si un elemento $x$ pertenece a ambos conjuntos, todo separador satisface $x\leq c\leq x$ y, por tanto, coincide con $x$. Tampoco se exige que $A\cup B=F$. La noción de cortadura de Dedekind se introducirá en el capítulo siguiente.
 
-> **Forma positiva auditada.** Si, además de las condiciones anteriores, se suministran testigos $a_0\in A$ y $b_0\in B$, la propiedad se lee como una afirmación completamente positiva sobre dos conjuntos habitados. Ésta es la interfaz que utilizaremos cuando importe distinguir constructividad de mera no vaciedad clásica.
+**No vaciedad y habitabilidad.** Decir que $A$ es no vacío significa que $A\ne\varnothing$. Decir que está habitado significa que existe un $a_0\in A$. En la lógica clásica del tratado podemos pasar de la primera afirmación a la segunda. En efecto, por el principio del tercero excluido, o bien existe tal elemento o bien $A$ carece de elementos. En el segundo caso, por extensionalidad, $A=\varnothing$.
+
+En la **versión positiva** de la propiedad de separación se parte de conjuntos habitados, con testigos $a_0\in A$ y $b_0\in B$, y se pide igualmente la existencia de un separador. Para el supremo y el ínfimo procederemos del mismo modo, dando un testigo de pertenencia al conjunto del que se busca el extremo.
 
 ### Teorema 4.7.2 — Equivalencia entre propiedad del supremo y separación {#ta-supremo-equivale-separacion}
 
-Para un cuerpo ordenado $F$, son equivalentes:
+En un cuerpo ordenado $F$ las siguientes afirmaciones son equivalentes.
 
-1. $F$ tiene la propiedad del supremo;
+1. $F$ tiene la propiedad del supremo.
 2. $F$ tiene la propiedad de separación.
 
 **Demostración.**
 
-Supongamos primero la propiedad del supremo. Sean $A,B$ no vacíos con $a\leq b$ para todo $a\in A$ y $b\in B$. En la formulación positiva, fijemos un testigo $b_0\in B$; en la base clásica actual este testigo se obtiene de la no vaciedad. Entonces $b_0$ es una cota superior de $A$, de modo que existe
+**Del supremo a la separación.** Sean $A,B$ como en la definición anterior. Todo elemento de $B$ es cota superior de $A$. Fijemos $b_0\in B$, lo que es posible por la no vaciedad de $B$. Así disponemos de una cota superior de $A$ y, por la primera propiedad, existe
 
 $$
 c:=\sup A.
 $$
 
-Por definición de supremo, $a\leq c$ para todo $a\in A$. Además cada $b\in B$ es cota superior de $A$, por lo que $c\leq b$. Así $c$ separa $A$ y $B$.
+Por ser cota superior, $c$ satisface $a\leq c$ para todo $a\in A$. Por ser la menor de esas cotas, satisface $c\leq b$ para todo $b\in B$. Luego $c$ separa los dos conjuntos.
 
-Recíprocamente, supongamos la propiedad de separación. Sea $A\subseteq F$ no vacío y acotado superiormente. Sea
-
-$$
-U:=\{u\in F:\forall a\in A\;(a\leq u)\}
-$$
-
-el conjunto de cotas superiores de $A$. La hipótesis «acotado superiormente» proporciona positivamente al menos una cota, de modo que $U$ está habitado. Por definición,
+**De la separación al supremo.** Sea $A\subseteq F$ no vacío y acotado superiormente. Formemos por separación en $F$ el conjunto de todas sus cotas superiores,
 
 $$
-a\leq u
+U:=\{u\in F:\forall a\in A\;(a\leq u)\}.
 $$
 
-para todo $a\in A$ y $u\in U$. La propiedad de separación proporciona $c\in F$ tal que
+La hipótesis de acotación proporciona una cota $u_0$ y, por tanto, un elemento de $U$. Como cada $a\in A$ es menor o igual que cada $u\in U$, la segunda propiedad proporciona $c\in F$ tal que
 
 $$
 a\leq c\leq u
+\qquad
+\text{para todo }a\in A,\ u\in U.
 $$
 
-para todo $a\in A$ y $u\in U$.
+Al fijar $u=u_0$ obtenemos $a\leq c$ para todo $a\in A$. Así $c\in U$. Ahora podemos fijar $a_0\in A$ por la no vaciedad de $A$. Al tomar $a=a_0$ obtenemos $c\leq u$ para todo $u\in U$. Por tanto $c$ es la menor de las cotas superiores de $A$, es decir, $c=\sup A$. ∎
 
-La primera desigualdad dice que $c$ es cota superior de $A$; la segunda, que $c$ es menor o igual que cualquier cota superior. Por tanto
-
-$$
-c=\sup A.
-$$
-
-Así $F$ tiene la propiedad del supremo. ∎
-
-> **Nota fundacional.** Una vez suministrados testigos de habitabilidad para los conjuntos que el enunciado clásico llama «no vacíos», el mecanismo matemático de la equivalencia es constructivamente compatible. La única clasicidad aquí registrada procede de convertir no vaciedad negativa en datos positivos.
+En las versiones positivas, el primer argumento utiliza $a_0$ para aplicar la propiedad del supremo y $b_0$ como cota. El segundo utiliza $a_0$ y $u_0$ para aplicar la propiedad de separación. Con esos testigos, ambas implicaciones prescinden del tercero excluido.
 
 ### Definición 4.7.3 — Principio de intersección de intervalos cerrados {#ta-principio-interseccion-intervalos-cerrados}
 
-Diremos que un cuerpo ordenado $F$ satisface el principio de intersección de intervalos cerrados si para todo conjunto no vacío $I$ y toda pareja de familias
+Un cuerpo ordenado $F$ satisface el **principio de intersección de intervalos cerrados** si, para todo conjunto no vacío $I$ y cualesquiera dos familias de elementos de $F$,
 
 $$
 (a_i)_{i\in I},
 \qquad
-(b_i)_{i\in I}
+(b_i)_{i\in I},
 $$
 
-de elementos de $F$ tales que
+la condición
 
 $$
 a_i\leq b_j
 \qquad
-\text{para todos }i,j\in I,
+\text{para todos }i,j\in I
 $$
 
-se tiene
+implica que
 
 $$
-\boxed{
-\bigcap_{i\in I}[a_i,b_i]\neq\varnothing.
-}
+\boxed{\bigcap_{i\in I}[a_i,b_i]\ne\varnothing.}
 $$
 
-La hipótesis cruzada $a_i\leq b_j$ es deliberadamente más fuerte que exigir únicamente $a_i\leq b_i$: garantiza que todos los extremos izquierdos quedan a la izquierda de todos los extremos derechos.
+Cada extremo izquierdo debe ser menor o igual que **todos** los extremos derechos. Si solo exigiéramos $a_i\leq b_i$ para cada $i$, los intervalos $[0,0]$ y $[1,1]$ cumplirían ese requisito y, sin embargo, carecerían de punto común. La condición cruzada los excluye, pues exigiría $1\leq0$.
 
-> **Forma positiva auditada.** La conclusión anterior puede expresarse sin negación como
-> $$
-> \boxed{
-> \exists c\in F\;\forall i\in I,
-> \quad a_i\leq c\leq b_i.
-> }
-> $$
-> Si además $I$ viene con un testigo $i_0\in I$, esta formulación evita convertir una mera no vaciedad en un índice concreto.
+Las familias son funciones de $I$ en $F$. No se exige que los intervalos estén encajados ni que el conjunto de índices tenga un orden. La intersección se forma dentro de $F$ y consta de los $c\in F$ para los que $a_i\leq c\leq b_i$ en cada índice $i$.
+
+En la **versión positiva** se da un índice $i_0\in I$ y, bajo la misma condición cruzada, se exige
+
+$$
+\boxed{\exists c\in F\;\forall i\in I\;(a_i\leq c\leq b_i).}
+$$
+
+Hay aquí dos usos posibles del paso de no vaciedad a habitabilidad. Si disponemos del principio en su forma positiva y solo sabemos que $I\ne\varnothing$, necesitamos obtener un índice para aplicarlo. A la inversa, si disponemos del principio en su forma original y pedimos un punto común, necesitamos obtenerlo de la no vaciedad de la intersección.
 
 ### Teorema 4.7.4 — Equivalencia con el principio de intersección de intervalos {#ta-completitud-equivale-interseccion-intervalos}
 
-Para un cuerpo ordenado $F$, son equivalentes:
+En un cuerpo ordenado $F$ las siguientes afirmaciones son equivalentes.
 
-1. $F$ es completo;
-2. $F$ satisface el [principio de intersección de intervalos cerrados](#ta-principio-interseccion-intervalos-cerrados).
+1. $F$ es completo.
+2. $F$ satisface el principio de intersección de intervalos cerrados de la definición [4.7.3](#ta-principio-interseccion-intervalos-cerrados).
 
 **Demostración.**
 
-Supongamos que $F$ es completo. Sean $I$, $(a_i)$ y $(b_i)$ como en la [Definición 4.7.3](#ta-principio-interseccion-intervalos-cerrados). Las imágenes
+**De la completitud a la intersección.** Supongamos que $F$ es completo. Sean $I$, $(a_i)_{i\in I}$ y $(b_i)_{i\in I}$ como en la definición [4.7.3](#ta-principio-interseccion-intervalos-cerrados). Las imágenes de las dos familias se forman por separación en $F$,
 
 $$
 A:=\{a_i:i\in I\},
 \qquad
-B:=\{b_i:i\in I\}
+B:=\{b_i:i\in I\}.
 $$
 
-existen por separación dentro de $F$. En la forma positiva, un testigo $i_0\in I$ produce directamente $a_{i_0}\in A$ y $b_{i_0}\in B$. La hipótesis cruzada implica $a\leq b$ para todo $a\in A$ y $b\in B$. Por el [Teorema 4.7.2](#ta-supremo-equivale-separacion) existe $c\in F$ con
+Por la no vaciedad de $I$ podemos fijar $i_0\in I$. Así $a_{i_0}\in A$ y $b_{i_0}\in B$. Dados $a\in A$ y $b\in B$, existen $i,j\in I$ con $a=a_i$ y $b=b_j$. Los índices pueden ser distintos, y precisamente por eso usamos la condición cruzada para obtener $a_i\leq b_j$.
+
+Por el teorema [4.7.2](#ta-supremo-equivale-separacion) existe un separador $c$ de $A$ y $B$. Al considerar los dos extremos de un mismo intervalo obtenemos
 
 $$
 a_i\leq c\leq b_i
+\qquad
+\text{para todo }i\in I.
 $$
 
-para todo $i\in I$. Por tanto
+Por consiguiente, $c$ pertenece a la intersección de todos los intervalos.
+
+**De la intersección a la completitud.** Supongamos ahora el principio de intersección. Por el teorema [4.7.2](#ta-supremo-equivale-separacion) basta demostrar la propiedad de separación. Sean $A,B\subseteq F$ no vacíos y tales que $a\leq b$ para todo $a\in A$ y $b\in B$.
+
+Queremos que un mismo punto pertenezca a cada uno de los intervalos $[a,b]$ así obtenidos. Tomemos, pues, como conjunto de índices
 
 $$
-c\in\bigcap_{i\in I}[a_i,b_i].
+I:=A\times B.
 $$
 
-Recíprocamente, supongamos el principio de intersección. Para demostrar completitud basta, por el [Teorema 4.7.2](#ta-supremo-equivale-separacion), demostrar la propiedad de separación. Sean $A,B\subseteq F$ no vacíos con $a\leq b$ para todos $a\in A$ y $b\in B$.
-
-En la forma positiva, fijemos testigos $a_0\in A$ y $b_0\in B$. Entonces
-
-$$
-I:=A\times B
-$$
-
-está habitado por $(a_0,b_0)$. Para $i=(a,b)\in I$ definimos
+Fijemos $a_0\in A$ y $b_0\in B$ por la no vaciedad de ambos conjuntos. El par $\langle a_0,b_0\rangle$ pertenece a $I$. Para $i=\langle a,b\rangle\in I$ ponemos
 
 $$
 \alpha_i:=a,
@@ -153,57 +142,53 @@ $$
 \beta_i:=b.
 $$
 
-Si $i=(a,b)$ y $j=(a',b')$, la hipótesis de separación da
+Las coordenadas de un par ordenado están determinadas de manera única, de modo que estas reglas definen dos funciones de $I$ en $F$. Si $i=\langle a,b\rangle$ y $j=\langle a',b'\rangle$, la hipótesis sobre $A$ y $B$ da
 
 $$
 \alpha_i=a\leq b'=\beta_j.
 $$
 
-Por el principio de intersección existe
+Se cumple, pues, la condición cruzada. Por hipótesis, la intersección de estos intervalos es no vacía. Por el paso clásico ya explicado, existe
 
 $$
 c\in\bigcap_{i\in I}[\alpha_i,\beta_i].
 $$
 
-Para cada $a\in A$, el índice $(a,b_0)\in I$ da $a\leq c$; para cada $b\in B$, el índice $(a_0,b)\in I$ da $c\leq b$. Así $c$ separa $A$ y $B$.
+Para cada $a\in A$, el intervalo de índice $\langle a,b_0\rangle$ da $a\leq c$. Para cada $b\in B$, el intervalo de índice $\langle a_0,b\rangle$ da $c\leq b$. Así $c$ separa $A$ y $B$. Por el teorema [4.7.2](#ta-supremo-equivale-separacion), $F$ es completo. ∎
 
-Por el [Teorema 4.7.2](#ta-supremo-equivale-separacion), $F$ es completo. ∎
-
-> **Nota fundacional.** La prueba no construye una función de elección sobre una familia. Sólo utiliza los testigos globales de habitabilidad de $I$ o de $A,B$. En la formulación original por «no vacío», la obtención de esos testigos pertenece a la lógica clásica ambiente.
+En la primera implicación, un solo índice $i_0$ basta para obtener elementos de ambas imágenes. En la segunda, el par de testigos $a_0,b_0$ sirve para formar un índice y el principio positivo proporciona directamente el punto común. En estas versiones, las dos implicaciones prescinden del tercero excluido. Tampoco se ha elegido un punto en cada intervalo. Las dos familias de extremos están dadas desde el comienzo.
 
 ### Corolario 4.7.5 — Cuatro formulaciones de completitud disponibles en esta etapa {#ta-cuatro-formulaciones-completitud}
 
-Para un cuerpo ordenado $F$, son equivalentes en el desarrollo actual:
+En un cuerpo ordenado $F$ las cuatro afirmaciones siguientes son equivalentes.
 
-1. todo subconjunto no vacío y acotado superiormente posee supremo;
-2. todo subconjunto no vacío y acotado inferiormente posee ínfimo;
-3. $F$ tiene la propiedad de separación;
-4. $F$ satisface el principio de intersección de intervalos cerrados de la [Definición 4.7.3](#ta-principio-interseccion-intervalos-cerrados).
+1. Todo subconjunto no vacío de $F$ acotado superiormente posee supremo en $F$.
+2. Todo subconjunto no vacío de $F$ acotado inferiormente posee ínfimo en $F$.
+3. $F$ tiene la propiedad de separación.
+4. $F$ satisface el principio de intersección de intervalos cerrados de la definición [4.7.3](#ta-principio-interseccion-intervalos-cerrados).
 
 **Demostración.**
 
-Las equivalencias entre $1$, $3$ y $4$ son los [Teoremas 4.7.2](#ta-supremo-equivale-separacion) y [4.7.4](#ta-completitud-equivale-interseccion-intervalos). La [Proposición 4.6.2](#ta-supremo-implica-infimo) da $(1)\Rightarrow(2)$.
+La equivalencia entre (1) y (3) se demostró en el teorema [4.7.2](#ta-supremo-equivale-separacion) y la equivalencia entre (1) y (4) en el teorema [4.7.4](#ta-completitud-equivale-interseccion-intervalos). Por la proposición [4.6.2](#ta-supremo-implica-infimo), (1) implica (2).
 
-Para probar $(2)\Rightarrow(1)$, supongamos que todo subconjunto no vacío y acotado inferiormente posee ínfimo. Sea $A\subseteq F$ no vacío y acotado superiormente. Entonces
+Queda probar que (2) implica (1). Sea $A\subseteq F$ no vacío y sea $u$ una cota superior de $A$. Como al tomar opuestos se invierte el orden, consideremos el conjunto
 
 $$
--A=\{-a:a\in A\}
+-A:=\{y\in F:\exists a\in A\;(y=-a)\},
 $$
 
-es no vacío y está acotado inferiormente: si $u$ es una cota superior de $A$, entonces $-u\leq-a$ para todo $a\in A$. Existe, pues,
+formado por separación en $F$. Si $-A$ fuera vacío, tampoco $A$ tendría elementos, pues todo $a\in A$ da $-a\in -A$. Así, $-A\ne\varnothing$. Además, de $a\leq u$ se sigue $-u\leq-a$ para todo $a\in A$. Así $-A$ está acotado inferiormente y por (2) existe
 
 $$
 t:=\inf(-A).
 $$
 
-Para todo $a\in A$, $t\leq-a$, luego $a\leq-t$; así $-t$ es cota superior de $A$. Si $v$ es otra cota superior de $A$, entonces $-v$ es cota inferior de $-A$, por lo que $-v\leq t$, y al invertir signos obtenemos $-t\leq v$. Por tanto
+Para cada $a\in A$ se tiene $t\leq-a$ y por tanto $a\leq-t$. Luego $-t$ es cota superior de $A$. Si $v$ es cualquier cota superior de $A$, entonces $-v$ es cota inferior de $-A$. Por la definición de ínfimo, $-v\leq t$, de donde $-t\leq v$. Esto demuestra que $-t$ es la menor de las cotas superiores de $A$. En consecuencia,
 
 $$
--t=\sup A.
+\sup A=-\inf(-A).
 $$
 
-Así $2$ implica $1$, y las cuatro condiciones son equivalentes. ∎
+Con un testigo $a_0\in A$ disponemos directamente del testigo $-a_0\in -A$. El mismo traslado de testigos sirve en la implicación de (1) a (2). Junto con las dos equivalencias ya demostradas en sus versiones positivas, esto prueba también la equivalencia de las cuatro formulaciones con testigos. ∎
 
-No incluimos todavía equivalencias formuladas mediante sucesiones monótonas, sucesiones de Cauchy o convergencia de intervalos encajados con longitudes tendiendo a cero. Esas formulaciones exigen conceptos que aún no han sido construidos y serán incorporadas en el momento deductivamente correcto.
-
----
+Estas equivalencias se han obtenido sin recurrir a sucesiones ni a límites. El estudio de las sucesiones monótonas, de las sucesiones de Cauchy y de los intervalos encajados cuyas longitudes tienden a cero requerirá que precisemos antes qué entendemos por convergencia.
