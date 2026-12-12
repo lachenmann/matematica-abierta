@@ -1,139 +1,100 @@
 ## 2.8. Forma normal con signo y ausencia de divisores de cero {#sec-ta-2-8}
 
-La representación de un entero por un par no es única, pero todo entero puede reducirse a una forma especialmente simple: o bien $[(n,0)]$, o bien $[(0,n)]$. Este resultado convierte la intuición de «positivo o negativo» en un teorema.
+Podemos representar una misma clase mediante muchos pares. Por ejemplo, $(a,b)$ y $(S(a),S(b))$ representan el mismo entero, pues
+
+$$
+a+S(b)=S(a+b)=S(a)+b=b+S(a).
+$$
+
+¿Podemos encontrar en cada clase un par con alguna coordenada igual a cero? Para responder bastará comparar las dos coordenadas en el orden natural. El orden de los enteros se introducirá en la sección siguiente.
 
 ### Teorema 2.8.1 — Forma normal con signo {#ta-forma-normal-signo}
 
 *Glosario: [forma normal con signo](../otros/tratado-de-analisis-glosario.md#gl-forma-normal-signo)*
 
-Para todo $z\in\mathbb Z$, exactamente una de las siguientes alternativas es verdadera:
+Para cada $z\in\mathbb Z$ se cumple exactamente una de las tres afirmaciones siguientes.
 
-1. $z=0_{\mathbb Z}$;
-2. existe un único $n\in\mathbb N$ con $n\neq0$ tal que $z=\iota(n)$;
-3. existe un único $n\in\mathbb N$ con $n\neq0$ tal que $z=-\iota(n)$.
+1. $z=0_{\mathbb Z}$.
+2. Existe un único $n\in\mathbb N$ con $n\neq0$ tal que $z=\iota(n)$.
+3. Existe un único $n\in\mathbb N$ con $n\neq0$ tal que $z=-\iota(n)$.
 
-**Demostración.**  
-Sea
+**Demostración.**
 
-$$
-z=[(a,b)].
-$$
+**Existencia.** Sea $z=[(a,b)]$. La [tricotomía decidible de los naturales](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-tricotomia-decidible-naturales) (proposición 1.6.7) permite distinguir tres casos.
 
-Aplicamos la [tricotomía decidible de los naturales](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-tricotomia-decidible-naturales) a $a$ y $b$.
+**Si $a=b$**, la igualdad $a+0=b+0$ da $[(a,b)]=[(0,0)]$, de modo que $z=0_{\mathbb Z}$.
 
-**Caso $a=b$.** El criterio de igualdad de clases da
+**Si $b<a$**, la definición del orden en $\mathbb N$ da un natural $n$ tal que $a=b+n$. Si $n$ fuera cero, tendríamos $a=b$. Por tanto, $n\neq0$. Como $a+0=b+n$, el criterio de igualdad de clases da
 
 $$
-[(a,b)]=[(0,0)]=0_{\mathbb Z}.
+z=[(a,b)]=[(n,0)]=\iota(n).
 $$
 
-**Caso $b<a$.** Entonces $b\leq a$, de modo que existe $n\in\mathbb N$ con
+**Si $a<b$**, existe un natural $n$ tal que $b=a+n$. También en este caso $n\neq0$. Ahora $a+n=b+0$, de donde
 
 $$
-a=b+n.
+z=[(a,b)]=[(0,n)]=-\iota(n).
 $$
 
-Además $n\neq0$: si $n=0$, tendríamos $a=b$, contradicción. El criterio de igualdad de clases da
+**Unicidad.** Si $\iota(m)=\iota(n)$, la inyectividad da $m=n$. Si $-\iota(m)=-\iota(n)$, las clases de $(0,m)$ y $(0,n)$ coinciden. Por tanto, $0+n=m+0$, y también en este caso $m=n$.
+
+**Exclusión mutua.** La igualdad de la clase de $(n,0)$ o de $(0,n)$ con la de $(0,0)$ implica $n=0$. Falta excluir la coincidencia de las dos formas de signo contrario. Si $\iota(m)=-\iota(n)$, entonces
 
 $$
-[(a,b)]=[(n,0)]=\iota(n).
+[(m,0)]=[(0,n)]
+\quad\Longrightarrow\quad
+m+n=0+0=0.
 $$
 
-**Caso $a<b$.** Existe $n\in\mathbb N$ con
+Por la proposición 1.4.7, se sigue que $m=n=0$. Así, para índices no nulos ambas formas son incompatibles. ∎
 
-$$
-b=a+n,
-$$
-
-y nuevamente $n\neq0$. Entonces
-
-$$
-[(a,b)]=[(0,n)]=-\iota(n).
-$$
-
-Queda la unicidad dentro de las dos formas no nulas y su exclusión mutua. Si $\iota(m)=\iota(n)$, la inyectividad de $\iota$ da $m=n$. Si $-\iota(m)=-\iota(n)$, el criterio de igualdad de clases aplicado a $[(0,m)]$ y $[(0,n)]$ da $m=n$.
-
-Si $\iota(n)=0_{\mathbb Z}$ o $-\iota(n)=0_{\mathbb Z}$, el mismo criterio fuerza $n=0$. Finalmente, si $m,n\neq0$ y
-
-$$
-\iota(m)=-\iota(n),
-$$
-
-entonces $[(m,0)]=[(0,n)]$, y por tanto $m+n=0$. La propiedad de suma nula en $\mathbb N$ fuerza $m=n=0$, contradicción.
-
-Como la tricotomía de $a,b$ es decidible y exhaustiva, las tres formas anteriores son exhaustivas y mutuamente excluyentes. ∎
+Llamamos **forma normal con signo** a la representación obtenida. Aunque el par de partida pueda variar, la alternativa y, cuando corresponde, el natural no nulo quedan determinados por la clase.
 
 ### Proposición 2.8.2 — $0_{\mathbb Z}\neq1_{\mathbb Z}$ {#ta-cero-uno-enteros-distintos}
 
-Se tiene
+El cero y la unidad de $\mathbb Z$ son distintos.
 
-$$
-0_{\mathbb Z}\neq1_{\mathbb Z}.
-$$
+**Demostración.**
 
-**Demostración.**  
-Si $[(0,0)]=[(1,0)]$, el criterio de igualdad daría
-
-$$
-0+0=0+1,
-$$
-
-es decir,
-
-$$
-0=1.
-$$
-
-Pero $1=S(0)$ y las propiedades de Peano afirman que $0$ no es sucesor. Contradicción. ∎
+Si $[(0,0)]=[(1,0)]$, el criterio de igualdad de clases daría $0+0=0+1$ en $\mathbb N$, es decir, $0=1$. Pero $1=S(0)$ y la proposición 1.2.4 excluye que un sucesor sea cero. ∎
 
 ### Proposición 2.8.3 — Ausencia de divisores de cero {#ta-ausencia-divisores-cero-enteros}
 
-Para $x,y\in\mathbb Z$,
+Sean $x,y\in\mathbb Z$. Entonces
 
 $$
 xy=0_{\mathbb Z}
 \quad\Longrightarrow\quad
-x=0_{\mathbb Z}
-\ \text{o}\
-y=0_{\mathbb Z}.
+x=0_{\mathbb Z}\ \text{o}\ y=0_{\mathbb Z}.
 $$
 
-**Demostración.**  
-Supongamos $xy=0_{\mathbb Z}$ y apliquemos el Teorema 2.8.1 a $x$ y a $y$.
+**Demostración.**
 
-Si alguna de las dos formas normales es $0_{\mathbb Z}$, la conclusión es inmediata. Quedan sólo los cuatro casos en que existen $m,n\in\mathbb N$, ambos no nulos, y
+Supongamos que $xy=0_{\mathbb Z}$. Apliquemos el teorema 2.8.1 a cada factor. Si alguna de las dos formas normales es cero, ya tenemos la conclusión. En las demás alternativas, $x$ es $\iota(m)$ o $-\iota(m)$ e $y$ es $\iota(n)$ o $-\iota(n)$, con $m$ y $n$ naturales no nulos.
 
-$$
-x\in\{\iota(m),-\iota(m)\},
-\qquad
-y\in\{\iota(n),-\iota(n)\}.
-$$
-
-Por la definición del producto entero, en esos cuatro casos $xy$ es respectivamente una de las clases
+Calculemos los cuatro productos. Por ejemplo, al multiplicar $[(m,0)]$ por $[(0,n)]$ obtenemos
 
 $$
-\iota(mn)
-\qquad\text{o}\qquad
--\iota(mn).
+[(m\cdot0+0\cdot n,\;mn+0\cdot0)]=[(0,mn)].
 $$
 
-Como $m\neq0$ y $n\neq0$, el producto nulo en $\mathbb N$ da $mn\neq0$. La forma normal implica entonces que ni $\iota(mn)$ ni $-\iota(mn)$ es $0_{\mathbb Z}$, contradiciendo $xy=0_{\mathbb Z}$.
-
-Por tanto los cuatro casos no nulos son imposibles y necesariamente
+Al aplicar la misma regla a las cuatro combinaciones se obtiene
 
 $$
-x=0_{\mathbb Z}
-\quad\text{o}\quad
-y=0_{\mathbb Z}.
+\begin{aligned}
+[(m,0)][(n,0)]&=[(mn,0)],\\
+{}[(m,0)][(0,n)]&=[(0,mn)],\\
+{}[(0,m)][(n,0)]&=[(0,mn)],\\
+{}[(0,m)][(0,n)]&=[(mn,0)].
+\end{aligned}
 $$
 
-∎
+Los signos iguales dan $\iota(mn)$ y los signos contrarios dan $-\iota(mn)$. Como $m\neq0$ y $n\neq0$, por la proposición 1.5.9 tenemos $mn\neq0$. Por la exclusión mutua demostrada en el teorema 2.8.1, ninguna de las dos clases puede ser $0_{\mathbb Z}$. Esto contradice la hipótesis sobre $xy$ y descarta las cuatro combinaciones. ∎
 
 ### Teorema 2.8.4 — $\mathbb Z$ es un dominio de integridad {#ta-dominio-integridad-enteros}
 
 El anillo conmutativo $\mathbb Z$ es un [dominio de integridad](../otros/tratado-de-analisis-glosario.md#gl-dominio-integridad).
 
-**Demostración.**  
-En §2.6 demostramos que $\mathbb Z$ es un anillo conmutativo con identidad. La Proposición 2.8.2 demuestra $0_{\mathbb Z}\neq1_{\mathbb Z}$ y la Proposición 2.8.3 demuestra la ausencia de divisores de cero. Éstas son exactamente las condiciones fijadas en la convención de dominio de integridad. ∎
+**Demostración.**
 
----
+Por el teorema 2.6.3, $\mathbb Z$ es un anillo conmutativo con unidad. Por la proposición 2.8.2, su unidad es distinta de cero. Por la proposición 2.8.3, un producto solo se anula si se anula alguno de los factores. Estas son las condiciones de la convención 2.6.2. ∎

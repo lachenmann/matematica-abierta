@@ -1,27 +1,15 @@
 ## 2.11. Por qué la construcción funciona {#sec-ta-2-11}
 
-El paso de $\mathbb N$ a $\mathbb Z$ ilustra un patrón que reaparecerá varias veces en el tratado.
-
-Primero identificamos una operación que no está cerrada en el sistema disponible: la resta. Después representamos formalmente los resultados deseados mediante objetos construidos con material ya existente: pares de naturales. Como esa representación es redundante, imponemos una relación de equivalencia. Sólo entonces pasamos al cociente.
-
-La estructura algebraica no se supone en el cociente. Cada operación se define primero sobre representantes, se prueba compatible con la equivalencia y finalmente desciende a las clases.
-
-El esquema es
+Volvamos al par $(a,b)$. Al comenzar el capítulo carecíamos de una sustracción definida para todos los naturales. Ahora podemos precisar qué diferencia representa ese par. En efecto,
 
 $$
-\boxed{
-\text{representantes}
-\to
-\text{equivalencia}
-\to
-\text{cociente}
-\to
-\text{buena definición}
-\to
-\text{estructura}.
-}
+\begin{aligned}
+\iota(a)-\iota(b)
+&=[(a,0)]+[(0,b)]\\
+&=[(a,b)].
+\end{aligned}
 $$
 
-Esta disciplina será decisiva en el capítulo siguiente. Los números racionales volverán a construirse mediante un cociente, esta vez para hacer posible la división por todo entero no nulo.
+Esta igualdad permite leer el criterio de equivalencia en el lenguaje de la aritmética recién construida. Los pares $(a,b)$ y $(c,d)$ representan la misma diferencia precisamente cuando $a+d=b+c$. Pudimos imponer esta condición desde el comienzo porque solo requiere sumar naturales.
 
----
+La misma distinción entre pares y clases explica la necesidad de las pruebas de compatibilidad. Una regla sobre pares permite efectuar un cálculo. Para que el resultado determine una operación sobre los enteros, hay que demostrar que al sustituir los pares por otros equivalentes se obtiene una clase idéntica. Una vez probado esto, podemos usar cualquier representante en cada cálculo.

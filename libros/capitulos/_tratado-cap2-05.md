@@ -1,53 +1,39 @@
 ## 2.5. Multiplicación de enteros {#sec-ta-2-5}
 
-La multiplicación debe ser compatible con la interpretación heurística de los pares como diferencias. Formalmente, la identidad
+La suma de diferencias formales se calcula por coordenadas. Para el producto necesitamos combinar cada coordenada del primer par con las dos del segundo. Podemos descubrir la regla pensando en el papel que desempeña el intercambio de coordenadas.
 
-$$
-(a-b)(c-d)
-=
-(ac+bd)-(ad+bc)
-$$
+Al multiplicar $(a,b)$ por $(c,0)$, esperamos que las dos coordenadas queden multiplicadas por $c$. Esto sugiere el par $(ac,bc)$. Como $(0,d)$ representa al opuesto de $[(d,0)]$, para el producto con $(0,d)$ ensayaremos el par $(bd,ad)$, obtenido al intercambiar las coordenadas de $(ad,bd)$.
 
-sugiere la regla
-
-$$
-(a,b)(c,d):=(ac+bd,ad+bc).
-$$
-
-La fórmula utiliza sólo suma y producto de naturales, por lo que es legítima en nuestro nivel actual.
+Ahora bien, $[(c,d)]=[(c,0)]+[(0,d)]$. Si queremos que el producto distribuya respecto de la suma, la regla que conviene ensayar es sumar los pares $(ac,bc)$ y $(bd,ad)$. Esta consideración motiva la definición. La validez de la regla en el cociente y la distributividad se demostrarán por separado.
 
 ### Definición 2.5.1 — Producto de diferencias formales {#ta-producto-diferencias-formales}
 
-Definimos
+Definimos la función
 
 $$
 \mu_{\mathbb Z}:
 (\mathbb N\times\mathbb N)\times(\mathbb N\times\mathbb N)
-\to
-\mathbb N\times\mathbb N
+\longrightarrow \mathbb N\times\mathbb N
 $$
 
-por
+mediante la regla
 
 $$
 \boxed{
 \mu_{\mathbb Z}\bigl((a,b),(c,d)\bigr)
-=
-(ac+bd,\;ad+bc).
+:=(ac+bd,\;ad+bc).
 }
 $$
 
+Los cuatro productos y las dos sumas son operaciones sobre naturales. Cada par de entradas determina, pues, un único par de naturales como resultado. La existencia de la función se sigue de la proposición 0.6.3 bis.
+
 ### Proposición 2.5.2 — Compatibilidad del producto con $\sim_{\mathbb Z}$ {#ta-compatibilidad-producto-enteros}
 
-Si
+Sean $(a,b)$, $(a',b')$, $(c,d)$ y $(c',d')$ pares de naturales. Si
 
 $$
 (a,b)\sim_{\mathbb Z}(a',b')
-$$
-
-y
-
-$$
+\qquad\text{y}\qquad
 (c,d)\sim_{\mathbb Z}(c',d'),
 $$
 
@@ -59,105 +45,58 @@ $$
 (a'c'+b'd',a'd'+b'c').
 $$
 
-**Demostración.**  
-Demostraremos primero compatibilidad al modificar solamente el primer factor.
+**Demostración.**
 
-Supongamos
-
-$$
-(a,b)\sim_{\mathbb Z}(a',b'),
-$$
-
-de modo que
+**Cambio del primer factor.** Fijemos $(c,d)$. La primera hipótesis da $a+b'=b+a'$. Para probar que los productos de $(a,b)$ y $(a',b')$ por $(c,d)$ son equivalentes, debemos verificar la igualdad de las sumas cruzadas
 
 $$
-a+b'=b+a'.
+(ac+bd)+(a'd+b'c)=(ad+bc)+(a'c+b'd).
 $$
 
-Fijemos $(c,d)$. Debemos probar
+Conviene reunir, en cada miembro, los términos que contienen $c$ y los que contienen $d$. Por las leyes asociativa y conmutativa de la suma y la distributividad en $\mathbb N$,
 
 $$
-(ac+bd,ad+bc)
-\sim_{\mathbb Z}
-(a'c+b'd,a'd+b'c).
-$$
-
-Por definición de $\sim_{\mathbb Z}$ esto equivale a
-
-$$
+\begin{aligned}
 (ac+bd)+(a'd+b'c)
-=
-(ad+bc)+(a'c+b'd).
+  &=(ac+b'c)+(bd+a'd)\\
+  &=(a+b')c+(b+a')d,\\[4pt]
+(ad+bc)+(a'c+b'd)
+  &=(bc+a'c)+(ad+b'd)\\
+  &=(b+a')c+(a+b')d.
+\end{aligned}
 $$
 
-El miembro izquierdo puede reagruparse como
+Como $a+b'=b+a'$, las dos expresiones son iguales.
+
+**Cambio del segundo factor.** La regla sobre pares es simétrica. En efecto, por la conmutatividad del producto y de la suma de naturales,
 
 $$
-c(a+b')+d(b+a'),
+(ac+bd,ad+bc)=(ca+db,cb+da).
 $$
 
-mientras que el derecho se reagrupa como
+Podemos, pues, intercambiar los factores, cambiar el representante que ahora ocupa el primer lugar y volver a intercambiarlos.
+
+**Cambio de ambos factores.** Escribamos $p=(a,b)$, $p'=(a',b')$, $q=(c,d)$ y $q'=(c',d')$. En virtud de los dos pasos anteriores,
 
 $$
-d(a+b')+c(b+a').
+\begin{aligned}
+\mu_{\mathbb Z}(p,q)&\sim_{\mathbb Z}\mu_{\mathbb Z}(p',q),\\
+\mu_{\mathbb Z}(p',q)&\sim_{\mathbb Z}\mu_{\mathbb Z}(p',q').
+\end{aligned}
 $$
 
-Como $a+b'=b+a'$, ambos miembros son iguales a
-
-$$
-c(a+b')+d(a+b')
-$$
-
-salvo el orden de los sumandos. Por conmutatividad de la suma, son iguales. Así el producto es compatible con cambio de representante en el primer factor.
-
-La regla $\mu_{\mathbb Z}$ es simétrica en sus dos argumentos:
-
-$$
-\mu_{\mathbb Z}((a,b),(c,d))
-=
-\mu_{\mathbb Z}((c,d),(a,b)),
-$$
-
-pues el producto y la suma naturales son conmutativos. Por tanto la compatibilidad en el segundo factor se reduce al caso recién demostrado.
-
-Partiendo ahora de
-
-$$
-(a,b)\sim_{\mathbb Z}(a',b')
-$$
-
-y
-
-$$
-(c,d)\sim_{\mathbb Z}(c',d'),
-$$
-
-obtenemos sucesivamente
-
-$$
-\mu_{\mathbb Z}((a,b),(c,d))
-\sim_{\mathbb Z}
-\mu_{\mathbb Z}((a',b'),(c,d))
-$$
-
-y
-
-$$
-\mu_{\mathbb Z}((a',b'),(c,d))
-\sim_{\mathbb Z}
-\mu_{\mathbb Z}((a',b'),(c',d')).
-$$
-
-La transitividad de $\sim_{\mathbb Z}$ concluye la prueba. ∎
+La transitividad de $\sim_{\mathbb Z}$ da la equivalencia buscada. ∎
 
 ### Definición 2.5.3 — Multiplicación en $\mathbb Z$ {#ta-multiplicacion-enteros}
 
 *Glosario: [multiplicación entera](../otros/tratado-de-analisis-glosario.md#gl-multiplicacion-entera)*
 
-Por el principio binario de definición sobre clases existe una única función
+Consideremos la función $\pi_{\mathbb Z}\circ\mu_{\mathbb Z}$, que asigna a cada par de diferencias formales la clase de su producto. Por la proposición 2.5.2, al cambiar los dos representantes por otros equivalentes obtenemos un producto equivalente al primero. Por el lema 0.5.3, los dos productos pertenecen a la misma clase.
+
+Se cumple, por tanto, la hipótesis del principio de definición binaria sobre clases (teorema 2.3.1). Existe una única función
 
 $$
-\cdot_{\mathbb Z}:\mathbb Z\times\mathbb Z\to\mathbb Z
+\cdot_{\mathbb Z}:\mathbb Z\times\mathbb Z\longrightarrow\mathbb Z
 $$
 
 tal que
@@ -165,12 +104,11 @@ tal que
 $$
 \boxed{
 [(a,b)]\cdot_{\mathbb Z}[(c,d)]
-=
-[(ac+bd,\;ad+bc)].
+=[(ac+bd,\;ad+bc)].
 }
 $$
 
-Cuando el contexto determine el sistema numérico, escribiremos $xy$ o $x\cdot y$.
+Escribiremos $xy$ o $x\cdot y$ cuando el contexto determine el sistema numérico.
 
 ### Notación 2.5.4 — Unidad entera {#ta-unidad-entera}
 
@@ -179,9 +117,7 @@ Cuando el contexto determine el sistema numérico, escribiremos $xy$ o $x\cdot y
 Definimos
 
 $$
-\boxed{
-1_{\mathbb Z}:=[(1,0)].
-}
+\boxed{1_{\mathbb Z}:=[(1,0)].}
 $$
 
-De nuevo, $1_{\mathbb Z}$ y el natural $1$ no han sido identificados.
+La primera coordenada es la unidad natural. Veremos enseguida por qué la clase de $(1,0)$ es la unidad para el producto que acabamos de definir.

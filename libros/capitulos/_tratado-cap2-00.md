@@ -1,59 +1,21 @@
 ## 2.0. Por qué necesitamos los enteros {#sec-ta-2-0}
 
-Los números naturales nos permiten contar y sumar cantidades, y su multiplicación y su orden han sido construidos sin apelar a ningún sistema numérico anterior. Sin embargo, la aritmética obtenida en el capítulo precedente posee una limitación esencial: la sustracción no está siempre disponible.
-
-Si $a,b\in\mathbb N$, una ecuación
+Al final del capítulo anterior nos preguntamos en qué casos tiene solución en $\mathbb N$ la ecuación
 
 $$
-a+x=b
+a+x=b.
 $$
 
-tiene solución natural precisamente cuando $a\leq b$. En particular, no existe $x\in\mathbb N$ que satisfaga
+La definición del orden natural y la cancelación aditiva dan la respuesta. La solución existe si y solo si $a\leq b$ y, cuando existe, es única. Por ejemplo, $1+x=0$ carece de solución natural.
 
-$$
-1+x=0.
-$$
-
-No queremos remediar esta deficiencia introduciendo símbolos nuevos de manera puramente formal y declarando después, por decreto, cómo deben operar. Queremos construir un nuevo conjunto cuyos elementos contengan a la aritmética natural mediante una incrustación canónica y en el cual toda ecuación aditiva
+Buscamos un sistema numérico en el que, dados dos elementos cualesquiera $x$ y $z$, la ecuación
 
 $$
 x+y=z
 $$
 
-admita una solución única para $y$.
+tenga siempre una única solución $y$. Queremos además poder reconocer en ese sistema una copia de los naturales, con su suma, su producto y su orden.
 
-La idea heurística es familiar. Una diferencia como $a-b$ puede ser representada por el par $(a,b)$. Pero en este punto del tratado la expresión $a-b$ no tiene todavía significado general en $\mathbb N$. Por ello no la utilizaremos en ninguna definición. El par
+Volvamos a la ecuación $1+x=0$. Aunque no tiene solución natural, podemos registrar sus datos en un par de naturales. Escribamos primero el valor que queremos alcanzar y después la cantidad a la que se ha de sumar $x$. Obtenemos así el par $(0,1)$. En general, a la ecuación $b+x=a$ le asociamos el par $(a,b)$.
 
-$$
-(a,b)\in\mathbb N\times\mathbb N
-$$
-
-será solamente un candidato a representar una diferencia formal.
-
-Hay, sin embargo, un problema inmediato: distintos pares deben representar la misma diferencia. Intuitivamente,
-
-$$
-(5,2),\qquad(4,1),\qquad(3,0)
-$$
-
-deberían describir el mismo entero. La igualdad adecuada entre pares no puede expresarse recurriendo a la resta que precisamente estamos tratando de construir. Debe formularse únicamente con la suma natural ya disponible.
-
-La construcción seguirá, por tanto, la cadena
-
-$$
-\mathbb N
-\longrightarrow
-\mathbb N\times\mathbb N
-\longrightarrow
-\text{diferencias formales}
-\longrightarrow
-\text{relación de equivalencia}
-\longrightarrow
-\mathbb Z
-\longrightarrow
-+,-,\cdot,\leq_{\mathbb Z}.
-$$
-
-En ningún momento utilizaremos el axioma de elección.
-
----
+¿En qué circunstancias deben dos pares representar un mismo número? La respuesta nos permitirá construir los enteros a partir de los naturales, sin presuponer la sustracción ni recurrir al axioma de elección.

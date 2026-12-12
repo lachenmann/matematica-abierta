@@ -1,231 +1,136 @@
 ## 2.4. Cero, opuesto y sustracción {#sec-ta-2-4}
 
+¿Qué par conviene sumar a $(a,b)$ para que las dos coordenadas de la suma sean iguales? El par $(b,a)$ cumple esa condición, pues $a+b=b+a$. Esta observación sugiere cómo construir el opuesto de un entero.
+
 ### Notación 2.4.1 — Cero entero {#ta-cero-entero}
 
 *Glosario: [cero entero](../otros/tratado-de-analisis-glosario.md#gl-cero-entero)*
 
-Definimos
+Definimos el **cero entero** por
 
 $$
-\boxed{
-0_{\mathbb Z}:=[(0,0)].
-}
+\boxed{0_{\mathbb Z}:=[(0,0)].}
 $$
 
-No identificamos todavía este objeto con el $0\in\mathbb N$. Son objetos pertenecientes a sistemas distintos.
+El símbolo $0$ que figura en cada coordenada designa el cero natural. El cero entero es una clase de pares. La proposición 2.2.4 permite describir todos sus representantes. En efecto,
+
+$$
+[(a,b)]=0_{\mathbb Z}
+\iff a+0=b+0
+\iff a=b.
+$$
+
+Así, representan al cero entero exactamente los pares de la forma $(a,a)$.
 
 ### Definición 2.4.2 — Opuesto {#ta-opuesto-enteros}
 
 *Glosario: [opuesto entero](../otros/tratado-de-analisis-glosario.md#gl-opuesto-entero)*
 
-Sobre representantes consideramos la función de intercambio
+Consideremos la función que intercambia las coordenadas de cada diferencia formal,
 
 $$
-\tau:\mathbb N\times\mathbb N\to\mathbb N\times\mathbb N,
-\qquad
-\tau(a,b):=(b,a).
+\tau:\mathbb N\times\mathbb N\longrightarrow\mathbb N\times\mathbb N,
+\qquad \tau(a,b):=(b,a).
 $$
 
-La operación de opuesto en $\mathbb Z$ será la función inducida por $\tau$ después de proyectar al cociente.
+La regla da un único par de naturales para cada par de entrada, de modo que la proposición 0.6.3 bis garantiza la existencia de $\tau$. Llamaremos **opuesto** de $[(a,b)]$ a la clase de $\tau(a,b)$. Para que esta definición tenga sentido debemos comprobar que cualquier otro representante conduce a la misma clase.
 
 ### Proposición 2.4.3 — Buena definición del opuesto {#ta-buena-definicion-opuesto}
 
-Si
-
-$$
-(a,b)\sim_{\mathbb Z}(c,d),
-$$
-
-entonces
-
-$$
-(b,a)\sim_{\mathbb Z}(d,c).
-$$
-
-Por tanto existe una única función
-
-$$
--:\mathbb Z\to\mathbb Z
-$$
-
-satisfaciendo
-
-$$
-\boxed{
--[(a,b)]=[(b,a)].
-}
-$$
-
-**Demostración.**  
-La hipótesis
-
-$$
-(a,b)\sim_{\mathbb Z}(c,d)
-$$
-
-equivale a
-
-$$
-a+d=b+c.
-$$
-
-La condición
-
-$$
-(b,a)\sim_{\mathbb Z}(d,c)
-$$
-
-exige
-
-$$
-b+c=a+d,
-$$
-
-que es la misma igualdad escrita en el orden contrario.
-
-Para aplicar con precisión el principio de definición sobre clases, sea
-
-$$
-\pi_{\mathbb Z}:\mathbb N\times\mathbb N\to\mathbb Z,
-\qquad
-\pi_{\mathbb Z}(a,b):=[(a,b)]
-$$
-
-la proyección canónica, y definamos
-
-$$
-\varphi:=\pi_{\mathbb Z}\circ\tau.
-$$
-
-Entonces
-
-$$
-\varphi(a,b)=[(b,a)].
-$$
-
-La compatibilidad que acabamos de demostrar dice exactamente que
+Para $a,b,c,d\in\mathbb N$ se cumple
 
 $$
 (a,b)\sim_{\mathbb Z}(c,d)
 \quad\Longrightarrow\quad
-\varphi(a,b)=\varphi(c,d).
+(b,a)\sim_{\mathbb Z}(d,c).
 $$
 
-Por el principio general de definición sobre clases existe una única función
+En consecuencia, existe una única función $-:\mathbb Z\to\mathbb Z$ tal que
 
 $$
--:\mathbb Z\to\mathbb Z
+\boxed{-[(a,b)]=[(b,a)].}
 $$
 
-tal que
+**Demostración.**
+
+La hipótesis equivale a $a+d=b+c$. Escrita en el otro sentido, esta igualdad da $b+c=a+d$, que es precisamente la condición para que $(b,a)\sim_{\mathbb Z}(d,c)$.
+
+La función $\tau$ toma valores en el conjunto de pares. Para obtener una función con valores en $\mathbb Z$, compongámosla con la proyección canónica $\pi_{\mathbb Z}$ de §2.3.4. Resulta la función
 
 $$
--([(a,b)])=\varphi(a,b)=[(b,a)].
+\begin{aligned}
+\varphi&:=\pi_{\mathbb Z}\circ\tau,\\
+\varphi(a,b)&=[(b,a)].
+\end{aligned}
 $$
 
-Ésta es la operación de opuesto anunciada. ∎
+Acabamos de probar que, si dos pares son equivalentes, también lo son sus imágenes por $\tau$. Por el criterio de igualdad de clases, $\varphi$ toma el mismo valor en ambos pares. Por el teorema 0.6.15, existe una única función de $\mathbb Z$ en $\mathbb Z$ cuyo valor en $[(a,b)]$ es $\varphi(a,b)$. Esta es la función que denotamos por $x\mapsto -x$. ∎
 
-### Proposición 2.4.4 — Leyes del grupo aditivo {#ta-grupo-aditivo-enteros}
+### Proposición 2.4.4 — Leyes de la suma entera {#ta-grupo-aditivo-enteros}
 
 *Glosario: [grupo abeliano](../otros/tratado-de-analisis-glosario.md#gl-grupo-abeliano)*
 
-Para todos $x,y,z\in\mathbb Z$:
+Para cualesquiera $x,y,z\in\mathbb Z$ se cumplen las siguientes igualdades.
 
-1. $(x+y)+z=x+(y+z)$;
-2. $x+y=y+x$;
-3. $x+0_{\mathbb Z}=x=0_{\mathbb Z}+x$;
+1. $(x+y)+z=x+(y+z)$.
+2. $x+y=y+x$.
+3. $x+0_{\mathbb Z}=x=0_{\mathbb Z}+x$.
 4. $x+(-x)=0_{\mathbb Z}=(-x)+x$.
 
-En consecuencia, la suma convierte a $\mathbb Z$ en un grupo abeliano.
+**Demostración.**
 
-**Demostración.**  
-Sean
+Escribamos
 
 $$
 x=[(a,b)],\qquad y=[(c,d)],\qquad z=[(e,f)].
 $$
 
-Para la asociatividad,
+**Asociatividad.** Aplicando dos veces la definición de la suma entera obtenemos
 
 $$
-(x+y)+z
-=
-[(a+c,b+d)]+[(e,f)]
-=
-[(a+c)+e,(b+d)+f],
+\begin{aligned}
+(x+y)+z&=[((a+c)+e,(b+d)+f)],\\
+x+(y+z)&=[(a+(c+e),b+(d+f))].
+\end{aligned}
 $$
 
-mientras que
+Por asociatividad de la suma natural coinciden las primeras coordenadas de los dos pares y también las segundas. Los pares son iguales y, por tanto, representan la misma clase.
 
-$$
-x+(y+z)
-=
-[(a,b)]+[(c+e,d+f)]
-=
-[(a+(c+e),b+(d+f))].
-$$
-
-Las dos clases son iguales porque la suma natural es asociativa.
-
-Para la conmutatividad,
+**Conmutatividad.** La conmutatividad de la suma natural en cada coordenada da
 
 $$
 x+y=[(a+c,b+d)]=[(c+a,d+b)]=y+x.
 $$
 
-Para el neutro,
+**Neutro.** Como $a+0=a$ y $b+0=b$, tenemos
 
 $$
-x+0_{\mathbb Z}
-=
-[(a+0,b+0)]
-=
-[(a,b)]
-=
-x,
+x+0_{\mathbb Z}=[(a+0,b+0)]=[(a,b)]=x.
 $$
 
-y el otro lado se sigue de conmutatividad.
+Por la conmutatividad recién demostrada, $0_{\mathbb Z}+x=x$.
 
-Finalmente,
-
-$$
-x+(-x)
-=
-[(a,b)]+[(b,a)]
-=
-[(a+b,b+a)].
-$$
-
-Por conmutatividad natural,
+**Opuesto.** Al sumar un entero con su opuesto obtenemos
 
 $$
-a+b=b+a,
+x+(-x)=[(a,b)]+[(b,a)]=[(a+b,b+a)].
 $$
 
-de modo que el criterio de igualdad de clases enteras da
+Aquí importa la distinción entre un par y su clase. Las dos coordenadas del par obtenido son iguales por conmutatividad de la suma natural. Por la proposición 2.2.4, todo par con coordenadas iguales representa a $0_{\mathbb Z}$, como vimos en §2.4.1. Luego $x+(-x)=0_{\mathbb Z}$ y, por conmutatividad, $(-x)+x=0_{\mathbb Z}$. ∎
 
-$$
-[(a+b,b+a)]=[(0,0)]=0_{\mathbb Z}.
-$$
-
-La igualdad $(-x)+x=0_{\mathbb Z}$ se sigue de conmutatividad. ∎
-
-Éste es el primer punto en que la construcción cumple la promesa que motivó al capítulo: todo entero posee un opuesto aditivo construido, no postulado.
+Ya podemos resolver la ecuación que motivó la construcción. Para deshacer la suma de un entero bastará sumar su opuesto.
 
 ### Definición 2.4.5 — Sustracción en $\mathbb Z$ {#ta-sustraccion-enteros}
 
 *Glosario: [sustracción entera](../otros/tratado-de-analisis-glosario.md#gl-sustraccion-entera)*
 
-Para $x,y\in\mathbb Z$ definimos
+Para $x,y\in\mathbb Z$ definimos la **diferencia** entre $x$ e $y$ por
 
 $$
-\boxed{
-x-y:=x+(-y).
-}
+\boxed{x-y:=x+(-y).}
 $$
 
-Ahora, y sólo ahora, el símbolo de sustracción queda disponible como operación total sobre $\mathbb Z$.
+A cada par $(x,y)$ le corresponde un único entero, pues tanto el opuesto como la suma son funciones. Por la proposición 0.6.3 bis obtenemos así una función $\mathbb Z\times\mathbb Z\to\mathbb Z$, la **sustracción**.
 
 ### Proposición 2.4.6 — Resolución universal de ecuaciones aditivas {#ta-resolucion-ecuaciones-aditivas-enteros}
 
@@ -235,55 +140,36 @@ $$
 x+y=z.
 $$
 
-Ese entero es
+La solución es
 
 $$
-\boxed{
-y=z-x.
-}
+\boxed{y=z-x.}
 $$
 
-**Demostración.**  
-Por definición,
+**Demostración.**
+
+**Existencia.** Por la definición de sustracción y las leyes de la suma,
 
 $$
-z-x=z+(-x).
-$$
-
-Entonces, usando asociatividad y conmutatividad,
-
-$$
+\begin{aligned}
 x+(z-x)
-=
-x+(z+(-x))
-=
-z+(x+(-x))
-=
-z+0_{\mathbb Z}
-=
-z.
+&=x+(z+(-x))\\
+&=(x+z)+(-x)\\
+&=(z+x)+(-x)\\
+&=z+(x+(-x))\\
+&=z+0_{\mathbb Z}=z.
+\end{aligned}
 $$
 
-Existe, por tanto, una solución.
-
-Si $x+y=z$, sumamos $-x$ a ambos lados:
+**Unicidad.** Sea $y$ cualquier solución. Sumemos el opuesto de $x$ por la izquierda a los dos miembros de $x+y=z$. Entonces
 
 $$
-(-x)+(x+y)=(-x)+z.
+\begin{aligned}
+y&=0_{\mathbb Z}+y\\
+ &=((-x)+x)+y\\
+ &=(-x)+(x+y)\\
+ &=(-x)+z=z+(-x)=z-x.
+\end{aligned}
 $$
 
-Por asociatividad,
-
-$$
-((-x)+x)+y=(-x)+z,
-$$
-
-y entonces
-
-$$
-y=(-x)+z=z+(-x)=z-x.
-$$
-
-La solución es única. ∎
-
-La sustracción ha dejado de ser una operación parcial. Esto es exactamente lo que $\mathbb N$ no podía proporcionar.
+Toda solución coincide, pues, con la que hemos encontrado. ∎
