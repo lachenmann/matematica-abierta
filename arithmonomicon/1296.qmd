@@ -1,0 +1,144 @@
+---
+title: "1296 · Ocho cubos hacen un cuadrado"
+description: "Por qué 1296 es la primera cuarta potencia mayor que 1 que se obtiene al sumar cubos consecutivos desde el de 1."
+document-id: MA-ARN-N-1296
+toc: false
+---
+
+[Arithmonomicón](index.qmd) · [Índice de números](index.qmd#numeros)
+
+Si a alguien se le ocurre sumar los ocho primeros cubos, llegará al mismo resultado que quien multiplique cuatro seises.
+
+$$
+1^3+2^3+\cdots+8^3=1296=6^4.
+$$
+
+El ocho y el seis se han puesto de acuerdo por intermedio del 36.
+
+$$
+1+2+\cdots+8=36=6^2.
+$$
+
+Para ver qué tienen que hacer aquí los cubos, detengámonos un momento en el siete. La suma de los siete primeros enteros positivos es 28. Dispongamos 28 filas de 28 casillas y agrandemos el cuadrado hasta que tenga 36 casillas por lado.
+
+Podemos añadir primero ocho columnas de 28 casillas a la derecha. El rectángulo tiene ahora 36 casillas de ancho. Para completar el cuadrado faltan ocho filas de 36 casillas cada una. Hemos añadido en total
+
+$$
+\begin{aligned}
+8\cdot28+8\cdot36
+  &=8(28+36)\\
+  &=8\cdot64=8^3.
+\end{aligned}
+$$
+
+```{=html}
+<figure class="arn-fig" aria-label="Construcción por franjas">
+<style>
+.arn-fig{max-width:28rem;margin:2rem auto;padding:1rem;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 25%,transparent);border-radius:.45rem;break-inside:avoid}
+.arn-fig svg{display:block;width:96%;max-width:22rem;margin:auto}
+.arn-fig figcaption{color:inherit;font-size:1rem;text-align:center;margin:.75rem 0 0}
+.arn-fig output{display:block;font-variant-numeric:tabular-nums;font-weight:650}
+.arn-fig input{width:100%;margin:.65rem 0 0;accent-color:#14857e;cursor:pointer;min-height:32px}
+.arn-fig [hidden]{display:none}
+.arn-fig label{display:block;font-size:.95rem;margin-top:.75rem;text-align:center}
+</style>
+<svg viewBox="0 0 336 336" role="img" aria-labelledby="arn-title">
+<title id="arn-title">El cuadrado de lado 28 crece hasta el de lado 36 con dos rectángulos de 8 por 28 y 8 por 36.</title>
+<defs><pattern id="arn-grid" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M8 0H0V8" fill="none" stroke="white" stroke-width=".8"/></pattern></defs>
+<g transform="translate(36 36)">
+<rect class="arn-inner" width="224" height="224" fill="#346383"/>
+<rect class="arn-right" x="224" width="64" height="224" fill="#dc873b"/>
+<rect class="arn-bottom" y="224" width="288" height="64" fill="#14857e"/>
+<rect width="288" height="288" fill="url(#arn-grid)"/>
+<g font-size="15" fill="currentColor" text-anchor="middle" font-family="system-ui,sans-serif">
+<text class="arn-prev" x="112" y="-10">28</text>
+<text class="arn-step" x="256" y="-10">8</text>
+<text class="arn-side" x="-19" y="149">36</text>
+</g></g>
+</svg>
+<figcaption>
+<output aria-live="polite">28² + 8³ = 36²</output>
+<span class="arn-detail">8 × 28 + 8 × 36 = 512 casillas nuevas</span>
+<label hidden>Paso <strong>8</strong> de 8
+<input aria-label="Paso de la construcción" type="range" min="1" max="8" step="1" value="8">
+</label>
+</figcaption>
+<script>
+(function(fig){
+  const get = sel => fig.querySelector(sel);
+  const attr = (sel, attrs) => {
+    for (const [key, value] of Object.entries(attrs)) get(sel).setAttribute(key, value);
+  };
+  function draw() {
+    const k = Number(get('input').value);
+    const a = k*(k-1)/2, b = a+k;
+    const unit = 288/b, edge = unit*a, band = 288-edge;
+    attr('pattern',{width:unit,height:unit});
+    attr('path',{d:'M'+unit+' 0H0V'+unit});
+    attr('.arn-inner',{width:edge,height:edge});
+    attr('.arn-right',{x:edge,width:band,height:edge});
+    attr('.arn-bottom',{y:edge,height:band});
+    attr('.arn-prev',{x:edge/2});
+    attr('.arn-step',{x:edge+band/2});
+    get('.arn-prev').textContent = a || '';
+    get('.arn-step').textContent = k;
+    get('.arn-side').textContent = b;
+    get('strong').textContent = k;
+    get('output').textContent = a+'² + '+k+'³ = '+b+'²';
+    get('.arn-detail').textContent = k===1 ? 'Una casilla' :
+      k+' × '+a+' + '+k+' × '+b+' = '+(k**3)+' casillas nuevas';
+    get('title').textContent = 'Del lado '+a+' al lado '+b+'. '+get('.arn-detail').textContent+'.';
+  }
+  get('input').addEventListener('input',draw);
+  get('label').hidden = false;
+  draw();
+})(document.currentScript.closest('.arn-fig'));
+</script>
+</figure>
+```
+
+Ahí está el último cubo. ¿Y los siete anteriores?
+
+Llamemos $T_k$ a la suma de los primeros $k$ enteros positivos y pongamos $T_0=0$. Al pasar de $T_{k-1}$ a $T_k$ agregamos $k$. Para averiguar cuánto suman ambos, basta escribir la suma mayor y, debajo de ella, la menor en orden inverso, completada con un cero. Por ejemplo, para $k=8$,
+
+$$
+\begin{array}{rrrrrrrr}
+1&2&3&4&5&6&7&8\\
+7&6&5&4&3&2&1&0\\ \hline
+8&8&8&8&8&8&8&8
+\end{array}
+$$
+
+En general hay $k$ columnas y en cada una la suma es $k$. Tenemos, pues, dos números cuya diferencia es $k$ y cuya suma es $k^2$. Al aplicar la identidad $a^2-b^2=(a-b)(a+b)$ obtenemos
+
+$$
+T_k^2-T_{k-1}^2=k\cdot k^2=k^3.
+$$
+
+Si empezamos con el cuadrado vacío y lo agrandamos de este modo, las sucesivas franjas aportan $1^3$, $2^3$, $3^3$ casillas y así sucesivamente. Al cabo de $n$ pasos,
+
+$$
+1^3+2^3+\cdots+n^3=T_n^2.
+$$
+
+Podíamos habernos detenido en cualquier momento y habríamos obtenido un cuadrado. La particularidad del octavo paso se advierte al mirar los lados que han ido teniendo esos cuadrados.
+
+$$
+1,\ 3,\ 6,\ 10,\ 15,\ 21,\ 28,\ 36.
+$$
+
+Para que el área sea una cuarta potencia, el lado tiene que ser un cuadrado, pues $m^4=(m^2)^2$. Después del 1, el primer lado que cumple esta condición es el 36. Por eso **1296 es la primera cuarta potencia mayor que 1 que se obtiene sumando cubos consecutivos a partir de $1^3$**.
+
+Para encontrar el siguiente caso hay que esperar hasta el paso 49. El lector puede comprobarlo prolongando la lista, sumando cada vez un entero más.
+
+$$
+1+2+\cdots+49=1225=35^2.
+$$
+
+De modo que, si se suman los 49 primeros cubos, se obtiene $35^4$.
+
+## Cuatro dados
+
+Cuatro dados de distintos colores pueden caer de $6^4$ maneras. Si los separamos en dos parejas, cada pareja tiene 36 resultados posibles. Con los resultados de una pareja rotulamos las filas del cuadrado y con los de la otra, las columnas. Ahora cada una de las 1296 casillas guarda una tirada.
+
+[Índice de números](index.qmd#numeros) · [Arithmonomicón](index.qmd)
