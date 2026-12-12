@@ -1,32 +1,44 @@
 ## 1.5. Producto de números naturales {#sec-ta-1-5}
 
-La multiplicación se construye con el mismo principio, pero ahora la etapa sucesora no aplica $S$ directamente: añade una copia más del primer factor. Así, para $m$ fijo, el producto por $n$ se obtiene acumulando $m$ mediante la suma ya construida.
+Para sumar $n$ a $m$ partíamos de $m$ y en cada paso tomábamos el sucesor. Cambiemos ahora tanto el punto de partida como la regla de paso. Partamos de $0$ y sumemos $m$ en cada paso. Obtenemos
 
-De nuevo la definición recursiva distingue los dos argumentos. Las leyes de unidad, distributividad, asociatividad y conmutatividad deberán surgir después como consecuencias.
+$$
+0,\quad 0+m,\quad (0+m)+m,\quad\ldots
+$$
+
+El término de índice $n$ será el producto de $m$ por $n$. La recursión con parámetros permite reunir estas sucesiones, una por cada $m$, en una sola función de dos argumentos.
 
 ### Definición 1.5.1 — Multiplicación {#ta-multiplicacion-naturales}
 
 *Glosario: [multiplicación natural](../otros/tratado-de-analisis-glosario.md#gl-multiplicacion-natural)*
 
-Por recursión con parámetros existe una única función
+En la recursión con parámetros (corolario 1.3.8) tomemos $P=X=\mathbb N$ y pongamos
 
 $$
-\cdot:\mathbb N\times\mathbb N\to\mathbb N.
+b(m)=0,
+\qquad
+r(m,x)=x+m.
 $$
 
-Escribimos $m\cdot n$ o, cuando no haya ambigüedad, $mn$, y fijamos
+El cero pertenece a $\mathbb N$ y la suma de dos naturales es un natural. En ambos casos el valor está determinado de manera única. Por la proposición 0.6.3 bis, estas reglas definen funciones $b:\mathbb N\to\mathbb N$ y $r:\mathbb N\times\mathbb N\to\mathbb N$.
+
+Existe así una única función
 
 $$
-\boxed{m\cdot0=0}
+\cdot : \mathbb N\times\mathbb N\longrightarrow\mathbb N
 $$
 
-y
+cuyo valor en $\langle m,n\rangle$, escrito $m\cdot n$, satisface las ecuaciones
 
 $$
-\boxed{m\cdot S(n)=m\cdot n+m.}
+\boxed{m\cdot 0=0},
+\qquad
+\boxed{m\cdot S(n)=m\cdot n+m}.
 $$
 
-La recursión se realiza en el segundo argumento.
+Llamamos **multiplicación** a esta función y **producto** de $m$ y $n$ a su valor $m\cdot n$. Cuando no haya ambigüedad escribiremos también $mn$.
+
+La primera ecuación determina el producto cuando el segundo factor es cero. Para tratar el primer factor volveremos a usar la inducción.
 
 ### Proposición 1.5.2 — El cero absorbe por la izquierda {#ta-cero-absorbe-izquierda-producto}
 
@@ -36,8 +48,15 @@ $$
 0\cdot n=0.
 $$
 
-**Demostración.**  
-Inducción: $0\cdot0=0$; si $0\cdot n=0$, entonces $0\cdot S(n)=0\cdot n+0=0$. ∎
+**Demostración.**
+
+La ecuación inicial da $0\cdot 0=0$. Si $0\cdot n=0$, al dar un paso más obtenemos
+
+$$
+0\cdot S(n)=0\cdot n+0=0+0=0.
+$$
+
+La conclusión se sigue por inducción sobre $n$. ∎
 
 ### Lema 1.5.3 — Sucesor en el primer argumento del producto {#ta-sucesor-primer-argumento-producto}
 
@@ -47,32 +66,43 @@ $$
 S(m)\cdot n=m\cdot n+n.
 $$
 
-**Demostración.**  
-Inducimos sobre $n$. Para $0$ ambos lados son $0$. Supongamos la igualdad para $n$. Entonces
+**Demostración.**
+
+Fijemos $m$ y procedamos por inducción sobre $n$. Para $n=0$,
 
 $$
-S(m)\cdot S(n)=(m\cdot n+n)+S(m).
+S(m)\cdot0=0=0+0=m\cdot0+0.
 $$
 
-Por asociatividad y conmutatividad de la suma,
+Supongamos que $S(m)\cdot n=m\cdot n+n$. La ecuación recursiva y la hipótesis de inducción dan
 
 $$
-(m\cdot n+n)+S(m)=m\cdot n+(n+S(m)).
+\begin{aligned}
+S(m)\cdot S(n)
+&=S(m)\cdot n+S(m)\\
+&=(m\cdot n+n)+S(m).
+\end{aligned}
 $$
 
-Además
+Para agrupar $m\cdot n$ con $m$, reescribamos la suma de los dos últimos términos. Por la conmutatividad de la suma, el lema 1.4.3 y la definición de la adición,
 
 $$
-n+S(m)=S(n+m)=S(m+n)=m+S(n).
+n+S(m)=S(m)+n=S(m+n)=m+S(n).
 $$
 
-Luego
+Al aplicar dos veces la asociatividad de la suma obtenemos
 
 $$
-S(m)\cdot S(n)=m\cdot n+(m+S(n))=(m\cdot n+m)+S(n)=m\cdot S(n)+S(n).
+\begin{aligned}
+S(m)\cdot S(n)
+&=m\cdot n+\bigl(n+S(m)\bigr)\\
+&=m\cdot n+\bigl(m+S(n)\bigr)\\
+&=(m\cdot n+m)+S(n)\\
+&=m\cdot S(n)+S(n).
+\end{aligned}
 $$
 
-∎
+Queda probado el paso inductivo. ∎
 
 ### Proposición 1.5.4 — Leyes de la unidad {#ta-unidad-producto}
 
@@ -86,14 +116,15 @@ m\cdot1=m,
 1\cdot m=m.
 $$
 
-**Demostración.**  
-Como $1=S(0)$,
+**Demostración.**
+
+Recordemos que $1=S(0)$. Cuando la unidad es el segundo factor, la definición del producto y la neutralidad del cero por la izquierda dan
 
 $$
-m\cdot1=m\cdot0+m=0+m=m.
+m\cdot1=m\cdot S(0)=m\cdot0+m=0+m=m.
 $$
 
-Y, por el Lema 1.5.3,
+Cuando la unidad es el primer factor, aplicamos el lema 1.5.3 y la proposición 1.5.2. Así,
 
 $$
 1\cdot m=S(0)\cdot m=0\cdot m+m=0+m=m.
@@ -111,21 +142,30 @@ $$
 m(n+p)=mn+mp.
 $$
 
-**Demostración.**  
-Inducimos sobre $p$. Para $p=0$, $m(n+0)=mn=mn+0$. Si vale para $p$,
+**Demostración.**
+
+Fijemos $m$ y $n$. La inducción sobre $p$ permite aplicar las ecuaciones recursivas tanto a la suma como al producto.
+
+Para $p=0$ tenemos
+
+$$
+m(n+0)=mn=mn+0=mn+m\cdot0.
+$$
+
+Supongamos ahora que $m(n+p)=mn+mp$. Entonces
 
 $$
 \begin{aligned}
-m(n+S(p))
-&=mS(n+p)\\
+m\bigl(n+S(p)\bigr)
+&=m\cdot S(n+p)\\
 &=m(n+p)+m\\
 &=(mn+mp)+m\\
 &=mn+(mp+m)\\
-&=mn+mS(p).
+&=mn+m\cdot S(p).
 \end{aligned}
 $$
 
-∎
+El paso de $(mn+mp)+m$ a $mn+(mp+m)$ usa únicamente la asociatividad de la suma. Con ello queda probada la distributividad en el segundo factor. ∎
 
 ### Teorema 1.5.6 — Asociatividad del producto {#ta-asociatividad-producto}
 
@@ -137,14 +177,27 @@ $$
 (ab)c=a(bc).
 $$
 
-**Demostración.**  
-Inducción sobre $c$. Para $0$ ambos lados son $0$. Si vale para $c$,
+**Demostración.**
+
+Fijemos $a$ y $b$. Para $c=0$, la ecuación inicial del producto da
 
 $$
-(ab)S(c)=(ab)c+ab=a(bc)+ab=a(bc+b)=a(bS(c)),
+(ab)\cdot0=0=a\cdot0=a(b\cdot0).
 $$
 
-usando el Teorema 1.5.5. ∎
+Supongamos que $(ab)c=a(bc)$. Al pasar al sucesor de $c$, obtenemos
+
+$$
+\begin{aligned}
+(ab)\cdot S(c)
+&=(ab)c+ab\\
+&=a(bc)+ab\\
+&=a(bc+b)\\
+&=a\bigl(b\cdot S(c)\bigr).
+\end{aligned}
+$$
+
+La tercera igualdad se obtiene al aplicar el teorema 1.5.5 de derecha a izquierda, con primer factor $a$ y sumandos $bc$ y $b$. Así se completa la inducción. ∎
 
 ### Teorema 1.5.7 — Conmutatividad del producto {#ta-conmutatividad-producto}
 
@@ -156,14 +209,21 @@ $$
 ab=ba.
 $$
 
-**Demostración.**  
-Inducimos sobre $b$. Para $0$, $a0=0=0a$. Si $ab=ba$,
+**Demostración.**
+
+Fijemos $a$ y procedamos por inducción sobre $b$. Para $b=0$, de la ecuación inicial y la proposición 1.5.2 obtenemos
 
 $$
-aS(b)=ab+a=ba+a=S(b)a,
+a\cdot0=0=0\cdot a.
 $$
 
-por el Lema 1.5.3. ∎
+Si $ab=ba$, entonces
+
+$$
+a\cdot S(b)=ab+a=ba+a=S(b)\cdot a.
+$$
+
+En la primera igualdad el sucesor aparece en el segundo factor y se aplica la definición. En la última aparece en el primero y se aplica el lema 1.5.3. ∎
 
 ### Corolario 1.5.8 — Distributividad en ambos lados {#ta-distributividad-ambos-lados}
 
@@ -175,8 +235,9 @@ a(b+c)=ab+ac,
 (a+b)c=ac+bc.
 $$
 
-**Demostración.**  
-La primera es el Teorema 1.5.5; para la segunda,
+**Demostración.**
+
+La primera igualdad se demostró en el teorema 1.5.5. Para obtener la segunda, usamos la conmutatividad antes y después de distribuir. Así,
 
 $$
 (a+b)c=c(a+b)=ca+cb=ac+bc.
@@ -194,13 +255,16 @@ $$
 ab=0\iff a=0\text{ o }b=0.
 $$
 
-**Demostración.**  
-Supongamos $ab=0$. Si $b=0$, terminamos. Si $b=S(k)$, entonces
+**Demostración.**
+
+Supongamos que $ab=0$. Por el teorema 1.2.7, o bien $b=0$, en cuyo caso ya tenemos la conclusión, o bien $b=S(k)$ para algún natural $k$. En este último caso,
 
 $$
-0=ab=ak+a,
+0=ab=a\cdot S(k)=ak+a.
 $$
 
-por lo que la Proposición 1.4.7 — Suma nula da $a=0$. La recíproca se sigue de las dos leyes absorbentes del cero. ∎
+Por la proposición 1.4.7, los dos sumandos son cero. En particular, $a=0$.
 
----
+Recíprocamente, si $a=0$, la proposición 1.5.2 da $ab=0\cdot b=0$. Si $b=0$, la ecuación inicial da $ab=a\cdot0=0$. ∎
+
+En esta prueba basta distinguir entre el cero y los sucesores. Así hemos obtenido el criterio del producto nulo antes de introducir el orden natural.

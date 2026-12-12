@@ -1,10 +1,10 @@
 ## 1.9. Hacia los números enteros {#sec-ta-1-9}
 
-Los naturales ya proporcionan un sistema aritmético suficiente para contar, sumar y multiplicar, pero todavía existe una operación elemental que no siempre puede realizarse dentro de $\mathbb N$: la sustracción.
+La pregunta con la que comenzamos el estudio del orden admite otra lectura. Dados $a,b\in\mathbb N$, ¿cuándo tiene solución en $\mathbb N$ la ecuación $a+x=b$?
 
-El capítulo siguiente resolverá esa limitación sin introducir números negativos por decreto. Representaremos diferencias mediante pares de naturales, identificaremos los pares que expresan una misma diferencia y formaremos el cociente correspondiente. De este modo aparecerá $\mathbb Z$ como una construcción nueva, junto con una incrustación canónica de $\mathbb N$ que permitirá reconocer dentro de los enteros la aritmética ya construida.
+Por la definición del orden, la condición necesaria y suficiente es $a\leq b$. Si $a+x=a+y$, la conmutatividad y la cancelación aditiva dan $x=y$. La solución, cuando existe, es única. Pero la ecuación $1+x=0$ carece de solución natural. En efecto, la igualdad $1+x=0$ implicaría $1=0$ por la propiedad de la suma nula, y $1=S(0)$ es distinto de cero.
 
-La transición será, por tanto,
+En el capítulo siguiente representaremos las diferencias mediante pares de naturales. Para reconocer cuándo dos pares representan la misma diferencia tendremos que recurrir a la suma, pues la sustracción general es justamente la operación que queremos hacer posible. Las clases de equivalencia de esos pares formarán el conjunto de los enteros.
 
 $$
 \mathbb N
@@ -16,8 +16,4 @@ $$
 \mathbb Z.
 $$
 
----
-
-::: {.callout-tip title="Capítulo 1 completo"}
-Con §1.9 queda completo el Capítulo 1 — Los números naturales. El siguiente capítulo construirá $\mathbb Z$ a partir de pares de naturales y clases de equivalencia, sin presuponer una operación de resta que todavía no ha sido construida.
-:::
+[Continuar con el capítulo 2 · Los números enteros](tratado-de-analisis-capitulo-2-los-numeros-enteros.md)
