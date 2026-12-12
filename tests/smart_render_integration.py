@@ -99,6 +99,61 @@ def main():
         assert corrupt["mode"] == "full" and "integrity" in corrupt["reason"]
         assert (checkout / "_site/second.html").exists()
         smart.seal(checkout)
+        # Same navigation structure as MA. Compare a new catalogue and its link
+        # against a clean build, then publish one more entry without changing YAML.
+        config = checkout / "_quarto.yml"
+        config.write_text(config.read_text().replace("  search: true", """  search: true
+  navbar:
+    left:
+      - href: index.qmd
+        text: Inicio
+      - text: Libros
+        menu:
+          - href: chapter.qmd
+            text: Capítulo
+      - text: Explorar
+        menu:
+          - href: second.qmd
+            text: Segundo"""))
+        nested = checkout / "libros/obra"
+        nested.mkdir(parents=True)
+        deep = nested / "texto.md"
+        deep.write_text("---\ntitle: Obra\n---\n\nTexto profundo.\n")
+        commit(checkout)
+        assert smart.build(checkout)["mode"] == "full"
+        smart.seal(checkout)
+        catalog = checkout / "catalogo"
+        catalog.mkdir()
+        config.write_text(config.read_text().replace("      - text: Explorar",
+                           "      - href: catalogo/index.qmd\n        text: Catálogo\n      - text: Explorar"))
+        home = checkout / "index.qmd"
+        home.write_text(home.read_text() + '\n<article class="ma-card"><a href="catalogo/index.html">Catálogo</a></article>\n')
+        (catalog / "index.qmd").write_text("---\ntitle: Catálogo\n---\n\n[1296](1296.qmd)\n")
+        (catalog / "1296.qmd").write_text("---\ntitle: Número 1296\n---\n\nOcho cubos.\n")
+        commit(checkout)
+        for number in [1296, 1297]:
+            if number == 1297:
+                (catalog / "1297.md").write_text("---\ntitle: Número 1297\n---\n\nOtra entrada.\n")
+                with (catalog / "index.qmd").open("a") as index:
+                    index.write("\n[1297](1297.md)\n")
+                commit(checkout)
+            clean = work / f"clean-{number}"
+            shutil.copytree(checkout, clean)
+            update = smart.build(checkout)
+            assert update["mode"] == "incremental", update
+            if number == 1296:
+                assert update["targets"] == ["catalogo/1296.qmd", "catalogo/index.qmd", "index.qmd"]
+                assert update["menus_updated"] == 3
+                assert 'href="../../catalogo/index.html"' in (checkout / "_site/libros/obra/texto.html").read_text()
+            else:
+                assert update["targets"] == ["catalogo/1297.md", "catalogo/index.qmd"]
+            smart.build(clean, force_full=True)
+            inc = comparable_inventory(checkout / "_site")
+            full = comparable_inventory(clean / "_site")
+            assert inc == full, [k for k in set(inc) | set(full) if inc.get(k) != full.get(k)]
+            smart.seal(checkout)
+        # Restore a simple config before testing removal of a formerly linked page.
+        config.write_text(files["_quarto.yml"])
         # Deletion and a global style change cannot leave stale public files.
         (checkout / "second.qmd").unlink()
         (checkout / "styles.css").write_text("body { color: #456; }\n")
@@ -109,6 +164,7 @@ def main():
         assert "#456" in (checkout / "_site/styles.css").read_text()
         result = {"verdict": "PASS", "restored_archive": True, "cumulative_commits": 2,
                   "shared_include_consumers": 2, "byte_exact_assets_and_html": True, "complete_index_content_equivalence": True,
+                  "navbar_and_new_pages_equivalent": True, "next_entry_equivalent": True,
                   "corrupt_base_fallback": True, "deleted_output_removed": True,
                   "seconds": {"incremental": incremental["seconds"], "full": complete["seconds"]}}
         print(json.dumps(result, indent=2))

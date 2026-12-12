@@ -61,6 +61,126 @@ class PlannerTests(unittest.TestCase):
         path.write_text(path.read_text().replace(old, new))
         self.commit()
 
+    def test_realistic_archive_does_not_exhaust_budget(self):
+        for n in range(31):
+            self.write(f"archive/{n}.md", "---\ntitle: Archivo\nlisting: false\n---\n\nTexto")
+            self.base["site"][f"archive/{n}.html"] = "hash"
+        self.commit()
+        self.base["commit"] = self.call("rev-parse", "HEAD")
+        self.edit("index.qmd", "Texto inicial", "Nueva frase")
+        self.assertEqual(smart.plan(self.root, self.base)["targets"], ["index.qmd", "list.qmd"])
+
+    def test_add_article_chapter_image_and_links(self):
+        self.write("blog/articulo.qmd", "---\ntitle: Artículo\ndraft: false\n---\n\n![Figura](a.svg)")
+        self.write("blog/a.svg", "<svg/>")
+        self.write("libros/capitulo.md", "---\ntitle: Capítulo\n---\n\nTexto")
+        self.edit("index.qmd", "Texto inicial", "[Artículo](blog/articulo.qmd)")
+        plan = smart.plan(self.root, self.base)
+        self.assertEqual(plan["targets"], ["blog/articulo.qmd", "index.qmd", "libros/capitulo.md", "list.qmd"])
+        self.assertEqual(plan["images"], ["blog/a.svg"])
+
+    def test_hidden_and_excluded_sources_are_not_direct_targets(self):
+        for name in ["editorial/n.qmd", "_draft.qmd", "lean/test.md", "audiovisual/index.qmd",
+                     "a/.private/n.md", "a/_include.md"]:
+            with self.subTest(name=name):
+                self.assertFalse(smart.public_addition(self.root, name, "---\ntitle: Test\n---\n\nText"))
+        for key in ["draft: true", "output-file: index.html", "aliases: [old.html]", "execute: true"]:
+            with self.subTest(key=key):
+                text = "---\ntitle: Test\n" + key + "\n---\n\nText"
+                self.assertFalse(smart.public_addition(self.root, "a.qmd", text))
+
+    def test_article_index_with_editorial_identifier(self):
+        self.edit("index.qmd", "Texto inicial", "[Artículo](page.qmd) — (`MA-ART-0032`)")
+        self.assertEqual(smart.plan(self.root, self.base)["mode"], "incremental")
+
+    def test_new_chapter_invalidates_offline_manifest(self):
+        self.write("_site/app/catalog-v1.json", json.dumps({"items": [
+            {"parentId": "book", "type": "book-chapter", "path": p}
+            for p in ["/a.html", "/b.html"]]}))
+        manifest = {"contents": [{"canonicalPath": "/a.html"}]}
+        with patch.object(smart, "verify_package", return_value=manifest), patch.object(smart.subprocess, "run") as run:
+            result = smart.offline(self.root, ["book"], {"mode": "incremental", "targets": ["b.qmd"]})
+        self.assertEqual(result["book"], "regenerated")
+        run.assert_called_once()
+
+    def test_collision_forces_full(self):
+        self.write("page.md", "---\ntitle: Colisión\n---\n\nTexto.")
+        self.commit()
+        self.assertEqual(smart.plan(self.root, self.base)["mode"], "full")
+
+    def test_direct_link_is_the_only_configuration_exception(self):
+        config = "website:\n  navbar:\n    left:\n      - href: index.qmd\n        text: Inicio\n"
+        extra = "      - href: nueva/index.qmd\n        text: Nueva\n"
+        self.assertEqual(smart.navbar_addition(config, config + extra), "nueva/index.qmd")
+        self.assertIsNone(smart.navbar_addition(config, config + extra + "format: html\n"))
+        sidebar = config.replace("navbar", "sidebar")
+        self.assertIsNone(smart.navbar_addition(sidebar, sidebar + extra))
+        self.assertIsNone(smart.navbar_addition(config, config.replace("Inicio", "Inicio nuevo")))
+
+    def theme_fixture(self, fresh):
+        import hashlib
+        previous = ("base.d-print-none{display:none !important}}"
+                    ".a{x:1}@media print{.b{y:2}}"
+                    ".html-fill-container{display:flex;flex-direction:column}"
+                    ":root{--quarto-scss-export-x: 1;--quarto-scss-export-y: 2}")
+        original = "site_libs/bootstrap/bootstrap-" + "a"*32 + ".min.css"
+        self.write("_site/" + original, previous)
+        site = self.root / "_site"
+        base = {"site": smart.inventory(site)}
+        css = fresh(previous)
+        digest = hashlib.md5(css.encode(), usedforsecurity=False).hexdigest()
+        generated = f"site_libs/bootstrap/bootstrap-{digest}.min.css"
+        self.write("_site/" + generated, css)
+        self.write("_site/blog/n.html", f'<link href="../{generated}" rel="stylesheet" id="quarto-bootstrap">')
+        return site, base, original, generated
+
+    def test_retain_exact_published_cascade_after_bslib_reordering(self):
+        site, base, original, generated = self.theme_fixture(
+            lambda s: s.replace(".a{x:1}@media print{.b{y:2}}", "@media print{.b{y:2}}.a{x:1}")
+                       .replace("x: 1;--quarto-scss-export-y: 2", "y: 2;--quarto-scss-export-x: 1"))
+        smart.retain_published_themes(site, base, ["blog/n.qmd"])
+        self.assertFalse((site / generated).exists())
+        self.assertEqual(smart.sha(site / original), base["site"][original])
+        self.assertIn("../" + original, (site / "blog/n.html").read_text())
+
+    def test_real_theme_changes_require_clean_build(self):
+        for old, new in [("x:1", "x:2"), ("@media print", "@media screen"), ("base", "other"), ("x: 1", "x: 3")]:
+            with self.subTest(old=old):
+                site, base, original, generated = self.theme_fixture(lambda s: s.replace(old, new))
+                with self.assertRaisesRegex(ValueError, "theme content"):
+                    smart.retain_published_themes(site, base, ["blog/n.qmd"])
+                (site / generated).unlink()
+
+    def test_reject_unspecified_theme_reference(self):
+        site, base, original, generated = self.theme_fixture(
+            lambda s: s.replace(".a{x:1}@media print{.b{y:2}}", "@media print{.b{y:2}}.a{x:1}"))
+        self.write("_site/blog/n.html", f'<p>{generated}</p>')
+        with self.assertRaisesRegex(ValueError, "unexpected theme reference"):
+            smart.retain_published_themes(site, base, ["blog/n.qmd"])
+
+    def test_new_images_must_match_their_source(self):
+        self.write("a.svg", "<svg/>")
+        self.write("_site/a.svg", "corrupt")
+        with self.assertRaisesRegex(ValueError, "image content"):
+            smart.check_preservation(self.root, {"site": {}}, [], images=["a.svg"])
+
+    def test_incomplete_search_or_sitemap_is_rejected(self):
+        previous = ({"index.html": [{"href": "index.html"}]}, ["https://example.org/index.html"])
+        decision = {"added": ["a.md"], "targets": ["a.md"]}
+        self.write("sitemap.xml", "<urlset><url><loc>https://example.org/index.html</loc></url></urlset>")
+        self.write("search.json", '[{"href":"a.html"}]')
+        with self.assertRaisesRegex(ValueError, "search"):
+            smart.check_indexes(self.root, previous, decision)
+        self.write("search.json", '[{"href":"index.html"},{"href":"a.html"}]')
+        with self.assertRaisesRegex(ValueError, "sitemap"):
+            smart.check_indexes(self.root, previous, decision)
+
+    def test_navigation_exception_preserves_code_and_ids(self):
+        for old, new in [('id="a"', 'id="b"'), ('<script>x</script>', '<script>y</script>'),
+                         ('`{python} 1`', '`{python} 2`')]:
+            doc = '---\ntitle: Inicio\n---\n\n<div id="a"><script>x</script>`{python} 1`</div>'
+            self.assertFalse(smart.local_navigation_edit("index.qmd", doc, doc.replace(old, new)))
+
     def test_body_edit_and_listings(self):
         self.edit("index.qmd", "Texto inicial", "Texto corregido")
         result = smart.plan(self.root, self.base)
@@ -114,6 +234,20 @@ class PlannerTests(unittest.TestCase):
         self.edit("_orphan.md", "Original", "Corregido")
         self.assertEqual(smart.plan(self.root, self.base)["mode"], "full")
 
+    def test_reuse_prepares_source_files_without_rendering(self):
+        self.write("_quarto.yml", "project:\n  pre-render:\n    - python3 tools/materialize_fispm_downloads.py\n"
+                   "    - python3 tools/generate_sanmartin_web.py --check\n  resources:\n    - figures/**\n")
+        with patch.object(smart.subprocess, "run") as run:
+            smart.render(self.root, [])
+        self.assertEqual([c.args[0] for c in run.call_args_list],
+                         [["python3", "tools/materialize_fispm_downloads.py"],
+                          ["python3", "tools/generate_sanmartin_web.py", "--check"]])
+
+    def test_unsupported_hook_delegates_to_clean_build(self):
+        self.write("_quarto.yml", "project:\n  pre-render:\n    - prepare.sh\n")
+        with self.assertRaisesRegex(ValueError, "unsupported pre-render"):
+            smart.render(self.root, [])
+
     def test_source_unchanged_reuses(self):
         self.assertEqual(smart.plan(self.root, self.base)["mode"], "reuse")
 
@@ -145,6 +279,8 @@ class PlannerTests(unittest.TestCase):
             smart.check_preservation(self.root, base, ["index.qmd"])
 
     def test_incremental_failure_retries_clean_full(self):
+        self.write("_site/search.json", "[]")
+        self.write("_site/sitemap.xml", "<urlset/>")
         self.write("_site/stale.html", "old")
         self.write(".quarto/stale", "old")
         base = {"commit": self.base["commit"]}
