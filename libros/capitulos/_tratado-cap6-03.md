@@ -1,6 +1,8 @@
 ## 6.3. Opuestos de Dedekind {#sec-ta-6-3}
 
-Negar directamente los elementos de una cortadura produce esencialmente un lado superior, no otra cortadura inferior. Tampoco basta negar el complemento: para $\delta_p$ se obtendría un conjunto con frontera incluida. El opuesto correcto deberá excluir nuevamente la frontera.
+Al final del capítulo 5 vimos qué ocurre si cambiamos de signo los elementos de $\delta_0$ o los de su complemento. Para cualquier $p\in\mathbb Q$, cambiar de signo los elementos de $\delta_p$ da el conjunto de los racionales mayores que $-p$. Si cambiamos de signo los del complemento, obtenemos los racionales menores o iguales que $-p$. Este último conjunto tiene máximo, pues $p$ es el menor racional exterior a $\delta_p$.
+
+En una cortadura arbitraria $\alpha$ no podemos dar por supuesto que haya un menor racional exterior. Podemos, en cambio, pasar de un elemento de $\alpha$ a un racional exterior con un paso positivo tan pequeño como queramos. Este hecho nos permitirá demostrar la ley del opuesto.
 
 ### Lema 6.3.1 — Aproximación racional de la frontera
 
@@ -12,56 +14,46 @@ $$
 
 **Demostración.**
 
-Supongamos, por contradicción, que
+Supongamos que no existe tal $a$. Para cada $a\in\alpha$, la posibilidad $a+h\notin\alpha$ queda excluida por nuestra suposición. Por tercero excluido, aplicado a la pertenencia de $a+h$ a $\alpha$, obtenemos
 
 $$
-\forall a\in\alpha\;(a+h\in\alpha).
+\forall a\in\alpha\quad a+h\in\alpha.
 $$
 
-Como $\alpha$ es no vacía y propia, existen $a_0\in\alpha$ y $u\notin\alpha$. Afirmamos por inducción que
+Como $\alpha\ne\varnothing$ y $\alpha\ne\mathbb Q$, obtenemos también por lógica clásica racionales $a_0\in\alpha$ y $u\notin\alpha$ (5.1.1).
+
+Sea $\nu:\mathbb N\to\mathbb Q$ la incrustación de [3.8.1](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-incrustacion-natural-nq), de modo que $\nu(n)$ es la imagen canónica $\widehat n$ del natural $n$. Por inducción probaremos que
 
 $$
-a_0+\widehat n h\in\alpha
-\qquad(n\in\mathbb N),
+a_0+\nu(n)h\in\alpha\qquad(n\in\mathbb N).
 $$
 
-donde $\widehat n$ es la imagen canónica de $n$ en $\mathbb Q$. Para $n=0$ es inmediato. Si vale para $n$, la hipótesis de contradicción da
+Para $n=0$ tenemos $a_0+\nu(0)h=a_0$. Si $a_0+\nu(n)h\in\alpha$, podemos sumar $h$ sin salir de $\alpha$. Como $\nu(n+1)=\nu(n)+1$ por [3.8.2](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-propiedades-incrustacion-natural-nq), la distributividad racional da
 
 $$
-a_0+\widehat n h+h\in\alpha,
+(a_0+\nu(n)h)+h=a_0+(\nu(n)+1)h=a_0+\nu(n+1)h.
 $$
 
-y las propiedades de la incrustación natural identifican este racional con $a_0+\widehat{n+1}h$.
-
-Por la arquimedianidad de $\mathbb Q$ existe $n\in\mathbb N$ tal que
+Esto completa la inducción. Ahora aplicamos la propiedad arquimediana de $\mathbb Q$ ([3.8.5](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-q-arquimediano)) al racional $(u-a_0)/h$. Existe $n\in\mathbb N$ tal que
 
 $$
-\frac{u-a_0}{h}<\widehat n.
+\frac{u-a_0}{h}<\nu(n).
 $$
 
-Como $h>0$,
+Multiplicamos por $h>0$, lo que conserva la desigualdad estricta por [3.7.10](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-positividad-escalamiento-estricto-q), y sumamos $a_0$. Resulta $u<a_0+\nu(n)h$. Como el segundo miembro pertenece a $\alpha$, la clausura inferior implica $u\in\alpha$, en contradicción con la elección de $u$. Por reducción al absurdo concluimos que existe $a\in\alpha$ con $a+h\notin\alpha$. ∎
 
-$$
-u<a_0+\widehat n h.
-$$
-
-Pero el miembro derecho pertenece a $\alpha$; por clausura inferior se seguiría $u\in\alpha$, contradicción. Luego existe $a\in\alpha$ con $a+h\notin\alpha$. ∎
-
-Ninguna cortadura puede permanecer cerrada bajo traslaciones indefinidas por un paso racional positivo. En particular, su frontera puede aproximarse desde dentro y desde fuera con precisión racional arbitraria.
+Dada una tolerancia racional $\varepsilon>0$, basta tomar por densidad un racional $h$ con $0<h<\varepsilon$ para obtener dos racionales $a\in\alpha$ y $s=a+h\notin\alpha$ con $0<s-a<\varepsilon$. El lema no exige que $s$ sea el menor de los racionales exteriores.
 
 ### Definición 6.3.2 — Candidato a opuesto de una cortadura
 
 Para $\alpha\in\mathbb R_D$ definimos
 
 $$
-\boxed{
-\Omega_D(\alpha)
-:=
-\{q\in\mathbb Q:\exists s\in\mathbb Q\;(s\notin\alpha\land q<-s)\}.
-}
+\boxed{\Omega_D(\alpha):=
+\{q\in\mathbb Q:\exists s\in\mathbb Q\;(s\notin\alpha\land q<-s)\}.}
 $$
 
-El conjunto existe por Separación. La desigualdad estricta $q<-s$ es esencial: evita incorporar la frontera.
+Formamos este conjunto por separación en $\mathbb Q$. Para cada racional exterior $s$ incluimos todos los elementos de la sección $\delta_{-s}$. Si hay un menor exterior $p$, entonces $-s\leq-p$ para todo exterior $s$. La desigualdad estricta de la definición deja fuera a $-p$, y el propio $p$ sirve de testigo para cada $q<-p$.
 
 ### Proposición 6.3.3 — El candidato a opuesto es una cortadura
 
@@ -73,37 +65,48 @@ $$
 
 **Demostración.**
 
-**No vaciedad.** Como $\alpha$ es propia, existe $s\notin\alpha$. Entonces $-s-1<-s$, por lo que $-s-1\in\Omega_D(\alpha)$.
+Por las dos primeras condiciones de 5.1.1 y la lógica clásica, disponemos de racionales $a\in\alpha$ y $s\notin\alpha$.
 
-**Propiedad.** Como $\alpha$ es no vacía, existe $a\in\alpha$. Afirmamos que $-a\notin\Omega_D(\alpha)$. Si no, existiría $s\notin\alpha$ con $-a<-s$, es decir, $s<a$. La clausura inferior daría $s\in\alpha$, contradicción.
+**No vaciedad.** Como $-s-1<-s$, el racional $-s-1$ pertenece a $\Omega_D(\alpha)$.
 
-**Clausura inferior.** Si $q\in\Omega_D(\alpha)$ mediante un testigo $s\notin\alpha$ con $q<-s$ y $r<q$, entonces $r<-s$; el mismo $s$ demuestra $r\in\Omega_D(\alpha)$.
+**Existencia de un racional exterior.** Si $-a$ perteneciera a $\Omega_D(\alpha)$, habría un racional $t\notin\alpha$ tal que $-a<-t$. Se seguiría $t<a$ y, por clausura inferior, $t\in\alpha$. Por tanto, $-a$ queda fuera de $\Omega_D(\alpha)$.
 
-**Ausencia de máximo.** Si $q<-s$ con $s\notin\alpha$, la densidad racional proporciona $r$ con
+**Clausura inferior.** Sea $q\in\Omega_D(\alpha)$ y fijemos un racional $t\notin\alpha$ con $q<-t$. Si $r\in\mathbb Q$ y $r<q$, entonces $r<-t$. El mismo $t$ prueba que $r\in\Omega_D(\alpha)$.
+
+**Ausencia de máximo.** Con $q$ y $t$ como en el paso anterior, la densidad racional proporciona $r$ tal que
 
 $$
-q<r<-s.
+q<r<-t.
 $$
 
-El mismo testigo $s$ da $r\in\Omega_D(\alpha)$. ∎
+También aquí $t$ atestigua que $r\in\Omega_D(\alpha)$. Así hemos encontrado en el conjunto un elemento mayor que $q$. ∎
 
 ### Definición 6.3.4 — Opuesto de Dedekind
 
-La asignación anterior determina una función
+Por separación formamos
 
 $$
-\boxed{
--_D:\mathbb R_D\longrightarrow\mathbb R_D,
-\qquad
--_D\alpha:=\Omega_D(\alpha).
-}
+G_{-_D}:=\{\langle\alpha,\gamma\rangle\in\mathbb R_D\times\mathbb R_D:
+\gamma=\Omega_D(\alpha)\}.
 $$
 
-Por tanto,
+Para cada $\alpha\in\mathbb R_D$, el conjunto $\Omega_D(\alpha)$ es una cortadura por la proposición 6.3.3 y es el único valor que satisface la igualdad del grafo. Conforme a la definición [0.6.1](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-funcion) y la convención [0.3.5](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-tuplas-finitas), definimos el **opuesto de Dedekind** mediante el triple
 
 $$
-q\in-_D\alpha
-\iff
+-_D:=\langle\mathbb R_D,\langle\mathbb R_D,G_{-_D}\rangle\rangle.
+$$
+
+Así obtenemos la función
+
+$$
+\boxed{-_D:\mathbb R_D\longrightarrow\mathbb R_D,\qquad
+-_D\alpha=\Omega_D(\alpha).}
+$$
+
+Para cada $q\in\mathbb Q$ se cumple
+
+$$
+q\in-_D\alpha\iff
 \exists s\in\mathbb Q\;(s\notin\alpha\land q<-s).
 $$
 
@@ -117,31 +120,27 @@ $$
 
 **Demostración.**
 
-Sea $x\in\alpha+_D(-_D\alpha)$. Existen $a\in\alpha$ y $b\in-_D\alpha$ con $x=a+b$. Existe a su vez $s\notin\alpha$ tal que $b<-s$. Por Lema 6.1.1 — Todo punto exterior domina una cortadura, $a<s$. Así
+Sea $x=a+b$ con $a\in\alpha$ y $b\in-_D\alpha$. Existe un racional $s\notin\alpha$ con $b<-s$. Por el lema [6.1.1](#sec-ta-6-1), $a<s$. Por tanto,
 
 $$
-x=a+b<a-s<0,
+x=a+b<a-s<0.
 $$
 
-y $x\in0_D$. Luego
+Esto prueba $\alpha+_D(-_D\alpha)\subseteq0_D$.
+
+Recíprocamente, sea $x\in0_D$, de modo que $x<0$. Si tomamos $a\in\alpha$, el segundo sumando ha de ser $b=x-a$. Para que un racional exterior $s$ atestigüe que $b\in-_D\alpha$ necesitamos
 
 $$
-\alpha+_D(-_D\alpha)\subseteq0_D.
+x-a<-s\iff s-a<-x.
 $$
 
-Recíprocamente, sea $x\in0_D$, de modo que $x<0$. Por densidad elegimos $h$ con
-
-$$
-0<h<-x.
-$$
-
-Lema 6.3.1 — Aproximación racional de la frontera proporciona $a\in\alpha$ tal que $s:=a+h\notin\alpha$. Pongamos $b:=x-a$. Como $x<-h$,
+Por densidad racional tomemos $h$ con $0<h<-x$. Por el lema 6.3.1 hay un $a\in\alpha$ tal que $s=a+h\notin\alpha$. Entonces $s-a=h<-x$ y, en efecto,
 
 $$
 b=x-a<-a-h=-s.
 $$
 
-Por tanto $b\in-_D\alpha$, y $x=a+b$. Así $x\in\alpha+_D(-_D\alpha)$. La doble inclusión da la igualdad. ∎
+Así $b\in-_D\alpha$ y $x=a+b$ pertenece a $\alpha+_D(-_D\alpha)$. La doble inclusión da la igualdad. ∎
 
 ### Corolario 6.3.6 — El opuesto prolonga el opuesto racional
 
@@ -155,9 +154,9 @@ Equivalentemente, $-_D\delta_p=\delta_{-p}$.
 
 **Demostración.**
 
-Si $q\in-_D\delta_p$, existe $s\notin\delta_p$ con $q<-s$. La primera condición equivale a $p\le s$; al cambiar signos, $-s\le-p$, y por tanto $q<-p$. Así $q\in\delta_{-p}$.
+Sea $q\in-_D\delta_p$. Hay un racional $s\notin\delta_p$ con $q<-s$. Por la tricotomía decidible de los racionales ([3.7.6](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-tricotomia-decidible-racionales)), $s\notin\delta_p$ equivale a $p\leq s$. Así $q<-s\leq-p$ y $q\in\delta_{-p}$.
 
-Recíprocamente, si $q<-p$, tomamos $s=p$. Como $p\notin\delta_p$ y $q<-s$, la definición da $q\in-_D\delta_p$. Por extensionalidad, $-_D\delta_p=\delta_{-p}$. ∎
+Recíprocamente, para cada $q\in\delta_{-p}$ tenemos $q<-p$. Como $p\notin\delta_p$, podemos tomar $s=p$ en la definición del opuesto. Luego $q\in-_D\delta_p$, lo que completa la prueba por doble inclusión. ∎
 
 ### Teorema 6.3.7 — Asociatividad de la suma de Dedekind
 
@@ -169,13 +168,7 @@ $$
 
 **Demostración.**
 
-Si $x\in(\alpha+_D\beta)+_D\gamma$, existen $a\in\alpha$, $b\in\beta$ y $c\in\gamma$ tales que
-
-$$
-x=(a+b)+c=a+(b+c),
-$$
-
-por asociatividad racional. Como $b+c\in\beta+_D\gamma$, se sigue $x\in\alpha+_D(\beta+_D\gamma)$. La inclusión inversa se obtiene leyendo el mismo argumento desde una representación $x=a+(b+c)$ y usando la asociatividad racional en sentido inverso. ∎
+Un racional $x$ pertenece al primer miembro si y solo si admite una representación $x=(a+b)+c$ con $a\in\alpha$, $b\in\beta$ y $c\in\gamma$. Para el segundo miembro la condición es $x=a+(b+c)$ con las mismas restricciones. La asociatividad racional permite pasar de una representación a la otra en ambos sentidos, conservando los tres sumandos. Por extensionalidad las cortaduras son iguales. ∎
 
 ### Teorema 6.3.8 — Conmutatividad de la suma de Dedekind
 
@@ -187,7 +180,9 @@ $$
 
 **Demostración.**
 
-Si $x=a+b$ con $a\in\alpha$ y $b\in\beta$, la conmutatividad racional da $x=b+a$, por lo que $x\in\beta+_D\alpha$. La inclusión contraria es idéntica. ∎
+Si $x=a+b$ con $a\in\alpha$ y $b\in\beta$, la igualdad racional $a+b=b+a$ da $x\in\beta+_D\alpha$. Intercambiando $\alpha$ y $\beta$ obtenemos la otra inclusión. ∎
+
+En estas dos demostraciones solo hemos reagrupado o permutado sumandos racionales. Las mismas identidades entre conjuntos de sumas valen para subconjuntos cualesquiera de $\mathbb Q$.
 
 ### Corolario 6.3.9 — Ley bilateral del opuesto
 
@@ -199,7 +194,7 @@ $$
 
 **Demostración.**
 
-La primera igualdad es Proposición 6.3.5 — Ley del opuesto aditivo; la segunda se obtiene por conmutatividad. ∎
+La primera igualdad es la proposición 6.3.5. La segunda se sigue de la conmutatividad que acabamos de demostrar. ∎
 
 ### Teorema 6.3.10 — Estructura de grupo abeliano aditivo
 
@@ -209,36 +204,51 @@ $$
 \boxed{(\mathbb R_D,+_D,0_D)}
 $$
 
-es un grupo abeliano, y el inverso aditivo de $\alpha$ es $-_D\alpha$.
+es un grupo abeliano y el inverso aditivo de $\alpha$ es $-_D\alpha$.
 
 **Demostración.**
 
-La clausura es Proposición 6.1.3 — La suma de dos cortaduras es una cortadura, la asociatividad Teorema 6.3.7 — Asociatividad de la suma de Dedekind, el neutro Proposición 6.2.2 — El cero de Dedekind es neutro para la suma, los inversos Corolario 6.3.9 — Ley bilateral del opuesto y la conmutatividad Teorema 6.3.8 — Conmutatividad de la suma de Dedekind. Son exactamente las leyes de un grupo abeliano. ∎
+La suma de dos cortaduras vuelve a ser una cortadura por la proposición [6.1.3](#sec-ta-6-1). La operación es asociativa por el teorema 6.3.7 y tiene neutro bilateral $0_D$ por la proposición [6.2.2](#sec-ta-6-2). Para cada $\alpha$, la cortadura $-_D\alpha$ es un inverso bilateral por el corolario 6.3.9. Estas leyes dan la estructura de grupo. La conmutatividad del teorema 6.3.8 muestra que el grupo es abeliano. ∎
 
 ### Proposición 6.3.11 — Cancelación aditiva en $\mathbb R_D$
 
-Si
+Sean $\alpha,\beta,\gamma\in\mathbb R_D$. Si
 
 $$
 \alpha+_D\gamma=\beta+_D\gamma,
 $$
 
-entonces $\alpha=\beta$. Análogamente vale la cancelación por la izquierda.
+entonces $\alpha=\beta$. La misma conclusión vale si $\gamma+_D\alpha=\gamma+_D\beta$.
 
 **Demostración.**
 
-Sumamos $-_D\gamma$ a ambos miembros y usamos asociatividad, la ley del opuesto y el neutro:
+Sumamos $-_D\gamma$ a la derecha de ambos miembros. Por asociatividad, la ley del opuesto y la del neutro obtenemos
 
 $$
+\begin{aligned}
 \alpha
-=(\alpha+_D\gamma)+_D(-_D\gamma)
-=(\beta+_D\gamma)+_D(-_D\gamma)
-=\beta.
+&=\alpha+_D(\gamma+_D(-_D\gamma))\\
+&=(\alpha+_D\gamma)+_D(-_D\gamma)\\
+&=(\beta+_D\gamma)+_D(-_D\gamma)\\
+&=\beta+_D(\gamma+_D(-_D\gamma))=\beta.
+\end{aligned}
 $$
 
-La cancelación por la izquierda es análoga. ∎
+Si el sumando común está a la izquierda, la conmutatividad lo lleva a la derecha y podemos aplicar la cancelación ya probada. ∎
 
-En particular, el inverso aditivo es único.
+### Corolario 6.3.11 bis — Unicidad del inverso aditivo
+
+Si $\alpha,\beta\in\mathbb R_D$ y $\alpha+_D\beta=0_D$, entonces $\beta=-_D\alpha$.
+
+**Demostración.**
+
+Por el corolario 6.3.9 y la hipótesis,
+
+$$
+\alpha+_D(-_D\alpha)=0_D=\alpha+_D\beta.
+$$
+
+La cancelación por la izquierda de la proposición 6.3.11 da $-_D\alpha=\beta$. ∎
 
 ### Definición 6.3.12 — Sustracción de Dedekind
 
@@ -246,6 +256,22 @@ Para $\alpha,\beta\in\mathbb R_D$ definimos
 
 $$
 \boxed{\alpha-_D\beta:=\alpha+_D(-_D\beta).}
+$$
+
+La operación binaria de sustracción y la operación unaria de tomar el opuesto tienen dominios distintos. Para precisar esta diferencia, formamos por separación el grafo de la sustracción
+
+$$
+\begin{aligned}
+G_{\mathrm{resta},D}:=\{&\langle\langle\alpha,\beta\rangle,\gamma\rangle
+\in(\mathbb R_D\times\mathbb R_D)\times\mathbb R_D:\\
+&\gamma=\alpha+_D(-_D\beta)\}.
+\end{aligned}
+$$
+
+El opuesto de $\beta$ es una cortadura y su suma con $\alpha$ también lo es. Ambas operaciones tienen valor único. Por la regla de 0.6.3 bis, la sustracción es, pues, la función
+
+$$
+\langle\mathbb R_D\times\mathbb R_D,\langle\mathbb R_D,G_{\mathrm{resta},D}\rangle\rangle.
 $$
 
 ### Corolario 6.3.13 — La sustracción prolonga la sustracción racional
@@ -258,13 +284,15 @@ $$
 
 **Demostración.**
 
-Como $p-q=p+(-q)$,
+Escribimos la diferencia racional como una suma y aplicamos sucesivamente [6.1.5](#sec-ta-6-1) y 6.3.6. Por la definición de sustracción resulta
 
 $$
-\iota_D(p-q)
-=\iota_D(p)+_D\iota_D(-q)
-=\iota_D(p)+_D(-_D\iota_D(q))
-=\iota_D(p)-_D\iota_D(q).
+\begin{aligned}
+\iota_D(p-q)&=\iota_D(p+(-q))\\
+&=\iota_D(p)+_D\iota_D(-q)\\
+&=\iota_D(p)+_D(-_D\iota_D(q))\\
+&=\iota_D(p)-_D\iota_D(q).
+\end{aligned}
 $$
 
 ∎

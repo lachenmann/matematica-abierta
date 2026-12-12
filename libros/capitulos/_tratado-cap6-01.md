@@ -10,31 +10,22 @@ $$
 
 **Demostración.**
 
-Sea $a\in\alpha$. La tricotomía decidible de los racionales (Proposición 3.7.6 — Tricotomía decidible de los racionales) separa los casos $a<u$, $a=u$ y $u<a$.
+Sea $a\in\alpha$. Por la tricotomía decidible de los racionales (proposición [3.7.6](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-tricotomia-decidible-racionales)) se da exactamente uno de los casos $a<u$, $a=u$ o $u<a$. Si $a=u$, tendríamos $u\in\alpha$. Si $u<a$, la clausura inferior de $\alpha$ también daría $u\in\alpha$. Queda, pues, $a<u$. ∎
 
-La igualdad $a=u$ implicaría $u\in\alpha$. Si $u<a$, la clausura inferior de $\alpha$ aplicada a $a\in\alpha$ daría igualmente $u\in\alpha$. Ambos casos contradicen la hipótesis. Luego necesariamente
-
-$$
-a<u.
-$$
-
-∎
-
-La fuerza constructiva del lema procede de que la comparación se realiza en $\mathbb Q$. La dificultad posterior no será comparar $a$ y $u$, sino obtener un testigo exterior $u\notin\alpha$ a partir de la condición negativa $\alpha\neq\mathbb Q$.
+Aquí se nos da un racional exterior. Cuando partamos solo de $\alpha\ne\mathbb Q$, tendremos que justificar la existencia de uno. La diferencia entre ambos puntos de partida será importante en la prueba de la clausura de la suma.
 
 ### Definición 6.1.2 — Conjunto suma de dos cortaduras
+
+*Glosario: [cortadura de Dedekind](../otros/tratado-de-analisis-glosario.md#gl-cortadura-dedekind)*
 
 Para $\alpha,\beta\in\mathbb R_D$ definimos
 
 $$
-\boxed{
-\Sigma_D(\alpha,\beta)
-:=
-\{q\in\mathbb Q:\exists a\in\alpha\;\exists b\in\beta\;(q=a+b)\}.
-}
+\boxed{\Sigma_D(\alpha,\beta):=
+\{q\in\mathbb Q:\exists a\in\alpha\;\exists b\in\beta\;(q=a+b)\}.}
 $$
 
-Equivalentemente escribiremos $\Sigma_D(\alpha,\beta)=\{a+b:a\in\alpha,\ b\in\beta\}$, entendiendo esta notación como abreviatura de la fórmula acotada anterior. El conjunto existe por Separación sobre $\mathbb Q$.
+Este conjunto existe por separación en $\mathbb Q$. Abreviaremos la fórmula anterior escribiendo $\Sigma_D(\alpha,\beta)=\{a+b:a\in\alpha,\ b\in\beta\}$. El signo $+$ entre $a$ y $b$ denota la suma racional.
 
 ### Proposición 6.1.3 — La suma de dos cortaduras es una cortadura
 
@@ -46,61 +37,51 @@ $$
 
 **Demostración.**
 
-Verificamos las cuatro condiciones de una cortadura.
+Como vimos en 5.1.1, de $\alpha\ne\varnothing$ y $\alpha\ne\mathbb Q$ obtenemos por lógica clásica un racional que pertenece a $\alpha$ y otro que queda fuera. Aplicamos el mismo razonamiento a $\beta$.
 
-**No vaciedad.** Como $\alpha$ y $\beta$ son no vacías, existen $a\in\alpha$ y $b\in\beta$. Entonces $a+b\in\Sigma_D(\alpha,\beta)$.
+**No vaciedad.** Tomemos $a_0\in\alpha$ y $b_0\in\beta$. La suma $a_0+b_0$ pertenece a $\Sigma_D(\alpha,\beta)$.
 
-**Propiedad.** Como $\alpha\neq\mathbb Q$ y $\beta\neq\mathbb Q$, existen $u\notin\alpha$ y $v\notin\beta$. Por Lema 6.1.1 — Todo punto exterior domina una cortadura, todo $a\in\alpha$ satisface $a<u$ y todo $b\in\beta$ satisface $b<v$. La compatibilidad del orden racional con la suma da
+**Existencia de un racional exterior.** Sean $u,v\in\mathbb Q$ con $u\notin\alpha$ y $v\notin\beta$. Para cualesquiera $a\in\alpha$ y $b\in\beta$, por el lema 6.1.1 tenemos $a<u$ y $b<v$. Las traslaciones en $\mathbb Q$ conservan las desigualdades estrictas ([4.1.3](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-calculo-signos-cuerpo-ordenado) y [4.1.4](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-q-cuerpo-ordenado)). Por tanto,
 
 $$
 a+b<u+b<u+v.
 $$
 
-Por tanto $u+v$ no puede ser de la forma $a+b$ con $a\in\alpha$ y $b\in\beta$. Así $u+v\notin\Sigma_D(\alpha,\beta)$ y el conjunto es propio.
+Así, $u+v$ queda fuera de $\Sigma_D(\alpha,\beta)$.
 
-**Clausura inferior.** Sea $x=a+b\in\Sigma_D(\alpha,\beta)$ y sea $r<x$. Trasladando por $-b$ obtenemos
+**Clausura inferior.** Sea $x=a+b$ con $a\in\alpha$ y $b\in\beta$. Si $r\in\mathbb Q$ y $r<x$, al restar $b$ obtenemos $r-b<a$. Por clausura inferior, $r-b\in\alpha$. Como $r=(r-b)+b$, se cumple $r\in\Sigma_D(\alpha,\beta)$.
 
-$$
-r-b<a.
-$$
+**Ausencia de máximo.** Dada la misma representación $x=a+b$, tomemos $a'\in\alpha$ con $a<a'$. Entonces $a'+b$ pertenece a $\Sigma_D(\alpha,\beta)$ y supera a $x$.
 
-Como $a\in\alpha$, la clausura inferior da $r-b\in\alpha$. Además $b\in\beta$ y
+Por la definición 5.1.1 y la definición 5.1.3, concluimos que $\Sigma_D(\alpha,\beta)\in\mathbb R_D$. ∎
 
-$$
-r=(r-b)+b.
-$$
-
-Luego $r\in\Sigma_D(\alpha,\beta)$.
-
-**Ausencia de máximo.** Sea $x=a+b\in\Sigma_D(\alpha,\beta)$. Como $\alpha$ no tiene máximo, existe $a'\in\alpha$ tal que $a<a'$. Por compatibilidad con la suma,
-
-$$
-x=a+b<a'+b,
-$$
-
-y $a'+b\in\Sigma_D(\alpha,\beta)$. Así el conjunto no posee máximo.
-
-Por Definición 5.1.1 — Cortadura de Dedekind y Definición 5.1.3 — Conjunto subyacente del modelo de Dedekind, $\Sigma_D(\alpha,\beta)\in\mathbb R_D$. Las elecciones efectuadas son finitas y locales; no interviene Choice. ∎
+Bastó obtener los testigos para las dos cortaduras dadas. En ningún paso necesitamos una función que asigne un racional exterior a cada cortadura.
 
 ### Definición 6.1.4 — Adición de Dedekind
 
-Sea
+Por separación en $(\mathbb R_D\times\mathbb R_D)\times\mathbb R_D$ formamos el grafo
 
 $$
-G_{+_D}
-:=
-\{\langle\langle\alpha,\beta\rangle,\gamma\rangle\in(\mathbb R_D\times\mathbb R_D)\times\mathbb R_D:
-\gamma=\Sigma_D(\alpha,\beta)\}.
+\begin{aligned}
+G_{+_D}:=\{&\langle\langle\alpha,\beta\rangle,\gamma\rangle
+\in(\mathbb R_D\times\mathbb R_D)\times\mathbb R_D:\\
+&\gamma=\Sigma_D(\alpha,\beta)\}.
+\end{aligned}
 $$
 
-Por Separación existe $G_{+_D}$, y Proposición 6.1.3 — La suma de dos cortaduras es una cortadura garantiza para cada par $(\alpha,\beta)$ un único valor en $\mathbb R_D$. Definimos así
+Para cada par $\langle\alpha,\beta\rangle$ del dominio, la proposición 6.1.3 asegura que $\Sigma_D(\alpha,\beta)$ pertenece al codominio. La igualdad que define el grafo determina este valor de manera única. De acuerdo con la definición [0.6.1](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-funcion) y la convención [0.3.5](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-tuplas-finitas), la **adición de Dedekind** es el triple
 
 $$
-\boxed{
-+_D:\mathbb R_D\times\mathbb R_D\longrightarrow\mathbb R_D,
-\qquad
-\alpha+_D\beta:=\Sigma_D(\alpha,\beta).
-}
++_D:=\langle\mathbb R_D\times\mathbb R_D,\langle\mathbb R_D,G_{+_D}\rangle\rangle.
+$$
+
+Escribimos su valor en el par $\langle\alpha,\beta\rangle$ en la forma habitual
+
+$$
+\boxed{\begin{aligned}
++_D&:\mathbb R_D\times\mathbb R_D\longrightarrow\mathbb R_D,\\
+\alpha+_D\beta&=\Sigma_D(\alpha,\beta).
+\end{aligned}}
 $$
 
 ### Proposición 6.1.5 — La adición de Dedekind prolonga la suma racional
@@ -108,41 +89,25 @@ $$
 Para $p,q\in\mathbb Q$,
 
 $$
-\boxed{
-\iota_D(p+q)=\iota_D(p)+_D\iota_D(q).
-}
+\boxed{\iota_D(p+q)=\iota_D(p)+_D\iota_D(q).}
 $$
 
-Equivalentemente,
-
-$$
-\delta_{p+q}=\delta_p+_D\delta_q.
-$$
+Equivalentemente, $\delta_{p+q}=\delta_p+_D\delta_q$.
 
 **Demostración.**
 
-Si $x\in\delta_p+_D\delta_q$, existen $a<p$ y $b<q$ tales que $x=a+b$. Entonces
+Si $x\in\delta_p+_D\delta_q$, hay racionales $a<p$ y $b<q$ tales que $x=a+b$. Entonces
 
 $$
 x=a+b<p+b<p+q,
 $$
 
-de modo que $x\in\delta_{p+q}$. Así
+de modo que $x\in\delta_{p+q}$.
 
-$$
-\delta_p+_D\delta_q\subseteq\delta_{p+q}.
-$$
-
-Recíprocamente, sea $x<p+q$. Entonces $x-q<p$. Por densidad de $\mathbb Q$ existe $a$ con
+Recíprocamente, sea $x\in\delta_{p+q}$. Buscamos un racional $a<p$ para el cual $x-a<q$. Esta segunda desigualdad equivale a $x-q<a$. Como $x<p+q$, tenemos $x-q<p$ y la densidad de $\mathbb Q$ proporciona un racional $a$ con
 
 $$
 x-q<a<p.
 $$
 
-Pongamos $b:=x-a$. De $x-q<a$ se sigue $b<q$, y por construcción $x=a+b$. Por tanto $a\in\delta_p$, $b\in\delta_q$ y $x\in\delta_p+_D\delta_q$. Así
-
-$$
-\delta_{p+q}\subseteq\delta_p+_D\delta_q.
-$$
-
-La extensionalidad proporciona la igualdad. ∎
+Para $b=x-a$ se cumple $b<q$. Hemos escrito $x=a+b$ con $a\in\delta_p$ y $b\in\delta_q$, por lo que $x\in\delta_p+_D\delta_q$. Las dos inclusiones dan la igualdad. ∎
