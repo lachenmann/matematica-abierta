@@ -28,7 +28,7 @@ Sea $F$ un cuerpo. Para cualesquiera $x,y,r\in F$ se cumplen las siguientes afir
 3. Si $r\neq0_F$ y $rx=ry$, entonces $x=y$.
 4. Si $xy=0_F$, entonces $x=0_F$ o $y=0_F$.
 
-Además, se puede demostrar directamente, sin recurrir a la disyunción del punto 4, que
+También se puede probar directamente, sin recurrir a la disyunción del punto 4, que
 
 $$
 \boxed{x\neq0_F\ \text{y}\ y\neq0_F\ \Longrightarrow\ xy\neq0_F.}
@@ -64,7 +64,13 @@ $$
 
 En particular, si $x\neq0_F$ y $xy=0_F$, entonces $xy=x0_F$ y la cancelación da $y=0_F$. De aquí se sigue directamente que, si ambos factores son distintos de cero, el producto también lo es.
 
-Para probar el punto 4 partimos solo de $xy=0_F$. Por el tercero excluido, $x=0_F$ o $x\neq0_F$. En el primer caso ya tenemos una de las alternativas buscadas. En el segundo, la cancelación que acabamos de justificar da $y=0_F$. ∎
+Para probar el punto 4 supongamos ahora que el producto es cero. Por el tercero excluido, $x=0_F$ o $x\neq0_F$. En el primer caso ya tenemos una de las alternativas buscadas. En el segundo, la cancelación que acabamos de justificar da $y=0_F$. En ambos casos concluimos que
+
+$$
+xy=0_F\Longrightarrow x=0_F\lor y=0_F.
+$$
+
+En esta demostración usamos el tercero excluido para obtener la disyunción del punto 4. La disyunción implica la forma negativa por sí sola. En efecto, si ambos factores son distintos de cero, cada una de las dos alternativas conduce a contradicción. La prueba directa de la forma negativa evita esa distinción de casos. ∎
 
 ### Lema 4.1.3 — Cálculo elemental de signos en un cuerpo ordenado {#ta-calculo-signos-cuerpo-ordenado}
 
