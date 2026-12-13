@@ -5,26 +5,35 @@ from pizarra import *
 
 class P01(Pizarra):
     def construct(self):
-        titulo = pos(txt("Tres inecuaciones difíciles", 51, PAPEL, "Lora", MEDIUM), 0, 2.03)
-        bajada = pos(txt("Valor absoluto y radicales", 27, GRIS), 0, 1.19)
-        self.add(titulo, bajada)
+        # Dar los datos antes de formular la pregunta. Cada inecuación se lee por sí sola.
+        titulo = izq(txt("¿Dónde es solución", 37, PAPEL, "Lora", MEDIUM), -6.40, 2.48)
+        valor = mat("x=-2", f=51, c=ORO).next_to(titulo, RIGHT, buff=.19)
+        cierre = txt("?", 37, PAPEL, "Lora", MEDIUM).next_to(valor, RIGHT, buff=.08)
+        iz = pos(nota("INECUACIÓN ORIGINAL", 22, AZUL), -3.21, 1.37)
+        de = pos(nota("FRACCIÓN SIMPLIFICADA", 22, MENTA), 3.21, 1.37)
+        original = pos(mat(r"\left|\frac{x^2-x-6}{x^2-4}\right|\le 2", f=65), -3.21, .09)
+        otra = pos(mat(r"\left|\frac{x-3}{x-2}\right|\le 2", f=65), 3.21, .09)
+        eje = Line(coord(0,1.57), coord(0,-.93), color=TRAZO, stroke_width=2.4)
+        self.add(titulo, valor, cierre, iz, de, original, otra, eje)
         self.voz("a")
-        a = pos(txt("Problema original", 29, AZUL, weight=MEDIUM), -3.32, -.45)
-        b = pos(txt("Última desigualdad", 29, MENTA, weight=MEDIUM), 3.32, -.45)
-        flecha = Arrow(coord(-1.19, -.45), coord(1.19, -.45), color=GRIS, buff=0, stroke_width=3.8,
-                       max_tip_length_to_length_ratio=.10)
-        vuelta = Arrow(coord(1.19, -.45), coord(-1.19, -.45), color=ORO, buff=0, stroke_width=3.8,
-                       max_tip_length_to_length_ratio=.10)
-        self.play(entra(a), GrowArrow(flecha), run_time=1.06)
-        self.en(.23)
-        self.play(entra(b), run_time=.66)
-        duda = pos(txt("¿Podemos volver al punto de partida?", 29, ORO), 0, -1.86)
-        self.en(.48)
-        self.play(ReplacementTransform(flecha, vuelta), run_time=.77)
-        self.play(entra(duda), run_time=.73)
+        self.en(.11)
+        self.resaltar(valor, ORO)
+        self.en(.34)
+        opciones = pos(txt("¿En ambas, en una sola o en ninguna?", 31, PAPEL, weight=MEDIUM), 0, -1.51)
+        self.play(entra(opciones), run_time=.68)
+        self.en(.55)
+        self.play(
+            ShowPassingFlash(foco(original, AZUL, .18), time_width=1.30),
+            ShowPassingFlash(foco(otra, MENTA, .18), time_width=1.30),
+            run_time=1.05,
+        )
+        pista = pos(txt("Considera cada inecuación en su propio dominio.", 24, GRIS), 0, -2.26)
+        self.en(.88)
+        self.play(entra(pista), run_time=.60)
         self.voz("b")
         t = izq(txt("Tres inecuaciones difíciles", 37, PAPEL, "Lora", MEDIUM), -6.40, 2.48)
-        self.play(FadeOut(bajada, a, b, duda, vuelta), ReplacementTransform(titulo, t), run_time=.78)
+        self.play(FadeOut(titulo, valor, cierre, iz, de, original, otra, eje, opciones, pista),
+                  entra(t), run_time=.78)
         filas = [
             ("01", "El dominio", r"\left|\frac{x^2-x-6}{x^2-4}\right|\le 2", ORO, 1.27, 44),
             ("02", "La simetría", r"\left|\frac{x-1}{x+1}\right|+\left|\frac{x+1}{x-1}\right|\le\frac52", MENTA, -.45, 41),

@@ -12,11 +12,13 @@ Las siete [pruebas](pruebas/test_inecuaciones.py) pasan. Se cotejaron los enunci
 
 ## Narración y montaje
 
-La revisión conserva los tres ejercicios y las 67 frases originales en su orden. El audio de 45 tomas se conservó íntegro. En otras 22 se insertaron 19,70 segundos de silencio en total, en pausas existentes entre palabras. Las muestras de voz originales se mantuvieron intactas. Se agregaron ocho tomas del perfil sintético MA-VOICE-v1.0 con 45,755 segundos de narración para las tres pausas de repaso. Hay 86 marcas de acentuación en 62 de las 75 tomas. El ajuste de la duración de las animaciones es del 15 %.
+La apertura plantea si $x=-2$ es solución de ambas inecuaciones, de una sola o de ninguna. Las dos figuran en pantalla desde el comienzo de la pregunta. Se dejan 4,48 s para considerar cada dominio antes de presentar el temario. La respuesta aparece al evaluar ambas expresiones en el primer ejercicio y se recuerda en el cierre.
+
+Se sustituyó la toma 01a y se conservó el audio de las otras 74 tomas de la edición pausada. Sus marcas se desplazaron en bloque, conservando la duración de cada frase y las pausas entre ellas. La dirección C suma 89 marcas de acentuación en 63 de las 75 tomas. Las animaciones mantienen el ajuste del 15 % y los tres repasos.
 
 | Tiempo de lectura | Primera versión | Revisión |
 | --- | --- | --- |
-| Duración | 8 min 18 s | 11 min 06 s |
+| Duración | 8 min 18 s | 11 min 10 s |
 | Mediana entre frases de una misma escena | 0,56 s | 1,65 s |
 | Mediana entre escenas, incluidos los fundidos | 2,32 s | 3,67 s |
 | Tras la pregunta sobre el signo del miembro derecho | 1,31 s | 3,89 s |
@@ -26,12 +28,12 @@ Se revisaron los ejemplos de factorización, distancia y orden, las pausas previ
 
 | Comprobación | Resultado |
 | --- | --- |
-| Imagen | H.264, 1920 × 1080, 24 fps, 15 996 fotogramas |
-| Duración del video | 666,491 s |
+| Imagen | H.264, 1920 × 1080, 24 fps, 16 081 fotogramas |
+| Duración del video | 670,032 s |
 | Sonido | AAC estéreo, 48 kHz |
-| Mezcla completa | −17,2 LUFS integrados, rango de 5,3 LU y pico real de −4,4 dBTP |
+| Mezcla completa | −17,2 LUFS integrados, rango de 5,4 LU y pico real de −4,4 dBTP |
 | Apertura y primera frase | 7 s de apertura, voz desde 7,5 s |
 | Capítulos | 15 internos y 17 entradas en la descripción, incluidos los tres repasos |
-| Subtítulos | 153 bloques en español, desactivados al abrir el video |
+| Subtítulos | 154 bloques en español, desactivados al abrir el video |
 
-La huella SHA-256 del MP4 de revisión es `f6b284342cd48dc08b448d162b6fe60846dcc4442fa3edaf6bae2361b477ff18`. Al reconstruirlo en otro entorno pueden variar la codificación o los metadatos.
+La huella SHA-256 del MP4 de revisión es `67d61ff7aa25c5cd85f373ce9b017def01bb5ae3a21bb3bd66cb611c4c9b010f`. Al reconstruirlo en otro entorno pueden variar la codificación o los metadatos.

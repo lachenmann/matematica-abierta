@@ -1,16 +1,16 @@
 # Cálculo I · Ejercicios resueltos · Episodio 02
 
-**Tres inecuaciones difíciles.** ¿Puede un número satisfacer la última desigualdad y, sin embargo, quedar fuera de la solución? El primer ejercicio recupera una restricción que deja de verse al simplificar. El segundo permite resolver la inecuación en media recta. El tercero muestra dónde se introduce una solución falsa si se olvida comprobar el signo.
+**Tres inecuaciones difíciles.** La apertura pregunta si $x=-2$ es solución de las dos inecuaciones que se muestran, de una sola o de ninguna. Cada una se considera en su propio dominio. El primer ejercicio recupera una restricción que deja de verse al simplificar. El segundo permite resolver la inecuación en media recta. El tercero muestra dónde se introduce una solución falsa si se olvida comprobar el signo.
 
-Versión para revisión del autor de 11 min 06 s. El episodio 01, *Valor absoluto*, conserva su montaje. La [dirección de voz C](voz.json), aprobada el 13 de diciembre de 2026, se emplea en esta nueva entrega de ejercicios. Las clases siguen con la voz grabada del autor.
+Versión para revisión del autor de 11 min 10 s. El episodio 01, *Valor absoluto*, conserva su montaje. La [dirección de voz C](voz.json), aprobada el 13 de diciembre de 2026, se emplea en esta nueva entrega de ejercicios. Las clases siguen con la voz grabada del autor.
 
 | Inicio | Contenido | Escenas y código |
 | --- | --- | --- |
 | 00:00 | Apertura y enunciados | [P01](balance.py) tras la [apertura de MA](../../produccion/intro24.py) |
-| 00:36 | La fracción y su dominio | [P02–P05](fraccion.py) |
-| 03:46 | Los cocientes recíprocos y la simetría | [P06–P09](reciprocos.py) |
-| 07:02 | Dos radicales y una condición de signo | [P10–P13](radicales.py) |
-| 10:30 | ¿Podemos recorrer el camino de vuelta? | [P14](balance.py) |
+| 00:39 | La fracción y su dominio | [P02–P05](fraccion.py) |
+| 03:50 | Los cocientes recíprocos y la simetría | [P06–P09](reciprocos.py) |
+| 07:06 | Dos radicales y una condición de signo | [P10–P13](radicales.py) |
+| 10:34 | ¿Podemos recorrer el camino de vuelta? | [P14](balance.py) |
 
 ## Pausas de repaso
 
@@ -18,9 +18,9 @@ Cada repaso conserva a la vista la expresión del ejercicio. La pregunta da tiem
 
 | Inicio | Tema | Qué intentar antes de seguir |
 | --- | --- | --- |
-| 01:00 | Factorización de trinomios | Multiplicar $(x+m)(x+n)$ y buscar dos números cuyo producto sea $-6$ y cuya suma sea $-1$. |
-| 05:53 | Valor absoluto y distancia | Dibujar los puntos que distan al menos tres unidades del cero. Usar las mismas dos semirrectas como modelo para separar los casos del ejercicio. |
-| 08:36 | El orden al elevar al cuadrado | Comparar los cuadrados de $-3$ y $2$, y volver a la condición $u^2-6\ge 0$. |
+| 01:04 | Factorización de trinomios | Multiplicar $(x+m)(x+n)$ y buscar dos números cuyo producto sea $-6$ y cuya suma sea $-1$. |
+| 05:56 | Valor absoluto y distancia | Dibujar los puntos que distan al menos tres unidades del cero. Usar las mismas dos semirrectas como modelo para separar los casos del ejercicio. |
+| 08:39 | El orden al elevar al cuadrado | Comparar los cuadrados de $-3$ y $2$, y volver a la condición $u^2-6\ge 0$. |
 
 En [episodio.json](episodio.json), `pausas` mide la espera antes de cada frase y `lectura_final` el tiempo de lectura antes del fundido. El multiplicador `duracion_animaciones` afecta a los movimientos y trazos, con las esperas medidas aparte. El registro `silencios_internos` indica la posición en segundos y la duración de los silencios que ya contienen las tomas FLAC. La pizarra lo consulta para retrasar la revelación de cada paso sin duplicar esos silencios.
 
