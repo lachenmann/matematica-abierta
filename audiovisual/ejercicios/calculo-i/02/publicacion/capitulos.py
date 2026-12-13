@@ -9,7 +9,7 @@ import subprocess
 BASE = Path(__file__).resolve().parent
 
 
-def actualizar(plantilla, mapa, capitulos):
+def actualizar(plantilla, mapa, capitulos, repasos=()):
     """Preserva los títulos editoriales y el resto de la descripción."""
     seleccion = [linea.split(" ", 1) for linea in mapa.splitlines() if linea.strip()]
     if not all(len(fila) == 2 and fila[0] in ("+", "-") for fila in seleccion):
@@ -20,6 +20,7 @@ def actualizar(plantilla, mapa, capitulos):
 
     tiempos = [round(float(c["start_time"])) for (signo, _), c in zip(seleccion, capitulos)
                if signo == "+"]
+    tiempos = sorted(tiempos + [round(t) for t in repasos])
     if len(tiempos) < 3 or tiempos[0] != 0:
         raise ValueError("Se necesitan al menos tres capítulos y el primero debe empezar en 00:00.")
     limites = tiempos + [float(capitulos[-1]["end_time"])]
@@ -33,7 +34,7 @@ def actualizar(plantilla, mapa, capitulos):
     bloque, separador, resto = cuerpo.partition("\n\n")
     filas = bloque.splitlines()
     if len(filas) != len(tiempos):
-        raise ValueError("Se necesita un título editorial por cada signo + del mapa.")
+        raise ValueError("Se necesita un título por cada capítulo seleccionado y por cada repaso.")
     resultado = []
     for fila, t in zip(filas, tiempos):
         m = re.fullmatch(r"(?:\d+:)?\d{2}:[0-5]\d (\S.*)", fila)
@@ -54,14 +55,21 @@ def main():
     parser.add_argument("--plantilla", type=Path, default=BASE / "Descripcion-YouTube-Inecuaciones.txt")
     parser.add_argument("--mapa", type=Path, default=BASE / "capitulos.txt")
     parser.add_argument("--salida", type=Path, help="Crea una descripción nueva en un archivo que no exista.")
+    parser.add_argument("--tiempos", type=Path, help="Marcas globales de las tomas del montaje.")
     args = parser.parse_args()
     try:
         datos = subprocess.check_output(
             ["ffprobe", "-v", "error", "-show_chapters", "-of", "json", args.video]
         )
         original = args.plantilla.read_text(encoding="utf-8-sig")
+        ficha = json.loads((BASE.parent / "episodio.json").read_text(encoding="utf-8"))
+        marcas = args.tiempos or args.video.with_name("tiempos.json")
+        if not args.tiempos and not marcas.is_file():
+            marcas = BASE.parent / "aprobado" / "tiempos.json"
+        tiempos = json.loads(marcas.read_text(encoding="utf-8"))
+        repasos = [tiempos[k]["inicio"] for k in ficha["repasos"]]
         nuevo = actualizar(original, args.mapa.read_text(encoding="utf-8-sig"),
-                           json.loads(datos).get("chapters", []))
+                           json.loads(datos).get("chapters", []), repasos)
         if args.salida:
             with args.salida.open("x", encoding="utf-8", newline="\n") as archivo:
                 archivo.write(nuevo)

@@ -66,6 +66,31 @@ class P02(Pizarra):
         self.en(0.73)
         self.play(Write(conds[2]), run_time=0.81)
 
+        # Volver a multiplicar permite reconstruir las condiciones sobre m y n.
+        self.voz("f")
+        self.rastro(conds, ORO, 1.15)
+        hilo = regla(-6.04, 6.04, -1.03, TRAZO)
+        consejo = izq(nota("PARA REPASAR", 20, ORO), -5.89, -1.54)
+        tema = izq(txt("Factorización de trinomios", 26, PAPEL, weight=MEDIUM), -5.89, -2.18)
+        self.en(.45)
+        self.play(Create(hilo), entra(consejo), run_time=.60)
+        self.play(entra(tema), run_time=.62)
+
+        self.voz("g")
+        expansion = pos(mat(
+            r"(x+m)(x+n)", "=", "x^2+", "(m+n)", "x+", "mn",
+            f=38, cols={3: MENTA, 5: AZUL}), 2.59, -1.90)
+        self.play(TransformFromCopy(suma[2:], expansion[0]), run_time=1.12)
+        self.en(.22)
+        self.play(Write(expansion[1:]), run_time=1.57)
+        self.en(.51)
+        self.play(conds[2].animate.set_color(MENTA), conds[0].animate.set_color(AZUL),
+                  run_time=.72)
+        self.en(.69)
+        self.rastro(conds, MENTA, .90)
+        self.hasta(self.fin + 2.85)
+        self.play(FadeOut(hilo, consejo, tema, expansion), run_time=.54)
+
         self.voz("d")
         sol = pos(mat("m=-3", r"\qquad", "n=2", f=42, c=AZUL), 2.70, -1.44)
         self.play(Write(sol), run_time=1.04)

@@ -124,6 +124,9 @@ class Pizarra(Scene):
             Path("muestras").mkdir(exist_ok=True)
 
     def play(self, *anim, **kwargs):
+        # Las pausas se miden aparte. Solo se prolonga el trazo y el desplazamiento.
+        if anim and not isinstance(anim[0], Wait) and "run_time" in kwargs:
+            kwargs["run_time"] *= FICHA.get("duracion_animaciones", 1)
         super().play(*anim, **kwargs)
         if VISTA and not isinstance(anim[0], Wait):
             self.i += 1
@@ -154,14 +157,19 @@ class Pizarra(Scene):
         self.hasta(self.fin + pausa if self.pista else 0.54)
         self.inicio = self.time
         self.largo = guion(k)
+        self.corte, self.espera = FICHA.get("silencios_internos", {}).get(k, (self.largo, 0))
         self.fin = self.inicio + self.largo
         self.pista[k] = {"inicio": round(self.inicio, 5), "duracion": round(self.largo, 6)}
 
     def en(self, t):
-        self.hasta(self.inicio + self.largo * t)
+        # Las marcas relativas de las animaciones siguen la voz original.
+        # Los silencios están incorporados en los FLAC y no se vuelven a sumar al WAV.
+        local = (self.largo - self.espera) * t
+        self.hasta(self.inicio + local + (self.espera if local >= self.corte else 0))
 
     def cerrar(self, extra=0.87):
-        self.hasta(self.fin + extra)
+        extra = FICHA.get("lectura_final", {}).get(self.__class__.__name__, extra)
+        self.hasta(max(self.fin, self.time) + extra)
         objetos = [o for o in self.mobjects if o not in self.fijos]
         if self.n == TOTAL:
             objetos += self.fijos

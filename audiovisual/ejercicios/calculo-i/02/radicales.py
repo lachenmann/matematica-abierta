@@ -210,6 +210,37 @@ class P11(Pizarra):
         self.play(Write(conclusion[1:]), run_time=1.11)
         self.en(0.82)
         self.play(Create(foco(conclusion[2], ORO)), run_time=0.6)
+        # Un contraejemplo pone a prueba el orden cuando uno de los números es negativo.
+        self.voz("f")
+        guardada = pos(mat(r"2\sqrt{9-u^2}", r"\le", "u^2-6",
+                              r"\quad\Longrightarrow\quad", "u^2", r"\ge 6", f=44,
+                              cols={0:AZUL,2:ORO,3:GRIS,4:ORO,5:ORO}),0,1.39)
+        anteriores = Group(*(z for z in self.mobjects if z not in self.fijos+[self.titulo]))
+        self.play(FadeOut(anteriores), FadeIn(guardada), run_time=.86)
+        linea = regla(-6.05,6.05,.70)
+        consejo = izq(nota("PARA REPASAR",20,ORO),-5.87,.09)
+        tema = izq(txt("El orden al elevar al cuadrado",26,PAPEL,weight=MEDIUM),-5.87,-.52)
+        self.en(.33)
+        self.play(Create(linea),entra(consejo),run_time=.55)
+        self.play(entra(tema),run_time=.61)
+        self.voz("g")
+        comparacion = pos(mat("-3","<","2",f=48,cols={0:ROSA,2:MENTA}),3.52,-.21)
+        self.en(.15)
+        self.play(Write(comparacion), run_time=1.21)
+        duda = pos(mat("(-3)^2",r"\quad ? \quad","2^2",f=47,
+                       cols={0:ROSA,1:ORO,2:MENTA}),3.52,-1.69)
+        self.en(.58)
+        self.play(TransformFromCopy(comparacion[0],duda[0]),TransformFromCopy(comparacion[2],duda[2]),
+                  Write(duda[1]),run_time=1.24)
+        self.voz("h")
+        orden = pos(mat("9",">","4",f=50,cols={0:ROSA,1:ORO,2:MENTA}),3.52,-1.69)
+        self.play(ReplacementTransform(duda,orden),run_time=1.06)
+        self.en(.38)
+        explicacion = izq(mat(r"0\le a\le b\quad\Longrightarrow\quad a^2\le b^2",f=36,c=MENTA),
+                          -5.87,-1.69)
+        self.play(Write(explicacion),run_time=1.19)
+        self.en(.70)
+        self.play(Create(foco(guardada[4:],ORO,.14)),run_time=.92)
         self.cerrar(1.22)
 
 

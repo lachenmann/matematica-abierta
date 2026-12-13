@@ -25,7 +25,7 @@ def verificar(video):
         "h264",
         1920,
         1080,
-        11962,
+        15996,
     ):
         raise ValueError("La imagen difiere del montaje de referencia.")
     if imagen["r_frame_rate"] != "24/1":

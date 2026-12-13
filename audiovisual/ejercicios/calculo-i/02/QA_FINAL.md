@@ -12,18 +12,26 @@ Las siete [pruebas](pruebas/test_inecuaciones.py) pasan. Se cotejaron los enunci
 
 ## Narración y montaje
 
-Se emplearon 67 tomas sintéticas MA-VOICE-v1.0. La dirección C aplicó 75 marcas de acento en 54 tomas y ajustes de ritmo en 48. Las otras 13 tomas conservaron su lectura inicial. Cada frase mantuvo su número de muestras. La diferencia máxima de sonoridad registrada en las tomas editadas fue 0,1 LU, con pico real máximo de −1,1 dBTP antes de la mezcla.
+La revisión conserva los tres ejercicios y las 67 frases originales en su orden. El audio de 45 tomas se conservó íntegro. En otras 22 se insertaron 19,70 segundos de silencio en total, en pausas existentes entre palabras. Las muestras de voz originales se mantuvieron intactas. Se agregaron ocho tomas del perfil sintético MA-VOICE-v1.0 con 45,755 segundos de narración para las tres pausas de repaso. Hay 86 marcas de acentuación en 62 de las 75 tomas. El ajuste de la duración de las animaciones es del 15 %.
 
-Se revisaron fotogramas de las 14 escenas y de la apertura. El montaje validó el inicio y la duración de cada intervención, sin solapamientos. El [verificador](pruebas/verificar_video.py) decodificó la imagen y el sonido completos y comparó la pista de subtítulos con el archivo SRT.
+| Tiempo de lectura | Primera versión | Revisión |
+| --- | --- | --- |
+| Duración | 8 min 18 s | 11 min 06 s |
+| Mediana entre frases de una misma escena | 0,56 s | 1,65 s |
+| Mediana entre escenas, incluidos los fundidos | 2,32 s | 3,67 s |
+| Tras la pregunta sobre el signo del miembro derecho | 1,31 s | 3,89 s |
+| Antes de comprobar el candidato $u=0$ | 1,32 s | 3,78 s |
+
+Se revisaron los ejemplos de factorización, distancia y orden, las pausas previas a sus respuestas y la presentación de los resultados. El [verificador](pruebas/verificar_video.py) decodificó imagen y sonido completos y comparó la pista de subtítulos con el archivo SRT. Las posiciones de [los repasos](episodio.json) se obtienen de las tomas 02f, 08f y 11f de [tiempos.json](aprobado/tiempos.json).
 
 | Comprobación | Resultado |
 | --- | --- |
-| Imagen | H.264, 1920 × 1080, 24 fps, 11 962 fotogramas |
-| Duración del video | 498,414 s |
+| Imagen | H.264, 1920 × 1080, 24 fps, 15 996 fotogramas |
+| Duración del video | 666,491 s |
 | Sonido | AAC estéreo, 48 kHz |
-| Mezcla completa | −17,2 LUFS integrados, rango de 3,1 LU y pico real de −4,4 dBTP |
+| Mezcla completa | −17,2 LUFS integrados, rango de 5,3 LU y pico real de −4,4 dBTP |
 | Apertura y primera frase | 7 s de apertura, voz desde 7,5 s |
-| Capítulos | 15 internos y 14 en la descripción, que reúne la apertura y los enunciados |
-| Subtítulos | 133 bloques en español, desactivados al abrir el video |
+| Capítulos | 15 internos y 17 entradas en la descripción, incluidos los tres repasos |
+| Subtítulos | 153 bloques en español, desactivados al abrir el video |
 
-La huella SHA-256 del MP4 entregado es `2b1a71db81d844d5be7dbb5cbf38f2b3d7932d0770f229bd8bf5f32b74b93e98`. Al reconstruirlo en otro entorno pueden variar la codificación o los metadatos.
+La huella SHA-256 del MP4 de revisión es `f6b284342cd48dc08b448d162b6fe60846dcc4442fa3edaf6bae2361b477ff18`. Al reconstruirlo en otro entorno pueden variar la codificación o los metadatos.

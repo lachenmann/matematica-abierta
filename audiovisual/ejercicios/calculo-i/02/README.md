@@ -2,15 +2,27 @@
 
 **Tres inecuaciones difíciles.** ¿Puede un número satisfacer la última desigualdad y, sin embargo, quedar fuera de la solución? El primer ejercicio recupera una restricción que deja de verse al simplificar. El segundo permite resolver la inecuación en media recta. El tercero muestra dónde se introduce una solución falsa si se olvida comprobar el signo.
 
-Versión para revisión del autor de 8 min 18 s. El episodio 01, *Valor absoluto*, conserva su montaje. La [dirección de voz C](voz.json), aprobada el 13 de diciembre de 2026, se emplea en esta nueva entrega de ejercicios. Las clases siguen con la voz grabada del autor.
+Versión para revisión del autor de 11 min 06 s. El episodio 01, *Valor absoluto*, conserva su montaje. La [dirección de voz C](voz.json), aprobada el 13 de diciembre de 2026, se emplea en esta nueva entrega de ejercicios. Las clases siguen con la voz grabada del autor.
 
 | Inicio | Contenido | Escenas y código |
 | --- | --- | --- |
 | 00:00 | Apertura y enunciados | [P01](balance.py) tras la [apertura de MA](../../produccion/intro24.py) |
-| 00:32 | La fracción y su dominio | [P02–P05](fraccion.py) |
-| 02:52 | Los cocientes recíprocos y la simetría | [P06–P09](reciprocos.py) |
-| 05:13 | Dos radicales y una condición de signo | [P10–P13](radicales.py) |
-| 07:45 | ¿Podemos recorrer el camino de vuelta? | [P14](balance.py) |
+| 00:36 | La fracción y su dominio | [P02–P05](fraccion.py) |
+| 03:46 | Los cocientes recíprocos y la simetría | [P06–P09](reciprocos.py) |
+| 07:02 | Dos radicales y una condición de signo | [P10–P13](radicales.py) |
+| 10:30 | ¿Podemos recorrer el camino de vuelta? | [P14](balance.py) |
+
+## Pausas de repaso
+
+Cada repaso conserva a la vista la expresión del ejercicio. La pregunta da tiempo para intentar el paso y el ejemplo muestra cómo retomarlo.
+
+| Inicio | Tema | Qué intentar antes de seguir |
+| --- | --- | --- |
+| 01:00 | Factorización de trinomios | Multiplicar $(x+m)(x+n)$ y buscar dos números cuyo producto sea $-6$ y cuya suma sea $-1$. |
+| 05:53 | Valor absoluto y distancia | Dibujar los puntos que distan al menos tres unidades del cero. Usar las mismas dos semirrectas como modelo para separar los casos del ejercicio. |
+| 08:36 | El orden al elevar al cuadrado | Comparar los cuadrados de $-3$ y $2$, y volver a la condición $u^2-6\ge 0$. |
+
+En [episodio.json](episodio.json), `pausas` mide la espera antes de cada frase y `lectura_final` el tiempo de lectura antes del fundido. El multiplicador `duracion_animaciones` afecta a los movimientos y trazos, con las esperas medidas aparte. El registro `silencios_internos` indica la posición en segundos y la duración de los silencios que ya contienen las tomas FLAC. La pizarra lo consulta para retrasar la revelación de cada paso sin duplicar esos silencios.
 
 ## Material de estudio
 
@@ -29,7 +41,7 @@ python ../../produccion/montaje.py
 python pruebas/verificar_video.py
 ```
 
-El restaurador lee las [67 tomas FLAC](aprobado/tomas.json) y comprueba la señal de cada una. Se puede reconstruir el montaje sin el sintetizador. El nombre técnico de la carpeta `aprobado` corresponde al formato que usa el restaurador. El contenido del episodio está pendiente de revisión del autor.
+El restaurador lee las [75 tomas FLAC](aprobado/tomas.json) y comprueba la señal de cada una. Se puede reconstruir el montaje sin el sintetizador. El nombre técnico de la carpeta `aprobado` corresponde al formato que usa el restaurador. El contenido del episodio está pendiente de revisión del autor.
 
 La [pizarra](pizarra.py) coordina la animación con el [guion](guion.json), las [pausas](episodio.json) y los WAV. Las [marcas locales](aprobado/marcas) y los [tiempos globales](aprobado/tiempos.json) permiten cotejar el render con esta edición. Si cambia una frase, revisa sus [subtítulos](cortes.txt) y vuelve a renderizar las escenas afectadas.
 
@@ -37,7 +49,7 @@ La [descripción](publicacion/Descripcion-YouTube-Inecuaciones.txt) incluye los 
 
 ## Criterio de lectura
 
-Las [marcas de voz](acentos.json) se midieron en las tomas base de esta edición y solo son válidas para las huellas registradas.
+Las [marcas de voz](acentos.json) se midieron en las tomas base antes de añadir los silencios internos y solo son válidas para las huellas registradas. Si reemplazas una frase, vuelve a medir las pausas correspondientes y revisa sus cortes de subtítulos.
 
 
 Antes de editar, identifica qué palabra cambia el razonamiento. En «el cociente vale uno, pero debe ser menor que uno», la segunda aparición de «uno» recoge un dato conocido. El acento principal recae sobre la **o** de «menor». En «negativo» y «positivo», el contraste se articula sobre la **i** de «ti» en ambas palabras.

@@ -148,6 +148,9 @@ class P07(Pizarra):
         self.play(ReplacementTransform(trin.copy(), producto), run_time=1.24)
         self.en(0.82)
         self.play(Create(sub(producto[0], MENTA)), Create(sub(producto[1], ORO)), run_time=0.53)
+        central = pos(mat(r"-4t", r"-t", "=", "-5t", f=37, cols={0:MENTA,1:ORO,3:AZUL}),0,-1.54)
+        self.play(Write(central), run_time=.78)
+        self.wait(1.72)
 
         self.voz("c")
         self.play(
@@ -377,6 +380,40 @@ class P08(Pizarra):
         self.play(ReplacementTransform(cota.copy(), final), run_time=1.08)
         self.en(0.85)
         self.play(Create(foco(final, AZUL)), run_time=0.61)
+        # En una desigualdad numérica se ven las dos semirrectas sin álgebra adicional.
+        self.voz("f")
+        self.play(FadeOut(limpiar(self, final)), final.animate.move_to(coord(0, 1.38)), run_time=.81)
+        linea = regla(-6.05, 6.05, .73)
+        consejo = izq(nota("PARA REPASAR", 20, ORO), -5.87, .17)
+        tema = izq(txt("El valor absoluto como distancia", 26, PAPEL, weight=MEDIUM), -5.87, -.41)
+        self.en(.36)
+        self.play(Create(linea), entra(consejo), run_time=.64)
+        self.play(entra(tema), run_time=.65)
+        self.voz("g")
+        ejemplo = pos(mat("|z|", r"\ge", "3", f=52, cols={0:MENTA, 2:ORO}), 3.54, -.11)
+        altura = -1.63
+        eje = ejes(-5.82, 5.82, altura)
+        marcas = VGroup(*[raya(coord(i,altura),.07) for i in range(-5,6)])
+        etiquetas = VGroup(*[pos(mat(str(i),f=34,c=GRIS),i,altura-.40) for i in [-3,0,3]])
+        self.play(Write(ejemplo), run_time=1.18)
+        self.en(.32)
+        self.play(Create(eje), FadeIn(marcas), FadeIn(etiquetas), run_time=1.13)
+        self.en(.71)
+        self.resaltar(etiquetas[1], PAPEL)
+
+        self.voz("h")
+        def rayos(s, color):
+            p, q = coord(3*s,altura), coord(5.82*s,altura)
+            punto = Dot(p, radius=.091, color=color)
+            rayo = Arrow(p,q, buff=0, color=color, stroke_width=7, tip_length=.20)
+            condicion = pos(mat(r"z\ge 3" if s==1 else r"z\le -3", f=37,c=color),
+                            s*4.26,altura+.43)
+            self.play(FadeIn(punto), GrowArrow(rayo), Write(condicion), run_time=1.08)
+        rayos(1,MENTA)
+        self.en(.35)
+        rayos(-1,ORO)
+        self.en(.73)
+        self.rastro(final, AZUL, 1.17)
         self.cerrar(1.04)
 
 
@@ -405,9 +442,13 @@ class P09(Pizarra):
         self.play(TransformFromCopy(t1, p1), run_time=0.82)
         self.en(0.20)
         self.play(TransformFromCopy(p1, iz), run_time=0.98)
-        self.en(0.51)
-        self.play(TransformFromCopy(t2, p2), run_time=0.86)
-        self.en(0.72)
+        # Desplegar los signos de -(x+1) antes de reunir los términos.
+        desarrollo = pos(mat("2x-2", r"\le", "-x-1", f=39, c=GRIS), 3.1, -0.79)
+        self.en(.49)
+        self.play(TransformFromCopy(t2, desarrollo), run_time=.83)
+        self.en(.63)
+        self.play(ReplacementTransform(desarrollo, p2), run_time=.78)
+        self.en(.79)
         self.play(TransformFromCopy(p2, de), run_time=1.02)
 
         self.voz("c")
