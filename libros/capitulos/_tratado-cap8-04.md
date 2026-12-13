@@ -1,20 +1,8 @@
 ## 8.4. Sucesiones de Cauchy {#sec-ta-8-4}
 
-La convergencia racional de §8.3 compara los términos tardíos de una sucesión con un racional fijo $\ell$. Esa definición es adecuada cuando tal racional existe, pero no puede servir todavía para detectar procesos que se estabilizan sin converger dentro de $\mathbb Q$.
+*Glosario: [sucesión racional de Cauchy](../otros/tratado-de-analisis-glosario.md#gl-sucesion-racional-cauchy)*
 
-La idea de Cauchy elimina precisamente esa referencia externa. En lugar de preguntar si $q_n$ está cerca de un candidato a límite, preguntaremos si dos términos suficientemente tardíos cualesquiera están cerca entre sí.
-
-El cambio lógico es pequeño en apariencia, pero decisivo:
-
-$$
-\boxed{
-\text{convergencia racional: }d_{\mathbb Q}(q_n,\ell)<\varepsilon
-\qquad\longrightarrow\qquad
-\text{Cauchy: }d_{\mathbb Q}(q_m,q_n)<\varepsilon.
-}
-$$
-
-En la condición de la derecha ya no aparece ningún objeto que deba ser el límite. La sucesión se examina desde dentro de $\mathbb Q$.
+En la estimación de §8.0 comparamos $r_m$ con $r_n$. Pudimos fijar un solo índice a partir del cual servía cualquier par de términos. Esta condición tiene sentido incluso antes de saber si existe un límite racional.
 
 ### Definición 8.4.1 — Sucesión racional de Cauchy
 
@@ -35,7 +23,7 @@ $$
 }
 $$
 
-El orden de los cuantificadores forma parte esencial de la definición. Para cada precisión racional positiva $\varepsilon$ puede elegirse una etapa $N$ dependiente de $\varepsilon$; una vez fijada esa etapa, todo par de términos con índices posteriores a $N$ debe encontrarse a distancia menor que $\varepsilon$.
+Para cada precisión racional positiva $\varepsilon$ puede elegirse una etapa $N$ dependiente de $\varepsilon$; una vez fijada esa etapa, todo par de términos con índices mayores o iguales que $N$ debe encontrarse a distancia menor que $\varepsilon$.
 
 No se exige que exista un racional $\ell$ al cual se aproximen los términos. Tampoco se menciona $\mathbb R_D$ ni ningún otro sistema de números reales.
 
@@ -52,8 +40,7 @@ $$
 Cuando tanto $n\mapsto q_n$ como $\mu_C$ son computables, diremos que $q$ está dada por un
 nombre efectivo de Cauchy con módulo.
 
-La existencia clásica de algún índice para cada precisión no suministra automáticamente un módulo
-computable. Incluso el módulo mínimo obtenido por buen orden puede ser canónico sin ser efectivo.
+También aquí obtenemos un módulo mínimo. Para cada $\varepsilon\in\mathbb Q_{>0}$ separamos en $\mathbb N$ los índices $N$ que satisfacen la condición para todo par $m,n\geq N$. Si $q$ es de Cauchy, este conjunto tiene un elemento y, por 1.6.13, tiene mínimo. Al hacer corresponder a cada precisión su mínimo obtenemos una función por 0.6.3 bis. La unicidad se refiere al módulo mínimo. Si $\mu_C$ es un módulo, $\varepsilon\mapsto\mu_C(\varepsilon)+1$ también lo es.
 
 ### Definición 8.4.2 — Conjunto de las sucesiones racionales de Cauchy
 
@@ -67,31 +54,11 @@ $$
 }
 $$
 
-De manera completamente expandida,
+La condición de 8.4.1 permite formar este subconjunto por separación. Para ello no hace falta asignar un módulo a cada sucesión.
 
-$$
-\mathcal C_{\mathbb Q}
-=
-\left\{
-q\in\mathbb Q^{\mathbb N}:
-\forall\varepsilon\in\mathbb Q,
-\ 0_{\mathbb Q}<\varepsilon
-\Rightarrow
-\exists N\in\mathbb N\;
-\forall m,n\in\mathbb N,
-\ (N\leq m\land N\leq n)
-\Rightarrow
- d_{\mathbb Q}(q_m,q_n)<\varepsilon
-\right\}.
-$$
+**Alcance de la definición.** ¿Bastaría disponer de un programa que calcule cada término para decidir en todos los casos si la sucesión es de Cauchy? Consideremos un programa cualquiera con una entrada fija. Para calcular $q_n$, simulemos a lo sumo $n$ pasos de ese programa. Si aún no ha terminado, devolvemos cero. Si ha terminado, devolvemos cero cuando $n$ es par y uno cuando es impar.
 
-Como $\mathbb Q^{\mathbb N}$ ya existe y la condición anterior es una propiedad definible, $\mathcal C_{\mathbb Q}$ existe por separación.
-
-> **Nota fundacional.** La definición forma un subconjunto de un conjunto previamente construido. No selecciona límites, índices simultáneos ni representantes; no utiliza Choice.
-
-> Además, la pertenencia $q\in\mathcal C_{\mathbb Q}$ contiene una alternancia
-> $\forall\varepsilon\,\exists N\,\forall m,n$. Para una sucesión arbitraria, esa propiedad no es
-> decidible en general.
+Cada término se calcula en tiempo finito. Si el programa nunca termina, todos los términos son cero, de modo que cualquier par de ellos está a distancia cero. Si termina, a partir de cierto momento toda cola contiene un cero y un uno, y falla la condición de Cauchy para $\varepsilon=1/2$. Por consiguiente, la sucesión es de Cauchy si y solo si el programa nunca termina. Un procedimiento uniforme que decidiera esa condición a partir de cualquier evaluador total resolvería el problema de la parada. Esta observación sobre computabilidad es externa a la construcción conjuntista.
 
 ### Proposición 8.4.3 — Formulaciones equivalentes de la condición de Cauchy
 
@@ -109,13 +76,13 @@ Sea $q=(q_n)_{n\in\mathbb N}$ una sucesión racional. Son equivalentes:
 
 **Demostración.**
 
-Por Definición 8.4.1 — Sucesión racional de Cauchy, la primera condición exige exactamente que, para cada $\varepsilon>0$ racional, exista $N$ tal que todo par de índices $m,n\geq N$ satisfaga
+Por 8.4.1, la primera condición exige exactamente que, para cada $\varepsilon>0$ racional, exista $N$ tal que todo par de índices $m,n\geq N$ satisfaga
 
 $$
 d_{\mathbb Q}(q_m,q_n)<\varepsilon.
 $$
 
-Para cada par fijo $(m,n)$, la definición de la distancia y Proposición 8.2.3 — Caracterización $\varepsilon$-local de la distancia racional proporcionan las equivalencias
+Para cada par fijo $(m,n)$, la definición de la distancia y 8.2.3 proporcionan las equivalencias
 
 $$
 d_{\mathbb Q}(q_m,q_n)<\varepsilon
@@ -157,7 +124,7 @@ $$
 \underline c_m=c=\underline c_n.
 $$
 
-Por la definitud de la distancia racional (Proposición 8.2.2 — Propiedades fundamentales de la distancia racional),
+Por la propiedad de separación de la distancia racional (8.2.2),
 
 $$
 d_{\mathbb Q}(\underline c_m,\underline c_n)=0_{\mathbb Q}.
@@ -169,24 +136,10 @@ $$
 d_{\mathbb Q}(\underline c_m,\underline c_n)<\varepsilon.
 $$
 
-Por Definición 8.4.1 — Sucesión racional de Cauchy, $\underline c$ es de Cauchy; por Definición 8.4.2 — Conjunto de las sucesiones racionales de Cauchy,
+Por 8.4.1, $\underline c$ es de Cauchy; por 8.4.2,
 
 $$
 \underline c\in\mathcal C_{\mathbb Q}.
 $$
 
-Así $\mathcal C_{\mathbb Q}$ contiene, por ejemplo, la sucesión constante $\underline{0_{\mathbb Q}}$, y por tanto no es vacío. ∎
-
-### Lo que hemos ganado
-
-La condición de Cauchy permite reconocer una forma de estabilización racional que no menciona ningún límite:
-
-$$
-q\in\mathcal C_{\mathbb Q}
-$$
-
-significa que los términos tardíos de $q$ pueden hacerse mutuamente tan próximos como se quiera, con precisión medida enteramente dentro de $\mathbb Q$.
-
-Éste es el cambio conceptual que necesitábamos para la segunda construcción de los reales. Una sucesión puede ser de Cauchy aun cuando todavía no hayamos demostrado que posea un límite racional; de hecho, esa posibilidad será precisamente la que permitirá superar la insuficiencia de $\mathbb Q$.
-
-Antes de usar las sucesiones de Cauchy como representaciones de nuevos números debemos establecer el puente mínimo con la noción anterior de convergencia: todo proceso que ya converge racionalmente debe satisfacer necesariamente la condición de Cauchy. Ése será el contenido de §8.5.
+Así $\mathcal C_{\mathbb Q}$ contiene, por ejemplo, la sucesión constante $\underline{0_{\mathbb Q}}$, y por tanto es un conjunto no vacío. ∎

@@ -1,16 +1,8 @@
 ## 8.3. Convergencia racional {#sec-ta-8-3}
 
-La distancia racional permite sustituir la expresión informal «los términos se acercan a un racional» por una condición cuantificada. La dificultad conceptual está en el orden de los cuantificadores.
+*Glosario: [buen orden](../otros/tratado-de-analisis-glosario.md#gl-buen-orden)*
 
-No basta exigir que algún término de la sucesión quede cerca del candidato a límite, ni que ocurra esto para una precisión fija. Debemos poder imponer cualquier precisión racional positiva y encontrar, a partir de ella, una etapa después de la cual todos los términos permanezcan dentro de esa precisión.
-
-La forma lógica será
-
-$$
-\forall\varepsilon>0\;\exists N\;\forall n\geq N.
-$$
-
-Pero cada cuantificador debe conservar su tipo. En esta etapa, tanto la precisión como el posible límite son racionales. No interviene ningún elemento de $\mathbb R_D$.
+Volvamos a $u=(1,0,0,\ldots)$ y $v=(0,1,0,1,\ldots)$. Ambas toman el valor cero en índices arbitrariamente grandes. Solo en la primera podemos fijar un índice a partir del cual todos los términos disten de cero menos de $1/2$. Para hablar de convergencia a cero exigiremos lo mismo para cada tolerancia racional positiva.
 
 ### Definición 8.3.1 — Convergencia racional
 
@@ -45,30 +37,28 @@ El racional $\ell$ se llama entonces un límite racional de la sucesión $q$.
 
 Diremos que $q$ es convergente en $\mathbb Q$ si existe algún $\ell\in\mathbb Q$ al cual converge racionalmente.
 
-Hay tres aspectos de la definición que conviene fijar desde ahora.
+El índice $N$ puede depender de $\varepsilon$. La condición rige para toda la *cola* de la sucesión a partir de $N$, incluido el término $q_N$.
 
-Primero, $N$ puede depender de $\varepsilon$. Cuanto menor sea la precisión exigida, más lejos puede ser necesario avanzar en la sucesión.
+Escribimos $\mathbb Q_{>0}=\{\varepsilon\in\mathbb Q:0<\varepsilon\}$. Un *módulo de convergencia* de $q$ a $\ell$ es una función $\mu:\mathbb Q_{>0}\to\mathbb N$ tal que
 
-Segundo, una vez elegido $N$, la condición debe valer para todo índice posterior: no basta con encontrar términos aislados cercanos a $\ell$.
-
-Tercero, el cuantificador de precisión recorre sólo los racionales positivos. No estamos utilizando una noción previa de distancia real ni la completitud de $\mathbb R_D$.
-
-Llamaremos módulo de convergencia para $q_n\to_{\mathbb Q}\ell$ a una función
 $$
-\mu:\mathbb Q_{>0}\to\mathbb N
-$$
-tal que, para todo $\varepsilon>0$,
-$$
-n\geq\mu(\varepsilon)\Longrightarrow d_{\mathbb Q}(q_n,\ell)<\varepsilon.
-$$
-Si $\mu$ es computable respecto de las representaciones racionales y naturales fijadas, hablaremos de módulo efectivo de convergencia.
-
-Clásicamente, cuando la sucesión converge, para cada precisión existe un menor índice que funciona. Esa mínima elección está unívocamente determinada por el buen orden de $\mathbb N$, pero:
-$$
-\boxed{\text{módulo mínimo canónico}\neq\text{módulo computable}.}
+n\geq\mu(\varepsilon)
+\quad\Longrightarrow\quad
+d_{\mathbb Q}(q_n,\ell)<\varepsilon
+\qquad(\varepsilon\in\mathbb Q_{>0}).
 $$
 
-> **Nota fundacional.** La definición no usa Choice. Para cada $\varepsilon$ se afirma la existencia de algún índice $N$; no se forma ni se presupone una función global $\varepsilon\mapsto N$.
+Si $q$ converge a $\ell$, la definición proporciona, para cada $\varepsilon$, la existencia de al menos un índice admisible. Para reunirlos en una función, formamos por separación
+
+$$
+A_\varepsilon=\{N\in\mathbb N:
+\forall n\in\mathbb N\, (n\geq N\Rightarrow
+d_{\mathbb Q}(q_n,\ell)<\varepsilon)\}.
+$$
+
+Por el principio de buen orden (1.6.13), $A_\varepsilon$ tiene un menor elemento. Su unicidad permite definir $\mu_{\min}(\varepsilon)=\min A_\varepsilon$ por 0.6.3 bis, sin usar el axioma de elección. Para cualquier otro módulo $\mu$ se cumple $\mu_{\min}(\varepsilon)\leq\mu(\varepsilon)$.
+
+En este argumento usamos el buen orden clásico. Aun cuando sepamos calcular cada $q_n$, comprobar un número finito de términos no basta, en general, para certificar la condición sobre toda la cola. Llamaremos *efectivo* a un módulo si disponemos de un algoritmo que, dado un representante de cualquier racional positivo, calcule su valor con independencia del representante. En el caso de una sucesión constante y su propio valor, el módulo mínimo es efectivo, como veremos en 8.3.4.
 
 ### Notación 8.3.2 — Flecha de convergencia racional
 
@@ -108,13 +98,13 @@ Sea $q=(q_n)_{n\in\mathbb N}$ una sucesión racional y sea $\ell\in\mathbb Q$. S
 
 **Demostración.**
 
-La definición Definición 8.3.1 — Convergencia racional afirma que, para cada $\varepsilon>0$, existe un mismo índice $N$ a partir del cual
+Según 8.3.1, para cada $\varepsilon>0$, existe un índice $N$ a partir del cual
 
 $$
 d_{\mathbb Q}(q_n,\ell)<\varepsilon.
 $$
 
-Pero Proposición 8.2.3 — Caracterización $\varepsilon$-local de la distancia racional, aplicada a $x=q_n$ y $y=\ell$, establece término a término las equivalencias
+Pero 8.2.3, aplicada a $x=q_n$ y $y=\ell$, establece término a término las equivalencias
 
 $$
 d_{\mathbb Q}(q_n,\ell)<\varepsilon
@@ -130,9 +120,9 @@ $$
 \ell-\varepsilon<q_n<\ell+\varepsilon.
 $$
 
-Por tanto, para cada $\varepsilon>0$, cualquiera de las tres condiciones vale a partir de un índice $N$ si y sólo si valen las otras dos a partir del mismo índice. Los cuantificadores exteriores son idénticos, de modo que las tres formulaciones son equivalentes. ∎
+Por tanto, para cada $\varepsilon>0$, cualquiera de las tres condiciones vale a partir de un índice $N$ si y solo si valen las otras dos a partir del mismo índice. Los cuantificadores exteriores son idénticos, de modo que las tres formulaciones son equivalentes. ∎
 
-La segunda forma mide el error mediante una diferencia absoluta; la tercera dice que todos los términos suficientemente tardíos quedan atrapados en cualquier ventana racional centrada en $\ell$.
+La tercera condición expresa que, desde cierto índice, todos los términos pertenecen al intervalo abierto de centro $\ell$ y radio $\varepsilon$.
 
 ### Proposición 8.3.4 — Las sucesiones constantes convergen a su valor
 
@@ -158,7 +148,7 @@ $$
 \underline c_n=c.
 $$
 
-Por la definitud de la distancia racional (Proposición 8.2.2 — Propiedades fundamentales de la distancia racional),
+Por la propiedad de separación de la distancia racional (8.2.2),
 
 $$
 d_{\mathbb Q}(\underline c_n,c)
@@ -174,7 +164,7 @@ $$
 d_{\mathbb Q}(\underline c_n,c)<\varepsilon.
 $$
 
-El mismo índice $N=0$ sirve para la precisión racional positiva arbitraria $\varepsilon$. Por Definición 8.3.1 — Convergencia racional,
+El mismo índice $N=0$ sirve para la precisión racional positiva arbitraria $\varepsilon$. Por 8.3.1,
 
 $$
 \underline c_n\to_{\mathbb Q}c.
@@ -182,7 +172,7 @@ $$
 
 ∎
 
-Esta proposición no identifica el racional $c$ con la sucesión $\underline c$. Afirma únicamente que el proceso constante asociado a $c$ tiene a $c$ como límite racional.
+Como $0$ es el menor natural, el módulo mínimo es $\mu_{\min}(\varepsilon)=0$ para toda precisión positiva.
 
 ### Teorema 8.3.5 — Unicidad del límite racional
 
@@ -206,15 +196,15 @@ $$
 
 **Demostración.**
 
-Por la tricotomía decidible de los racionales (Proposición 3.7.6 — Tricotomía decidible de los racionales), podemos decidir si
-$\ell=m$. En ese caso la conclusión ya está demostrada. Supongamos, pues, la rama decidida
+Por la tricotomía decidible de los racionales (3.7.6), podemos decidir si
+$\ell=m$. En ese caso la conclusión ya está demostrada. Supongamos, pues, que
 $\ell\neq m$ y definamos
 
 $$
 \delta:=d_{\mathbb Q}(\ell,m).
 $$
 
-Por Proposición 8.2.2 — Propiedades fundamentales de la distancia racional,
+Por 8.2.2,
 
 $$
 0\leq\delta,
@@ -231,19 +221,19 @@ $$
 0<\delta.
 $$
 
-Para obtener una precisión suficientemente pequeña sin introducir ningún real, trabajamos sólo dentro de $\mathbb Q$. Pongamos
+Para obtener una precisión suficientemente pequeña sin introducir ningún real, trabajamos solo dentro de $\mathbb Q$. Pongamos
 
 $$
 s:=1_{\mathbb Q}+1_{\mathbb Q}.
 $$
 
-Como $\mathbb Q$ es un cuerpo ordenado, Lema 4.1.3 — Cálculo elemental de signos en un cuerpo ordenado (3) da
+Como $\mathbb Q$ es un cuerpo ordenado, 4.1.3(3) da
 
 $$
 0<1_{\mathbb Q}.
 $$
 
-Sumando $1_{\mathbb Q}$ mediante Lema 4.1.3 — Cálculo elemental de signos en un cuerpo ordenado (8),
+Sumando $1_{\mathbb Q}$ mediante 4.1.3(8),
 
 $$
 1_{\mathbb Q}<s,
@@ -261,13 +251,13 @@ $$
 \varepsilon:=\frac{\delta}{s}.
 $$
 
-La positividad del inverso y del producto en un cuerpo ordenado (Lema 4.1.3 — Cálculo elemental de signos en un cuerpo ordenado (5),(6)) da
+Las reglas de signos para el inverso y el producto (4.1.3(5) y (6)) dan
 
 $$
 0<\varepsilon.
 $$
 
-Además, usando la definición de división y la ley del inverso Proposición 3.6.5 — Ley del inverso multiplicativo,
+Además, usando la definición de división y la ley del inverso 3.6.5,
 
 $$
 \begin{aligned}
@@ -297,7 +287,7 @@ $$
 
 para todo $n\in\mathbb N$.
 
-El orden de $\mathbb N$ es total por Teorema 1.6.5 — Orden total. Por tanto ocurre uno de los dos casos
+El orden de $\mathbb N$ es total por 1.6.5. Por tanto ocurre uno de los dos casos
 
 $$
 N_\ell\leq N_m
@@ -317,7 +307,7 @@ d_{\mathbb Q}(q_n,\ell)<\varepsilon,
 d_{\mathbb Q}(q_n,m)<\varepsilon.
 $$
 
-Por simetría y desigualdad triangular de Proposición 8.2.2 — Propiedades fundamentales de la distancia racional,
+Por simetría y desigualdad triangular de 8.2.2,
 
 $$
 \begin{aligned}
@@ -328,7 +318,7 @@ $$
 \end{aligned}
 $$
 
-De las dos desigualdades estrictas anteriores y la invariancia estricta por traslación (Lema 4.1.3 — Cálculo elemental de signos en un cuerpo ordenado (8)) se obtiene
+De las dos desigualdades estrictas anteriores y la invariancia estricta por traslación (4.1.3(8)) se obtiene
 
 $$
 d_{\mathbb Q}(q_n,\ell)+d_{\mathbb Q}(q_n,m)
@@ -348,7 +338,7 @@ contradicción con la irreflexividad del orden estricto.
 
 El caso $N_m\leq N_\ell$ es idéntico, tomando $n:=N_\ell$.
 
-Por tanto la rama decidida $\ell\neq m$ es imposible. La única alternativa restante de la
+Por tanto, la desigualdad $\ell\neq m$ es imposible. La única alternativa restante de la
 tricotomía racional es
 
 $$
@@ -357,18 +347,6 @@ $$
 
 ∎
 
-### Lo que hemos ganado
+> **Auditoría de elección.** Para la precisión fija $\varepsilon$, las dos hipótesis de convergencia proporcionan sendos testigos $N_\ell$ y $N_m$. El orden total permite tomar el mayor de ambos. El argumento prescinde del axioma de elección.
 
-La noción de aproximación posee ya una forma rigurosa dentro de $\mathbb Q$:
-
-$$
-q_n\to_{\mathbb Q}\ell
-$$
-
-significa que cualquier ventana racional positiva alrededor de $\ell$ termina conteniendo todos los términos suficientemente tardíos de la sucesión.
-
-Además, si tal racional $\ell$ existe, es único. Por ello tiene sentido hablar de el límite racional de una sucesión convergente.
-
-Pero la definición contiene una limitación decisiva: para afirmar convergencia debemos conocer de antemano un candidato $\ell\in\mathbb Q$. Precisamente las aproximaciones que deberían representar los racionales ausentes —como las que se organizan alrededor de la ecuación $x^2=2$— pueden no disponer de tal límite dentro de $\mathbb Q$.
-
-Necesitamos, por tanto, una condición que mida si los términos de una sucesión se estabilizan entre sí, sin mencionar todavía ningún objeto exterior a la sucesión. Ése será el papel de §8.4 — Sucesiones de Cauchy.
+La unicidad justifica que hablemos del límite racional de una sucesión convergente.
