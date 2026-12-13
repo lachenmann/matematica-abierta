@@ -1,0 +1,242 @@
+% !TeX program = xelatex
+% Compilar con XeLaTeX. Si faltan Lora o DM Sans, se usa Latin Modern.
+\RequirePackage{fix-cm}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=19mm,right=19mm,top=25mm,bottom=24mm,
+  headheight=24pt,headsep=13pt,footskip=31pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{fancyhdr}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Tres inecuaciones con valor absoluto},
+  pdfsubject={Cálculo I. Ejercicios resueltos 02. Números reales},
+  pdfkeywords={Matemática Abierta, inecuaciones, valor absoluto, radicales}}
+\IfFontExistsTF{Lora}{\setmainfont{Lora}}{\setmainfont{Latin Modern Roman}}
+\IfFontExistsTF{DM Sans}{\setsansfont{DM Sans}}{\setsansfont{Latin Modern Sans}}
+\definecolor{tinta}{HTML}{142831}
+\definecolor{petroleo}{HTML}{00635F}
+\definecolor{ocre}{HTML}{965819}
+\definecolor{gris}{HTML}{4B626C}
+\definecolor{linea}{HTML}{AFC2C3}
+\definecolor{cuadro}{HTML}{D4DFE1}
+\definecolor{eje}{HTML}{789399}
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1em}
+\raggedright
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{petroleo}\sffamily\bfseries\fontsize{12}{14}\selectfont Matemática Abierta}
+\fancyhead[R]{\color{gris}\sffamily\bfseries\fontsize{9}{11}\selectfont
+  CÁLCULO I\hspace{9pt}\textcolor{ocre}{/}\hspace{9pt}EJERCICIOS RESUELTOS\hspace{6pt}\textcolor{ocre}{02}}
+\fancyfoot[L]{\color{gris}\sffamily\fontsize{9.5}{11}\selectfont
+  Números reales\hspace{8pt}\textcolor{ocre}{·}\hspace{8pt}Valor absoluto y radicales}
+\fancyfoot[R]{\color{petroleo}\sffamily\bfseries\fontsize{10}{11}\selectfont
+  \thepage\hspace{5pt}\textcolor{gris}{/}\hspace{5pt}4}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{petroleo}\leaders\hrule height .7pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{linea}\leaders\hrule height .5pt\hfill}}
+\renewcommand{\footruleskip}{7pt}
+
+\newcommand{\primera}{\left|\frac{x^2-x-6}{x^2-4}\right|\le 2}
+\newcommand{\segunda}{\left|\frac{x-1}{x+1}\right|+\left|\frac{x+1}{x-1}\right|\le\frac52}
+\newcommand{\tercera}{\sqrt{x+1}+\sqrt{5-x}\le |x-2|}
+\newcommand{\rotulo}[1]{{\sffamily\bfseries\fontsize{9.3}{11}\selectfont\color{ocre}#1\par}}
+\newcommand{\titulo}[1]{{\fontsize{22.8}{27}\selectfont\bfseries#1\par}}
+\newcommand{\paso}[1]{{\sffamily\bfseries\color{petroleo}\fontsize{12.5}{15}\selectfont#1\par}\nobreak\vspace{3pt}}
+\newcommand{\formula}[1]{{\centering\fontsize{14}{17}\selectfont\color{petroleo}$\displaystyle #1$\par}}
+\newcommand{\cabecera}[3]{%
+  \pdfbookmark[1]{#1. #2}{sol#1}\rotulo{SOLUCIÓN\enspace #1}\vspace{4pt}
+  \titulo{#2}\vspace{12pt}\formula{#3}\vspace{13pt}
+  {\color{linea}\hrule height .5pt}\vspace{12pt}}
+\newcommand{\respuesta}[1]{%
+  \vfill
+  {\color{linea}\hrule height .5pt}\vspace{10pt}
+  \rotulo{CONJUNTO SOLUCIÓN}\vspace{3pt}\formula{#1}\vspace{6pt}}
+\newcommand{\ejercicio}[2]{%
+  \begin{minipage}{\linewidth}
+    \begin{minipage}[c][39pt][c]{.12\linewidth}
+      {\sffamily\bfseries\color{ocre}\fontsize{16}{18}\selectfont #1}
+    \end{minipage}%
+    \begin{minipage}[c][39pt][c]{.88\linewidth}
+      {\fontsize{14}{17}\selectfont$\displaystyle#2$}
+    \end{minipage}\par\vspace{5pt}
+    \begin{tikzpicture}[x=\linewidth,y=1pt]
+      \foreach \k in {0,...,35} {\draw[cuadro,line width=.32pt] ({\k/35},0)--({\k/35},116);}
+      \foreach \k in {0,...,8} {\draw[cuadro,line width=.32pt] (0,{\k*14.5})--(1,{\k*14.5});}
+    \end{tikzpicture}
+  \end{minipage}\par}
+% Cada recta usa una escala lineal. Los segmentos verdes son los valores admitidos.
+\tikzset{
+  base/.style={eje,line width=.8pt,{Stealth[length=5pt]}-{Stealth[length=5pt]}},
+  tramo/.style={petroleo,line width=2.4pt},
+  punto/.style={circle,minimum size=6.4pt,inner sep=0pt,fill=petroleo},
+  hueco/.style={circle,minimum size=6.5pt,inner sep=0pt,draw=ocre,line width=1.4pt,fill=white},
+  cifra/.style={font=\normalsize,text=tinta,inner sep=2pt},
+  marca/.style={line width=.8pt,eje}}
+\newcommand{\rectauno}{%
+  \begin{center}
+    \begin{tikzpicture}[x=2.15cm,y=1cm]
+      \draw[base] (-3.35,0)--(3.65,0);
+      \draw[tramo,{Stealth[length=7pt,width=7pt]}-] (-3.35,0)--(1,0);
+      \draw[tramo,-{Stealth[length=7pt,width=7pt]}] ({7/3},0)--(3.65,0);
+      \draw[marca] (2,-.09)--(2,.09);
+      \node[cifra,above=3pt,text=ocre] at (2,0) {$2$};
+      \node[hueco] at (-2,0) {};
+      \node[cifra,below=4pt,text=ocre] at (-2,0) {$-2$};
+      \node[punto] at (1,0) {};
+      \node[cifra,below=4pt] at (1,0) {$1$};
+      \node[punto] at ({7/3},0) {};
+      \node[cifra,below=4pt] at ({7/3},0) {$\frac73$};
+    \end{tikzpicture}
+  \end{center}}
+\newcommand{\rectados}{%
+  \begin{center}
+    \begin{tikzpicture}[x=1.88cm,y=1cm]
+      \draw[base] (-4,0)--(4,0);
+      \draw[tramo,{Stealth[length=7pt,width=7pt]}-] (-4,0)--(-3,0);
+      \draw[tramo,-{Stealth[length=7pt,width=7pt]}] (3,0)--(4,0);
+      \draw[tramo] ({-1/3},0)--({1/3},0);
+      \foreach \x in {-3,3}{
+        \node[punto] at (\x,0) {};
+        \node[cifra,below=4pt] at (\x,0) {$\x$};}
+      \foreach \x in {-1,1}{
+        \draw[marca] (\x,-.09)--(\x,.09);
+        \node[cifra,above=3pt,text=ocre] at (\x,0) {$\x$};}
+      \node[cifra,above=3pt] at (0,0) {$0$};
+      \node[punto] at ({-1/3},0) {};
+      \node[cifra,below=4pt] at ({-1/3},0) {$-\frac13$};
+      \node[punto] at ({1/3},0) {};
+      \node[cifra,below=4pt] at ({1/3},0) {$\frac13$};
+    \end{tikzpicture}
+  \end{center}}
+\newcommand{\rectatres}{%
+  \begin{center}
+    \begin{tikzpicture}[x=2.18cm,y=1cm]
+      \draw[base] (-1.45,0)--(5.45,0);
+      \draw[marca] (2,-.09)--(2,.09);
+      \node[cifra,below=3pt] at (2,0) {$2$};
+      \foreach \l in {-1,5}{
+        \node[punto] at (\l,0) {};
+        \node[cifra,above=4pt] at (\l,0) {$\l$};}
+      \draw[tramo] (-1,0)--({2-2*sqrt(2)},0);
+      \draw[tramo] ({2+2*sqrt(2)},0)--(5,0);
+      \node[punto] at ({2-2*sqrt(2)},0) {};
+      \node[punto] at ({2+2*sqrt(2)},0) {};
+      \node[cifra,below=4pt] at ({2-2*sqrt(2)},0) {$2-2\sqrt2$};
+      \node[cifra,below=4pt] at ({2+2*sqrt(2)},0) {$2+2\sqrt2$};
+    \end{tikzpicture}
+  \end{center}}
+
+\begin{document}
+\color{tinta}
+\fontsize{11}{15.6}\selectfont
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{6pt}
+\pdfbookmark[1]{Ejercicios}{ej}\rotulo{ANTES DE VER EL VIDEO}\vspace{4pt}
+\titulo{Tres inecuaciones con valor absoluto}\vspace{7pt}
+Resuelve en $\mathbb R$. En cada ejercicio, determina el dominio, justifica las transformaciones y representa la solución en la recta real.\par
+\vfill
+\ejercicio{01}{\primera}
+\vfill
+\ejercicio{02}{\segunda}
+\vfill
+\ejercicio{03}{\tercera}
+\vfill
+{\sffamily\color{gris}\small Cada solución ocupa una de las tres páginas siguientes.\par}
+\newpage
+
+\cabecera{01}{El factor que desaparece}{\primera}
+\paso{Conservar el dominio original}
+El denominador $x^2-4$ se anula en $-2$ y en $2$. Para cualquier $x$ del dominio $D=\mathbb R\setminus\{-2,2\}$, podemos cancelar el factor común $x+2$.
+\[
+  \left|\frac{(x-3)(x+2)}{(x-2)(x+2)}\right|
+  =\frac{|x-3|}{|x-2|}.
+\]
+Como $|x-2|>0$ en $D$, multiplicar por él conserva el sentido de la desigualdad. La inecuación se reduce a $|x-3|\le 2|x-2|$.\par
+\vfill
+\paso{Comparar los cuadrados}
+Ambos miembros son no negativos. Elevarlos al cuadrado conserva entonces la equivalencia. La diferencia de cuadrados permite factorizar sin desarrollar.
+\[
+\begin{aligned}
+  0 &\le 4(x-2)^2-(x-3)^2 \\
+    &= \bigl[2(x-2)-(x-3)\bigr]\bigl[2(x-2)+(x-3)\bigr] \\
+    &= (x-1)(3x-7).
+\end{aligned}
+\]
+\vfill
+\paso{Volver al dominio}
+Los dos factores son negativos si $x<1$ y positivos si $x>7/3$. Entre esas raíces tienen signos opuestos. En los dos extremos se alcanza la igualdad y, por tanto, ambos pertenecen a la solución.
+\[
+  x=1\ \Longrightarrow\ \frac{x-3}{x-2}=2,
+  \qquad x=\frac73\ \Longrightarrow\ \frac{x-3}{x-2}=-2.
+\]\par\vspace{6pt}
+El $2$ ya queda fuera, pues está entre las raíces. En cambio, $-2$ satisface la desigualdad polinómica y hay que retirarlo. La fracción simplificada valdría allí $5/4$, pero la original tiene denominador nulo.\par
+\respuesta{S_1=(-\infty,-2)\cup(-2,1]\cup[7/3,+\infty)}
+\rectauno
+\newpage
+
+\cabecera{02}{La simetría de los recíprocos}{\segunda}
+\paso{Introducir una variable auxiliar}
+Excluimos $-1$ y $1$. El primer sumando, al que llamaremos $t$, es estrictamente positivo. El segundo es su recíproco. Al multiplicar por $2t>0$ obtenemos
+\[
+  t+\frac1t\le\frac52
+  \iff 2t^2-5t+2\le 0
+  \iff (2t-1)(t-2)\le 0.
+\]
+Los factores tienen signos opuestos entre las raíces y el producto es cero en ellas. Así, $\tfrac12\le t\le 2$.\par
+\vfill
+\paso{Aprovechar la simetría}
+Al sustituir $x$ por $-x$, los dos sumandos intercambian sus lugares. Basta estudiar $x\ge 0$. En esta semirrecta la distancia de $x$ a $1$ nunca supera su distancia a $-1$. En efecto,
+\[
+ (x+1)^2-(x-1)^2=4x\ge 0\quad\Longrightarrow\quad |x-1|\le x+1.
+\]
+De aquí que $t\le 1$. La cota superior se cumple y solo queda exigir la inferior.
+\[
+ t\ge\frac12
+ \iff 2|x-1|\ge x+1
+ \iff
+\bigl(2(x-1)\ge x+1\ \text{o}\ 2(x-1)\le -(x+1)\bigr).
+\]
+La primera alternativa exige $x\ge 3$. La segunda da $x\le 1/3$, que en la semirrecta considerada se reduce a $0\le x\le 1/3$.\par
+\vfill
+\paso{Reflejar y comprobar}
+El intervalo $[0,1/3]$ y su reflejo forman $[-1/3,1/3]$. La semirrecta $[3,+\infty)$ aporta por simetría otra semirrecta, $(-\infty,-3]$. Para $x=1/3$ y $x=3$, los sumandos valen $1/2$ y $2$, en ese orden. En los extremos negativos se invierte el orden. En los cuatro casos la suma es $5/2$.\par
+\respuesta{S_2=(-\infty,-3]\cup[-1/3,1/3]\cup[3,+\infty)}
+\rectados
+\newpage
+
+\cabecera{03}{Cuándo volver a elevar al cuadrado}{\tercera}
+\paso{Centrar el intervalo}
+Los radicandos exigen $-1\le x\le 5$. Si escribimos $u=x-2$, resulta $|u|\le 3$. Como ambos miembros son no negativos, podemos comparar sus cuadrados.
+\[
+ \begin{aligned}
+         &\sqrt{3+u}+\sqrt{3-u}\le |u| \\
+   \iff{}&(3+u)+(3-u)+2\sqrt{(3+u)(3-u)}\le u^2 \\
+   \iff{}&6+2\sqrt{9-u^2}\le u^2.
+ \end{aligned}
+\]
+\vfill
+\paso{Imponer la condición de signo}
+Al restar $6$ se obtiene $2\sqrt{9-u^2}\le u^2-6$. Como la raíz es no negativa, el miembro derecho también debe serlo. Así, $6\le u^2\le 9$ y ya podemos elevar al cuadrado por segunda vez.
+\[
+ \begin{aligned}
+          &4(9-u^2)\le (u^2-6)^2\\
+    \iff{}&36-4u^2\le u^4-12u^2+36\\
+    \iff{}&0\le u^2(u^2-8).
+ \end{aligned}
+\]
+Si olvidáramos la condición, aceptaríamos $u=0$. En la inecuación inicial esto daría $2\sqrt3\le 0$. Como $u^2\ge 6$, podemos dividir por $u^2$ y concluir que $8\le u^2\le 9$. Por tanto, $2\sqrt2\le |x-2|\le 3$.\par
+\vfill
+\paso{Comprobar los cuatro extremos}
+En $-1$ y en $5$ queda $\sqrt6<3$. Para $x=2\pm 2\sqrt2$ los radicandos son, en un orden u otro,
+\[
+   3+2\sqrt2=(\sqrt2+1)^2,\qquad 3-2\sqrt2=(\sqrt2-1)^2.
+\]
+Puesto que $\sqrt2>1$, las raíces suman $(\sqrt2+1)+(\sqrt2-1)=2\sqrt2$, exactamente la distancia de cada extremo interior a $2$.\par
+\respuesta{S_3=[-1,2-2\sqrt2]\cup[2+2\sqrt2,5]}
+\rectatres
+\end{document}

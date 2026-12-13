@@ -1,10 +1,44 @@
 # Cálculo I · Ejercicios resueltos · Episodio 02
 
-La **dirección de voz C** quedó aprobada el 13 de diciembre de 2026 para este episodio. Se conserva el timbre sintético MA-VOICE-v1.0. El primer video, *Valor absoluto*, está cerrado y conserva su montaje original. Las clases siguen con la voz grabada del autor.
+**Tres inecuaciones difíciles.** ¿Puede un número satisfacer la última desigualdad y, sin embargo, quedar fuera de la solución? El primer ejercicio recupera una restricción que deja de verse al simplificar. El segundo permite resolver la inecuación en media recta. El tercero muestra dónde se introduce una solución falsa si se olvida comprobar el signo.
 
-La [ficha de voz](voz.json) deja preparada la locución. El tema, los enunciados y el guion del episodio 02 quedan pendientes. Las frases de prueba sirven únicamente para calibrar la voz.
+Versión para revisión del autor de 8 min 18 s. El episodio 01, *Valor absoluto*, conserva su montaje. La [dirección de voz C](voz.json), aprobada el 13 de diciembre de 2026, se emplea en esta nueva entrega de ejercicios. Las clases siguen con la voz grabada del autor.
+
+| Inicio | Contenido | Escenas y código |
+| --- | --- | --- |
+| 00:00 | Apertura y enunciados | [P01](balance.py) tras la [apertura de MA](../../produccion/intro24.py) |
+| 00:32 | La fracción y su dominio | [P02–P05](fraccion.py) |
+| 02:52 | Los cocientes recíprocos y la simetría | [P06–P09](reciprocos.py) |
+| 05:13 | Dos radicales y una condición de signo | [P10–P13](radicales.py) |
+| 07:45 | ¿Podemos recorrer el camino de vuelta? | [P14](balance.py) |
+
+## Material de estudio
+
+La [ficha imprimible](ficha/MA-Calculo-I-02-Inecuaciones.tex) se compila con XeLaTeX. La primera página contiene los tres enunciados. Las siguientes desarrollan una solución por página, con sus comprobaciones y la representación en la recta real. Las [notas](NOTAS.md) incluyen una segunda manera de resolver el problema de los recíprocos. La lectura del libro es el [§ 1.2, «Valor absoluto, distancia y desigualdades»](https://matematicaabierta.cl/libros/capitulos/cpm-c01-02.html).
+
+## Reconstruir el episodio
+
+Desde este directorio, con Python 3.12 y las [dependencias de la serie](../../README.md) instaladas, ejecuta las siguientes órdenes en un entorno virtual.
+
+```sh
+python -m pip install -r requirements.txt
+python -m unittest discover -s pruebas -v
+python ../../produccion/restaurar.py
+python ../../produccion/renderizar.py --procesos 2
+python ../../produccion/montaje.py
+python pruebas/verificar_video.py
+```
+
+El restaurador lee las [67 tomas FLAC](aprobado/tomas.json) y comprueba la señal de cada una. Se puede reconstruir el montaje sin el sintetizador. El nombre técnico de la carpeta `aprobado` corresponde al formato que usa el restaurador. El contenido del episodio está pendiente de revisión del autor.
+
+La [pizarra](pizarra.py) coordina la animación con el [guion](guion.json), las [pausas](episodio.json) y los WAV. Las [marcas locales](aprobado/marcas) y los [tiempos globales](aprobado/tiempos.json) permiten cotejar el render con esta edición. Si cambia una frase, revisa sus [subtítulos](cortes.txt) y vuelve a renderizar las escenas afectadas.
+
+La [descripción](publicacion/Descripcion-YouTube-Inecuaciones.txt) incluye los capítulos, la lectura y el crédito musical. El [SRT](publicacion/MA-Calculo-I-02-Tres-inecuaciones.srt) corresponde al video con apertura. El [informe de control](QA_FINAL.md) contiene la huella del MP4 de referencia.
 
 ## Criterio de lectura
+
+Las [marcas de voz](acentos.json) se midieron en las tomas base de esta edición y solo son válidas para las huellas registradas.
+
 
 Antes de editar, identifica qué palabra cambia el razonamiento. En «el cociente vale uno, pero debe ser menor que uno», la segunda aparición de «uno» recoge un dato conocido. El acento principal recae sobre la **o** de «menor». En «negativo» y «positivo», el contraste se articula sobre la **i** de «ti» en ambas palabras.
 
@@ -17,11 +51,11 @@ Escucha primero cada toma en su contexto. Conserva las preguntas que ya tengan u
 
 ## Preparar las tomas
 
-Desde `audiovisual/ejercicios`, con el [entorno de voz](../../voz/README.md), instala NumPy, SoundFile y praat-parselmouth 0.4.7. FFmpeg debe estar disponible en el sistema. El sintetizador y la dirección de voz se ejecutan por separado. Para la síntesis con Qwen instala el proveedor descrito en esa guía. Sustituye las dos rutas de ejemplo por la carpeta con `perfil.json` y `voice_clone_prompt.safetensors` del [perfil aprobado](https://github.com/lachenmann/matematica-abierta/tree/5f53205367cfe2fccb9f054c08ac7f26ae168b95/audiovisual/voz/perfiles/MA-VOICE-v1.0) y la carpeta con los pesos del motor. Una vez escrito `calculo-i/02/guion.json`, genera las lecturas base con el proveedor de MA o importa las tomas sintéticas seleccionadas.
+Desde `audiovisual/ejercicios`, con el [entorno de voz](../../voz/README.md), instala NumPy, SoundFile y praat-parselmouth 0.4.7. FFmpeg debe estar disponible en el sistema. El sintetizador y la dirección de voz se ejecutan por separado. Para la síntesis con Qwen instala el proveedor descrito en esa guía. Sustituye las dos rutas de ejemplo por la carpeta con `perfil.json` y `voice_clone_prompt.safetensors` del [perfil aprobado](https://github.com/lachenmann/matematica-abierta/tree/5f53205367cfe2fccb9f054c08ac7f26ae168b95/audiovisual/voz/perfiles/MA-VOICE-v1.0) y la carpeta con los pesos del motor. Para una lectura nueva, parte de una copia del guion y deja los ensayos fuera de la carpeta del episodio. Conserva las marcas de la versión de referencia.
 
 ```sh
 python voz/narrar.py --guion calculo-i/02/guion.json --destino candidatos/base-02 --qwen --perfil ruta/a/MA-VOICE-v1.0 --modelos ruta/a/modelos
-python voz/prosodia_c.py --episodio calculo-i/02 --base candidatos/base-02 --plantilla calculo-i/02/acentos.json
+python voz/prosodia_c.py --episodio calculo-i/02 --base candidatos/base-02 --plantilla candidatos/acentos-02.json
 ```
 
 Mide en el WAV base el centro de la vocal de cada palabra elegida. Cada entrada de `acentos` recoge la palabra, el centro en segundos y la función. Cada entrada de `ritmo` recoge el inicio y el fin en segundos y el ajuste en milisegundos. Los tramos se ordenan sin solaparse y los ajustes deben sumar cero.
@@ -38,7 +72,7 @@ Este ejemplo corresponde a la prueba «Pero ¿cómo sabemos que es la única?».
 Si la lectura ya es satisfactoria, deja las dos listas vacías. La toma se copiará sin alteración. El programa verifica el texto y la huella antes de aplicar las marcas.
 
 ```sh
-python voz/prosodia_c.py --episodio calculo-i/02 --base candidatos/base-02 --marcas calculo-i/02/acentos.json --destino candidatos/voz-c-02
+python voz/prosodia_c.py --episodio calculo-i/02 --base candidatos/base-02 --marcas candidatos/acentos-02.json --destino candidatos/voz-c-02
 python voz/narrar.py --guion calculo-i/02/guion.json --destino candidatos/voz-c-02 --revisar
 python voz/test_prosodia_c.py
 ```
