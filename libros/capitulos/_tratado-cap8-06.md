@@ -1,16 +1,8 @@
 ## 8.6. Una sucesión de Cauchy es acotada {#sec-ta-8-6}
 
-La condición de Cauchy controla directamente sólo una cola de la sucesión. Si fijamos una tolerancia racional positiva, obtenemos un índice a partir del cual todos los términos están próximos entre sí. Esto basta para acotar la cola alrededor de uno de sus términos.
+*Glosario: [principio de inducción](../otros/tratado-de-analisis-glosario.md#gl-principio-induccion)*
 
-Queda, sin embargo, un problema que no debe ocultarse bajo la frase “los términos anteriores son finitos”: debemos demostrar dentro de la infraestructura ya construida que todo segmento inicial
-
-$$
-q_0,q_1,\ldots,q_{N-1}
-$$
-
-admite una cota racional común.
-
-Primero fijaremos qué significa que una sucesión racional sea acotada y después resolveremos por inducción el segmento inicial.
+Fijemos una tolerancia de una unidad. A partir del índice $N$ que da la condición de Cauchy, todos los términos distan menos de una unidad de $q_N$. Para acotar la sucesión completa falta controlar los términos de índice menor que $N$. El argumento por inducción incluirá el caso $N=0$, en el que ese segmento inicial es vacío.
 
 ### Definición 8.6.1 — Sucesión racional acotada
 
@@ -29,7 +21,7 @@ $$
 
 Equivalentemente, todos los términos de la sucesión quedan contenidos en el intervalo racional simétrico determinado por $M$.
 
-La exigencia $0_{\mathbb Q}\leq M$ no es una restricción artificial: el valor absoluto de cada término es ya no negativo.
+De hecho, al evaluar la cota en $n=0$ se obtiene $0\leq |q_0|\leq M$.
 
 ### Lema 8.6.2 — Acotación de todo segmento inicial
 
@@ -56,7 +48,7 @@ $$
 M:=0_{\mathbb Q}.
 $$
 
-Se cumple $0_{\mathbb Q}\leq M$. Además no existe $n\in\mathbb N$ con $n<0$: por Teorema 1.6.12 — Orden estricto y pertenencia, $n<0$ equivaldría a $n\in0$, pero $0=\varnothing$. Por tanto
+Se cumple $0_{\mathbb Q}\leq M$. Además no existe $n\in\mathbb N$ con $n<0$: por 1.6.12, $n<0$ equivaldría a $n\in0$, pero $0=\varnothing$. Por tanto
 
 $$
 n<0\Longrightarrow |q_n|\leq M
@@ -82,7 +74,7 @@ $$
 M':=M+|q_N|.
 $$
 
-Por Proposición 4.2.2 — Propiedades elementales del valor absoluto, $0_{\mathbb Q}\leq |q_N|$. La compatibilidad del orden racional con la suma y las leyes del grupo aditivo implican
+Por 4.2.2, $0_{\mathbb Q}\leq |q_N|$. La compatibilidad del orden racional con la suma y las leyes del grupo aditivo implican
 
 $$
 0_{\mathbb Q}\leq M',
@@ -98,7 +90,7 @@ $$
 n<S(N).
 $$
 
-Por Teorema 1.6.12 — Orden estricto y pertenencia,
+Por 1.6.12,
 
 $$
 n\in S(N).
@@ -115,7 +107,7 @@ las leyes de pertenencia de la unión dan dos posibilidades:
 1. $n\in N$;
 2. $n=N$.
 
-En el primer caso, Teorema 1.6.12 — Orden estricto y pertenencia da $n<N$, y por la hipótesis inductiva
+En el primer caso, 1.6.12 da $n<N$, y por la hipótesis inductiva
 
 $$
 |q_n|\leq M\leq M'.
@@ -133,7 +125,9 @@ $$
 n<S(N)\Longrightarrow |q_n|\leq M'.
 $$
 
-Hemos construido una cota racional no negativa para el segmento inicial de longitud $S(N)$. El principio de inducción Teorema 1.1.10 — Principio de inducción concluye el resultado para todo $N\in\mathbb N$. ∎
+Hemos construido una cota racional no negativa para el segmento inicial de longitud $S(N)$. El principio de inducción 1.1.10 concluye el resultado para todo $N\in\mathbb N$. ∎
+
+> **Auditoría de elección.** La prueba es inductiva y cada nueva cota se obtiene canónicamente mediante $M'=M+|q_N|$. No se selecciona una familia arbitraria de cotas y no interviene el axioma de elección.
 
 ### Teorema 8.6.3 — Toda sucesión racional de Cauchy es acotada
 
@@ -141,7 +135,7 @@ Sea $q=(q_n)_{n\in\mathbb N}$ una sucesión racional de Cauchy. Entonces $q$ es 
 
 **Demostración.**
 
-Como $\mathbb Q$ es un cuerpo ordenado, Lema 4.1.3 — Cálculo elemental de signos en un cuerpo ordenado (3) da
+Como $\mathbb Q$ es un cuerpo ordenado, 4.1.3(3) da
 
 $$
 0_{\mathbb Q}<1_{\mathbb Q}.
@@ -153,7 +147,7 @@ $$
 \varepsilon:=1_{\mathbb Q}.
 $$
 
-Por Definición 8.4.1 — Sucesión racional de Cauchy, existe $N\in\mathbb N$ tal que, para cualesquiera $m,n\in\mathbb N$,
+Por 8.4.1, existe $N\in\mathbb N$ tal que, para cualesquiera $m,n\in\mathbb N$,
 
 $$
 N\leq m
@@ -215,7 +209,7 @@ $$
 
 Mostremos que $B$ acota todos los términos de $q$.
 
-Sea $n\in\mathbb N$. Como el orden natural es total, se cumple $n\leq N$ o $N\leq n$.
+Sea $n\in\mathbb N$. La tricotomía decidible de los naturales permite distinguir $n<N$ y $N\leq n$.
 
 Si $N\leq n$, la desigualdad triangular para $d_{\mathbb Q}$ produce
 
@@ -256,11 +250,7 @@ $$
 |q_n|\leq B.
 $$
 
-Supongamos ahora $n\leq N$. Si $n=N$, entonces también $N\leq n$ y el caso anterior se aplica. Si $n\neq N$, por la definición del orden estricto asociado,
-
-$$
-n<N.
-$$
+Supongamos ahora $n<N$.
 
 El lema de acotación del segmento inicial da entonces
 
@@ -274,31 +264,20 @@ $$
 \forall n\in\mathbb N,\qquad |q_n|\leq B,
 $$
 
-con $B\in\mathbb Q$ y $0_{\mathbb Q}\leq B$. Por Definición 8.6.1 — Sucesión racional acotada, la sucesión $q$ es acotada. ∎
+con $B\in\mathbb Q$ y $0_{\mathbb Q}\leq B$. Por 8.6.1, la sucesión $q$ es acotada. ∎
 
-> **Contenido efectivo.** Si $q$ viene con un módulo computable de Cauchy, podemos tomar
-> $N=\mu_C(1_{\mathbb Q})$. El segmento inicial $q_0,\ldots,q_{N-1}$ es finito y sus valores
-> racionales pueden compararse efectivamente; junto con $1+|q_N|$ obtenemos una cota global
-> computable. La acotación abstracta de una sucesión de Cauchy y la computación de una cota a partir
-> de datos efectivos son, por tanto, dos niveles distintos.
+> **Auditoría de elección.** De la condición de Cauchy se extrae un índice $N$ para la tolerancia fija $1_{\mathbb Q}$. La cota del segmento inicial se obtiene por inducción y la cota global se construye explícitamente como $B=M+(1_{\mathbb Q}+|q_N|)$. No interviene el axioma de elección.
 
-### Lo que hemos ganado
-
-Toda sucesión racional de Cauchy posee una cota racional global:
+**Cálculo de una cota.** Supongamos que disponemos de un evaluador de los términos de $q$ y de un módulo efectivo de Cauchy $\mu_C$. Calculamos $N=\mu_C(1)$ y evaluamos los términos desde $q_0$ hasta $q_N$. Iniciamos la cota del segmento anterior a $N$ en $M_0=0$ y usamos la regla del lema 8.6.2,
 
 $$
-\boxed{
-q\in\mathcal C_{\mathbb Q}
-\Longrightarrow
-\exists B\in\mathbb Q\;
-\left(
-0_{\mathbb Q}\leq B
-\land
-\forall n\in\mathbb N,\ |q_n|\leq B
-\right).
-}
+M_{k+1}=M_k+|q_k|\qquad(0\leq k<N).
 $$
 
-La demostración separa dos mecanismos distintos: la condición de Cauchy controla la cola, mientras la inducción controla el segmento inicial.
+La demostración da entonces la cota computable
 
-Esta propiedad será necesaria para analizar la incompletitud secuencial de $\mathbb Q$. En §8.7 construiremos un proceso racional de Cauchy que no converge racionalmente, sin apelar a la construcción de Dedekind.
+$$
+B=M_N+1+|q_N|.
+$$
+
+Cuando $N=0$, la fórmula da $1+|q_0|$. Esto explica por qué necesitamos conocer los términos. Todas las sucesiones constantes admiten el mismo módulo $\mu_C(\varepsilon)=0$. Si a partir de ese único dato se obtuviera una cota común $B\geq0$, la sucesión constante de valor $B+1$ la excedería en cada índice.

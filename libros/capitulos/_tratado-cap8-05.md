@@ -1,18 +1,6 @@
 ## 8.5. Toda sucesión convergente es de Cauchy {#sec-ta-8-5}
 
-La convergencia racional y la condición de Cauchy expresan dos formas distintas de control asintótico. En la primera, los términos tardíos se comparan con un racional fijo $\ell$; en la segunda, se comparan entre sí.
-
-La relación entre ambas nociones debe demostrarse. Si todos los términos suficientemente tardíos están muy próximos a un mismo racional, entonces dos cualesquiera de esos términos deberán estar próximos entre sí. La desigualdad triangular convierte esta intuición en una estimación precisa.
-
-El único cuidado cuantitativo consiste en no gastar toda la tolerancia $\varepsilon$ en cada uno de los dos tramos
-
-$$
-q_m\longrightarrow \ell
-\qquad\text{y}\qquad
-\ell\longrightarrow q_n.
-$$
-
-Por ello aplicaremos la convergencia con la mitad racional de la precisión requerida.
+Si $q_n$ y $q_m$ distan de $\ell$ menos de $\varepsilon/2$, la desigualdad triangular da una distancia entre ellos menor que $\varepsilon$. El mismo índice de convergencia debe servir para los dos términos.
 
 ### Teorema 8.5.1 — Toda sucesión racionalmente convergente es de Cauchy
 
@@ -54,13 +42,13 @@ $$
 s:=1_{\mathbb Q}+1_{\mathbb Q}.
 $$
 
-Como $\mathbb Q$ es un cuerpo ordenado, Lema 4.1.3 — Cálculo elemental de signos en un cuerpo ordenado (3) da
+Como $\mathbb Q$ es un cuerpo ordenado, 4.1.3(3) da
 
 $$
 0<1_{\mathbb Q}.
 $$
 
-Sumando $1_{\mathbb Q}$ a la desigualdad anterior mediante Lema 4.1.3 — Cálculo elemental de signos en un cuerpo ordenado (8),
+Sumando $1_{\mathbb Q}$ a la desigualdad anterior mediante 4.1.3(8),
 
 $$
 1_{\mathbb Q}<s.
@@ -78,13 +66,13 @@ $$
 \eta:=\frac{\varepsilon}{s}.
 $$
 
-La positividad del inverso y del producto en un cuerpo ordenado (Lema 4.1.3 — Cálculo elemental de signos en un cuerpo ordenado (5),(6)) implica
+Las reglas de signos para el inverso y el producto (4.1.3(5) y (6)) implican
 
 $$
 0<\eta.
 $$
 
-Además, por la definición de división y la ley del inverso Proposición 3.6.5 — Ley del inverso multiplicativo,
+Además, por la definición de división y la ley del inverso 3.6.5,
 
 $$
 \begin{aligned}
@@ -98,7 +86,7 @@ $$
 
 Así, $\eta$ es precisamente la mitad racional de la tolerancia $\varepsilon$.
 
-Aplicamos ahora la convergencia de $q$ a la precisión racional positiva $\eta$. Por Definición 8.3.1 — Convergencia racional, existe $N\in\mathbb N$ tal que, para todo $k\in\mathbb N$,
+Aplicamos ahora la convergencia de $q$ a la precisión racional positiva $\eta$. Por 8.3.1, existe $N\in\mathbb N$ tal que, para todo $k\in\mathbb N$,
 
 $$
 N\leq k
@@ -136,7 +124,7 @@ d_{\mathbb Q}(q_n,\ell)
 \eta.
 $$
 
-La desigualdad triangular de Proposición 8.2.2 — Propiedades fundamentales de la distancia racional da
+La desigualdad triangular de 8.2.2 da
 
 $$
 d_{\mathbb Q}(q_m,q_n)
@@ -164,7 +152,7 @@ $$
 d_{\mathbb Q}(q_m,q_n)<\varepsilon.
 $$
 
-Hemos probado que para la precisión racional positiva arbitraria $\varepsilon$ existe $N\in\mathbb N$ tal que todos los índices $m,n\geq N$ satisfacen la condición requerida. Por Definición 8.4.1 — Sucesión racional de Cauchy, $q$ es de Cauchy; por Definición 8.4.2 — Conjunto de las sucesiones racionales de Cauchy,
+Hemos probado que para la precisión racional positiva arbitraria $\varepsilon$ existe $N\in\mathbb N$ tal que todos los índices $m,n\geq N$ satisfacen la condición requerida. Por 8.4.1, $q$ es de Cauchy; por 8.4.2,
 
 $$
 q\in\mathcal C_{\mathbb Q}.
@@ -177,21 +165,4 @@ Esto demuestra la afirmación. ∎
 > $$ \boxed{\mu_C(\varepsilon)=\mu(\varepsilon/2_{\mathbb Q}).} $$
 > Por tanto un módulo computable de convergencia induce un módulo computable de Cauchy.
 >
-
-### Lo que hemos ganado
-
-La convergencia racional implica necesariamente estabilización interna:
-
-$$
-\boxed{
-q_n\to_{\mathbb Q}\ell
-\Longrightarrow
-q\in\mathcal C_{\mathbb Q}.
-}
-$$
-
-Por tanto, la condición de Cauchy es una condición necesaria para que una sucesión racional posea un límite racional.
-
-La recíproca no ha sido demostrada y no debe suponerse. Precisamente porque la definición de Cauchy no menciona un límite, puede detectar procesos racionales coherentes cuya eventual “posición” todavía no sabemos representar dentro de $\mathbb Q$.
-
-Antes de exhibir esa insuficiencia secuencial debemos establecer una propiedad estructural básica de estos procesos: toda sucesión racional de Cauchy es acotada. Ése será el contenido de §8.6.
+> **Auditoría de elección.** Para una precisión racional positiva arbitraria $\varepsilon$ construimos canónicamente $\eta=\varepsilon/s$ y extraemos de la hipótesis de convergencia un testigo $N$ para esa precisión. No se selecciona simultáneamente una familia de índices y no interviene el axioma de elección.
