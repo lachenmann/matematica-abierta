@@ -2,6 +2,10 @@
 
 Los ejercicios llevan **voz de IA**. Las [clases](../manim/README_CPM_YT_C01_V01.md) llevan **la voz grabada del autor**. La [política de narración](../narracion.json) separa ambas líneas. Un cambio de sintetizador afecta a las nuevas tomas que se decida producir. Las entregas anteriores se recuperan directamente desde sus archivos de audio.
 
+## Segundo episodio de Cálculo I
+
+El episodio 02 empleará la [dirección de voz C](calculo-i/02/README.md), aprobada el 13 de diciembre de 2026. La ficha conserva el timbre MA-VOICE-v1.0 y permite ajustar la entonación, la intensidad y la duración de las sílabas clave de cada nueva lectura. El episodio 01 conserva las tomas y el montaje originales.
+
 ## Reconstruir el primer episodio
 
 [Valor absoluto](calculo-i/01-valor-absoluto/README.md) incluye el guion, el desarrollo, las tomas definitivas, la animación, las marcas de tiempo y los archivos de publicación. Para revisar el material o reconstruirlo se puede prescindir del sintetizador, los modelos y Praat.
@@ -52,7 +56,7 @@ El montaje rechaza tomas con duración distinta de la que figura en las marcas. 
 
 ## Preparar el ejercicio siguiente
 
-1. Crea una carpeta independiente, por ejemplo `calculo-i/02-tema/`. Escribe los enunciados, la solución comprobada, la lectura de referencia y el plan de escenas. La numeración de los ejercicios es independiente de la de las clases.
+1. Usa una carpeta independiente para cada episodio. La del [episodio 02](calculo-i/02/) ya contiene su ficha de voz. Escribe los enunciados, la solución comprobada, la lectura de referencia y el plan de escenas. La numeración de los ejercicios es independiente de la de las clases.
 2. Toma como modelo [episodio.json](calculo-i/01-valor-absoluto/episodio.json). Actualiza serie, número, título, nombre de exportación, perfil de voz y rótulo. Enumera las escenas consecutivamente desde `P01`. Cada entrada lleva módulo, título del capítulo y parte de la explicación. Ajusta las pausas en segundos por clave. La semilla de Python se puede fijar por escena para que Manim ordene de forma estable los términos de una transformación.
 3. Redacta `guion.json` con una frase por clave, en orden de locución. Escribe las fórmulas como deben sonar. Prueba primero una frase introductoria y otra con signos matemáticos. Revisa en especial negaciones, signos, fracciones y cuantificadores. Coloca las tomas seleccionadas en `audio/`.
 4. Reutiliza la pizarra y los recursos de MA. Crea los módulos matemáticos que necesite el tema. Con `self.en(0.4)` la acción espera hasta el 40 % de la frase actual. Sincroniza cada transformación con la palabra u operación que la explica. Renderiza y revisa por escena.
