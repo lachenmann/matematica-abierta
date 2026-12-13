@@ -2,6 +2,19 @@
 
 Este directorio contiene la capa audiovisual canónica de Matemática Abierta.
 
+## Voz de las clases y los ejercicios
+
+Acuerdo editorial del 13 de diciembre de 2026, recogido en [narracion.json](narracion.json).
+
+| Pieza | Narración | Procedimiento |
+| --- | --- | --- |
+| Clase | Voz del autor, grabada por él | [Grabación y sincronización con marcadores de REAPER](manim/README_CPM_YT_C01_V01.md) |
+| Ejercicio resuelto | Voz sintética | [Guion, tomas por frase, escenas y montaje](ejercicios/README.md) |
+
+Las grabaciones de clase quedan fuera de la síntesis. La elección de motor y los ajustes de expresividad de los ejercicios pueden cambiar con cada edición. La ficha de cada episodio conserva el perfil utilizado.
+
+El primer caso completo es [Cálculo I · Valor absoluto](ejercicios/calculo-i/01-valor-absoluto/README.md).
+
 ## Tres niveles
 
 - **MA-VIZ**: visualización breve de una relación matemática concreta.

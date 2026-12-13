@@ -7,6 +7,12 @@
 
 ---
 
+### Narración según el tipo de pieza · 13 de diciembre de 2026
+
+Las clases se narran con la voz del autor. Se conserva el proceso de grabación y sincronización por marcadores que se describe aquí. Los ejercicios resueltos usan una voz de IA independiente de las grabaciones del autor. En este segundo caso, las fuentes protegidas son las tomas sintéticas aprobadas, sus huellas y las marcas de sincronización por escena. El motor de voz se puede sustituir.
+
+La [política de narración](../narracion.json) distingue ambos casos. La [guía de ejercicios](../ejercicios/README.md) detalla su entorno propio de Manim, el montaje a 24 fps de la primera entrega y la revisión de los subtítulos. Las clases conservan su configuración de producción.
+
 ## 1. Estados del video
 
 Cada video avanza por estos estados:
