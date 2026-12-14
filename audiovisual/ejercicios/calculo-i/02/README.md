@@ -2,7 +2,7 @@
 
 **Tres inecuaciones difíciles.** La apertura pregunta si $x=-2$ es solución de las dos inecuaciones que se muestran, de una sola o de ninguna. Cada una se considera en su propio dominio. El primer ejercicio recupera una restricción que deja de verse al simplificar. El segundo permite resolver la inecuación en media recta. El tercero muestra dónde se introduce una solución falsa si se olvida comprobar el signo.
 
-Versión para revisión del autor de 11 min 10 s. El episodio 01, *Valor absoluto*, conserva su montaje. La [dirección de voz C](voz.json), aprobada el 13 de diciembre de 2026, se emplea en esta nueva entrega de ejercicios. Las clases siguen con la voz grabada del autor.
+**Versión aprobada por el autor el 13 de diciembre de 2026.** El video dura 11 min 10 s y emplea la [dirección de voz C](voz.json) con las inflexiones de interrogación y de cierre de la [edición aprobada](QA_FINAL.md). El episodio 01, *Valor absoluto*, conserva su montaje. Las clases siguen con la voz grabada del autor.
 
 | Inicio | Contenido | Escenas y código |
 | --- | --- | --- |
@@ -41,7 +41,7 @@ python ../../produccion/montaje.py
 python pruebas/verificar_video.py
 ```
 
-El restaurador lee las [75 tomas FLAC](aprobado/tomas.json) y comprueba la señal de cada una. Se puede reconstruir el montaje sin el sintetizador. El nombre técnico de la carpeta `aprobado` corresponde al formato que usa el restaurador. El contenido del episodio está pendiente de revisión del autor.
+El restaurador lee las [75 tomas FLAC aprobadas](aprobado/tomas.json) y comprueba la señal de cada una. Se puede reconstruir el montaje sin el sintetizador.
 
 La [pizarra](pizarra.py) coordina la animación con el [guion](guion.json), las [pausas](episodio.json) y los WAV. Las [marcas locales](aprobado/marcas) y los [tiempos globales](aprobado/tiempos.json) permiten cotejar el render con esta edición. Si cambia una frase, revisa sus [subtítulos](cortes.txt) y vuelve a renderizar las escenas afectadas.
 

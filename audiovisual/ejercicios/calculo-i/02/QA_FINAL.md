@@ -1,6 +1,6 @@
 # Cálculo I · Ejercicios 02 · Control del montaje
 
-Versión del 13 de diciembre de 2026 para revisión del autor. Sin publicación en YouTube.
+**El autor aprobó el montaje final el 13 de diciembre de 2026.** El archivo `MA-Calculo-I-02-Tres-inecuaciones.mp4` corresponde a la [revisión de las interrogaciones y los cierres](https://github.com/lachenmann/matematica-abierta/commit/d0cc3dbf63ab5914fc260e54bb1429674f04fa0a). Al registrar la aprobación, el video seguía sin publicarse en YouTube.
 
 ## Matemática y lectura
 
@@ -38,4 +38,4 @@ Se revisaron los ejemplos de factorización, distancia y orden, las pausas previ
 | Capítulos | 15 internos y 17 entradas en la descripción, incluidos los tres repasos |
 | Subtítulos | 154 bloques en español, desactivados al abrir el video |
 
-La huella SHA-256 del MP4 de revisión es `b8847f73a46efcf0eac6fc9538a338902f26861bc9f7829b074e934687d4f1b3`. Al reconstruirlo en otro entorno pueden variar la codificación o los metadatos.
+La huella SHA-256 del MP4 aprobado es `b8847f73a46efcf0eac6fc9538a338902f26861bc9f7829b074e934687d4f1b3`. Al reconstruirlo en otro entorno pueden variar la codificación o los metadatos.

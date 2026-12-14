@@ -4,7 +4,9 @@ Los ejercicios llevan **voz de IA**. Las [clases](../manim/README_CPM_YT_C01_V01
 
 ## Segundo episodio de Cálculo I
 
-El episodio 02 empleará la [dirección de voz C](calculo-i/02/README.md), aprobada el 13 de diciembre de 2026. La ficha conserva el timbre MA-VOICE-v1.0 y permite ajustar la entonación, la intensidad y la duración de las sílabas clave de cada nueva lectura. El episodio 01 conserva las tomas y el montaje originales.
+El autor aprobó [Tres inecuaciones difíciles](calculo-i/02/README.md) el 13 de diciembre de 2026. El episodio 02 sirve de referencia para la dirección de voz C con el timbre MA-VOICE-v1.0. El episodio 01 conserva las tomas y el montaje originales.
+
+Para comparar la entonación de nuevas lecturas, escucha las preguntas de las tomas [03a](calculo-i/02/aprobado/tomas/03a.flac) y [12c](calculo-i/02/aprobado/tomas/12c.flac) y la caída final de [11f](calculo-i/02/aprobado/tomas/11f.flac) y [13c](calculo-i/02/aprobado/tomas/13c.flac). La [guía del episodio](calculo-i/02/README.md#pausas-de-repaso) recoge las pausas para pensar y las sugerencias de repaso.
 
 ## Reconstruir el primer episodio
 
