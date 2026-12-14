@@ -4,6 +4,8 @@
 
 **Versión aprobada por el autor el 13 de diciembre de 2026.** El video dura 11 min 10 s y emplea la [dirección de voz C](voz.json) con las inflexiones de interrogación y de cierre de la [edición aprobada](QA_FINAL.md). El episodio 01, *Valor absoluto*, conserva su montaje. Las clases siguen con la voz grabada del autor.
 
+[Materiales de publicación](publicacion/README.md) · [Miniatura](publicacion/MA-Inecuaciones-Ejercicios-02.png) · [Textos de YouTube](publicacion/MA-YouTube-Inecuaciones.txt) · [Ficha en PDF](ficha/MA-Calculo-I-02-Inecuaciones.pdf)
+
 | Inicio | Contenido | Escenas y código |
 | --- | --- | --- |
 | 00:00 | Apertura y enunciados | [P01](balance.py) tras la [apertura de MA](../../produccion/intro24.py) |
