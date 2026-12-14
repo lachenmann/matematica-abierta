@@ -6,9 +6,10 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import numpy as np
+import parselmouth as pm
 import soundfile as sf
 from narrar import verificar
-from prosodia_c import HZ, comprobar, leer, plantilla, producir, reloj
+from prosodia_c import HZ, comprobar, inflexiones, leer, plantilla, producir, reloj
 
 FICHA = Path(__file__).resolve().parents[1] / "calculo-i/02/voz.json"
 
@@ -63,6 +64,25 @@ class ProsodiaC(unittest.TestCase):
         segunda = self.raiz / "segunda"
         producir(self.raiz, self.base, self.marcas, segunda)
         self.assertEqual((segunda / "b.wav").read_bytes(), (self.destino / "b.wav").read_bytes())
+
+    def test_inflexion_sin_acentos(self):
+        self.marcas["a"]["inflexiones"] = [
+            {"funcion": "cierre", "puntos": [[0.1, 0, 0], [0.36, 3, 1],
+                                             [0.64, -2, 0], [0.88, 0, 0]]}
+        ]
+        self.procesar()
+        x, sr = sf.read(self.destino / "a.wav")
+        self.assertEqual(len(x), HZ)
+        altura = pm.Sound(x, sr).to_pitch(pitch_floor=62, pitch_ceiling=255)
+        self.assertGreater(altura.get_value_at_time(0.36), 127)
+        self.assertLess(altura.get_value_at_time(0.64), 106)
+
+    def test_inflexiones_invalidas(self):
+        t = np.arange(100) / 100
+        for punto in ([0.5, np.nan, 0], [0.5, 7, 1], [0.5, 2, 3], [0.1, 0, 0], [0.95, 1, 0]):
+            tramo = {"funcion": "pregunta", "puntos": [[0.1, 0, 0], punto, [0.9, 0, 0]]}
+            with self.assertRaises(ValueError):
+                inflexiones([tramo], 1, t, t)
 
     def test_sin_reaplicar_marcas_ajenas(self):
         self.marcas["b"]["sha256_base"] = "0" * 64

@@ -14,7 +14,9 @@ Las siete [pruebas](pruebas/test_inecuaciones.py) pasan. Se cotejaron los enunci
 
 La apertura plantea si $x=-2$ es solución de ambas inecuaciones, de una sola o de ninguna. Las dos figuran en pantalla desde el comienzo de la pregunta. Se dejan 4,48 s para considerar cada dominio antes de presentar el temario. La respuesta aparece al evaluar ambas expresiones en el primer ejercicio y se recuerda en el cierre.
 
-Se sustituyó la toma 01a y se conservó el audio de las otras 74 tomas de la edición pausada. Sus marcas se desplazaron en bloque, conservando la duración de cada frase y las pausas entre ellas. La dirección C suma 89 marcas de acentuación en 63 de las 75 tomas. Las animaciones mantienen el ajuste del 15 % y los tres repasos.
+La dirección C conserva los 89 acentos de la lectura anterior. Se ajustó la entonación de diez preguntas y 24 cierres en 27 tomas. Las preguntas de 02g y 08a ya tenían una inflexión clara. En 03a se destacó «cómo» y se levantó la vocal de «casos». En 11f y 13c se hizo más perceptible la caída de «al cuadrado» y «derecha».
+
+Se partió de la lectura base de cada toma y se aplicaron las marcas en una sola síntesis. Ninguna de las 27 tomas varió más de 0,1 LU respecto de su base. Se conservaron las otras 48 tomas, el número de muestras de las 75 y las 22 pausas internas. El flujo H.264, los tiempos de la pizarra y el SRT coinciden con la edición de la pregunta inicial.
 
 | Tiempo de lectura | Primera versión | Revisión |
 | --- | --- | --- |
@@ -31,9 +33,9 @@ Se revisaron los ejemplos de factorización, distancia y orden, las pausas previ
 | Imagen | H.264, 1920 × 1080, 24 fps, 16 081 fotogramas |
 | Duración del video | 670,032 s |
 | Sonido | AAC estéreo, 48 kHz |
-| Mezcla completa | −17,2 LUFS integrados, rango de 5,4 LU y pico real de −4,4 dBTP |
+| Mezcla completa | −17,2 LUFS integrados, rango de 5,3 LU y pico real de −4,3 dBTP |
 | Apertura y primera frase | 7 s de apertura, voz desde 7,5 s |
 | Capítulos | 15 internos y 17 entradas en la descripción, incluidos los tres repasos |
 | Subtítulos | 154 bloques en español, desactivados al abrir el video |
 
-La huella SHA-256 del MP4 de revisión es `67d61ff7aa25c5cd85f373ce9b017def01bb5ae3a21bb3bd66cb611c4c9b010f`. Al reconstruirlo en otro entorno pueden variar la codificación o los metadatos.
+La huella SHA-256 del MP4 de revisión es `b8847f73a46efcf0eac6fc9538a338902f26861bc9f7829b074e934687d4f1b3`. Al reconstruirlo en otro entorno pueden variar la codificación o los metadatos.

@@ -81,7 +81,9 @@ Este ejemplo corresponde a la prueba «Pero ¿cómo sabemos que es la única?».
 }
 ```
 
-Si la lectura ya es satisfactoria, deja las dos listas vacías. La toma se copiará sin alteración. El programa verifica el texto y la huella antes de aplicar las marcas.
+El campo opcional `inflexiones` recoge las preguntas y los cierres que necesitan una dirección de frase. Cada tramo indica su `funcion` (`pregunta` o `cierre`), el `texto` y sus `puntos`. Cada punto contiene el tiempo en segundos de la lectura base, la variación de altura en semitonos y la de intensidad en decibelios. Ambas variaciones se suman a los acentos y vuelven a cero en los extremos. Los tramos se ordenan sin superponerlos. Véanse la pregunta de [03a y el cierre de 11f](acentos.json).
+
+Si la lectura ya es satisfactoria, deja vacías las listas de acentos y ritmo y omite `inflexiones`. La toma se copiará sin alteración. El programa verifica el texto y la huella antes de aplicar las marcas.
 
 ```sh
 python voz/prosodia_c.py --episodio calculo-i/02 --base candidatos/base-02 --marcas candidatos/acentos-02.json --destino candidatos/voz-c-02

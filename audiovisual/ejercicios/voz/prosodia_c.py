@@ -92,6 +92,33 @@ def nivelar(x, referencia):
     return x
 
 
+def inflexiones(tramos, duracion, t, muestras):
+    """Interpola altura e intensidad entre apoyos de una frase en el reloj original."""
+    semitonos = np.zeros_like(t)
+    db = np.zeros_like(muestras)
+    fin = 0.0
+    for tramo in tramos:
+        puntos = np.asarray(tramo["puntos"], dtype=float)
+        if (tramo["funcion"] not in ("pregunta", "cierre") or
+                puntos.ndim != 2 or puntos.shape[1] != 3 or len(puntos) < 3 or
+                not np.isfinite(puntos).all()):
+            raise ValueError("Se necesitan apoyos de tiempo, altura e intensidad.")
+        tiempos, notas, niveles = puntos.T
+        if (tiempos[0] < fin or tiempos[-1] > duracion or np.any(np.diff(tiempos) < 0.03)
+                or np.any(puntos[[0, -1], 1:] != 0)
+                or notas.min() < -3 or notas.max() > 6.5 or np.max(np.abs(niveles)) > 2.4):
+            raise ValueError("Revisa los límites, el orden y los extremos de la inflexión.")
+        fin = tiempos[-1]
+        for eje, valores, destino in ((t, notas, semitonos), (muestras, niveles, db)):
+            # Enlace de medio coseno para entrar y salir con pendiente nula.
+            segmento = (eje >= tiempos[0]) & (eje < fin)
+            u = eje[segmento]
+            i = np.searchsorted(tiempos, u, side="right") - 1
+            fase = (u - tiempos[i]) / (tiempos[i + 1] - tiempos[i])
+            destino[segmento] = valores[i] + np.diff(valores)[i] * (1 - np.cos(np.pi * fase)) / 2
+    return semitonos, db
+
+
 def dirigir(x, ficha, marca):
     """Procesa el WAV una sola vez. Las marcas se refieren a la lectura base."""
     # Praat varía los pulsos de los segmentos sordos. Fijar la semilla por WAV
@@ -125,6 +152,13 @@ def dirigir(x, ficha, marca):
     # Moderar el desplazamiento en los extremos de registro.
     cambio = np.clip(cambio, -1.0, 3.1) * np.clip((hz - 62) / 9, 0.05, 1)
     cambio *= np.clip((196 - hz) / 30, 0, 1)
+    if marca.get("inflexiones"):
+        notas, niveles = inflexiones(marca["inflexiones"], voz.duration, t, muestras)
+        # Conservar el registro del locutor sin tocar las zonas sin dirección.
+        bajo = np.minimum(0, 12 * np.log2(66 / hz) - cambio)
+        alto = np.maximum(0, 12 * np.log2(205 / hz) - cambio)
+        cambio += np.clip(notas, bajo, alto)
+        ganancia += niveles
     call(tono, "Remove points between", 0, voz.duration)
     for a, f in zip(t, hz * 2 ** (cambio / 12)):
         call(tono, "Add point", a, f)
@@ -204,7 +238,7 @@ def producir(episodio, base, marcas, destino):
                 raise ValueError(f"Las marcas de {k} corresponden a otra lectura.")
             original = base / f"{k}.wav"
             nuevo = salida / original.name
-            if not marca["acentos"] and not marca["ritmo"]:
+            if not marca["acentos"] and not marca["ritmo"] and not marca.get("inflexiones"):
                 shutil.copyfile(original, nuevo)
             else:
                 x, _ = sf.read(original)
