@@ -8,9 +8,9 @@
 | Problema | MA-PRB-0007 |
 | Artículo | MA-ART-0021 |
 | Aplicación interactiva | MA-APP-0006 |
-| Lección | MA-LES-0005 |
+| Lección | MA-LES-0006 |
 | Capítulo | MA-BCH-0464 |
-| Curso | MA-CRS-0002 |
+| Curso | MA-CRS-0003 |
 | Libro | MA-BOK-0019 |
 
 ## IDs asignados
@@ -67,10 +67,12 @@
 | MA-APP-0004 | interactive-application | MA-Práctica: matemáticas de bolsillo | `practica/` | prototype in development; not published |
 | MA-APP-0005 | interactive-application | Laboratorio de Arquímedes: encerrar π entre polígonos | Obsidian canonical spec | canonical-draft; implementation pending |
 | MA-CRS-0001 | course | Cálculo para matemáticos — Cálculo I | `cursos/calculo-i/index.qmd` | published |
+| MA-CRS-0002 | course | Laboratorio de Lean | `cursos/laboratorio-lean/index.qmd` | review |
 | MA-LES-0001 | lesson | Topos desde cero — 1.4 Implicación, contrapositiva y recíproca | `libros/capitulos/topos-desde-cero-1-4-implicacion-contrapositiva-y-reciproca.md` | published |
 | MA-LES-0002 | lesson | Topos desde cero — 1.5 Bicondicionales y condiciones necesarias y suficientes | `libros/capitulos/topos-desde-cero-1-5-bicondicionales-y-condiciones-necesarias-y-suficientes.md` | published |
 | MA-LES-0003 | lesson | Topos desde cero — 1.6 Argumentos deductivos y validez | `libros/capitulos/topos-desde-cero-1-6-argumentos-deductivos-y-validez.md` | published |
 | MA-LES-0004 | lesson | Topos desde cero — 1.7 Repaso acumulativo del capítulo 1 | `libros/capitulos/topos-desde-cero-1-7-repaso-acumulativo-del-capitulo-1.md` | published |
+| MA-LES-0005 | lesson | Hipótesis y metas | `cursos/laboratorio-lean/hipotesis-y-metas.md` | review |
 | MA-BCH-0001 | book-chapter | Leer y escribir matemáticas: proposiciones, cuantificadores y demostraciones | `libros/capitulos/leer-y-escribir-matematicas-proposiciones-cuantificadores-y-demostraciones.md` | published |
 | MA-BCH-0002 | book-chapter | Topos desde cero — Capítulo 1: Proposiciones y razonamiento deductivo | `libros/capitulos/topos-desde-cero-capitulo-1-proposiciones-y-razonamiento-deductivo.md` | published |
 | MA-BCH-0003 | book-chapter | Los números reales: orden, valor absoluto, desigualdades y completitud | `libros/capitulos/los-numeros-reales-orden-valor-absoluto-desigualdades-y-completitud.md` | published |
