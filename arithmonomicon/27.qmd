@@ -1,0 +1,82 @@
+---
+title: "27 · Una carta en el lugar que usted diga"
+description: "Un truco de cartas y tres divisiones por 3 para llevar la carta elegida a cualquier lugar de una baraja de 27 cartas."
+document-id: MA-ARN-N-27
+toc: false
+---
+
+[Arithmonomicón](index.qmd) · [Índice de números](index.qmd#numeros)
+
+Antes de que se elija una carta, anuncie que va a encontrarla en el lugar decimoquinto. Pida a alguien que mezcle 27 cartas, que recuerde una de ellas y que le devuelva la baraja en el orden que quiera.
+
+Reparta las cartas boca arriba en tres columnas, de izquierda a derecha, formando una fila debajo de otra. Pregunte en qué columna está la carta. Es la única información que va a pedir.
+
+Recoja las columnas de modo que, al repartir otra vez, las cartas de cada una salgan en el orden en que se leían de arriba abajo. Una manera de hacerlo es levantar primero la carta de más abajo de cada columna y poner sobre ella la que sigue hacia arriba, hasta que la de la primera fila quede encima. Reparta siempre desde arriba, sin invertir el paquete.
+
+- La primera vez, deje la columna señalada **al final** de la baraja.
+- Reparta de nuevo, pregunte y deje la columna señalada **en medio**.
+- Repita la operación y vuelva a dejarla **en medio**.
+
+Cuente catorce cartas. La que sigue es la elegida.
+
+## ¿Cuántas cartas van delante?
+
+Después de la primera recogida hay dos columnas enteras delante de la señalada. La carta ocupa uno de los lugares 19 a 27. Al repartir de tres en tres, esos nueve lugares llenan las filas séptima, octava y novena.
+
+De cada una de esas filas hay una sola carta en la columna que le indicarán. Al dejarla en medio, sus tres últimas cartas pasan a los lugares 16, 17 y 18. En el último reparto las tres caen en la sexta fila.
+
+En la columna que le indiquen habrá cinco cartas delante de la elegida. Al anteponerle otra columna habrá $9+5=14$.
+
+## Un lugar a pedido
+
+Hay un pequeño inconveniente en el anuncio inicial. Alguien podría pedir el lugar veintitrés.
+
+Conviene contar desde cero. Si hay $p$ cartas delante de la elegida, escribamos $p=3q+r$, donde $r$ vale 0, 1 o 2. El reparto deja $q$ filas completas antes de la suya. El resto $r$ decide en cuál de las tres columnas cae y deja de interesarnos tan pronto como el espectador la señala.
+
+Si al recoger ponemos $a$ columnas delante de la señalada, habrá $9a+q$ cartas antes de la elegida. En el reparto siguiente las $9a$ cartas contribuyen con $3a$ filas completas y en el último con $a$. Las $9b$ cartas que añadimos por delante en la segunda recogida dan $3b$ filas en el último reparto. ¿Y el número $p$ del comienzo? A lo sumo era 26. Al dividir tres veces por 3 y desechar cada vez el resto, aun en el caso extremo se pasa de 26 a 8, de 8 a 2 y de 2 a 0.
+
+Por consiguiente, si en las tres recogidas dejamos sucesivamente $a$, $b$ y $c$ columnas delante de la elegida, el número final de cartas que la preceden es
+
+$$
+a+3b+9c.
+$$
+
+Para el lugar 23 necesitamos $22=1+3\cdot1+9\cdot2$. Pongamos dos veces la columna en medio y la última vez al final. Para el [15](15.qmd) habíamos usado $14=2+3\cdot1+9\cdot1$.
+
+Cualquier número del 0 al 26 se descompone así. Basta dividirlo por 3, dividir el cociente por 3 y repetir una vez más. Los tres restos, **en el orden en que salen**, dan las instrucciones para recoger la baraja.
+
+~~~{=html}
+<style>
+.arn-prueba{max-width:32rem;margin:1.75rem auto;padding:1rem 1.2rem;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 26%,transparent);border-radius:.45rem;text-align:center;break-inside:avoid;font:1rem/1.55 system-ui,sans-serif}
+.arn-prueba output{display:block;color:inherit;font-size:1.1rem;font-weight:650;margin:.55rem 0;font-variant-numeric:tabular-nums}
+.arn-prueba input{display:block;width:100%;min-height:36px;cursor:pointer;margin:.5rem auto;accent-color:#14857e}
+.arn-prueba button{font:inherit;min-width:2.75rem;min-height:2.75rem;margin:.3rem .1rem;color:inherit;background:transparent;border:1px solid currentColor;border-radius:.3rem}
+.arn-prueba button[aria-pressed="true"]{text-decoration:line-through;background:color-mix(in srgb,currentColor 14%,transparent)}
+</style>
+<div class="arn-prueba" hidden>
+<label for="arn-lugar">Lugar anunciado del 1 al 27 · <b>15</b></label>
+<input id="arn-lugar" type="range" min="1" max="27" value="15">
+<div>Coloque la columna señalada en este orden</div>
+<output for="arn-lugar" aria-live="polite"></output>
+<div class="detalle"></div>
+<script>
+(function (box) {
+  const slider = box.querySelector('input');
+  function draw() {
+    const n = Number(slider.value) - 1;
+    const digits = [n % 3, Math.floor(n / 3) % 3, Math.floor(n / 9)];
+    const names = ['Al principio', 'En medio', 'Al final'];
+    box.querySelector('b').textContent = n + 1;
+    box.querySelector('output').textContent = digits.map(i => names[i]).join(' → ');
+    box.querySelector('.detalle').textContent =
+      n + ' = ' + digits[0] + ' + 3 × ' + digits[1] + ' + 9 × ' + digits[2] + ' cartas delante.';
+  }
+  slider.addEventListener('input', draw);
+  draw();
+  box.hidden = false;
+})(document.currentScript.parentElement);
+</script>
+</div>
+~~~
+
+[Índice de números](index.qmd#numeros) · [Arithmonomicón](index.qmd)

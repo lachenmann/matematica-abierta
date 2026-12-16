@@ -1,0 +1,106 @@
+---
+title: "1225 · Del 6 al 35 de un salto"
+description: "Cómo pasar del 36 al 1225 y encontrar todos los cuadrados triangulares mediante una regla que se puede invertir."
+document-id: MA-ARN-N-1225
+toc: false
+---
+
+[Arithmonomicón](index.qmd) · [Índice de números](index.qmd#numeros)
+
+En la entrada del [1296](1296.qmd) dejamos al lector la tarea de seguir sumando enteros hasta que, después del 36, volviera a aparecer un cuadrado. Hay que sumar cuarenta y un términos más.
+
+$$
+\begin{aligned}
+1+2+\cdots+8&=6^2,\\
+1+2+\cdots+49&=35^2=1225.
+\end{aligned}
+$$
+
+¿Se podrá pasar del 6 al 35 sin hacer las cuarenta y una sumas? La dificultad está en saber que, al dar el salto, no se ha dejado atrás otro cuadrado.
+
+## Dos cuentas que difieren en uno
+
+Una suma de la forma $1+2+\cdots+n$ se llama *número triangular*. Buscamos enteros positivos $n$ y $y$ tales que ese número sea $y^2$. Al escribir la suma dos veces, una al derecho y la otra al revés, se obtienen $n$ parejas que suman $n+1$. De ahí que
+
+$$
+n(n+1)=2y^2.
+$$
+
+Multipliquemos por 4. Al miembro izquierdo le falta una unidad para ser el cuadrado de $2n+1$. Si llamamos $x$ a este número impar, la cuenta queda así.
+
+$$
+x^2-8y^2=1.
+$$
+
+También podemos volver. Si dos enteros positivos $x,y$ cumplen esta igualdad, $x^2$ es impar, de modo que $n=(x-1)/2$ es entero y la suma hasta $n$ vale $y^2$.
+
+El primer ejemplo, $1=1^2$, nos da $x=3$, $y=1$. Conviene escribir la cuenta $3^2-8=1$ como un producto.
+
+$$
+(3+\sqrt{8})(3-\sqrt{8})=1.
+$$
+
+También $(x+\sqrt{8}\,y)(x-\sqrt{8}\,y)=1$. Al multiplicar ambos productos, juntemos los dos factores que llevan el signo más. Dan
+
+$$
+(3+\sqrt{8})(x+\sqrt{8}\,y)
+=(3x+8y)+\sqrt{8}\,(x+3y).
+$$
+
+Con los otros dos factores se obtiene la misma expresión con un signo menos delante de la raíz. Como el producto sigue valiendo 1, tenemos otra solución. La nueva pareja es $(3x+8y,x+3y)$.
+
+Al empezar con el 3 y el 1 obtenemos
+
+$$
+3\cdot3+8\cdot1=17,\qquad 3+3\cdot1=6.
+$$
+
+Apliquemos la misma operación al 17 y al 6.
+
+$$
+3\cdot17+8\cdot6=99,\qquad 17+3\cdot6=35.
+$$
+
+Ahí están el 35 y, escondido en el 99, el 49. Se puede comprobar la regla sin raíces. Al desarrollar los cuadrados se cancelan los dos términos en $xy$ y queda
+
+$$
+(3x+8y)^2-8(x+3y)^2
+=(9-8)(x^2-8y^2).
+$$
+
+## El camino de vuelta
+
+La regla nos dará tantos ejemplos como queramos. Para averiguar si nos dará *todos*, tomemos cualquier solución positiva e intentemos deshacer el último paso. El factor que deshace la multiplicación por $3+\sqrt{8}$ es $3-\sqrt{8}$. Al multiplicar ahora por él obtenemos la pareja
+
+$$
+u=3x-8y,\qquad v=3y-x.
+$$
+
+En efecto, $3u+8v=x$ y $u+3v=y$. Y al desarrollar de nuevo los cuadrados resulta $u^2-8v^2=1$.
+
+Falta asegurarnos de que al retroceder no aparezcan números negativos. Como $x^2=8y^2+1$, tenemos
+
+$$
+(3x)^2=72y^2+9>64y^2=(8y)^2,
+$$
+
+de modo que $u>0$. Si $y>1$, entonces
+
+$$
+(2y)^2<8y^2+1<(3y)^2.
+$$
+
+Por tanto, $2y<x<3y$, lo cual da $0<v<y$. Cada retroceso disminuye el valor de $y$. Forzosamente llegaremos a $y=1$, donde solo cabe $x=3$. Al recorrer en sentido inverso los pasos que acabamos de dar, la regla de ida recupera la solución de la que partimos.
+
+Ya podemos leer la tabla sin temor a los saltos. La segunda columna crece en cada paso de ida y toda solución figura en ella con su correspondiente $x$.
+
+| $x$ | $y$ | Último sumando $(x-1)/2$ | Suma $y^2$ |
+| ---: | ---: | ---: | ---: |
+| 3 | 1 | 1 | 1 |
+| 17 | 6 | 8 | 36 |
+| 99 | 35 | 49 | 1225 |
+| 577 | 204 | 288 | 41616 |
+
+Entre el 36 y el 1225 no se perdió ningún cuadrado triangular. Para encontrar el siguiente por el procedimiento de la suma habría que añadir todavía 239 términos. Por el nuestro basta calcular $99+3\cdot35=204$ y elevarlo al cuadrado.
+
+[Índice de números](index.qmd#numeros) · [Arithmonomicón](index.qmd)

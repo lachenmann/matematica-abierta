@@ -1,0 +1,120 @@
+---
+title: "142857 · La tabla de multiplicar en una tira de papel"
+description: "Cómo los restos de la división de 1 por 7 explican las rotaciones de las cifras de 142857 y la suma de sus dos mitades."
+document-id: MA-ARN-N-142857
+toc: false
+---
+
+[Arithmonomicón](index.qmd) · [Índice de números](index.qmd#numeros)
+
+Escriba en una tira de papel las seis cifras de 142857 y pegue los extremos de modo que después del 7 vuelva a leerse el 1. Con una sola tira puede consultar buena parte de la tabla de multiplicar del 142857.
+
+| Multiplique por | Empiece en | Lea seis cifras |
+| ---: | ---: | ---: |
+| 1 | 1 | 142857 |
+| 2 | 2 | 285714 |
+| 3 | 4 | 428571 |
+| 4 | 5 | 571428 |
+| 5 | 7 | 714285 |
+| 6 | 8 | 857142 |
+
+Al llegar al 7 la tira deja de servir. El producto es 999999 y en el papel no hay un solo nueve.
+
+## Lo que recuerda una división
+
+Dividamos 1 por 7. Para obtener la primera cifra decimal dividimos 10 por 7. Cabe una vez y sobran 3. Para la cifra siguiente partimos, pues, del mismo resto con que habríamos empezado si se nos hubiera ocurrido dividir 3 por 7.
+
+$$
+\begin{aligned}
+10&=7\cdot1+3,\\
+30&=7\cdot4+2,\\
+20&=7\cdot2+6,\\
+60&=7\cdot8+4,\\
+40&=7\cdot5+5,\\
+50&=7\cdot7+1.
+\end{aligned}
+$$
+
+Al reaparecer el resto 1 se repite la división entera. Las cifras que hemos ido escribiendo son los seis cocientes de la columna central.
+
+$$
+\frac17=0{,}\overline{142857}.
+$$
+
+Lo decisivo es que, antes de volver al 1, han aparecido **todos los restos posibles distintos de cero**. Para dividir 5 por 7, por ejemplo, basta empezar en la línea del 50. Se obtiene el 7 y se vuelve al principio. De ahí que $5/7=0{,}\overline{714285}$.
+
+Para pasar de los decimales a los enteros de la tabla basta multiplicar por $10^6-1$. En efecto, al correr la coma seis lugares y restar el número original se cancela toda la parte decimal.
+
+$$
+\begin{aligned}
+999999\cdot\frac17&=142857,\\
+999999\cdot\frac57&=714285.
+\end{aligned}
+$$
+
+La segunda cantidad es cinco veces la primera. El mismo razonamiento vale para cada uno de los otros restos. Y el producto por 7, el único que nos obligaba a dejar la tira, nos ha dado el 999999 con que se explica su funcionamiento.
+
+~~~{=html}
+<style>
+.arn-prueba{max-width:32rem;margin:1.75rem auto;padding:1rem 1.2rem;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 26%,transparent);border-radius:.45rem;text-align:center;break-inside:avoid;font:1rem/1.55 system-ui,sans-serif}
+.arn-prueba output{display:block;color:inherit;font-size:1.1rem;font-weight:650;margin:.55rem 0;font-variant-numeric:tabular-nums}
+.arn-prueba input{display:block;width:100%;min-height:36px;cursor:pointer;margin:.5rem auto;accent-color:#14857e}
+.arn-prueba button{font:inherit;min-width:2.75rem;min-height:2.75rem;margin:.3rem .1rem;color:inherit;background:transparent;border:1px solid currentColor;border-radius:.3rem}
+.arn-prueba button[aria-pressed="true"]{text-decoration:line-through;background:color-mix(in srgb,currentColor 14%,transparent)}
+</style>
+<div class="arn-prueba" hidden>
+<label for="arn-factor">Multiplique 142857 por <b>3</b></label>
+<input id="arn-factor" type="range" min="1" max="7" value="3">
+<output for="arn-factor" aria-live="polite"></output>
+<div class="detalle"></div>
+<script>
+(function (box) {
+  const slider = box.querySelector('input');
+  function draw() {
+    const k = Number(slider.value);
+    const product = String(k * 142857);
+    box.querySelector('b').textContent = k;
+    box.querySelector('output').textContent = product;
+    box.querySelector('.detalle').textContent = k === 7
+      ? 'Se acabaron las rotaciones.'
+      : 'Empiece en el ' + product[0] + '. Las dos mitades dan ' + product.slice(0, 3) + ' + ' + product.slice(3) + ' = 999.';
+  }
+  slider.addEventListener('input', draw);
+  draw();
+  box.hidden = false;
+})(document.currentScript.parentElement);
+</script>
+</div>
+~~~
+
+## Media vuelta
+
+Separe en dos mitades las seis cifras que acaba de leer.
+
+$$
+142+857=999.
+$$
+
+Si se empieza a leer una cifra más allá, resulta $428+571=999$. Todavía queda $285+714=999$.
+
+A mitad de la división el resto era 6. Por eso, al dar media vuelta, pasamos de leer $1/7$ a leer $6/7$. Entre los dos suman la unidad, que en nuestra tabla corresponde a 999999.
+
+$$
+\begin{array}{r}
+142857\\
+{}+857142\\ \hline
+999999
+\end{array}
+$$
+
+En la columna de las unidades, dos cifras solo pueden dar 9 o 19 para terminar en 9. Como su suma a lo sumo vale 18, dan 9 y no hay reserva que pasar a la columna vecina. El argumento se repite hasta la izquierda. Así, cada cifra de la tira y la que le queda diametralmente opuesta suman 9.
+
+Aún se puede sacar de aquí un divisor que a primera vista se disimula bastante bien. Como $857=999-142$,
+
+$$
+142857=142\cdot1000+999-142=143\cdot999.
+$$
+
+El 143 es $11\cdot13$. También el número del taxi, [1729](1729.qmd), es divisible por 13. El 7, en cambio, solo divide al número del taxi. En efecto, como $7\cdot142857=999999$ y $999999=999\cdot1001$, el 7 de $1001=7\cdot11\cdot13$ ya se canceló y $999=27\cdot37$ no aporta otro.
+
+[Índice de números](index.qmd#numeros) · [Arithmonomicón](index.qmd)
