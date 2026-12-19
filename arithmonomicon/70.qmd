@@ -1,28 +1,34 @@
 ---
-title: "70 · Cuatro de más"
-description: "Por qué el 70 es el menor número abundante que no puede escribirse como suma de divisores propios distintos."
+title: "70 · El menor número extraño"
+description: "¿Por qué todo número abundante menor que 70 puede escribirse como suma de divisores propios distintos?"
 document-id: MA-ARN-N-70
 toc: false
 ---
 
 [Arithmonomicón](index.qmd) · [Índice de números](index.qmd#numeros)
 
-Al 12 y al 70 les sobran cuatro unidades. Al 12 se las podemos quitar. Al 70, no.
+~~~{=html}
+<style>
+.arn-complemento{margin:1.5rem 0;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 26%,transparent);border-radius:.4rem;padding:.75rem 1rem}
+.arn-complemento>summary{cursor:pointer;font-weight:600}
+.arn-complemento[open]>summary{margin-bottom:1rem}
+.arn-complemento>:last-child{margin-bottom:0}
+.arn-complemento table{font-variant-numeric:tabular-nums}
+@media print{.arn-complemento{border:0;padding:0}.arn-complemento::details-content{display:block!important}.arn-complemento>summary{list-style:none}}
+</style>
+~~~
 
-Para hacer la cuenta, escribamos los divisores positivos de cada número, con excepción del número mismo. Son sus *divisores propios*.
+Los divisores positivos de 70 menores que él son
 
 $$
-\begin{aligned}
-1+2+3+4+6&=16,\\
-1+2+5+7+10+14+35&=74.
-\end{aligned}
+1,\ 2,\ 5,\ 7,\ 10,\ 14,\ 35.
 $$
 
-En la primera línea tachamos el 4. Queda $1+2+3+6=12$. Si se prefiere, se pueden tachar el 1 y el 3. También queda 12.
+Su suma es 74. ¿Es posible elegir algunos, sin repetirlos, de modo que sumen 70?
 
-En la segunda línea falta el 4. Tampoco hay manera de reunirlo. Los únicos términos que se podrían tachar sin pasarse son el 1 y el 2, y entre ambos apenas suman 3.
+Si lo fuera, los divisores omitidos sumarían 4. Los únicos que podrían intervenir en esta última suma son el 1 y el 2, que juntos apenas suman 3. Quedan descartadas de una vez las $2^7$ selecciones posibles.
 
-Acabamos de examinar, sin escribirlas, las $2^7=128$ maneras de escoger divisores de la segunda línea. Cada divisor puede quedarse o salir. **Los que quedan suman 70 exactamente cuando los que salen suman 4.**
+Para el 12, en cambio, los divisores propios son $1,2,3,4,6$ y suman 16. El exceso es también 4, pero esta vez se lo puede suprimir de dos maneras, omitiendo el 4 o bien el 1 y el 3.
 
 ~~~{=html}
 <style>
@@ -66,11 +72,86 @@ Acabamos de examinar, sin escribirlas, las $2^7=128$ maneras de escoger divisore
 </div>
 ~~~
 
-## El primero de su especie
+## La suma de los divisores y el exceso
 
-Un entero positivo es *abundante* si sus divisores propios suman más que él. Cuando, además, ninguna selección de esos divisores, tomados a lo sumo una vez cada uno, suma el número, se lo llama *extraño*.[^extrano]
+Escribamos $\sigma(n)$ para la suma de todos los divisores positivos de $n$, incluido $n$. Sus divisores propios suman $\sigma(n)-n$. Cuando esta suma excede a $n$ decimos que $n$ es *abundante*. El exceso es
 
-Para saber si hemos pasado por alto alguno antes del 70, escribamos los números del 1 al 69 y debajo de cada uno pongamos un cero. Añadamos 1 bajo los múltiplos de 1 a partir de 2, añadamos 2 bajo los múltiplos de 2 a partir de 4, añadamos 3 bajo los múltiplos de 3 a partir de 6, y así sucesivamente. El 34 solo se añade bajo el 68. Ahí termina la cuenta, pues $2\cdot35=70$.
+$$
+e(n)=\sigma(n)-2n.
+$$
+
+Una selección de divisores propios suma $n$ si y solo si la selección complementaria suma $e(n)$. Si $n$ es abundante y ninguna selección suma $n$, se lo llama *número extraño*.[^extrano]
+
+**El 70 es el menor número extraño.** Para demostrarlo dividiremos los enteros menores que 70 en dos clases. En la primera podemos exhibir una suma igual al número. En la segunda probaremos que la suma de todos los divisores propios ni siquiera alcanza al número.
+
+## Una representación se transmite a los múltiplos
+
+Si $n=d_1+\cdots+d_r$ es una suma de divisores propios distintos, al multiplicar por un entero positivo $k$ se obtiene una representación de $kn$. En efecto, cada $kd_i$ divide a $kn$, es menor que $kn$ y los productos siguen siendo distintos.
+
+Por consiguiente, basta escribir
+
+$$
+\begin{aligned}
+6&=1+2+3,\\
+20&=1+4+5+10,\\
+28&=1+2+4+7+14
+\end{aligned}
+$$
+
+para excluir todos los múltiplos de 6, de 20 y de 28. La última igualdad excluye al 56, por ejemplo, aunque el propio 28 sea perfecto, es decir, igual a la suma de todos sus divisores propios.
+
+## Los números que quedan
+
+Para decidir si $n$ es abundante conviene comparar $\sigma(n)/n$ con 2. La correspondencia que a cada divisor $d$ le asigna $n/d$ permuta los divisores. De aquí se obtiene
+
+$$
+\frac{\sigma(n)}n=\sum_{d\mid n}\frac1d,
+$$
+
+donde la suma se extiende a todos los divisores positivos de $n$. En el caso de $n=12=2^2\cdot3$ esto da
+
+$$
+\frac{\sigma(12)}{12}
+=\left(1+\frac12+\frac14\right)
+ \left(1+\frac13\right).
+$$
+
+Al multiplicar, cada divisor aparece exactamente una vez en un denominador, pues se eligen por separado los exponentes del 2 y del 3. El mismo razonamiento vale para cualquier factorización en primos. La contribución de un primo $p$ que aparece con exponente $h$ es
+
+$$
+1+\frac1p+\cdots+\frac1{p^h}
+=\frac{p}{p-1}\left(1-\frac1{p^{h+1}}\right)
+<\frac{p}{p-1}.
+$$
+
+Esta cota disminuye al aumentar $p$, pues $p/(p-1)=1+1/(p-1)$.
+
+**Si $n$ es impar y menor que 70**, tiene a lo sumo dos primos distintos, ya que $3\cdot5\cdot7=105$. Los dos primos impares más pequeños son 3 y 5. Sus cotas bastan para cualquier otra pareja. Por tanto,
+
+$$
+\frac{\sigma(n)}n<\frac32\cdot\frac54=\frac{15}{8}<2.
+$$
+
+Si falta uno de los factores, la cota sigue valiendo. Para $n=1$ el cociente es 1.
+
+**Si $n$ es par**, escribamos $n=2^a m$, con $a\geq1$ y $m$ impar. Hemos excluido los múltiplos de 6, de modo que 3 no divide a $m$. Dos primos distintos en $m$ obligarían a que $n\geq2\cdot5\cdot7=70$. Si $m=1$, la contribución del 2 es menor que 2. Queda el caso $m=p^h$, con $p\geq5$ y $h\geq1$.
+
+Cuando $a=1$ el factor del 2 vale exactamente $3/2$. Volvemos a obtener la cota $15/8$. Cuando $a\geq2$, el primo $p$ no puede ser 5 ni 7, pues $n$ sería múltiplo de 20 o de 28. Luego $p\geq11$. Tampoco puede ser $a\geq3$, porque $8\cdot11>70$. Queda $a=2$, y entonces
+
+$$
+\frac{\sigma(n)}n
+<\left(1+\frac12+\frac14\right)\frac{11}{10}
+=\frac{77}{40}<2.
+$$
+
+Así se agotan los enteros positivos menores que 70. En el caso par, la desigualdad estricta $n<70$ permitió excluir que dos primos distintos, ambos mayores que 3, dividieran a $m$. En el extremo aparece $2\cdot5\cdot7$, el primer caso que esa exclusión deja pendiente y el que resolvimos al comienzo.
+
+~~~{=html}
+<details class="arn-complemento">
+<summary>Comprobación por enumeración</summary>
+~~~
+
+Hay una segunda forma de comprobar la minimalidad. Escribamos los números del 1 al 69 y debajo de cada uno pongamos un cero. Añadamos 1 bajo los múltiplos de 1 a partir de 2, añadamos 2 bajo los múltiplos de 2 a partir de 4, añadamos 3 bajo los múltiplos de 3 a partir de 6, y así sucesivamente. El 34 solo se añade bajo el 68. Ahí termina la cuenta, pues $2\cdot35=70$.
 
 Cada divisor $d$ se ha anotado bajo $2d,3d,4d,\ldots$ hasta donde alcanza la lista. Bajo cada número figura, por tanto, la suma de sus divisores propios. En estas columnas la suma excede al número.
 
@@ -84,21 +165,11 @@ Cada divisor $d$ se ha anotado bajo $2d,3d,4d,\ldots$ hasta donde alcanza la lis
 | 36 | 55 | 66 | 78 |
 | 40 | 50 | | |
 
-Diez de los trece son múltiplos de 6. De una sola vez podemos descartarlos a todos. En efecto, si $n=6k$, entonces
+Diez de estos trece números son múltiplos de 6. Los restantes son 20, 40 y 56, ya cubiertos por las representaciones de 20 y 28.
 
-$$
-n=k+2k+3k,
-$$
-
-y los tres sumandos son divisores propios distintos de $n$.
-
-Quedan 20, 40 y 56. Para el primero sirve $20=1+4+5+10$. Al duplicar cada sumando obtenemos una solución para el 40. Para el 56 se puede hacer lo mismo con la igualdad
-
-$$
-28=1+2+4+7+14.
-$$
-
-El 28, que ni siquiera entró en la tabla porque la suma le dio justa, nos ha ahorrado la última búsqueda. El **70 es el menor número extraño**.
+~~~{=html}
+</details>
+~~~
 
 [Índice de números](index.qmd#numeros) · [Arithmonomicón](index.qmd)
 

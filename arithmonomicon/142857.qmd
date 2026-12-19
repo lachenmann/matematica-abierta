@@ -1,13 +1,127 @@
 ---
-title: "142857 · La tabla de multiplicar en una tira de papel"
-description: "Cómo los restos de la división de 1 por 7 explican las rotaciones de las cifras de 142857 y la suma de sus dos mitades."
+title: "142857 · El período decimal de un séptimo y sus rotaciones"
+description: "¿Por qué los múltiplos de 142857 se obtienen por rotación y los de 076923 no siempre?"
 document-id: MA-ARN-N-142857
 toc: false
 ---
 
 [Arithmonomicón](index.qmd) · [Índice de números](index.qmd#numeros)
 
-Escriba en una tira de papel las seis cifras de 142857 y pegue los extremos de modo que después del 7 vuelva a leerse el 1. Con una sola tira puede consultar buena parte de la tabla de multiplicar del 142857.
+~~~{=html}
+<style>
+.arn-complemento{margin:1.5rem 0;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 26%,transparent);border-radius:.4rem;padding:.75rem 1rem}
+.arn-complemento>summary{cursor:pointer;font-weight:600}
+.arn-complemento[open]>summary{margin-bottom:1rem}
+.arn-complemento>:last-child{margin-bottom:0}
+.arn-complemento table{font-variant-numeric:tabular-nums}
+@media print{.arn-complemento{border:0;padding:0}.arn-complemento::details-content{display:block!important}.arn-complemento>summary{list-style:none}}
+</style>
+~~~
+
+Los seis enteros $142857$, $285714$, $428571$, $571428$, $714285$ y $857142$ son los seis primeros múltiplos positivos de 142857. Al trasladar la primera cifra de 142857 al final obtenemos 428571, el tercer múltiplo. Si repetimos el traslado obtenemos 285714, el segundo. Al continuar así, antes de volver al comienzo aparecen los seis múltiplos.
+
+La sucesión de múltiplos y la sucesión de rotaciones contienen los mismos seis números en distinto orden. ¿De qué depende que coincidan los dos conjuntos?
+
+## Los restos de la división por 7
+
+La igualdad $7\cdot142857=999999$ sugiere dividir 1 por 7. Llamemos $r$ al resto del que partimos en un paso de la división. Para obtener la cifra decimal siguiente dividimos $10r$ por 7. El cociente es la cifra buscada y el resto determina por completo cómo continúa la división.
+
+| Resto inicial | División | Cifra | Nuevo resto |
+| ---: | :--- | ---: | ---: |
+| 1 | $10=7\cdot1+3$ | 1 | 3 |
+| 3 | $30=7\cdot4+2$ | 4 | 2 |
+| 2 | $20=7\cdot2+6$ | 2 | 6 |
+| 6 | $60=7\cdot8+4$ | 8 | 4 |
+| 4 | $40=7\cdot5+5$ | 5 | 5 |
+| 5 | $50=7\cdot7+1$ | 7 | 1 |
+
+Vuelve a aparecer el resto 1. De ahí que $1/7=0{,}\overline{142857}$, donde la barra indica que el bloque se repite indefinidamente. Si empezamos en la segunda fila habremos dividido 3 por 7. Obtendremos las mismas cifras a partir del 4 y, al terminar la tabla, tendremos que continuar por la primera fila. Por tanto,
+
+$$
+\frac37=0{,}\overline{428571}.
+$$
+
+Al desplazar la coma seis lugares y restar el número inicial se cancela la parte decimal. Así,
+
+$$
+\frac{999999}{7}=142857,\qquad
+\frac{3\cdot999999}{7}=428571.
+$$
+
+Lo decisivo es que **antes de volver al 1 se han obtenido todos los restos no nulos**. Cada fracción $k/7$, con $1\leq k\leq6$, comienza en una fila de la misma tabla. Sus seis primeras cifras forman el entero $k\cdot142857$ y constituyen una rotación de las de 142857.
+
+En particular, para recorrer las rotaciones de una en una, los multiplicadores deben seguir el orden $1,3,2,6,4,5$ en que aparecen los restos.
+
+## El período de seis cifras no basta
+
+También $1/13$ tiene período de seis cifras. Al efectuar la división se obtiene
+
+$$
+\frac1{13}=0{,}\overline{076923}.
+$$
+
+Conservemos el cero inicial. Los restos sucesivos, empezando en el 1, son
+
+$$
+1,\ 10,\ 9,\ 12,\ 3,\ 4,\ 1.
+$$
+
+Esta vez el 2 no aparece. Por eso $2/13=0{,}\overline{153846}$ no da una rotación del bloque anterior. Si se empieza en 2 se recorre otro ciclo,
+
+$$
+2,\ 7,\ 5,\ 11,\ 6,\ 8,\ 2.
+$$
+
+Los doce restos no nulos se han repartido en dos ciclos de seis. Las divisiones de 1 y 2 por 13 tienen la misma longitud de período que la división por 7 y, sin embargo, solo en esta última basta un único bloque para todos los numeradores.
+
+## Un criterio general
+
+Sea $p$ un primo distinto de 2 y de 5. Al pasar de $r$ al resto de $10r$ en la división por $p$, dos restos distintos no pueden dar el mismo resultado. Si lo dieran, $p$ dividiría diez veces su diferencia y, como no divide a 10, dividiría la diferencia misma. Tampoco puede aparecer el cero a partir de un resto no nulo.
+
+El proceso permuta, pues, los $p-1$ restos no nulos. Al partir del 1 tendrá que repetirse algún resto y el primero que se repita será el 1. De repetirse antes otro, también se repetiría el que lo precede, pues cada resto tiene un único predecesor.
+
+Después de $j$ pasos se tiene el resto de $10^j$ al dividirlo por $p$. En consecuencia, la longitud $h$ del ciclo del 1 es el menor entero positivo tal que $p$ divide a $10^h-1$. Esta longitud se llama *orden multiplicativo de 10 módulo $p$*. Es también la longitud del período decimal, pues el resto $r$ determina como cola decimal la fracción $r/p$ y dos restos distintos dan fracciones distintas.
+
+El bloque de $h$ cifras de $1/p$, con sus ceros iniciales, representa el entero
+
+$$
+B=\frac{10^h-1}{p}.
+$$
+
+Las rotaciones de ese bloque corresponden exactamente a los restos del ciclo del 1. Por tanto, los productos $B,2B,\ldots,(p-1)B$ se obtienen todos por rotación **si y solo si $h=p-1$**. El 7 satisface este criterio. El 13 permite ver por qué es necesaria la condición.
+
+## Dos mitades que suman 999
+
+En las divisiones por 7 y por 13 ocurre, sin embargo, lo mismo al separar las dos mitades del período,
+
+$$
+142+857=999,\qquad 076+923=999.
+$$
+
+Para esta segunda propiedad basta que el denominador sea un primo distinto de 2 y de 5 y que el período tenga longitud par. Escribamos $h=2m$ y $Q=10^m$. Entonces $p$ divide a
+
+$$
+Q^2-1=(Q-1)(Q+1).
+$$
+
+No puede dividir a $Q-1$ por la minimalidad de $h$. Como es primo, divide a $Q+1$. De aquí se sigue que $B=(Q-1)(Q+1)/p$ es múltiplo de $Q-1$.
+
+Si $A$ y $C$ son las dos mitades de $B$, se tiene $B=AQ+C$. Al restar $A(Q-1)$ resulta que $A+C$ también es múltiplo de $Q-1$. La suma es positiva y a lo sumo vale $2(Q-1)$. La igualdad superior exigiría que ambas mitades estuvieran formadas enteramente por nueves, lo que daría $B=Q^2-1$. Pero $B=(Q^2-1)/p$ es menor. Solo queda $A+C=Q-1$.
+
+Para $p=7$ se obtiene además
+
+$$
+142857=999\cdot143=999\cdot11\cdot13,
+$$
+
+pues $1001=7\cdot11\cdot13$. Así reaparece el 13 que divide a [1729](1729.qmd).
+
+~~~{=html}
+<details class="arn-complemento">
+<summary>Las rotaciones en una tira de papel</summary>
+~~~
+
+Si se unen los extremos de una tira con las cifras de 142857, cada punto de partida permite leer uno de los seis productos. Si las cifras quedan igualmente espaciadas en la circunferencia, las diametralmente opuestas suman 9. En la suma de las dos mitades la última columna ha de dar 9 y no puede dar 19, pues dos cifras suman a lo sumo 18. Sin reserva que transmitir a la columna siguiente, el razonamiento se repite hasta la izquierda.
 
 | Multiplique por | Empiece en | Lea seis cifras |
 | ---: | ---: | ---: |
@@ -17,42 +131,6 @@ Escriba en una tira de papel las seis cifras de 142857 y pegue los extremos de m
 | 4 | 5 | 571428 |
 | 5 | 7 | 714285 |
 | 6 | 8 | 857142 |
-
-Al llegar al 7 la tira deja de servir. El producto es 999999 y en el papel no hay un solo nueve.
-
-## Lo que recuerda una división
-
-Dividamos 1 por 7. Para obtener la primera cifra decimal dividimos 10 por 7. Cabe una vez y sobran 3. Para la cifra siguiente partimos, pues, del mismo resto con que habríamos empezado si se nos hubiera ocurrido dividir 3 por 7.
-
-$$
-\begin{aligned}
-10&=7\cdot1+3,\\
-30&=7\cdot4+2,\\
-20&=7\cdot2+6,\\
-60&=7\cdot8+4,\\
-40&=7\cdot5+5,\\
-50&=7\cdot7+1.
-\end{aligned}
-$$
-
-Al reaparecer el resto 1 se repite la división entera. Las cifras que hemos ido escribiendo son los seis cocientes de la columna central.
-
-$$
-\frac17=0{,}\overline{142857}.
-$$
-
-Lo decisivo es que, antes de volver al 1, han aparecido **todos los restos posibles distintos de cero**. Para dividir 5 por 7, por ejemplo, basta empezar en la línea del 50. Se obtiene el 7 y se vuelve al principio. De ahí que $5/7=0{,}\overline{714285}$.
-
-Para pasar de los decimales a los enteros de la tabla basta multiplicar por $10^6-1$. En efecto, al correr la coma seis lugares y restar el número original se cancela toda la parte decimal.
-
-$$
-\begin{aligned}
-999999\cdot\frac17&=142857,\\
-999999\cdot\frac57&=714285.
-\end{aligned}
-$$
-
-La segunda cantidad es cinco veces la primera. El mismo razonamiento vale para cada uno de los otros restos. Y el producto por 7, el único que nos obligaba a dejar la tira, nos ha dado el 999999 con que se explica su funcionamiento.
 
 ~~~{=html}
 <style>
@@ -87,34 +165,8 @@ La segunda cantidad es cinco veces la primera. El mismo razonamiento vale para c
 </div>
 ~~~
 
-## Media vuelta
-
-Separe en dos mitades las seis cifras que acaba de leer.
-
-$$
-142+857=999.
-$$
-
-Si se empieza a leer una cifra más allá, resulta $428+571=999$. Todavía queda $285+714=999$.
-
-A mitad de la división el resto era 6. Por eso, al dar media vuelta, pasamos de leer $1/7$ a leer $6/7$. Entre los dos suman la unidad, que en nuestra tabla corresponde a 999999.
-
-$$
-\begin{array}{r}
-142857\\
-{}+857142\\ \hline
-999999
-\end{array}
-$$
-
-En la columna de las unidades, dos cifras solo pueden dar 9 o 19 para terminar en 9. Como su suma a lo sumo vale 18, dan 9 y no hay reserva que pasar a la columna vecina. El argumento se repite hasta la izquierda. Así, cada cifra de la tira y la que le queda diametralmente opuesta suman 9.
-
-Aún se puede sacar de aquí un divisor que a primera vista se disimula bastante bien. Como $857=999-142$,
-
-$$
-142857=142\cdot1000+999-142=143\cdot999.
-$$
-
-El 143 es $11\cdot13$. También el número del taxi, [1729](1729.qmd), es divisible por 13. El 7, en cambio, solo divide al número del taxi. En efecto, como $7\cdot142857=999999$ y $999999=999\cdot1001$, el 7 de $1001=7\cdot11\cdot13$ ya se canceló y $999=27\cdot37$ no aporta otro.
+~~~{=html}
+</details>
+~~~
 
 [Índice de números](index.qmd#numeros) · [Arithmonomicón](index.qmd)
