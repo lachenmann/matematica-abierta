@@ -32,8 +32,6 @@ format:
 ---
 
 
-**A. Peña · Matemática Abierta**
-
 Una demostración puede ocupar cientos de páginas. ¿Cómo podría comprobarse mediante cien operaciones aritméticas? La respuesta exige distinguir el razonamiento que produce una prueba de los números que certifican su existencia. Esa distinción guio una investigación de Matemática Abierta que hoy cuenta con un sistema explícito de cien operaciones y una demostración formal comprobada en Lean.
 
 La primera versión de este artículo presentaba S126, una construcción de 126 operaciones. Esta actualización incorpora **MOSAICO-100**: sus ecuaciones, el recuento preciso, la verificación formal y los límites del resultado. La cota histórica de cien operaciones se atribuye a James P. Jones. Nuestro trabajo ofrece una construcción independiente con sus artefactos y fuentes de reproducción; no establece una nueva prioridad histórica ni determina el mínimo posible.
