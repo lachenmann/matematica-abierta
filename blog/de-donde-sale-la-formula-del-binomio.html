@@ -1,0 +1,2159 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Alevi Peña">
+<meta name="description" content="Por qué aparecen tres factoriales en el coeficiente binomial. Dos demostraciones del teorema, su historia, la distribución binomial, la ley de los grandes números y la serie de Newton.">
+
+<title>¿De dónde sale la fórmula del binomio? – Matemática Abierta</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../assets/brand/ma-mark-light.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-56a52a9b596439d46ef3e601e76902b0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-e5f854981ebe1864f8d47bbca18a7b28.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+<!-- Paleta de la interfaz nativa de Chrome/Android para la PWA instalada. -->
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark light">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>
+(() => {
+  'use strict';
+
+  const colors = { dark: '#000000', light: '#f7f2e8' };
+  const theme = document.querySelector('meta[name="theme-color"]');
+  const scheme = document.querySelector('meta[name="color-scheme"]');
+
+  const syncSystemUi = () => {
+    const body = document.body;
+    if (!body) return;
+    const dark = body.classList.contains('quarto-dark');
+    const light = body.classList.contains('quarto-light');
+    if (!dark && !light) return;
+
+    const mode = dark ? 'dark' : 'light';
+    theme.setAttribute('content', colors[mode]);
+    scheme.setAttribute('content', mode);
+    document.documentElement.style.colorScheme = mode;
+    document.documentElement.style.backgroundColor = colors[mode];
+  };
+
+  const initialize = () => {
+    syncSystemUi();
+    new MutationObserver(syncSystemUi).observe(document.body, {
+      attributes: true,
+      attributeFilter: ['class']
+    });
+    window.addEventListener('pageshow', syncSystemUi);
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initialize, { once: true });
+  } else {
+    initialize();
+  }
+})();
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="¿De dónde sale la fórmula del binomio? – Matemática Abierta">
+<meta property="og:description" content="Por qué aparecen tres factoriales en el coeficiente binomial. Dos demostraciones del teorema, su historia, la distribución binomial, la ley de los grandes números y la serie de Newton.">
+<meta property="og:site_name" content="Matemática Abierta">
+<meta name="twitter:title" content="¿De dónde sale la fórmula del binomio? – Matemática Abierta">
+<meta name="twitter:description" content="Por qué aparecen tres factoriales en el coeficiente binomial. Dos demostraciones del teorema, su historia, la distribución binomial, la ley de los grandes números y la serie de Newton.">
+<meta name="twitter:card" content="summary">
+</head>
+
+<body class="nav-fixed quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../assets/brand/ma-navbar-light.svg" alt="Matemática Abierta" class="navbar-logo light-content">
+    <img src="../assets/brand/ma-navbar-dark.svg" alt="Matemática Abierta" class="navbar-logo dark-content">
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Buscar"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Inicio</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-teoría" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Teoría</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-teoría">    
+        <li>
+    <a class="dropdown-item" href="../teoria/index.html">
+ <span class="dropdown-text">Portada de Teoría</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../conceptos/index.html">
+ <span class="dropdown-text">Conceptos</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../teoria/resultados/index.html">
+ <span class="dropdown-text">Resultados y teoremas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../teoria/metodos/index.html">
+ <span class="dropdown-text">Métodos y técnicas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../teoria/mapas/index.html">
+ <span class="dropdown-text">Mapas y conexiones</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-problemas" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Problemas</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-problemas">    
+        <li>
+    <a class="dropdown-item" href="../problemas/index.html">
+ <span class="dropdown-text">Todos los problemas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../problemas/por-area/index.html">
+ <span class="dropdown-text">Por área</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../problemas/por-tecnica/index.html">
+ <span class="dropdown-text">Por técnica</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../problemas/por-dificultad/index.html">
+ <span class="dropdown-text">Por dificultad</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../problemas/colecciones/index.html">
+ <span class="dropdown-text">Colecciones</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-cursos" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Cursos</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-cursos">    
+        <li>
+    <a class="dropdown-item" href="../cursos/index.html">
+ <span class="dropdown-text">Portada de Cursos</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../cursos/calculo-i/index.html">
+ <span class="dropdown-text">Cálculo para matemáticos — Cálculo I</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../cursos/rutas/index.html">
+ <span class="dropdown-text">Rutas de estudio</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../cursos/lecciones/index.html">
+ <span class="dropdown-text">Lecciones</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-libros" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Libros</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-libros">    
+        <li>
+    <a class="dropdown-item" href="../libros/index.html">
+ <span class="dropdown-text">Portada de Libros</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../libros/para-matematicos/index.html">
+ <span class="dropdown-text">Para matemáticos</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../libros/tratados/index.html">
+ <span class="dropdown-text">Tratados</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../libros/otros/index.html">
+ <span class="dropdown-text">Otros libros y monografías</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../libros/capitulos/index.html">
+ <span class="dropdown-text">Capítulos publicados</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../arithmonomicon/index.html"> 
+<span class="menu-text">Arithmonomicón</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-explorar" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Explorar</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-explorar">    
+        <li>
+    <a class="dropdown-item" href="../explorar/index.html">
+ <span class="dropdown-text">Portada de Explorar</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../explorar/areas/index.html">
+ <span class="dropdown-text">Áreas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../explorar/temas/index.html">
+ <span class="dropdown-text">Índice temático</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../blog/index.html">
+ <span class="dropdown-text">Artículos</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../explorar/bibliografia/index.html">
+ <span class="dropdown-text">Bibliografía</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../explorar/notacion/index.html">
+ <span class="dropdown-text">Notación y convenciones</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../explorar/glosario/index.html">
+ <span class="dropdown-text">Glosario</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-proyecto" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Proyecto</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-proyecto">    
+        <li>
+    <a class="dropdown-item" href="../proyecto/index.html">
+ <span class="dropdown-text">Portada del Proyecto</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../acerca-de.html">
+ <span class="dropdown-text">Acerca de</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../proyecto/politica-editorial.html">
+ <span class="dropdown-text">Política editorial</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../proyecto/procedencia-y-derechos.html">
+ <span class="dropdown-text">Procedencia y derechos</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../licencia.html">
+ <span class="dropdown-text">Licencia</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../proyecto/como-citar.html">
+ <span class="dropdown-text">Cómo citar</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../proyecto/estado-y-hoja-de-ruta.html">
+ <span class="dropdown-text">Estado y hoja de ruta</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo oscuro"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">En esta página</h2>
+   
+  <ul class="collapse">
+  <li><a href="#lo-que-borramos-al-reducir-términos-semejantes" id="toc-lo-que-borramos-al-reducir-términos-semejantes" class="nav-link active" data-scroll-target="#lo-que-borramos-al-reducir-términos-semejantes">1. Lo que borramos al reducir términos semejantes</a></li>
+  <li><a href="#diez-maneras-de-poner-dos-acentos" id="toc-diez-maneras-de-poner-dos-acentos" class="nav-link" data-scroll-target="#diez-maneras-de-poner-dos-acentos">2. Diez maneras de poner dos acentos</a></li>
+  <li><a href="#de-dónde-salen-los-tres-factoriales" id="toc-de-dónde-salen-los-tres-factoriales" class="nav-link" data-scroll-target="#de-dónde-salen-los-tres-factoriales">3. De dónde salen los tres factoriales</a></li>
+  <li><a href="#el-teorema-del-binomio" id="toc-el-teorema-del-binomio" class="nav-link" data-scroll-target="#el-teorema-del-binomio">4. El teorema del binomio</a></li>
+  <li><a href="#el-triángulo-se-construye-mirando-el-último-golpe" id="toc-el-triángulo-se-construye-mirando-el-último-golpe" class="nav-link" data-scroll-target="#el-triángulo-se-construye-mirando-el-último-golpe">5. El triángulo se construye mirando el último golpe</a></li>
+  <li><a href="#quién-descubrió-el-binomio" id="toc-quién-descubrió-el-binomio" class="nav-link" data-scroll-target="#quién-descubrió-el-binomio">6. ¿Quién descubrió el binomio?</a></li>
+  <li><a href="#cuando-cada-golpe-se-decide-al-azar" id="toc-cuando-cada-golpe-se-decide-al-azar" class="nav-link" data-scroll-target="#cuando-cada-golpe-se-decide-al-azar">7. Cuando cada golpe se decide al azar</a></li>
+  <li><a href="#los-dados-de-samuel-pepys" id="toc-los-dados-de-samuel-pepys" class="nav-link" data-scroll-target="#los-dados-de-samuel-pepys">8. Los dados de Samuel Pepys</a></li>
+  <li><a href="#bernoulli-cambia-la-pregunta" id="toc-bernoulli-cambia-la-pregunta" class="nav-link" data-scroll-target="#bernoulli-cambia-la-pregunta">9. Bernoulli cambia la pregunta</a></li>
+  <li><a href="#el-salto-de-newton-a-los-exponentes-fraccionarios" id="toc-el-salto-de-newton-a-los-exponentes-fraccionarios" class="nav-link" data-scroll-target="#el-salto-de-newton-a-los-exponentes-fraccionarios">10. El salto de Newton a los exponentes fraccionarios</a></li>
+  <li><a href="#seis-problemas-para-volver-sobre-la-idea" id="toc-seis-problemas-para-volver-sobre-la-idea" class="nav-link" data-scroll-target="#seis-problemas-para-volver-sobre-la-idea">11. Seis problemas para volver sobre la idea</a></li>
+  <li><a href="#lo-que-se-oye-y-lo-que-se-cuenta" id="toc-lo-que-se-oye-y-lo-que-se-cuenta" class="nav-link" data-scroll-target="#lo-que-se-oye-y-lo-que-se-cuenta">12. Lo que se oye y lo que se cuenta</a></li>
+  <li><a href="#fuentes-y-notas-de-lectura" id="toc-fuentes-y-notas-de-lectura" class="nav-link" data-scroll-target="#fuentes-y-notas-de-lectura">Fuentes y notas de lectura</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">¿De dónde sale la fórmula del binomio?</h1>
+<p class="subtitle lead">De los acentos de un compás al triángulo de Pascal y la distribución binomial</p>
+</div>
+
+<div>
+  <div class="description">
+    Por qué aparecen tres factoriales en el coeficiente binomial. Dos demostraciones del teorema, su historia, la distribución binomial, la ley de los grandes números y la serie de Newton.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Autor/a</div>
+    <div class="quarto-title-meta-contents">
+             <p>Alevi Peña </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Fecha de publicación</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">19 de diciembre de 2026</p>
+    </div>
+  </div>
+  
+    <div>
+    <div class="quarto-title-meta-heading">Fecha de última modificación</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">19 de diciembre de 2026</p>
+    </div>
+  </div>
+    
+  </div>
+  
+
+
+</header>
+
+
+<style>
+main.content .math.display{max-width:100%;overflow-x:auto}
+.ma-bn{font:16px/1.5 system-ui,sans-serif;color:#172e36;background:#f4f7f6;border-block:1px solid #b7ccc9;margin:1.8em 0;padding:clamp(14px,3vw,28px);font-variant-numeric:tabular-nums}
+.ma-bn *{box-sizing:border-box}
+.ma-bn .bn-label{font-weight:700;font-size:.74em;color:#815025;letter-spacing:.13em;text-transform:uppercase}
+.ma-bn .bn-title{font: bold 1.5em/1.2 Georgia,serif;margin:.35em 0}
+.ma-bn .bn-ctrl,.ma-bn .bn-footer{display:flex;flex-wrap:wrap;align-items:center;gap:.65em;margin-top:1em}
+.ma-bn .bn-footer{border-top:1px solid #bfd1cc;padding-top:.9em;justify-content:space-between}
+.ma-bn button{font:inherit;border:1px solid #739b96;color:#124d49;background:white;border-radius:5px;cursor:pointer;min-height:44px;padding:.45em .9em}
+.ma-bn button:focus-visible,.ma-bn input:focus-visible{outline:3px solid #ae510e;outline-offset:3px}
+.ma-bn button:hover{border-color:#074841;box-shadow:0 1px 3px #104d4526}
+.ma-bn button:disabled{opacity:.65;cursor:wait}
+.ma-bn button.bn-main,.ma-bn button[aria-pressed=true]{color:white;background:#125b57}
+.ma-bn .bn-beats{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(4px,1vw,10px);margin:1.2em 0}
+.ma-bn .bn-beats button{padding:.5em 0;line-height:1.2}
+.ma-bn .bn-beats b{display:block;font-size:1.55em;font-family:Georgia,serif}
+.ma-bn .bn-beats button.bn-on{outline:3px solid #b65713;outline-offset:1px}
+.ma-bn .bn-footer strong{font-size:1.25em;font-family:Georgia,serif;color:#0b564d}
+.ma-bn label{display:grid;grid-template-columns:7.6em 1fr 3.4em;align-items:center;gap:.55em;margin:.5em 0;font-size:.96em}
+.ma-bn output{text-align:right;font-weight:650;color:#144f4c;font-size:1em}
+.ma-bn input{width:100%;margin:0;accent-color:#125b57;min-width:0;height:29px}
+.ma-bn svg{width:100%;display:block;overflow:visible;margin-top:.9em}
+.ma-bn .bn-muted{font-size:.9em;color:#40585e}
+.ma-bn .bn-key{color:#944411;font-weight:650}
+.ma-bn .bn-read{flex:1 1 12em}
+.ma-bn [hidden]{display:none!important}
+@media print{.ma-bn{break-inside:avoid}.ma-bn .bn-ctrl{display:none}}
+</style>
+<p>Imaginemos que un percusionista recibe una indicación muy sencilla. Debe tocar cinco golpes igualmente espaciados y acentuar exactamente dos. Puede elegir dónde poner los acentos. El director señala la entrada, de modo que sabemos dónde comienza el compás.</p>
+<p>¿Cuántas versiones distintas puede tocar?</p>
+<p>Probemos a decir en voz alta estas dos versiones. Las mayúsculas indican los acentos.</p>
+<p><span class="math display">\[
+\begin{array}{ccccc}
+1&amp;2&amp;3&amp;4&amp;5\\
+\mathbf{TA}&amp;\mathbf{TA}&amp;\mathrm{ta}&amp;\mathrm{ta}&amp;\mathrm{ta}\\
+\mathrm{ta}&amp;\mathbf{TA}&amp;\mathrm{ta}&amp;\mathbf{TA}&amp;\mathrm{ta}
+\end{array}
+\]</span></p>
+<p>En la primera, los dos acentos caen juntos al comienzo. En la segunda, entre ellos se intercala un golpe débil. Si desde el fondo de la sala alguien anota solamente «tres golpes débiles y dos fuertes», las dos ejecuciones quedarán registradas de la misma manera.</p>
+<p>Ahora abramos un libro de álgebra. En algún lugar encontraremos que</p>
+<p><span class="math display">\[
+(a+b)^5=a^5+5a^4b+10a^3b^2+10a^2b^3+5ab^4+b^5.
+\]</span></p>
+<p>El primero de los dos dieces es la respuesta a la pregunta del percusionista. ¿Qué hace ahí?</p>
+<p>Para averiguarlo tendremos que mirar el instante preciso en que, al hacer una multiplicación, <strong>perdemos la información sobre el orden</strong>. Después veremos qué ocurre si el percusionista deja cada acento al azar. La diferencia entre esas dos preguntas explicará por qué el mismo número aparece en un polinomio y en una distribución de probabilidad.</p>
+<blockquote class="blockquote">
+<p><strong>Guía de lectura.</strong> Las primeras ocho secciones requieren álgebra elemental. En las secciones 9 y 10 se usan derivadas y series de potencias. Los seis problemas de la sección 11 pueden resolverse sin cálculo.</p>
+</blockquote>
+<section id="lo-que-borramos-al-reducir-términos-semejantes" class="level2">
+<h2 class="anchored" data-anchor-id="lo-que-borramos-al-reducir-términos-semejantes">1. Lo que borramos al reducir términos semejantes</h2>
+<p>Al calcular el cuadrado de una suma solemos escribir de una vez el término <span class="math inline">\(2ab\)</span>. Retardemos un poco ese paso. Por la propiedad distributiva,</p>
+<p><span class="math display">\[
+\begin{aligned}
+(a+b)(a+b)
+&amp;=a(a+b)+b(a+b)\\
+&amp;=aa+ab+ba+bb.
+\end{aligned}
+\]</span></p>
+<p>El producto <span class="math inline">\(ab\)</span> procede de tomar <span class="math inline">\(a\)</span> en el primer paréntesis y <span class="math inline">\(b\)</span> en el segundo. El producto <span class="math inline">\(ba\)</span> tiene otra procedencia. Como estamos multiplicando números reales, <span class="math inline">\(ab=ba\)</span>, y podemos reunir ambos sumandos en <span class="math inline">\(2ab\)</span>.</p>
+<p>El orden se ha perdido, pero <strong>el coeficiente conserva la cuenta de cuántas historias distintas desembocaron en el mismo producto</strong>.</p>
+<p>En el cubo se ve mejor. Por un momento, usemos los subíndices para indicar el paréntesis de procedencia. En el producto</p>
+<p><span class="math display">\[
+(a_1+b_1)(a_2+b_2)(a_3+b_3)
+\]</span></p>
+<p>hay ocho elecciones. La tabla las agrupa según la cantidad de veces que se escogió la segunda letra. En la última columna hacemos <span class="math inline">\(a_i=a\)</span> y <span class="math inline">\(b_i=b\)</span>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Veces que se elige <span class="math inline">\(b\)</span></th>
+<th style="text-align: left;">Productos antes de agrupar</th>
+<th style="text-align: center;">Suma</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(a_1a_2a_3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(a^3\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(b_1a_2a_3\)</span>, <span class="math inline">\(a_1b_2a_3\)</span>, <span class="math inline">\(a_1a_2b_3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(3a^2b\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(b_1b_2a_3\)</span>, <span class="math inline">\(b_1a_2b_3\)</span>, <span class="math inline">\(a_1b_2b_3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(3ab^2\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(b_1b_2b_3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(b^3\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Cada paréntesis duplica el número de elecciones que traíamos del paso anterior. Tras tres paréntesis hay <span class="math inline">\(2^3=8\)</span> productos y, una vez reducidos los términos semejantes, quedan cuatro monomios.</p>
+<p>Aquí intervienen dos propiedades en momentos diferentes. La distributividad produce la lista. La conmutatividad permite reunir los productos que tienen las mismas letras con las mismas multiplicidades. Si <span class="math inline">\(A\)</span> y <span class="math inline">\(B\)</span> son matrices cuadradas del mismo tamaño, la lista del cuadrado sigue siendo</p>
+<p><span class="math display">\[
+A^2+AB+BA+B^2.
+\]</span></p>
+<p>Para reemplazar los dos términos centrales por <span class="math inline">\(2AB\)</span> necesitamos que <span class="math inline">\(AB=BA\)</span>. Volveremos sobre este detalle en los problemas finales.</p>
+</section>
+<section id="diez-maneras-de-poner-dos-acentos" class="level2">
+<h2 class="anchored" data-anchor-id="diez-maneras-de-poner-dos-acentos">2. Diez maneras de poner dos acentos</h2>
+<p>Volvamos a los cinco pulsos. Escribamos <span class="math inline">\(a\)</span> por un golpe débil y <span class="math inline">\(b\)</span> por uno acentuado. El patrón <span class="math inline">\(ababa\)</span> queda enteramente determinado por el par de posiciones <span class="math inline">\(\{2,4\}\)</span>. A la inversa, si conocemos ese par, sabemos qué tocar en los cinco pulsos.</p>
+<p>Podemos hacer la lista sin repetirnos si ordenamos los patrones según la posición del <strong>primer</strong> acento.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Primer acento</th>
+<th style="text-align: left;">Posiciones posibles del segundo</th>
+<th style="text-align: left;">Patrones</th>
+<th style="text-align: right;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2,3,4,5\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(bbaaa,\ babaa,\ baaba,\ baaab\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(3,4,5\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(abbaa,\ ababa,\ abaab\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(4,5\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(aabba,\ aabab\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(aaabb\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>El primer acento no puede caer en el quinto pulso, pues faltaría sitio para el segundo. Hay, por tanto, <span class="math inline">\(4+3+2+1=10\)</span> patrones. Al convertir las palabras en productos, cada una de las diez da <span class="math inline">\(a^3b^2\)</span>.</p>
+<div class="ma-bn" id="ma-bn-ritmo" hidden="">
+<div class="bn-label">Laboratorio 1 · Ritmo</div>
+<div class="bn-title">Cinco golpes, una partitura</div>
+<div>Activa o quita acentos. Prueba a mover uno sin cambiar el total. ¿Qué cambia al escuchar y qué se conserva en el producto?</div>
+<div class="bn-beats"></div>
+<div class="bn-ctrl"><button class="bn-main" type="button">▶ Escuchar</button><button type="button">Otro patrón con igual número de acentos</button></div>
+<div class="bn-footer" aria-live="polite"></div><div class="bn-msg bn-muted" role="status"></div>
+</div>
+<script>
+(function(){
+const r=document.getElementById('ma-bn-ritmo'), grid=r.querySelector('.bn-beats'), foot=r.querySelector('.bn-footer');
+const [play,other]=r.querySelectorAll('button'), beats=[], digits='⁰¹²³⁴⁵';
+let seq='11000',ctx;
+const patterns=Array.from({length:32},(_,i)=>(31-i).toString(2).padStart(5,'0'));
+const count=s=>s.split('1').length-1;
+const power=(v,n)=>n===0?'':v+(n===1?'':digits[n]);
+function draw(){
+const k=count(seq),list=patterns.filter(s=>count(s)===k);
+beats.forEach((b,i)=>{const on=seq[i]==='1';b.setAttribute('aria-pressed',String(on));b.innerHTML='<small>'+(i+1)+'</small><b>'+(on?'TA':'ta')+'</b>'});
+const word=seq.replace(/1/g,'b').replace(/0/g,'a');
+foot.innerHTML='<strong>'+word+' → '+power('a',5-k)+power('b',k)+'</strong><span>Acentos: '+k+' · Patrón '+(list.indexOf(seq)+1)+' de '+list.length+'</span>';
+other.hidden=list.length===1;
+other.onclick=()=>{seq=list[(list.indexOf(seq)+1)%list.length];draw()};
+}
+for(let i=0;i<5;i++){
+const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Acento en el pulso '+(i+1));
+b.onclick=()=>{seq=seq.slice(0,i)+(seq[i]==='1'?'0':'1')+seq.slice(i+1);draw()};grid.appendChild(b);beats.push(b);
+}
+play.onclick=async()=>{
+const buttons=[play,other,...beats];buttons.forEach(b=>b.disabled=true);
+try{
+ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();
+const start=ctx.currentTime+.05;
+beats.forEach((b,i)=>{
+const t=start+.39*i,amp=seq[i]==='1'?.21:.047;
+[415,862,1440].forEach((freq,j)=>{
+const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=freq;
+g.gain.setValueAtTime(.00001,t);g.gain.exponentialRampToValueAtTime(amp/(j+1),t+.003);g.gain.exponentialRampToValueAtTime(.00001,t+.20/(1+j*.3));
+o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.23);
+});
+setTimeout(()=>b.classList.add('bn-on'),50+i*390);setTimeout(()=>b.classList.remove('bn-on'),335+i*390);
+});
+await new Promise(done=>setTimeout(done,1960));
+}catch(e){r.querySelector('.bn-msg').textContent='Este visor no permite reproducir el audio. Abre el archivo en un navegador para escucharlo.'}
+finally{buttons.forEach(b=>b.disabled=false)}
+};
+draw();r.hidden=false;
+})();
+</script>
+<p>Vale la pena precisar qué hemos contado. Tocar un acento en el pulso 2 y otro en el 4 produce un patrón distinto de tocarlos en el 2 y en el 5. En cambio, <strong>anotar</strong> primero el 4 y después el 2 produce la misma partitura que anotarlos en el orden contrario. Una cosa es el orden en que suenan los golpes y otra el orden en que decidimos dónde van los acentos.</p>
+<p>Esa distinción explica el denominador de la fórmula.</p>
+</section>
+<section id="de-dónde-salen-los-tres-factoriales" class="level2">
+<h2 class="anchored" data-anchor-id="de-dónde-salen-los-tres-factoriales">3. De dónde salen los tres factoriales</h2>
+<p>Designemos por <span class="math inline">\(\binom nk\)</span> el número de maneras de elegir <span class="math inline">\(k\)</span> posiciones distintas entre <span class="math inline">\(n\)</span> posiciones numeradas. Se lee «<span class="math inline">\(n\)</span> sobre <span class="math inline">\(k\)</span>». Por ahora es el nombre de un número que deseamos calcular. Su definición todavía no contiene factoriales.</p>
+<section id="primero-contamos-con-una-libertad-de-más" class="level3">
+<h3 class="anchored" data-anchor-id="primero-contamos-con-una-libertad-de-más">Primero contamos con una libertad de más</h3>
+<p>Si marcamos con lápiz un pulso cualquiera de los cinco y después marcamos otro, hay <span class="math inline">\(5\cdot4=20\)</span> maneras de mover el lápiz. Cada partitura aparece exactamente dos veces. Por ejemplo,</p>
+<p><span class="math display">\[
+(2,4)\longmapsto\{2,4\},\qquad
+(4,2)\longmapsto\{2,4\}.
+\]</span></p>
+<p>Así recuperamos <span class="math inline">\(20/2=10\)</span>. Con tres marcas, el exceso sería mayor. Para el conjunto <span class="math inline">\(\{1,3,5\}\)</span> tendríamos las seis listas</p>
+<p><span class="math display">\[
+\begin{array}{ccc}
+(1,3,5)&amp;(3,1,5)&amp;(5,1,3)\\
+(1,5,3)&amp;(3,5,1)&amp;(5,3,1).
+\end{array}
+\]</span></p>
+<p>¿Por qué seis? Cualquiera de las tres marcas puede ser la primera, cualquiera de las dos restantes puede ser la segunda y la última queda determinada. Son <span class="math inline">\(3\cdot2\cdot1=6\)</span> órdenes.</p>
+<p>En general, escribimos <span class="math inline">\(m!=m(m-1)\cdots2\cdot1\)</span> para el número de maneras de ordenar <span class="math inline">\(m\)</span> objetos distintos. Se llama <em>factorial de <span class="math inline">\(m\)</span></em>.</p>
+</section>
+<section id="la-cuenta-general" class="level3">
+<h3 class="anchored" data-anchor-id="la-cuenta-general">La cuenta general</h3>
+<p>Sea <span class="math inline">\(1\leq k\leq n\)</span>. Para anotar una lista de <span class="math inline">\(k\)</span> posiciones distintas tenemos <span class="math inline">\(n\)</span> opciones en el primer paso, <span class="math inline">\(n-1\)</span> en el segundo y, cuando ya hemos hecho <span class="math inline">\(k-1\)</span> marcas, quedan <span class="math inline">\(n-(k-1)\)</span> opciones. El número de listas es</p>
+<p><span class="math display">\[
+\underbrace{n(n-1)\cdots(n-k+1)}_{k\ \text{factores}}.
+\]</span></p>
+<p>Por otra parte, toda lista puede construirse eligiendo primero el conjunto de sus posiciones y ordenándolo después. Hay <span class="math inline">\(\binom nk\)</span> conjuntos y cada uno admite exactamente <span class="math inline">\(k!\)</span> órdenes. Hemos contado las mismas listas de dos maneras. Por eso</p>
+<p><span class="math display">\[
+\binom nk\,k!=n(n-1)\cdots(n-k+1).
+\]</span></p>
+<p>La división es legítima porque <strong>todos</strong> los conjuntos poseen el mismo número de listas. Si unos aparecieran dos veces y otros seis, dividir el total por un único número exigiría otra justificación.</p>
+<p>Ya tenemos una fórmula útil. Para ponerla en la forma habitual basta observar dónde se interrumpe el producto de la derecha.</p>
+<p><span class="math display">\[
+n!=\underbrace{n(n-1)\cdots(n-k+1)}_{\text{factores usados}}\,
+\underbrace{(n-k)!}_{\text{factores restantes}}.
+\]</span></p>
+<p>De ambas igualdades se obtiene</p>
+<p><span class="math display">\[
+\boxed{\displaystyle \binom nk=\frac{n!}{k!(n-k)!}}.
+\]</span></p>
+<p>Cuando <span class="math inline">\(k=0\)</span> hay una única elección, dejar todas las posiciones sin marcar. También hay un solo orden para la lista vacía. De ahí la convención <span class="math inline">\(0!=1\)</span>, que además mantiene la relación <span class="math inline">\(1!=1\cdot0!\)</span>. La expresión vale asimismo para <span class="math inline">\(k=n\)</span> y para <span class="math inline">\(n=k=0\)</span>.</p>
+</section>
+<section id="otra-demostración-que-explica-la-simetría" class="level3">
+<h3 class="anchored" data-anchor-id="otra-demostración-que-explica-la-simetría">Otra demostración que explica la simetría</h3>
+<p>Podemos hacer que los tres factoriales aparezcan desde el principio. Tomemos cinco fichas distintas,</p>
+<p><span class="math display">\[
+a_1,\ a_2,\ a_3,\ b_1,\ b_2,
+\]</span></p>
+<p>y ordenémoslas de todas las maneras posibles. Hay <span class="math inline">\(5!=120\)</span> filas. Después borremos los subíndices. ¿Cuántas filas se transforman en <span class="math inline">\(ababa\)</span>?</p>
+<p>Las fichas <span class="math inline">\(a_1,a_2,a_3\)</span> se pueden distribuir en las posiciones <span class="math inline">\(1,3,5\)</span> de <span class="math inline">\(3!\)</span> maneras. Por cada una de ellas, las fichas <span class="math inline">\(b_1,b_2\)</span> se pueden distribuir en las posiciones <span class="math inline">\(2,4\)</span> de <span class="math inline">\(2!\)</span> maneras. Cada palabra sin subíndices tiene, por tanto, <span class="math inline">\(3!\,2!=12\)</span> antecedentes. El cociente es</p>
+<p><span class="math display">\[
+\frac{5!}{3!\,2!}=\frac{120}{12}=10.
+\]</span></p>
+<p>Aquí los dos factoriales del denominador tienen exactamente el mismo oficio. Uno elimina la numeración auxiliar de los golpes débiles y el otro la de los fuertes. Esto permite comprender de inmediato que</p>
+<p><span class="math display">\[
+\binom nk=\binom n{n-k}.
+\]</span></p>
+<p>En efecto, indicar qué pulsos se acentúan equivale a indicar cuáles se dejan sin acentuar. De ahí también el segundo diez en la quinta potencia.</p>
+</section>
+</section>
+<section id="el-teorema-del-binomio" class="level2">
+<h2 class="anchored" data-anchor-id="el-teorema-del-binomio">4. El teorema del binomio</h2>
+<p><strong>Teorema.</strong> Para todo entero <span class="math inline">\(n\geq0\)</span> y para indeterminadas conmutativas <span class="math inline">\(a,b\)</span> se tiene la identidad polinómica</p>
+<p><span class="math display">\[
+\boxed{\displaystyle
+(a+b)^n=\sum_{k=0}^{n}\binom nk a^{n-k}b^k.}
+\]</span></p>
+<p><strong>Demostración.</strong> Numeremos del 1 al <span class="math inline">\(n\)</span> los factores del producto. A cada subconjunto <span class="math inline">\(S\)</span> de <span class="math inline">\(\{1,\ldots,n\}\)</span> asignémosle la instrucción de elegir <span class="math inline">\(b\)</span> en los factores cuyos índices pertenecen a <span class="math inline">\(S\)</span> y <span class="math inline">\(a\)</span> en los demás.</p>
+<p>Cada subconjunto determina una elección completa y, recíprocamente, de cada elección se recupera un único subconjunto leyendo dónde se eligió <span class="math inline">\(b\)</span>. Por la distributividad, al recorrer los subconjuntos aparecen todos los sumandos del desarrollo una sola vez, antes de agrupar.</p>
+<p>Si <span class="math inline">\(S\)</span> tiene <span class="math inline">\(k\)</span> elementos, su producto es <span class="math inline">\(a^{n-k}b^k\)</span>. Hay <span class="math inline">\(\binom nk\)</span> subconjuntos de ese tamaño. Al reunirlos y recorrer <span class="math inline">\(k=0,1,\ldots,n\)</span> obtenemos la identidad. Para <span class="math inline">\(n=0\)</span> el producto vacío vale <span class="math inline">\(1\)</span> y el único subconjunto es el vacío. <span class="math inline">\(\square\)</span></p>
+<p>La fórmula factorial nos dice cómo <strong>calcular</strong> cada coeficiente. La demostración del teorema explica <strong>por qué ese coeficiente ocupa ese lugar</strong>. Habríamos podido demostrar el teorema antes de aprender a calcular factoriales.</p>
+<section id="dos-comprobaciones-que-también-son-teoremas" class="level3">
+<h3 class="anchored" data-anchor-id="dos-comprobaciones-que-también-son-teoremas">Dos comprobaciones que también son teoremas</h3>
+<p>Tomemos <span class="math inline">\(a=b=1\)</span>. Todos los productos valen uno. Obtenemos</p>
+<p><span class="math display">\[
+\sum_{k=0}^{n}\binom nk=2^n.
+\]</span></p>
+<p>A la izquierda contamos los subconjuntos según su tamaño. A la derecha decidimos para cada elemento, por separado, si entra o queda fuera. Para cinco pulsos hay <span class="math inline">\(1+5+10+10+5+1=32\)</span> patrones si se permite cualquier número de acentos.</p>
+<p>Ahora tomemos <span class="math inline">\(a=1\)</span>, <span class="math inline">\(b=-1\)</span> y <span class="math inline">\(n\geq1\)</span>. Resulta</p>
+<p><span class="math display">\[
+\sum_{k=0}^{n}(-1)^k\binom nk=0.
+\]</span></p>
+<p>Los patrones con un número par de acentos son tantos como los que tienen un número impar. Hay una forma de verlo sin hacer ninguna suma. Cambiemos solamente el primer golpe de cada patrón, de débil a fuerte o de fuerte a débil. La paridad cambia y, al repetir la operación, recuperamos el patrón de partida. Cada patrón par queda emparejado con uno impar. ¿Por qué falla el argumento para <span class="math inline">\(n=0\)</span>? Porque no hay primer golpe.</p>
+</section>
+</section>
+<section id="el-triángulo-se-construye-mirando-el-último-golpe" class="level2">
+<h2 class="anchored" data-anchor-id="el-triángulo-se-construye-mirando-el-último-golpe">5. El triángulo se construye mirando el último golpe</h2>
+<p>Para organizar los diez patrones originales también podríamos haber preguntado cómo terminan.</p>
+<ul>
+<li>Si el quinto golpe es débil, los dos acentos están entre los cuatro primeros. Hay <span class="math inline">\(\binom42=6\)</span> posibilidades.</li>
+<li>Si el quinto golpe es fuerte, entre los cuatro primeros queda un solo acento. Hay <span class="math inline">\(\binom41=4\)</span> posibilidades.</li>
+</ul>
+<p>Los dos casos son incompatibles y agotan la lista. Así, <span class="math inline">\(10=6+4\)</span>. El mismo razonamiento, aplicado a <span class="math inline">\(n\)</span> golpes y <span class="math inline">\(k\)</span> acentos, da la <strong>regla de Pascal</strong></p>
+<p><span class="math display">\[
+\binom nk=\binom{n-1}k+\binom{n-1}{k-1},
+\qquad 1\leq k&lt;n.
+\]</span></p>
+<p>Con los valores de borde <span class="math inline">\(\binom n0=\binom nn=1\)</span> podemos producir una fila tras otra sin dividir.</p>
+<p><span class="math display">\[
+\begin{array}{c|rrrrrrr}
+n\backslash k&amp;0&amp;1&amp;2&amp;3&amp;4&amp;5&amp;6\\ \hline
+0&amp;1\\
+1&amp;1&amp;1\\
+2&amp;1&amp;2&amp;1\\
+3&amp;1&amp;3&amp;3&amp;1\\
+4&amp;1&amp;\mathbf4&amp;\mathbf6&amp;4&amp;1\\
+5&amp;1&amp;5&amp;\mathbf{10}&amp;10&amp;5&amp;1\\
+6&amp;1&amp;6&amp;15&amp;20&amp;15&amp;6&amp;1
+\end{array}
+\]</span></p>
+<p>En esta disposición, el <span class="math inline">\(10\)</span> destacado recoge el <span class="math inline">\(6\)</span> que está encima y el <span class="math inline">\(4\)</span> que está en diagonal, arriba y a la izquierda. Al centrar las filas aparece la figura triangular habitual.</p>
+<section id="una-segunda-prueba-del-teorema" class="level3">
+<h3 class="anchored" data-anchor-id="una-segunda-prueba-del-teorema">Una segunda prueba del teorema</h3>
+<p>También podemos avanzar de una potencia a la siguiente. El caso inicial es <span class="math inline">\((a+b)^0=1\)</span>. Supongamos probado el desarrollo para la potencia <span class="math inline">\(n-1\)</span> y multipliquémoslo por <span class="math inline">\(a+b\)</span>. Para obtener <span class="math inline">\(a^{n-k}b^k\)</span> en un término interior hay exactamente dos contribuciones,</p>
+<p><span class="math display">\[
+\begin{aligned}
+a\cdot\binom{n-1}k a^{n-1-k}b^k,\\
+b\cdot\binom{n-1}{k-1}a^{n-k}b^{k-1}.
+\end{aligned}
+\]</span></p>
+<p>Al sumar los coeficientes obtenemos <span class="math inline">\(\binom nk\)</span> por la regla de Pascal. Los extremos <span class="math inline">\(a^n\)</span> y <span class="math inline">\(b^n\)</span> proceden cada uno de una sola multiplicación y tienen coeficiente uno. Esto completa la inducción.</p>
+<p>En el argumento anterior el último golpe era débil o fuerte. En esta demostración el último factor aporta <span class="math inline">\(a\)</span> o <span class="math inline">\(b\)</span>. Leyendo las dos pruebas en paralelo se puede traducir cada paso de una al lenguaje de la otra.</p>
+</section>
+<section id="cómo-calcular-una-fila-sin-factoriales-grandes" class="level3">
+<h3 class="anchored" data-anchor-id="cómo-calcular-una-fila-sin-factoriales-grandes">Cómo calcular una fila sin factoriales grandes</h3>
+<p>También hay una regla para avanzar dentro de la misma fila. Al dividir dos coeficientes consecutivos se cancelan casi todos los factores y queda</p>
+<p><span class="math display">\[
+\frac{\binom n{k+1}}{\binom nk}=\frac{n-k}{k+1},
+\qquad 0\leq k&lt;n.
+\]</span></p>
+<p>En la fila de <span class="math inline">\(n=5\)</span> empezamos con <span class="math inline">\(1\)</span>. Multiplicamos sucesivamente por <span class="math inline">\(5/1\)</span>, <span class="math inline">\(4/2\)</span>, <span class="math inline">\(3/3\)</span>, <span class="math inline">\(2/4\)</span> y <span class="math inline">\(1/5\)</span>. Así aparecen <span class="math inline">\(5,10,10,5,1\)</span>. El empate entre los dos dieces se debe a que el tercer multiplicador es exactamente uno.</p>
+</section>
+</section>
+<section id="quién-descubrió-el-binomio" class="level2">
+<h2 class="anchored" data-anchor-id="quién-descubrió-el-binomio">6. ¿Quién descubrió el binomio?</h2>
+<p>La pregunta histórica se vuelve más precisa después de haber hecho las cuentas. Podemos conocer una identidad para el cuadrado, saber contar elecciones, disponer de una tabla para potencias sucesivas o tener una regla para exponentes fraccionarios. Cada uno de estos conocimientos resuelve un problema diferente. Las semejanzas matemáticas entre ellos, por sí solas, tampoco prueban una transmisión directa de una cultura a otra.</p>
+<section id="el-cuadrado-y-la-métrica" class="level3">
+<h3 class="anchored" data-anchor-id="el-cuadrado-y-la-métrica">El cuadrado y la métrica</h3>
+<p>En el libro II, proposición 4, de los <em>Elementos</em>, Euclides corta un segmento en dos. El cuadrado construido sobre el segmento entero equivale a los dos cuadrados construidos sobre las partes y a dos veces el rectángulo comprendido por ellas. Si llamamos <span class="math inline">\(a\)</span> y <span class="math inline">\(b\)</span> a las longitudes, reconocemos <span class="math inline">\((a+b)^2=a^2+2ab+b^2\)</span>. Al trazar por el punto de corte las divisiones correspondientes en ambas direcciones, los dos rectángulos de lados <span class="math inline">\(a\)</span> y <span class="math inline">\(b\)</span> explican geométricamente el <span class="math inline">\(2\)</span>. La escritura algebraica es nuestra.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>En la tradición sánscrita, la clasificación de versos por sílabas breves y largas dio lugar a procedimientos de enumeración. En una reconstrucción moderna, fijar el número de sílabas y preguntar cuántos esquemas contienen exactamente dos breves conduce al mismo conteo que nuestros acentos. Una sílaba larga se distingue por su cantidad, mientras que nuestros golpes se distinguen por su intensidad. La correspondencia es combinatoria.</p>
+<p>Entre los aforismos de Piṅgala y el comentario de Halāyudha, del siglo X, media una larga tradición. En este último encontramos la construcción triangular llamada <em>meru-prastāra</em>. Jayant Shah examina las dificultades de atribuir esa construcción precisa a Piṅgala a partir de un aforismo especialmente escueto. Conviene distinguir la antigüedad del problema métrico de la fecha en que podemos documentar una determinada solución.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+</section>
+<section id="de-extraer-raíces-a-desarrollar-potencias" class="level3">
+<h3 class="anchored" data-anchor-id="de-extraer-raíces-a-desarrollar-potencias">De extraer raíces a desarrollar potencias</h3>
+<p>En China, los escritos de Yang Hui conservan noticias de los métodos de Jia Xian, del siglo XI, para el cálculo de raíces y la resolución numérica de ecuaciones. En ese contexto aparecen coeficientes organizados triangularmente.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> Podemos entender la utilidad de una tabla de potencias con un ejemplo moderno. Si ya disponemos de una aproximación <span class="math inline">\(u\)</span> a una raíz cúbica y la corregimos en <span class="math inline">\(h\)</span>, necesitamos saber cuánto cambia el cubo. La fila <span class="math inline">\(1,3,3,1\)</span> da</p>
+<p><span class="math display">\[
+(u+h)^3-u^3=3u^2h+3uh^2+h^3.
+\]</span></p>
+<p>En la matemática medieval escrita en árabe, la historia suele remontarse a al-Karají, en torno al año 1000. Hay un testimonio particularmente concreto en la obra de al-Zanjaní, fallecido en 1262. El pasaje traducido por Mohammad Yadegari desarrolla la potencia de una suma hasta el séptimo grado. Ese texto permite hablar de la circulación de la regla con mayor seguridad que de su primer descubridor.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
+</section>
+<section id="pascal-y-el-precio-de-una-partida-inconclusa" class="level3">
+<h3 class="anchored" data-anchor-id="pascal-y-el-precio-de-una-partida-inconclusa">Pascal y el precio de una partida inconclusa</h3>
+<p>El <em>Traité du triangle arithmétique</em>, redactado en 1654 y publicado en 1665, estudia la tabla y reúne entre sus aplicaciones las combinaciones, el reparto de apuestas y las potencias de un binomio. En 1654 Pascal y Fermat habían intercambiado cartas sobre problemas de juegos de azar.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
+<p>Consideremos una versión del problema del reparto. A una jugadora, Ana, le falta una victoria para ganar la apuesta. A Beatriz le faltan dos. Cada ronda es independiente, ambas tienen la misma probabilidad de ganarla y no hay empates. Se interrumpe el juego. ¿Cuánto corresponde a cada una de un fondo de 80 pesos?</p>
+<p>Imaginemos que ya hay dos resultados escritos en sobres cerrados. Son igualmente posibles <span class="math inline">\(AA,AB,BA,BB\)</span>. Si Ana gana la primera ronda, el segundo sobre ni siquiera se abre. Aun así, <span class="math inline">\(AA\)</span> y <span class="math inline">\(AB\)</span> representan dos posibilidades diferentes de lo que se había guardado. Beatriz solo gana con <span class="math inline">\(BB\)</span>. Así, las probabilidades son <span class="math inline">\(3/4\)</span> y <span class="math inline">\(1/4\)</span>, y las partes correspondientes son 60 y 20 pesos.</p>
+<p>¿Por qué no contar simplemente los finales efectivos <span class="math inline">\(A,BA,BB\)</span> y darles un tercio a cada uno? Porque el primero tiene probabilidad <span class="math inline">\(1/2\)</span> y los otros dos, <span class="math inline">\(1/4\)</span> cada uno. <strong>Contar casos exige saber cuánto pesa cada caso.</strong> Precisamente aquí comienza la cuestión probabilística.</p>
+</section>
+</section>
+<section id="cuando-cada-golpe-se-decide-al-azar" class="level2">
+<h2 class="anchored" data-anchor-id="cuando-cada-golpe-se-decide-al-azar">7. Cuando cada golpe se decide al azar</h2>
+<p>Volvamos al percusionista. Esta vez un dispositivo decide, antes de cada golpe, si habrá acento. Supongamos que realiza <span class="math inline">\(n\)</span> ensayos independientes y que en todos ellos la probabilidad de acento es el mismo número <span class="math inline">\(p\)</span>. Llamaremos éxito al acento y escribiremos <span class="math inline">\(q=1-p\)</span> para la probabilidad del golpe débil. La palabra <em>éxito</em> sirve para nombrar el resultado que queremos contar.</p>
+<p>Sea <span class="math inline">\(X\)</span> el número total de acentos. Distingamos dos preguntas.</p>
+<p><strong>¿Qué probabilidad tiene el patrón <span class="math inline">\(ababa\)</span>?</strong> La independencia permite multiplicar las probabilidades de los cinco resultados prescritos. Obtenemos</p>
+<p><span class="math display">\[
+q\cdot p\cdot q\cdot p\cdot q=p^2q^3.
+\]</span></p>
+<p><strong>¿Qué probabilidad hay de oír exactamente dos acentos?</strong> Cualquiera de los diez patrones de la tabla sirve. Todos tienen la misma probabilidad <span class="math inline">\(p^2q^3\)</span> y en una ejecución solo puede ocurrir uno de ellos. Sumamos, pues, diez probabilidades iguales.</p>
+<p><span class="math display">\[
+P(X=2)=10p^2q^3.
+\]</span></p>
+<p>Si el dispositivo acentúa con probabilidad <span class="math inline">\(p=1/3\)</span>, un patrón concreto tiene probabilidad <span class="math inline">\(8/243\)</span>, mientras que el conjunto de los diez tiene probabilidad <span class="math inline">\(80/243\)</span>, aproximadamente un <span class="math inline">\(32{,}92\,\%\)</span>.</p>
+<p>Este ejemplo deja ver una sutileza. Los 32 patrones de cinco golpes <strong>no son todos equiprobables</strong> cuando <span class="math inline">\(p=1/3\)</span>. El patrón de cinco golpes débiles tiene probabilidad <span class="math inline">\(32/243\)</span> y el de cinco fuertes, <span class="math inline">\(1/243\)</span>. Basta con que sean equiprobables los patrones que tienen el mismo número de acentos para poder reunirlos de la manera anterior.</p>
+<section id="la-fórmula-de-la-distribución" class="level3">
+<h3 class="anchored" data-anchor-id="la-fórmula-de-la-distribución">La fórmula de la distribución</h3>
+<p>En <span class="math inline">\(n\)</span> ensayos, una secuencia concreta con <span class="math inline">\(k\)</span> éxitos y <span class="math inline">\(n-k\)</span> fracasos tiene probabilidad <span class="math inline">\(p^kq^{n-k}\)</span>. El suceso <span class="math inline">\(X=k\)</span> es la unión disjunta de <span class="math inline">\(\binom nk\)</span> secuencias de ese tipo. Por tanto,</p>
+<p><span class="math display">\[
+\boxed{\displaystyle P(X=k)=\binom nk p^k(1-p)^{n-k}},
+\qquad k=0,\ldots,n.
+\]</span></p>
+<p>Decimos que <span class="math inline">\(X\)</span> tiene <strong>distribución binomial</strong> de parámetros <span class="math inline">\(n\)</span> y <span class="math inline">\(p\)</span>, y escribimos <span class="math inline">\(X\sim\operatorname{Bin}(n,p)\)</span>. Para <span class="math inline">\(p=0\)</span> siempre se obtiene <span class="math inline">\(X=0\)</span> y para <span class="math inline">\(p=1\)</span> siempre se obtiene <span class="math inline">\(X=n\)</span>. En los productos, un factor que no aparece aporta el valor <span class="math inline">\(1\)</span>.</p>
+<p>La suma de todas las probabilidades debe ser uno. Podemos verificarlo con el teorema que ya conocemos.</p>
+<p><span class="math display">\[
+\sum_{k=0}^{n}\binom nk q^{n-k}p^k=(q+p)^n=1.
+\]</span></p>
+<p>Esta comprobación por sí sola no explica el modelo. Hay muchas listas de números que suman uno. Lo que identifica aquí las probabilidades es la combinación de independencia, probabilidad constante y recuento de secuencias incompatibles.</p>
+<div class="ma-bn" id="ma-bn-azar" hidden="">
+<div class="bn-label">Laboratorio 2 · Probabilidad</div>
+<div class="bn-title">Exactamente o al menos</div>
+<div>Fija la probabilidad de acento en 0,50 y compara las barras. Luego bájala a 0,25. ¿Hacia qué lado se desplaza la mayor parte de la probabilidad?</div>
+<label>Pulsos (n)<input type="range" min="1" max="30" value="5"><output>5</output></label>
+<label>Probabilidad (p)<input type="range" min="0" max="100" value="50"><output>0,50</output></label>
+<label>Acentos (k)<input type="range" min="0" max="5" value="2"><output>2</output></label>
+<svg role="img" aria-label="Probabilidades por número de acentos"></svg>
+<div class="bn-muted">Número de acentos · <span class="bn-key">La barra naranja señala el valor elegido.</span></div>
+<div class="bn-footer" aria-live="polite"></div>
+<div class="bn-ctrl"><button type="button">Volver a cinco pulsos</button></div>
+</div>
+<script>
+(function(){
+const r=document.getElementById('ma-bn-azar'),[N,P,K]=r.querySelectorAll('input'),svg=r.querySelector('svg'),outputs=r.querySelectorAll('output');
+const fmt=(x,d)=>x.toFixed(d).replace('.',',');
+const pct=x=>x>0&&x<.00005?'&lt;0,005 %':(x<1&&x>.99995?'&gt;99,995 %':fmt(100*x,2)+' %');
+function draw(){
+const n=+N.value,p=P.value/100;K.max=n;const k=+K.value;
+[n,fmt(p,2),k].forEach((x,i)=>outputs[i].value=x);
+let c=1,dist=[],coef=1;
+for(let i=0;i<=n;i++){if(i===k)coef=c;dist.push(c*Math.pow(p,i)*Math.pow(1-p,n-i));c=c*(n-i)/(i+1)}
+const top=Math.min(1,Math.ceil(10*Math.max(...dist)-1e-10)/10), w=Math.max(260,Math.floor(svg.getBoundingClientRect().width)), dx=(w-47)/(n+1), step=Math.ceil(24/dx);
+svg.setAttribute('viewBox','0 0 '+w+' 211');
+let s='';
+for(let j=0;j<=4;j++){const y=174-39*j;
+s+='<path stroke="#bdd0cb" d="M39 '+y+' H'+(w-4)+'"/><text x="34" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#3b5359">'+fmt(top*j/4,3).replace(/0$/,'')+'</text>'}
+dist.forEach((v,i)=>{
+const x=40+(i+.5)*dx,h=156*v/top,color=i===k?'#ae5015':'#24726e';
+s+='<rect x="'+(x-dx*.37)+'" y="'+(174-h)+'" width="'+(.74*dx)+'" height="'+h+'" fill="'+color+'"><title>'+i+' → '+fmt(100*v,5)+' %</title></rect>';
+if(i===k||(i%step===0&&Math.abs(i-k)*dx>18))s+='<text x="'+x+'" y="194" text-anchor="middle" font-weight="'+(i===k?'bold':'normal')+'" font-size="12" fill="'+color+'">'+i+'</text>';
+});
+svg.innerHTML=s;svg.setAttribute('aria-label',dist.map((v,i)=>i+' acentos, probabilidad '+fmt(v,5)).join('. '));
+const right=dist.slice(k).reduce((a,b)=>a+b,0);
+r.querySelector('.bn-footer').innerHTML='<div class="bn-read">Exactamente '+k+'<br><strong>'+pct(dist[k])+'</strong></div><div class="bn-read">Al menos '+k+'<br><strong>'+pct(k===0||p===1?1:Math.min(right,1-Number.EPSILON))+'</strong></div><div class="bn-muted" style="flex-basis:100%">Patrones con '+k+' acentos: '+coef.toLocaleString('es-CL')+'</div>';
+}
+r.oninput=draw;r.querySelector('button').onclick=()=>{N.value=5;P.value=50;K.max=5;K.value=2;draw()};
+r.hidden=false;draw();if(window.ResizeObserver)new ResizeObserver(draw).observe(r);else window.addEventListener('resize',draw)
+})();
+</script>
+</section>
+<section id="cuándo-se-rompe-la-cuenta" class="level3">
+<h3 class="anchored" data-anchor-id="cuándo-se-rompe-la-cuenta">Cuándo se rompe la cuenta</h3>
+<p>Supongamos que el dispositivo lanza una sola moneda equilibrada antes de comenzar y repite cinco veces el resultado. Cada golpe por separado tiene probabilidad <span class="math inline">\(1/2\)</span> de ser fuerte. Sin embargo, solo oiremos <span class="math inline">\(aaaaa\)</span> o <span class="math inline">\(bbbbb\)</span>. La probabilidad de dos acentos es cero, aunque el modelo binomial con <span class="math inline">\(p=1/2\)</span> daría <span class="math inline">\(10/32\)</span>. Ha fallado la independencia.</p>
+<p>Podemos perder también la igualdad de probabilidades manteniendo la independencia. Sean dos golpes y supongamos que las probabilidades de acento son <span class="math inline">\(1/4\)</span> y <span class="math inline">\(3/4\)</span>, respectivamente. Entonces</p>
+<p><span class="math display">\[
+P(ba)=\frac14\cdot\frac14=\frac1{16},
+\qquad
+P(ab)=\frac34\cdot\frac34=\frac9{16}.
+\]</span></p>
+<p>Siguen existiendo dos formas de colocar un acento. Ahora pesan distinto y hay que sumarlas por separado. La probabilidad de un solo acento es <span class="math inline">\(10/16\)</span>. Sustituir ambas probabilidades por su promedio <span class="math inline">\(1/2\)</span> habría dado <span class="math inline">\(8/16\)</span>.</p>
+</section>
+</section>
+<section id="los-dados-de-samuel-pepys" class="level2">
+<h2 class="anchored" data-anchor-id="los-dados-de-samuel-pepys">8. Los dados de Samuel Pepys</h2>
+<p>En 1693 Samuel Pepys consultó a Isaac Newton sobre un problema de dados. En la formulación que Newton distinguió en su respuesta, hay que comparar tres apuestas.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Apuesta</th>
+<th style="text-align: right;">Dados lanzados</th>
+<th style="text-align: left;">Condición para ganar</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">A</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">Al menos un seis</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">B</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: left;">Al menos dos seises</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">C</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: left;">Al menos tres seises</td>
+</tr>
+</tbody>
+</table>
+<p>Supongamos que los dados están equilibrados y son independientes. En los tres casos el umbral es la sexta parte del número total de dados. ¿Tienen las mismas probabilidades?</p>
+<p>Usaremos notación moderna. Sea <span class="math inline">\(X_n\)</span> el número de seises en <span class="math inline">\(n\)</span> dados. Para un dado hay una cara favorable y cinco desfavorables. De las <span class="math inline">\(6^n\)</span> tiradas ordenadas, exactamente <span class="math inline">\(\binom nk5^{n-k}\)</span> contienen <span class="math inline">\(k\)</span> seises. Elegimos dónde caen los seises y completamos los demás puestos con cualquiera de las otras cinco caras.</p>
+<p>Es más corto contar las formas de perder. En A solo se pierde con cero seises. En B se pierde con cero o uno. En C hay que incluir también el caso de dos seises. Así obtenemos</p>
+<p><span class="math display">\[
+\begin{aligned}
+P(A)&amp;=1-\frac{5^6}{6^6},\\
+P(B)&amp;=1-\frac{5^{12}+12\cdot5^{11}}{6^{12}},\\
+P(C)&amp;=1-\frac{5^{18}+18\cdot5^{17}+153\cdot5^{16}}{6^{18}}.
+\end{aligned}
+\]</span></p>
+<p>El <span class="math inline">\(153\)</span> procede de <span class="math inline">\(\binom{18}2=18\cdot17/2\)</span>. Evaluando las tres expresiones resulta</p>
+<p><span class="math display">\[
+P(A)\approx0{,}66510,\quad
+P(B)\approx0{,}61867,\quad
+P(C)\approx0{,}59735.
+\]</span></p>
+<p>La primera apuesta es la más favorable. Las tres exigen alcanzar el número medio de seises de su respectivo experimento. La probabilidad de alcanzar la media depende de cómo se reparte la masa a ambos lados de ella y de cuánta se concentra en la media misma.</p>
+</section>
+<section id="bernoulli-cambia-la-pregunta" class="level2">
+<h2 class="anchored" data-anchor-id="bernoulli-cambia-la-pregunta">9. Bernoulli cambia la pregunta</h2>
+<p>Hasta aquí hemos fijado el mecanismo del azar y calculado las probabilidades de sus resultados. Supongamos ahora que el mecanismo está oculto. Si oímos una secuencia muy larga, ¿con qué precisión podremos estimar la probabilidad de acento?</p>
+<p>En la cuarta parte del <em>Ars conjectandi</em>, publicado póstumamente en 1713, Jacob Bernoulli estudió la relación entre la proporción de éxitos observada y la probabilidad subyacente. Una versión de su problema consiste en extraer una piedra de una urna, anotar su color, devolverla y mezclar antes de volver a extraer. El observador desconoce la composición de la urna.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a></p>
+<p>Vamos a deducir una forma moderna de su resultado. Necesitaremos la media y una medida de la dispersión. Ambas salen del mismo binomio.</p>
+<section id="una-letra-que-lleva-la-cuenta" class="level3">
+<h3 class="anchored" data-anchor-id="una-letra-que-lleva-la-cuenta">Una letra que lleva la cuenta</h3>
+<p>Si en el desarrollo de <span class="math inline">\((q+p)^n\)</span> hacemos de inmediato <span class="math inline">\(q+p=1\)</span>, se nos pierde la información sobre cada suceso. Introduzcamos una letra auxiliar <span class="math inline">\(t\)</span> junto a <span class="math inline">\(p\)</span>. Cada éxito aportará una potencia de <span class="math inline">\(t\)</span>. Resulta el polinomio</p>
+<p><span class="math display">\[
+G(t)=(q+pt)^n=\sum_{k=0}^{n}P(X=k)t^k,
+\]</span></p>
+<p>llamado <em>función generadora de probabilidades</em>. Para dos golpes,</p>
+<p><span class="math display">\[
+G(t)=q^2+2pqt+p^2t^2.
+\]</span></p>
+<p>El coeficiente de <span class="math inline">\(t\)</span> da la probabilidad de un acento, el de <span class="math inline">\(t^2\)</span> da la de dos y el término constante da la de ninguno. Al sustituir <span class="math inline">\(t=1\)</span> recuperamos la suma de las probabilidades.</p>
+<p>¿Qué operación hace bajar el exponente <span class="math inline">\(k\)</span> y lo convierte en un factor? La derivación. Al derivar y evaluar en uno obtenemos la <strong>esperanza</strong> o media ponderada de los valores posibles,</p>
+<p><span class="math display">\[
+G'(1)=\sum_{k=1}^{n}kP(X=k)=\mathbb E[X].
+\]</span></p>
+<p>Como <span class="math inline">\(G'(t)=np(q+pt)^{n-1}\)</span> para <span class="math inline">\(n\geq1\)</span>, se sigue que <span class="math inline">\(\mathbb E[X]=np\)</span>. En particular, las medias de los tres juegos de Pepys eran efectivamente <span class="math inline">\(1,2,3\)</span>.</p>
+<p>Una segunda derivación produce <span class="math inline">\(k(k-1)\)</span> en lugar de <span class="math inline">\(k^2\)</span>. Para <span class="math inline">\(n\geq2\)</span>,</p>
+<p><span class="math display">\[
+G''(1)=\mathbb E[X(X-1)]=n(n-1)p^2.
+\]</span></p>
+<p>Usamos <span class="math inline">\(X^2=X(X-1)+X\)</span> y obtenemos <span class="math inline">\(\mathbb E[X^2]=n(n-1)p^2+np\)</span>. La <strong>varianza</strong> es la media del cuadrado de la distancia a la media. Si escribimos <span class="math inline">\(\mu=\mathbb E[X]\)</span> y desarrollamos el cuadrado, resulta</p>
+<p><span class="math display">\[
+\begin{aligned}
+\operatorname{Var}(X)
+&amp;=\mathbb E[(X-\mu)^2]\\
+&amp;=\mathbb E[X^2]-2\mu\mathbb E[X]+\mu^2\\
+&amp;=n(n-1)p^2+np-n^2p^2\\
+&amp;=np(1-p).
+\end{aligned}
+\]</span></p>
+<p>Para <span class="math inline">\(n=1\)</span> se llega a lo mismo observando que <span class="math inline">\(X^2=X\)</span>, y para <span class="math inline">\(n=0\)</span> la variable es constantemente cero.</p>
+</section>
+<section id="por-qué-se-estabiliza-la-frecuencia" class="level3">
+<h3 class="anchored" data-anchor-id="por-qué-se-estabiliza-la-frecuencia">Por qué se estabiliza la frecuencia</h3>
+<p>Sea <span class="math inline">\(F_n=X_n/n\)</span> la proporción de éxitos en <span class="math inline">\(n\geq1\)</span> ensayos. Su media es <span class="math inline">\(p\)</span>. Al dividir la distancia a la media por <span class="math inline">\(n\)</span>, el cuadrado de esa distancia queda dividido por <span class="math inline">\(n^2\)</span>. Por tanto,</p>
+<p><span class="math display">\[
+\mathbb E[(F_n-p)^2]=\frac{p(1-p)}{n}.
+\]</span></p>
+<p>Fijemos una tolerancia <span class="math inline">\(\varepsilon&gt;0\)</span>. En cada resultado para el cual <span class="math inline">\(|F_n-p|\geq\varepsilon\)</span>, el cuadrado del error aporta por lo menos <span class="math inline">\(\varepsilon^2\)</span>. En los demás aporta una cantidad no negativa. Así,</p>
+<p><span class="math display">\[
+\mathbb E[(F_n-p)^2]\geq
+\varepsilon^2 P(|F_n-p|\geq\varepsilon).
+\]</span></p>
+<p>Despejando y usando <span class="math inline">\(p(1-p)=1/4-(p-1/2)^2\leq1/4\)</span> llegamos a</p>
+<p><span class="math display">\[
+P(|F_n-p|\geq\varepsilon)
+\leq\frac{p(1-p)}{n\varepsilon^2}
+\leq\frac1{4n\varepsilon^2}.
+\]</span></p>
+<p>Para cualquier tolerancia fija, el último miembro tiende a cero. Es la <strong>ley débil de los grandes números para ensayos de Bernoulli</strong>. Hemos usado el argumento de la desigualdad de Bienaymé y Chebyshev, posterior a Bernoulli.<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a></p>
+<p>Por ejemplo, si <span class="math inline">\(n=10\,000\)</span> y toleramos un error de dos puntos porcentuales, la probabilidad de errar en al menos esa cantidad es a lo sumo <span class="math inline">\(1/16\)</span>. La cota es válida aun sin conocer <span class="math inline">\(p\)</span> y puede ser bastante conservadora. Tampoco promete que el error disminuya en cada nueva observación.</p>
+</section>
+<section id="dos-escalas-y-una-campana" class="level3">
+<h3 class="anchored" data-anchor-id="dos-escalas-y-una-campana">Dos escalas y una campana</h3>
+<p>Con <span class="math inline">\(p=1/2\)</span>, al pasar de 100 a 10 000 ensayos, la desviación típica del <strong>número</strong> de éxitos, que es la raíz cuadrada de su varianza, crece de <span class="math inline">\(5\)</span> a <span class="math inline">\(50\)</span>. La desviación típica de la <strong>proporción</strong> baja de <span class="math inline">\(0{,}05\)</span> a <span class="math inline">\(0{,}005\)</span>. El recuento fluctúa más en términos absolutos y la frecuencia se vuelve más precisa.</p>
+<p>¿Qué forma tienen las fluctuaciones si las medimos en unidades de su propia desviación típica? En 1733 Abraham de Moivre abordó la aproximación normal de las probabilidades binomiales en el caso simétrico. Laplace extendió después el alcance de la aproximación.<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a> En lenguaje actual, para <span class="math inline">\(0&lt;p&lt;1\)</span> fijo y <span class="math inline">\(u&lt;v\)</span> reales, el teorema de De Moivre y Laplace afirma que</p>
+<p><span class="math display">\[
+\lim_{n\to\infty}
+P\left(u\leq\frac{X_n-np}{\sqrt{np(1-p)}}\leq v\right)
+=\frac1{\sqrt{2\pi}}\int_u^v e^{-x^2/2}\,dx.
+\]</span></p>
+<p>A la izquierda sumamos probabilidades de valores discretos. A la derecha calculamos el área de una franja bajo la campana normal. La ley débil que acabamos de demostrar explica la concentración de las frecuencias. Identificar la forma de la campana exige un teorema adicional, que aquí dejamos enunciado.</p>
+</section>
+</section>
+<section id="el-salto-de-newton-a-los-exponentes-fraccionarios" class="level2">
+<h2 class="anchored" data-anchor-id="el-salto-de-newton-a-los-exponentes-fraccionarios">10. El salto de Newton a los exponentes fraccionarios</h2>
+<p>Queda una dificultad. Hemos explicado <span class="math inline">\(\binom52\)</span> eligiendo dos lugares entre cinco. ¿Qué podría significar <span class="math inline">\(\binom{1/2}2\)</span>? No tenemos medio paréntesis del cual elegir dos posiciones.</p>
+<p>En un relato retrospectivo, Newton situó a comienzos de 1665 su hallazgo de una regla para desarrollar potencias de un binomio en serie.<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a> Podemos reconstruir el paso matemático con herramientas actuales. La clave está en detenerse <strong>un paso antes</strong> de introducir los tres factoriales.</p>
+<p>Para <span class="math inline">\(k\)</span> fijo, la expresión</p>
+<p><span class="math display">\[
+\frac{n(n-1)\cdots(n-k+1)}{k!}
+\]</span></p>
+<p>es un polinomio en <span class="math inline">\(n\)</span>. Tiene sentido evaluarlo en cualquier número real <span class="math inline">\(\alpha\)</span>. Definimos</p>
+<p><span class="math display">\[
+\binom{\alpha}0=1,\qquad
+\binom{\alpha}k=
+\frac{\alpha(\alpha-1)\cdots(\alpha-k+1)}{k!}
+\quad(k\geq1).
+\]</span></p>
+<p>Cuando <span class="math inline">\(\alpha=5\)</span>, el primer coeficiente que se anula es el de <span class="math inline">\(k=6\)</span>, porque en su numerador aparece <span class="math inline">\(5-5\)</span>. Ese factor seguirá presente para todo <span class="math inline">\(k&gt;6\)</span>. En cambio, para <span class="math inline">\(\alpha=1/2\)</span> el producto nunca contiene un cero. Además,</p>
+<p><span class="math display">\[
+\binom{1/2}2=\frac{(1/2)(-1/2)}2=-\frac18.
+\]</span></p>
+<p>Un número negativo difícilmente podría contar maneras de colocar acentos. Hemos extendido una expresión algebraica más allá del dominio de su interpretación original.</p>
+<section id="por-qué-la-serie-da-la-potencia-correcta" class="level3">
+<h3 class="anchored" data-anchor-id="por-qué-la-serie-da-la-potencia-correcta">¿Por qué la serie da la potencia correcta?</h3>
+<p>Escribir los coeficientes sugiere una serie. Justificar que converge y que su suma es la función deseada requiere un argumento. El siguiente utiliza derivación de series de potencias en el interior de su intervalo de convergencia.</p>
+<p>Sea <span class="math inline">\(c_k=\binom{\alpha}k\)</span>. Por la definición,</p>
+<p><span class="math display">\[
+(k+1)c_{k+1}=(\alpha-k)c_k.
+\]</span></p>
+<p>Si <span class="math inline">\(\alpha\)</span> es un entero no negativo, ya tenemos un polinomio. En los demás casos, para <span class="math inline">\(0&lt;|x|&lt;1\)</span>,</p>
+<p><span class="math display">\[
+\left|\frac{c_{k+1}x^{k+1}}{c_kx^k}\right|
+=\frac{|\alpha-k|}{k+1}|x|
+\longrightarrow |x|&lt;1.
+\]</span></p>
+<p>Por el criterio del cociente, <span class="math inline">\(f(x)=\sum_{k=0}^{\infty}c_kx^k\)</span> converge absolutamente en ese intervalo y también en <span class="math inline">\(x=0\)</span>. Derivando término a término obtenemos</p>
+<p><span class="math display">\[
+\begin{aligned}
+f'(x)
+&amp;=\sum_{k=0}^{\infty}(k+1)c_{k+1}x^k\\
+&amp;=\sum_{k=0}^{\infty}(\alpha-k)c_kx^k\\
+&amp;=\alpha f(x)-xf'(x).
+\end{aligned}
+\]</span></p>
+<p>Por tanto, <span class="math inline">\((1+x)f'(x)=\alpha f(x)\)</span>. Como <span class="math inline">\(1+x&gt;0\)</span> en el intervalo considerado, podemos calcular</p>
+<p><span class="math display">\[
+\frac{d}{dx}\left[(1+x)^{-\alpha}f(x)\right]
+=(1+x)^{-\alpha-1}\big[(1+x)f'(x)-\alpha f(x)\big]=0.
+\]</span></p>
+<p>La expresión entre corchetes en el lado izquierdo es constante. En <span class="math inline">\(x=0\)</span> vale <span class="math inline">\(1\)</span>. Acabamos de demostrar que</p>
+<p><span class="math display">\[
+\boxed{\displaystyle
+(1+x)^\alpha=\sum_{k=0}^{\infty}\binom{\alpha}k x^k},
+\qquad |x|&lt;1.
+\]</span></p>
+<p>Los extremos <span class="math inline">\(x=\pm1\)</span> requieren un estudio aparte. Para <span class="math inline">\(\alpha=1/2\)</span> obtenemos</p>
+<p><span class="math display">\[
+\sqrt{1+x}=1+\frac{x}{2}-\frac{x^2}{8}+\frac{x^3}{16}
+-\frac{5x^4}{128}+\cdots.
+\]</span></p>
+<p>Con el cambio <span class="math inline">\(x=-u^2\)</span> aparece <span class="math inline">\(\sqrt{1-u^2}\)</span>, la altura del semicírculo unitario superior. El artículo <a href="../blog/newton-serie-seno-binomio.html">Cómo Newton obtuvo la serie del seno a partir del binomio</a> continúa precisamente desde esa construcción.</p>
+</section>
+</section>
+<section id="seis-problemas-para-volver-sobre-la-idea" class="level2">
+<h2 class="anchored" data-anchor-id="seis-problemas-para-volver-sobre-la-idea">11. Seis problemas para volver sobre la idea</h2>
+<section id="un-coeficiente-sin-desarrollar-toda-la-potencia" class="level3">
+<h3 class="anchored" data-anchor-id="un-coeficiente-sin-desarrollar-toda-la-potencia">1. Un coeficiente sin desarrollar toda la potencia</h3>
+<p>¿Cuál es el coeficiente de <span class="math inline">\(x^7\)</span> en <span class="math inline">\((2-3x)^{10}\)</span>?</p>
+<p><strong>Solución.</strong> Hay que tomar <span class="math inline">\(-3x\)</span> en siete de los diez factores. Los tres restantes aportan <span class="math inline">\(2\)</span>. El coeficiente es</p>
+<p><span class="math display">\[
+\binom{10}7 2^3(-3)^7
+=120\cdot8\cdot(-2187)=-2\,099\,520.
+\]</span></p>
+<p>El signo proviene de las siete elecciones del término negativo. El <span class="math inline">\(120\)</span> solo cuenta posiciones.</p>
+</section>
+<section id="un-acento-señalado-por-el-director" class="level3">
+<h3 class="anchored" data-anchor-id="un-acento-señalado-por-el-director">2. Un acento señalado por el director</h3>
+<p>Entre todos los patrones de <span class="math inline">\(n\)</span> pulsos con <span class="math inline">\(k\)</span> acentos, donde <span class="math inline">\(1\leq k\leq n\)</span>, se pide destacar uno de los acentos con una indicación especial. Demuestre que</p>
+<p><span class="math display">\[
+k\binom nk=n\binom{n-1}{k-1}.
+\]</span></p>
+<p><strong>Solución.</strong> Podemos escribir primero el patrón y señalar luego uno de sus <span class="math inline">\(k\)</span> acentos. También podemos fijar primero el pulso que llevará la indicación especial y distribuir los <span class="math inline">\(k-1\)</span> acentos restantes entre los otros <span class="math inline">\(n-1\)</span> pulsos. Ambos procedimientos producen exactamente las mismas partituras marcadas. Con cinco pulsos y dos acentos obtenemos <span class="math inline">\(2\cdot10=5\cdot4\)</span>.</p>
+</section>
+<section id="y-si-el-director-no-da-la-entrada" class="level3">
+<h3 class="anchored" data-anchor-id="y-si-el-director-no-da-la-entrada">3. ¿Y si el director no da la entrada?</h3>
+<p>Un percusionista repite cíclicamente los cinco golpes con dos acentos. Ahora consideramos iguales los patrones que difieren solo en el punto donde comenzamos a escuchar. ¿Cuántos quedan?</p>
+<p><strong>Solución.</strong> Si los acentos son vecinos en el círculo, podemos empezar en el primero de los dos y escribir <span class="math inline">\(bbaaa\)</span>. Si están separados, en uno de los dos trayectos entre ellos hay un golpe débil y en el otro hay dos. Podemos escribir <span class="math inline">\(babaa\)</span>. Son dos clases, cada una con cinco rotaciones distintas.</p>
+<p>Aquí dividir diez por cinco funciona. Para cuatro golpes y dos acentos, <span class="math inline">\(bbaa\)</span> tiene cuatro rotaciones distintas y <span class="math inline">\(baba\)</span> solo dos. Por eso no podríamos dividir los seis patrones por cuatro. Volvemos a la condición que justificó la división por <span class="math inline">\(k!\)</span>.</p>
+</section>
+<section id="dos-muestras-de-una-misma-urna" class="level3">
+<h3 class="anchored" data-anchor-id="dos-muestras-de-una-misma-urna">4. Dos muestras de una misma urna</h3>
+<p>Una urna contiene tres piedras blancas y dos negras. ¿Qué probabilidad hay de extraer exactamente una blanca en dos extracciones, con reposición y sin ella?</p>
+<p><strong>Solución.</strong> Con reposición y mezcla, los ensayos son independientes y obtenemos</p>
+<p><span class="math display">\[
+2\cdot\frac35\cdot\frac25=\frac{12}{25}.
+\]</span></p>
+<p>Sin reposición, las parejas de piedras distintas son equiprobables. De las <span class="math inline">\(\binom52=10\)</span> parejas, hay <span class="math inline">\(3\cdot2=6\)</span> con una piedra de cada color. La probabilidad es <span class="math inline">\(6/10=3/5\)</span>. La primera extracción cambia la composición disponible para la segunda. Este es un ejemplo de distribución hipergeométrica.</p>
+</section>
+<section id="sumar-cuadrados-de-coeficientes" class="level3">
+<h3 class="anchored" data-anchor-id="sumar-cuadrados-de-coeficientes">5. Sumar cuadrados de coeficientes</h3>
+<p>Dos grupos tienen <span class="math inline">\(n\)</span> músicos cada uno. Se formará un conjunto de <span class="math inline">\(n\)</span> músicos elegidos entre ambos grupos. Demuestre que</p>
+<p><span class="math display">\[
+\sum_{k=0}^{n}{\binom nk}^2=\binom{2n}n.
+\]</span></p>
+<p><strong>Solución.</strong> Hay <span class="math inline">\(\binom{2n}n\)</span> maneras de escoger el conjunto. Si se eligen <span class="math inline">\(k\)</span> músicos del primer grupo, hay que elegir <span class="math inline">\(n-k\)</span> del segundo. Para ese valor de <span class="math inline">\(k\)</span> tenemos <span class="math inline">\(\binom nk\binom n{n-k}={\binom nk}^2\)</span> posibilidades. Al sumar sobre todos los valores de <span class="math inline">\(k\)</span> contamos cada conjunto exactamente una vez.</p>
+<p>También podemos buscar el coeficiente de <span class="math inline">\(x^n\)</span> en ambos miembros de <span class="math inline">\((1+x)^n(1+x)^n=(1+x)^{2n}\)</span>. Elegir <span class="math inline">\(x^k\)</span> en el primer factor obliga a elegir <span class="math inline">\(x^{n-k}\)</span> en el segundo.</p>
+</section>
+<section id="un-cuadrado-en-el-que-desaparece-el-dos" class="level3">
+<h3 class="anchored" data-anchor-id="un-cuadrado-en-el-que-desaparece-el-dos">6. Un cuadrado en el que desaparece el dos</h3>
+<p>Considere las matrices</p>
+<p><span class="math display">\[
+A=\begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix},
+\qquad
+B=\begin{pmatrix}0&amp;0\\1&amp;0\end{pmatrix}.
+\]</span></p>
+<p>¿Es cierto que <span class="math inline">\((A+B)^2=A^2+2AB+B^2\)</span>?</p>
+<p><strong>Solución.</strong> Las dos matrices tienen cuadrado cero, pero</p>
+<p><span class="math display">\[
+AB=\begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix},
+\qquad
+BA=\begin{pmatrix}0&amp;0\\0&amp;1\end{pmatrix}.
+\]</span></p>
+<p>Por tanto, <span class="math inline">\((A+B)^2=AB+BA\)</span> es la identidad, mientras que <span class="math inline">\(2AB\)</span> tiene entradas diagonales <span class="math inline">\(2\)</span> y <span class="math inline">\(0\)</span>. La distributividad sigue produciendo las cuatro elecciones. Lo que falla es la identificación de las dos palabras centrales.</p>
+</section>
+</section>
+<section id="lo-que-se-oye-y-lo-que-se-cuenta" class="level2">
+<h2 class="anchored" data-anchor-id="lo-que-se-oye-y-lo-que-se-cuenta">12. Lo que se oye y lo que se cuenta</h2>
+<p>Probemos por última vez los dos patrones del comienzo. En <span class="math inline">\(bbaaa\)</span> los dos acentos se suceden en pulsos consecutivos. En <span class="math inline">\(ababa\)</span> el primero llega después de un golpe débil y el segundo queda separado del primero. Al oído, la diferencia es inmediata.</p>
+<p>Sobre el papel podemos pedirle a la escritura que conserve toda esa información, o solamente una parte. La palabra <span class="math inline">\(ababa\)</span> conserva la sucesión. El monomio <span class="math inline">\(a^3b^2\)</span> conserva las cantidades. El coeficiente <span class="math inline">\(10\)</span> nos dice cuántas sucesiones distintas han quedado reunidas al pasar de una escritura a la otra.</p>
+<p>Si mañana olvidamos la fórmula, bastará recordar la pregunta del lápiz. ¿Cuántas listas puedo escribir y cuántas de ellas dejan exactamente las mismas marcas sobre la partitura?</p>
+</section>
+<section id="fuentes-y-notas-de-lectura" class="level2">
+<h2 class="anchored" data-anchor-id="fuentes-y-notas-de-lectura">Fuentes y notas de lectura</h2>
+<p>Las demostraciones y los ejemplos numéricos se presentan en notación actual. Para distinguir las reconstrucciones matemáticas de los testimonios históricos, se indican a continuación los textos y estudios que sustentan cada episodio.</p>
+
+
+</section>
+
+
+<div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Notas</h2>
+
+<ol>
+<li id="fn1"><p>Euclides, <em>Elementos</em>, <a href="https://www.euclids-elements.org/elements/books/bookII/propositions/propII4/">libro II, proposición 4</a>. El enunciado geométrico permite localizar los dos rectángulos en la figura.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Jayant Shah, <a href="https://sanskrit.uohyd.ac.in/faculty/amba/PUBLICATIONS/Lectures/UoHyd/Material/Pingala.pdf"><em>A History of Piṅgala’s Combinatorics</em></a>, en especial la introducción y la discusión sobre la atribución del <em>meru-prastāra</em>. La lectura de los aforismos y la del comentario posterior plantean problemas filológicos distintos.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>J. J. O’Connor y E. F. Robertson, <a href="https://mathshistory.st-andrews.ac.uk/HistTopics/Chinese_overview/"><em>An overview of Chinese mathematics</em></a>, MacTutor, Universidad de St Andrews. Véase el pasaje sobre Jia Xian y la conservación indirecta de su obra en los escritos de Yang Hui.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Mohammad Yadegari, <a href="https://doi.org/10.1016/0315-0860(80)90004-X">«The binomial theorem: A widespread concept in medieval Islamic mathematics»</a>, <em>Historia Mathematica</em> 7 (1980), 401–406. El resumen identifica el ejemplo de al-Zanjaní y matiza la atribución a al-Karají.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>A. W. F. Edwards, <a href="https://api.repository.cam.ac.uk/server/api/core/bitstreams/9bfbc9c8-fa56-4694-b96d-fc18db0f562f/content">«Traité du triangle arithmétique, 1654»</a>, Universidad de Cambridge. Para la formulación de Pascal, véase el <a href="https://fr.wikisource.org/wiki/Page:Œuvres_de_Blaise_Pascal,_III.djvu/494">comienzo de su exposición sobre los repartos</a>. Los dos sobres son una ilustración moderna de la prolongación de partidas.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>David Brewster, <em>Memoirs of the Life, Writings, and Discoveries of Sir Isaac Newton</em>, vol.&nbsp;II (1855), <a href="https://www.newtonproject.ox.ac.uk/view/texts/normalized/OTHE00078">capítulo XVII</a>, pp.&nbsp;146–147, transcripción del Newton Project. Brewster reproduce la formulación de las tres apuestas en la correspondencia de 1693. El cálculo por complementos es una reconstrucción.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>Jacob Bernoulli, <a href="https://doi.org/10.3931/e-rara-9001"><em>Ars conjectandi</em></a>, Basilea, 1713, cuarta parte, capítulos IV y V. Facsímil de la ETH-Bibliothek Zürich, signatura Rar 4983.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>Eugene Seneta, <a href="https://doi.org/10.3150/12-BEJSP12">«A Tricentenary history of the Law of Large Numbers»</a>, <em>Bernoulli</em> 19 (2013), 1088–1121. Reconstruye el problema de Bernoulli y distingue la búsqueda de un tamaño de muestra suficiente del enunciado asintótico.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>Para el paso de las sumas binomiales a la aproximación normal, véanse el estudio de Seneta y la <a href="https://mathshistory.st-andrews.ac.uk/Strick/de_moivre.pdf">semblanza de Abraham de Moivre</a> de Heinz Klaus Strick, MacTutor.<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p>Isaac Newton, <a href="https://www.newtonproject.ox.ac.uk/view/texts/diplomatic/NATP00356"><em>History of the Method of Fluxions</em></a>, Cambridge University Library, MS Add. 3968, ff.&nbsp;146r–171r, transcripción diplomática del Newton Project. El manuscrito recoge la datación retrospectiva y la regla de formación de los términos sucesivos. La prueba mediante una ecuación diferencial es una justificación moderna.<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section><section class="quarto-appendix-contents" id="quarto-reuse"><h2 class="anchored quarto-appendix-heading">Reutilización</h2><div class="quarto-appendix-contents"><div>GFDL-1.3-or-later</div></div></section></div></main> <!-- /main -->
+<script>
+(() => {
+  'use strict';
+
+  const attach = () => {
+    const main = document.querySelector('main.content');
+    if (!main || main.querySelector(':scope > .ma-reader-tools')) return;
+
+    const rootPx = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    const step = 0.08 * rootPx;
+    const min = 0.90 * rootPx;
+    const max = 1.50 * rootPx;
+    let size = parseFloat(getComputedStyle(main).fontSize) || (1.06 * rootPx);
+
+    const bar = document.createElement('div');
+    bar.className = 'ma-reader-tools';
+    bar.setAttribute('role', 'group');
+    bar.setAttribute('aria-label', 'Tamaño del texto');
+
+    const label = document.createElement('span');
+    label.textContent = 'Lectura';
+    bar.append(label);
+
+    const apply = next => {
+      size = Math.max(min, Math.min(max, next));
+      main.style.setProperty('--ma-reader-size', size + 'px');
+    };
+
+    const button = (text, name, handler) => {
+      const el = document.createElement('button');
+      el.type = 'button';
+      el.textContent = text;
+      el.setAttribute('aria-label', name);
+      el.addEventListener('click', handler);
+      bar.append(el);
+    };
+
+    button('A−', 'Reducir tamaño de letra', () => apply(size - step));
+    button('A+', 'Aumentar tamaño de letra', () => apply(size + step));
+    button('Restablecer', 'Restablecer tamaño de letra', () => {
+      main.style.removeProperty('--ma-reader-size');
+      size = parseFloat(getComputedStyle(main).fontSize) || (1.06 * rootPx);
+    });
+
+    const title = main.querySelector('#title-block-header');
+    if (title) title.after(bar);
+    else main.prepend(bar);
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', attach, { once: true });
+  } else {
+    attach();
+  }
+})();
+</script>
+
+<script>
+/* ANM C00: progressive-enhancement link to the original full-size SVG.
+   Only published C00 figures are targeted; no SVG or chapter sources change. */
+(() => {
+  'use strict';
+
+  const attachC00Links = () => {
+    const main = document.querySelector('main.content');
+    if (!main) return;
+
+    main.querySelectorAll('div[id^="fig-anm-c00-f"]').forEach(container => {
+      const match = /^fig-anm-c00-(f\d{2})$/.exec(container.id);
+      if (!match || container.querySelector('.ma-anm-c00-fullsize')) return;
+
+      const image = container.querySelector('figure img[src]');
+      if (!image) return;
+      const src = image.getAttribute('src');
+      const expected = '../../assets/books/anm/C00-' + match[1].toUpperCase() + '.svg';
+      if (src !== expected) return;
+
+      const access = document.createElement('p');
+      access.className = 'ma-anm-c00-fullsize';
+      const link = document.createElement('a');
+      link.href = src;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'Abrir figura a tamaño natural ↗';
+      link.setAttribute('aria-label', 'Abrir figura C00-' + match[1].toUpperCase() +
+        ' a tamaño natural en otra pestaña para ampliar');
+      link.title = 'Puedes ampliarla con el zoom del navegador';
+      access.append(link);
+      container.append(access);
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', attachC00Links, { once: true });
+  } else {
+    attachC00Links();
+  }
+})();
+</script>
+<script>
+(() => {
+  'use strict';
+
+  const CATALOGS = [
+    {
+      url: new URL('/teoria/resultados/index.html', window.location.origin),
+      defaultKind: 'result'
+    },
+    {
+      url: new URL('/teoria/metodos/index.html', window.location.origin),
+      defaultKind: 'method'
+    }
+  ];
+  const PREVIEW_HASH = /^#(?:res|met|def)-/i;
+  const CATALOG_PATH_HINT = /^\/(?:teoria\/(?:resultados|metodos)\/|conceptos\/|libros\/capitulos\/)/i;
+  const cache = new Map();
+  let catalog = null;
+  let catalogPromise = null;
+  let activeLink = null;
+  let requestToken = 0;
+
+  const panel = document.createElement('div');
+  panel.className = 'ma-result-preview';
+  panel.id = 'ma-result-preview';
+  panel.setAttribute('role', 'tooltip');
+  panel.hidden = true;
+  panel.innerHTML = [
+    '<div class="ma-result-preview-kicker"></div>',
+    '<div class="ma-result-preview-title"></div>',
+    '<div class="ma-result-preview-summary"></div>'
+  ].join('');
+  document.body.append(panel);
+
+  const kickerEl = panel.querySelector('.ma-result-preview-kicker');
+  const titleEl = panel.querySelector('.ma-result-preview-title');
+  const summaryEl = panel.querySelector('.ma-result-preview-summary');
+
+  const normalizePath = pathname => pathname
+    .replace(/\.(?:md|qmd)$/i, '.html')
+    .replace(/\/index\.html$/i, '/');
+
+  const keyFor = (href, base = document.baseURI) => {
+    try {
+      const url = new URL(href, base);
+      if (url.origin !== window.location.origin) return null;
+      return normalizePath(url.pathname) + url.hash;
+    } catch (_) {
+      return null;
+    }
+  };
+
+  const kindForHash = (hash, fallback = 'result') => {
+    if (/^#res-/i.test(hash)) return 'result';
+    if (/^#met-/i.test(hash)) return 'method';
+    if (/^#def-/i.test(hash)) return 'definition';
+    return fallback;
+  };
+
+  const labelForKind = kind => ({
+    result: 'Resultado',
+    method: 'Método',
+    definition: 'Definición'
+  }[kind] || 'Referencia');
+
+  const cleanText = text => (text || '')
+    .replace(/\(\s*MA-[^)]+\)/g, '')
+    .replace(/^\s*[—–-]\s*/, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  const truncate = (text, max = 430) => {
+    const clean = cleanText(text);
+    if (clean.length <= max) return clean;
+    let cut = clean.slice(0, max);
+    const lastSpace = cut.lastIndexOf(' ');
+    cut = cut.slice(0, lastSpace > 300 ? lastSpace : max);
+    const lastOpen = Math.max(cut.lastIndexOf('\\('), cut.lastIndexOf('\\['));
+    const lastClose = Math.max(cut.lastIndexOf('\\)'), cut.lastIndexOf('\\]'));
+    if (lastOpen > lastClose) cut = cut.slice(0, lastOpen);
+    return cut.trimEnd() + '…';
+  };
+
+  const extractCleanText = (node, extraSelector = '') => {
+    const clone = node.cloneNode(true);
+    const selector = extraSelector
+      ? `script, style, button, nav, mjx-assistive-mml, ${extraSelector}`
+      : 'script, style, button, nav, mjx-assistive-mml';
+    clone.querySelectorAll(selector).forEach(el => el.remove());
+    return cleanText(clone.textContent);
+  };
+
+  const readCatalog = async ({ url: catalogUrl, defaultKind }) => {
+    try {
+      const response = await fetch(catalogUrl, { credentials: 'same-origin' });
+      if (!response.ok) return [];
+      const html = await response.text();
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const entries = [];
+
+      doc.querySelectorAll('main.content li').forEach(li => {
+        const link = li.querySelector('a[href]');
+        if (!link) return;
+        const key = keyFor(link.getAttribute('href'), catalogUrl);
+        if (!key) return;
+
+        const url = new URL(link.getAttribute('href'), catalogUrl);
+        const summary = extractCleanText(li, 'a, code');
+
+        entries.push([key, {
+          title: cleanText(link.textContent),
+          summary,
+          kind: kindForHash(url.hash, defaultKind)
+        }]);
+      });
+
+      return entries;
+    } catch (_) {
+      return [];
+    }
+  };
+
+  const loadCatalog = async () => {
+    const groups = await Promise.all(CATALOGS.map(readCatalog));
+    const next = new Map();
+
+    groups.flat().forEach(([key, value]) => {
+      const existing = next.get(key);
+      if (!existing || (!existing.summary && value.summary)) next.set(key, value);
+    });
+
+    return next;
+  };
+
+  const ensureCatalog = () => {
+    if (catalog) return Promise.resolve(catalog);
+    if (!catalogPromise) {
+      catalogPromise = loadCatalog().then(loaded => {
+        catalog = loaded;
+        document.querySelectorAll('main.content a[href]').forEach(link => {
+          const key = keyFor(link.href);
+          if (key && catalog.has(key)) {
+            link.classList.add('ma-result-link');
+            link.dataset.maPreviewKind = catalog.get(key).kind;
+          }
+        });
+        return catalog;
+      });
+    }
+    return catalogPromise;
+  };
+
+  const fallbackFromTarget = async url => {
+    const cacheKey = normalizePath(url.pathname) + url.hash;
+    if (cache.has(cacheKey)) return cache.get(cacheKey);
+
+    const promise = (async () => {
+      try {
+        let doc;
+        if (normalizePath(url.pathname) === normalizePath(window.location.pathname)) {
+          doc = document;
+        } else {
+          const response = await fetch(url.pathname, { credentials: 'same-origin' });
+          if (!response.ok) return null;
+          doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+        }
+
+        const id = decodeURIComponent(url.hash.slice(1));
+        const target = doc.getElementById(id);
+        if (!target) return null;
+
+        let title = '';
+        let text = '';
+
+        if (/^H[1-6]$/.test(target.tagName)) {
+          title = extractCleanText(target);
+          const level = Number(target.tagName.slice(1));
+          const parts = [];
+          let node = target.nextElementSibling;
+          while (node && parts.length < 5) {
+            if (/^H[1-6]$/.test(node.tagName) && Number(node.tagName.slice(1)) <= level) break;
+            const value = extractCleanText(node);
+            if (value) parts.push(value);
+            node = node.nextElementSibling;
+          }
+          text = parts.join(' ');
+        } else {
+          const heading = target.querySelector('h1,h2,h3,h4,h5,h6');
+          const blockLabel = heading
+            ? null
+            : target.querySelector(':scope > p:first-child > strong');
+          title = heading
+            ? extractCleanText(heading)
+            : blockLabel
+              ? extractCleanText(blockLabel)
+              : '';
+
+          const clone = target.cloneNode(true);
+          clone.querySelectorAll('script, style, button, nav, mjx-assistive-mml').forEach(el => el.remove());
+
+          if (heading) {
+            const clonedHeading = clone.querySelector('h1,h2,h3,h4,h5,h6');
+            if (clonedHeading) clonedHeading.remove();
+          } else if (blockLabel) {
+            const clonedLabel = clone.querySelector(':scope > p:first-child > strong');
+            const labelParagraph = clonedLabel?.parentElement;
+            if (labelParagraph?.parentElement === clone) labelParagraph.remove();
+          }
+
+          text = cleanText(clone.textContent);
+        }
+
+        return {
+          title: title || labelForKind(kindForHash(url.hash)),
+          summary: truncate(text),
+          kind: kindForHash(url.hash)
+        };
+      } catch (_) {
+        return null;
+      }
+    })();
+
+    cache.set(cacheKey, promise);
+    return promise;
+  };
+
+  const position = link => {
+    if (panel.hidden || !link) return;
+    const margin = 12;
+    const gap = 10;
+    const rect = link.getBoundingClientRect();
+    const box = panel.getBoundingClientRect();
+
+    let left = rect.left + (rect.width / 2) - (box.width / 2);
+    left = Math.max(margin, Math.min(left, window.innerWidth - box.width - margin));
+
+    let top = rect.bottom + gap;
+    if (top + box.height > window.innerHeight - margin) {
+      const above = rect.top - box.height - gap;
+      if (above >= margin) top = above;
+    }
+
+    panel.style.left = Math.round(left) + 'px';
+    panel.style.top = Math.round(top) + 'px';
+  };
+
+  const hide = () => {
+    requestToken += 1;
+    if (activeLink) activeLink.removeAttribute('aria-describedby');
+    activeLink = null;
+    panel.hidden = true;
+  };
+
+  const show = async link => {
+    const url = new URL(link.href, document.baseURI);
+    const token = ++requestToken;
+    const key = keyFor(url.href);
+    const loadedCatalog = await ensureCatalog();
+    if (token !== requestToken) return;
+    let item = key ? loadedCatalog.get(key) : null;
+
+    if ((!item || !item.summary) && PREVIEW_HASH.test(url.hash)) {
+      item = await fallbackFromTarget(url);
+    }
+
+    if (token !== requestToken || !item || !item.summary) return;
+
+    const kind = item.kind || kindForHash(url.hash);
+    activeLink = link;
+    panel.dataset.kind = kind;
+    const mj = window.MathJax;
+    if (mj && typeof mj.typesetClear === 'function') mj.typesetClear([panel]);
+    kickerEl.textContent = labelForKind(kind);
+    titleEl.textContent = item.title || cleanText(link.textContent) || labelForKind(kind);
+    summaryEl.textContent = truncate(item.summary);
+    link.dataset.maPreviewKind = kind;
+    link.classList.add('ma-result-link');
+    link.setAttribute('aria-describedby', panel.id);
+    panel.hidden = false;
+    requestAnimationFrame(() => position(link));
+
+    if (mj && typeof mj.typesetPromise === 'function' && /\\\(|\\\[|\$/.test(panel.textContent || '')) {
+      try {
+        await mj.typesetPromise([panel]);
+      } catch (_) {
+        /* Conservar el texto plano si MathJax no puede procesar el tooltip. */
+      }
+      if (token !== requestToken || panel.hidden) return;
+      requestAnimationFrame(() => position(link));
+    }
+  };
+
+  const attachLink = link => {
+    if (link.dataset.maResultPreview === '1') return false;
+    const url = new URL(link.href, document.baseURI);
+    const key = keyFor(url.href);
+    if (!key) return false;
+
+    const hasPreviewHash = PREVIEW_HASH.test(url.hash);
+    const isCandidate = hasPreviewHash || CATALOG_PATH_HINT.test(normalizePath(url.pathname));
+    if (!isCandidate) return false;
+
+    link.dataset.maResultPreview = '1';
+    if (hasPreviewHash) {
+      link.dataset.maPreviewKind = kindForHash(url.hash);
+      link.classList.add('ma-result-link');
+    }
+
+    link.addEventListener('mouseenter', () => show(link));
+    link.addEventListener('mouseleave', () => {
+      if (document.activeElement !== link) hide();
+    });
+    link.addEventListener('focus', () => show(link));
+    link.addEventListener('blur', hide);
+    return true;
+  };
+
+  const attach = () => {
+    let candidates = 0;
+    document.querySelectorAll('main.content a[href]').forEach(link => {
+      if (attachLink(link)) candidates += 1;
+    });
+    if (!candidates) return;
+
+    window.addEventListener('scroll', () => position(activeLink), { passive: true });
+    window.addEventListener('resize', () => position(activeLink), { passive: true });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') hide();
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', attach, { once: true });
+  } else {
+    attach();
+  }
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/matematicaabierta\.cl\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
