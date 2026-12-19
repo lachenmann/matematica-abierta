@@ -1,0 +1,105 @@
+---
+title: "70 · Cuatro de más"
+description: "Por qué el 70 es el menor número abundante que no puede escribirse como suma de divisores propios distintos."
+document-id: MA-ARN-N-70
+toc: false
+---
+
+[Arithmonomicón](index.qmd) · [Índice de números](index.qmd#numeros)
+
+Al 12 y al 70 les sobran cuatro unidades. Al 12 se las podemos quitar. Al 70, no.
+
+Para hacer la cuenta, escribamos los divisores positivos de cada número, con excepción del número mismo. Son sus *divisores propios*.
+
+$$
+\begin{aligned}
+1+2+3+4+6&=16,\\
+1+2+5+7+10+14+35&=74.
+\end{aligned}
+$$
+
+En la primera línea tachamos el 4. Queda $1+2+3+6=12$. Si se prefiere, se pueden tachar el 1 y el 3. También queda 12.
+
+En la segunda línea falta el 4. Tampoco hay manera de reunirlo. Los únicos términos que se podrían tachar sin pasarse son el 1 y el 2, y entre ambos apenas suman 3.
+
+Acabamos de examinar, sin escribirlas, las $2^7=128$ maneras de escoger divisores de la segunda línea. Cada divisor puede quedarse o salir. **Los que quedan suman 70 exactamente cuando los que salen suman 4.**
+
+~~~{=html}
+<style>
+.arn-prueba{max-width:32rem;margin:1.75rem auto;padding:1rem 1.2rem;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 26%,transparent);border-radius:.45rem;text-align:center;break-inside:avoid;font:1rem/1.55 system-ui,sans-serif}
+.arn-prueba output{display:block;color:inherit;font-size:1.1rem;font-weight:650;margin:.55rem 0;font-variant-numeric:tabular-nums}
+.arn-prueba input{display:block;width:100%;min-height:36px;cursor:pointer;margin:.5rem auto;accent-color:#14857e}
+.arn-prueba button{font:inherit;min-width:2.75rem;min-height:2.75rem;margin:.3rem .1rem;color:inherit;background:transparent;border:1px solid currentColor;border-radius:.3rem}
+.arn-prueba button[aria-pressed="true"]{text-decoration:line-through;background:color-mix(in srgb,currentColor 14%,transparent)}
+</style>
+<div class="arn-prueba" hidden>
+<div>Pulse los divisores que quiere quitar o devolver.</div>
+<div class="divisores"></div>
+<output aria-live="polite"></output>
+<script>
+(function (box) {
+  const divisors = [1, 2, 5, 7, 10, 14, 35];
+  const removed = new Set();
+  function draw() {
+    const sum = divisors.reduce((s, d) => removed.has(d) ? s : s + d, 0);
+    const delta = Math.abs(sum - 70);
+    const verb = sum > 70 ? (delta === 1 ? 'Sobra' : 'Sobran') : (delta === 1 ? 'Falta' : 'Faltan');
+    box.querySelector('output').textContent = 'Suma de los que quedan · ' + sum + ' · ' + verb + ' ' + delta;
+  }
+  for (const d of divisors) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = d;
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      if (removed.has(d)) removed.delete(d);
+      else removed.add(d);
+      button.setAttribute('aria-pressed', String(removed.has(d)));
+      draw();
+    });
+    box.querySelector('.divisores').append(button);
+  }
+  draw();
+  box.hidden = false;
+})(document.currentScript.parentElement);
+</script>
+</div>
+~~~
+
+## El primero de su especie
+
+Un entero positivo es *abundante* si sus divisores propios suman más que él. Cuando, además, ninguna selección de esos divisores, tomados a lo sumo una vez cada uno, suma el número, se lo llama *extraño*.[^extrano]
+
+Para saber si hemos pasado por alto alguno antes del 70, escribamos los números del 1 al 69 y debajo de cada uno pongamos un cero. Añadamos 1 bajo los múltiplos de 1 a partir de 2, añadamos 2 bajo los múltiplos de 2 a partir de 4, añadamos 3 bajo los múltiplos de 3 a partir de 6, y así sucesivamente. El 34 solo se añade bajo el 68. Ahí termina la cuenta, pues $2\cdot35=70$.
+
+Cada divisor $d$ se ha anotado bajo $2d,3d,4d,\ldots$ hasta donde alcanza la lista. Bajo cada número figura, por tanto, la suma de sus divisores propios. En estas columnas la suma excede al número.
+
+| Número | Suma | Número | Suma |
+| ---: | ---: | ---: | ---: |
+| 12 | 16 | 42 | 54 |
+| 18 | 21 | 48 | 76 |
+| 20 | 22 | 54 | 66 |
+| 24 | 36 | 56 | 64 |
+| 30 | 42 | 60 | 108 |
+| 36 | 55 | 66 | 78 |
+| 40 | 50 | | |
+
+Diez de los trece son múltiplos de 6. De una sola vez podemos descartarlos a todos. En efecto, si $n=6k$, entonces
+
+$$
+n=k+2k+3k,
+$$
+
+y los tres sumandos son divisores propios distintos de $n$.
+
+Quedan 20, 40 y 56. Para el primero sirve $20=1+4+5+10$. Al duplicar cada sumando obtenemos una solución para el 40. Para el 56 se puede hacer lo mismo con la igualdad
+
+$$
+28=1+2+4+7+14.
+$$
+
+El 28, que ni siquiera entró en la tabla porque la suma le dio justa, nos ha ahorrado la última búsqueda. El **70 es el menor número extraño**.
+
+[Índice de números](index.qmd#numeros) · [Arithmonomicón](index.qmd)
+
+[^extrano]: Véase la definición de *weird number* en Eric W. Weisstein, [«Weird Number»](https://mathworld.wolfram.com/WeirdNumber.html), *MathWorld*.
