@@ -1,7 +1,6 @@
 ---
 title: "Gravitación newtoniana"
 subtitle: "Física para matemáticos · Tomo I · Capítulo 16"
-author: "A. Peña"
 description: "Capítulo 16 del Tomo I de Física para matemáticos, con ejercicios y soluciones desarrolladas."
 archived-content-id: MA-BCH-0356
 source-id: FISPM-T1-C16

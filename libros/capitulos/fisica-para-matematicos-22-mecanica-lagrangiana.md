@@ -1,7 +1,6 @@
 ---
 title: "Mecánica lagrangiana"
 subtitle: "Física para matemáticos · Tomo I · Capítulo 22"
-author: "A. Peña"
 description: "Capítulo 22 de la edición revisada, con problemas y soluciones desarrolladas."
 content-id: MA-BCH-0366
 source-id: FISPM-r20261021-C22

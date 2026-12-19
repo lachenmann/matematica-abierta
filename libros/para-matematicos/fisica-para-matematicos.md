@@ -64,7 +64,6 @@ provenance:
 license: GFDL-1.3-or-later
 edition: r20261021
 canonical-edition: true
-author: "A. Peña"
 ---
 
 **Física para matemáticos** enseña a construir y resolver problemas físicos a partir de sus hipótesis, magnitudes y condiciones de observación. Cada desarrollo enlaza la situación física con las herramientas matemáticas que permiten comprenderla, y vuelve al problema para interpretar el resultado y examinar su alcance.

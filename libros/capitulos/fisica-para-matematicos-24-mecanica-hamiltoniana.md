@@ -1,7 +1,6 @@
 ---
 title: "Mecánica hamiltoniana"
 subtitle: "Física para matemáticos · Tomo I · Capítulo 24"
-author: "A. Peña"
 description: "Capítulo 24 de la edición revisada, con problemas y soluciones desarrolladas."
 content-id: MA-BCH-0368
 source-id: FISPM-r20261021-C24

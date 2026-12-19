@@ -1,7 +1,6 @@
 ---
 title: "Contactos, tensiones y rozamiento"
 subtitle: "Física para matemáticos · Tomo I · Capítulo 5"
-author: "A. Peña"
 description: "Capítulo 5 de la edición revisada, con problemas y soluciones desarrolladas."
 content-id: MA-BCH-0350
 source-id: FISPM-r20261021-C05

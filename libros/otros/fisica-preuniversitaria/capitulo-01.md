@@ -2,7 +2,6 @@
 title: "1. Medición, magnitudes, dimensiones y modelos físicos"
 status: published
 draft: false
-author: A. Peña
 date-modified: '2026-10-22'
 license: GFDL-1.3-or-later
 areas:

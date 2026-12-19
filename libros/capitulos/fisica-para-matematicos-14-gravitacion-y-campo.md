@@ -1,7 +1,6 @@
 ---
 title: "Gravitación y campo"
 subtitle: "Física para matemáticos · Tomo I · Capítulo 14"
-author: "A. Peña"
 description: "Capítulo 14 de la edición revisada, con problemas y soluciones desarrolladas."
 content-id: MA-BCH-0356
 source-id: FISPM-r20261021-C14

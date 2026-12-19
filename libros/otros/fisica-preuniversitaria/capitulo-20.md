@@ -2,7 +2,6 @@
 title: "20. Óptica geométrica y ondulatoria"
 status: published
 draft: false
-author: A. Peña
 date-modified: '2026-10-21'
 license: GFDL-1.3-or-later
 areas:

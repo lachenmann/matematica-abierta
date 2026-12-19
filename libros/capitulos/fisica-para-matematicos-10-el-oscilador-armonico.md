@@ -1,7 +1,6 @@
 ---
 title: "El oscilador armónico"
 subtitle: "Física para matemáticos · Tomo I · Capítulo 10"
-author: "A. Peña"
 description: "Capítulo 10 de la edición revisada, con problemas y soluciones desarrolladas."
 content-id: MA-BCH-0363
 source-id: FISPM-r20261021-C10

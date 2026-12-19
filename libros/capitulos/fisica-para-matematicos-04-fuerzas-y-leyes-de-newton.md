@@ -1,7 +1,6 @@
 ---
 title: "Fuerzas y leyes de Newton"
 subtitle: "Física para matemáticos · Tomo I · Capítulo 4"
-author: "A. Peña"
 description: "Capítulo 4 de la edición revisada, con problemas y soluciones desarrolladas."
 content-id: MA-BCH-0349
 source-id: FISPM-r20261021-C04

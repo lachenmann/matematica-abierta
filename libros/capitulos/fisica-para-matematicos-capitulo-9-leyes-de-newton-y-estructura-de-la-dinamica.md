@@ -1,7 +1,6 @@
 ---
 title: "Leyes de Newton y estructura de la dinámica"
 subtitle: "Física para matemáticos · Tomo I · Capítulo 9"
-author: "A. Peña"
 description: "Capítulo 9 del Tomo I de Física para matemáticos, con ejercicios y soluciones desarrolladas."
 archived-content-id: MA-BCH-0349
 source-id: FISPM-T1-C09

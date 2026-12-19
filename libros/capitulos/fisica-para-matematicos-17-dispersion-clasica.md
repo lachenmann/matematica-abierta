@@ -1,7 +1,6 @@
 ---
 title: "Dispersión clásica"
 subtitle: "Física para matemáticos · Tomo I · Capítulo 17"
-author: "A. Peña"
 description: "Capítulo 17 de la edición revisada, con problemas y soluciones desarrolladas."
 content-id: MA-BCH-0359
 source-id: FISPM-r20261021-C17

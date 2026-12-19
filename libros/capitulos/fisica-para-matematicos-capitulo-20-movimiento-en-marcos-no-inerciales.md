@@ -1,7 +1,6 @@
 ---
 title: "Movimiento en marcos no inerciales"
 subtitle: "Física para matemáticos · Tomo I · Capítulo 20"
-author: "A. Peña"
 description: "Capítulo 20 del Tomo I de Física para matemáticos, con ejercicios y soluciones desarrolladas."
 archived-content-id: MA-BCH-0360
 source-id: FISPM-T1-C20

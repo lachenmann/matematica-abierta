@@ -1,7 +1,6 @@
 ---
 title: "Oscilaciones acopladas"
 subtitle: "Física para matemáticos · Tomo I · Capítulo 20"
-author: "A. Peña"
 description: "Capítulo 20 de la edición revisada, con problemas y soluciones desarrolladas."
 content-id: MA-BCH-0364
 source-id: FISPM-r20261021-C20

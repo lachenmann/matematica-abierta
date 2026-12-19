@@ -1,7 +1,6 @@
 ---
 title: "Reconstruir movimientos en una recta"
 subtitle: "Física para matemáticos · Tomo I · Capítulo 2"
-author: "A. Peña"
 description: "Capítulo 2 de la edición revisada, con problemas y soluciones desarrolladas."
 content-id: MA-BCH-0347
 source-id: FISPM-r20261021-C02

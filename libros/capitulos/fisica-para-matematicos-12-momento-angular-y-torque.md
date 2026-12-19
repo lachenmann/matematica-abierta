@@ -1,7 +1,6 @@
 ---
 title: "Momento angular y torque"
 subtitle: "Física para matemáticos · Tomo I · Capítulo 12"
-author: "A. Peña"
 description: "Capítulo 12 de la edición revisada, con problemas y soluciones desarrolladas."
 content-id: MA-BCH-0355
 source-id: FISPM-r20261021-C12

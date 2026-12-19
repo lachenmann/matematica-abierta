@@ -1,7 +1,6 @@
 ---
 title: "Disipación y respuesta forzada"
 subtitle: "Física para matemáticos · Tomo I · Capítulo 11"
-author: "A. Peña"
 description: "Capítulo 11 de la edición revisada, con problemas y soluciones desarrolladas."
 content-id: MA-BCH-0394
 source-id: FISPM-r20261021-C11
