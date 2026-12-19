@@ -1,0 +1,420 @@
+---
+title: "¿Qué es un tensor?"
+subtitle: "La generalización del vector, la tabla de números y la multilinealidad"
+description: "Por qué un tensor no es solo una tabla de números: leyes de transformación, aplicaciones multilineales, producto tensorial, campos tensoriales y la frase «un tensor es algo que se transforma como un tensor»."
+content-id: MA-ART-0034
+content-type: article
+status: published
+draft: false
+date: 2026-12-19
+date-created: 2026-12-19
+date-modified: 2026-12-19
+areas:
+  - algebra-lineal
+  - algebra-multilineal
+  - geometria-diferencial
+topics:
+  - tensores
+  - espacio-dual
+  - producto-tensorial
+  - covarianza-y-contravarianza
+level: intermedio
+license: GFDL-1.3-or-later
+canonical-source: "Obsidian/Vault/Matemática/Matemática Abierta/Artículos/MA-ART-0034 - Qué es un tensor.md"
+source-document-id: MA-ART-0034
+source-version: "0.1.1"
+source-sha256: afefb65c0c28c5b7eaa24b4410928de8362f48ffd80785aef08edad7c39c5e7a
+publication-authorization: "Solicitud expresa del autor, 2026-12-19, America/Santiago."
+provenance:
+  type: original-mathematical-article
+  note: "Texto propio de Matemática Abierta. Auditoría matemática independiente y cotejo bibliográfico pendientes al momento de la publicación."
+format:
+  html:
+    toc: true
+    toc-depth: 2
+---
+
+Entre estudiantes de física circula una definición que se repite medio en broma: *un tensor es algo que se transforma como un tensor*. La frase tiene la forma de una tautología, y su gracia está en que retrata con bastante fidelidad lo que ofrecen muchos cursos: una colección de números con índices, una fórmula de cambio de coordenadas cargada de derivadas parciales y la advertencia de que todo lo que obedezca esa fórmula merece el nombre. El estudiante sale de la clase sabiendo reconocer un tensor cuando lo ve transformarse y sin saber qué es. La broma, leída con cuidado, esconde una definición correcta, y una de las tareas de este artículo es mostrar dónde se disuelve su circularidad.
+
+La otra respuesta que suele encontrar quien busca por primera vez qué es un tensor es una escalera. En el primer peldaño están los escalares, que son números sueltos; en el segundo, los vectores, que son listas de números; en el tercero, las matrices, que son tablas; y más arriba, los tensores, que serían tablas con tres, cuatro o más índices. Según esa escalera, un tensor es la generalización del vector, del mismo modo que el cubo generaliza al cuadrado. La imagen tiene algo de verdad y se graba con facilidad, pero basta una matriz de dos por dos para que empiece a crujir.
+
+Tomemos
+
+$$
+M=\begin{pmatrix}2&1\\1&2\end{pmatrix}
+$$
+
+y preguntémonos qué objeto describe. Puede describir la aplicación lineal $A\colon\mathbb R^2\to\mathbb R^2$ que envía $e_1$ en $2e_1+e_2$ y $e_2$ en $e_1+2e_2$. Puede describir también la forma bilineal $B(x,y)=2x^1y^1+x^1y^2+x^2y^1+2x^2y^2$, que a cada par de vectores le asigna un número. Son objetos de naturaleza distinta, uno devuelve vectores y el otro devuelve escalares, y sin embargo en la base canónica comparten la misma tabla.
+
+La diferencia aparece en cuanto se cambia de base. Supongamos que conservamos el primer vector de la base y duplicamos el segundo, como quien decide medir la segunda coordenada con una regla cuya unidad es el doble de larga: $e'_1=e_1$, $e'_2=2e_2$. En la nueva base, la aplicación $A$ y la forma $B$ quedan representadas por
+
+$$
+M_A'=\begin{pmatrix}2&2\\ \tfrac12&2\end{pmatrix},
+\qquad
+M_B'=\begin{pmatrix}2&2\\2&8\end{pmatrix}.
+$$
+
+Una misma tabla de partida produjo dos tablas de llegada diferentes. La matriz $M$, por sí sola, no sabía cuál de los dos destinos le correspondía, porque esa información no estaba escrita en sus cuatro números: estaba en la regla que dice cómo deben cambiar esos números cuando cambia la base. Un tensor es un objeto que lleva consigo esa regla, y la escalera de los arreglos de números la omite. Reconstruir el concepto desde esa regla permite decidir en qué sentido la frase «un tensor es la generalización del vector» es correcta y en qué sentido extravía, y también entender por qué la broma del comienzo, tomada en serio, deja de ser una broma.
+
+La palabra tiene una historia accidentada. William Rowan Hamilton la usó hacia 1846 para el módulo de un cuaternión, con un significado que ya nadie emplea. El sentido moderno nace en la física de los materiales: Woldemar Voigt, en su tratado de 1898 sobre las propiedades físicas de los cristales, llamó *Tensoren* a las magnitudes que describen tensiones y deformaciones, y de allí, de la tensión mecánica, viene el nombre. Dos años después, Gregorio Ricci-Curbastro y su discípulo Tullio Levi-Civita publicaron en los *Mathematische Annalen* la memoria que sistematizó el «cálculo diferencial absoluto», con sus sistemas covariantes y contravariantes de componentes. Ese cálculo, rebautizado como cálculo tensorial, fue el lenguaje en que Einstein y Marcel Grossmann formularon en 1913 su primer esbozo de la relatividad general. La definición intrínseca, sin componentes ni coordenadas, llegó más tarde por el lado del álgebra: Hassler Whitney definió en 1938 el producto tensorial de grupos abelianos, y la escuela de Bourbaki lo caracterizó por una propiedad universal. Cada una de estas etapas dejó una definición distinta del mismo objeto, y las tres conviven todavía en los libros.
+
+En lo que sigue, $V$ es un espacio vectorial de dimensión finita $n$ sobre un cuerpo $\mathbb K$ (el lector puede pensar en $\mathbb R$), los índices recorren $\{1,\ldots,n\}$ y $\mathbb N=\{1,2,3,\ldots\}$. Los índices de las componentes de un vector se escriben arriba y los de los vectores de una base, abajo; la razón de esta costumbre quedará clara antes de que haga falta usarla.
+
+## Lo que una tabla no dice
+
+El cálculo de la apertura, repetido en general, contiene la semilla de todo lo que sigue. Sea $(e_1,\ldots,e_n)$ una base de $V$ y sea $(e'_1,\ldots,e'_n)$ otra. Cada vector nuevo se escribe en la base antigua,
+
+$$
+e'_j=\sum_{i=1}^n P^i_{\;j}\,e_i,
+$$
+
+y la matriz $P=(P^i_{\;j})$, cuya columna $j$ contiene las coordenadas de $e'_j$, es invertible. La llamaremos matriz de cambio de base. En el ejemplo inicial, $P=\operatorname{diag}(1,2)$.
+
+Una aplicación lineal $A\colon V\to V$ queda representada en la base $(e_i)$ por la matriz $(A^i_{\;j})$ definida por $Ae_j=\sum_i A^i_{\;j}e_i$. Para obtener la matriz en la base nueva se aplica $A$ a $e'_j$ y se reexpresa el resultado:
+
+$$
+Ae'_j=\sum_k P^k_{\;j}\,Ae_k=\sum_k\sum_l P^k_{\;j}A^l_{\;k}\,e_l=\sum_i\Bigl(\sum_{k,l}(P^{-1})^i_{\;l}A^l_{\;k}P^k_{\;j}\Bigr)e'_i,
+$$
+
+donde en el último paso se usó $e_l=\sum_i(P^{-1})^i_{\;l}e'_i$. La matriz nueva es, por lo tanto,
+
+$$
+M_A'=P^{-1}M_AP.
+\tag{1}
+$$
+
+Una forma bilineal $B\colon V\times V\to\mathbb K$ queda representada por los números $B_{ij}=B(e_i,e_j)$. Su matriz nueva se obtiene evaluando directamente en los vectores nuevos, y la bilinealidad hace el resto:
+
+$$
+B(e'_i,e'_j)=B\Bigl(\sum_k P^k_{\;i}e_k,\ \sum_l P^l_{\;j}e_l\Bigr)=\sum_{k,l}P^k_{\;i}\,B_{kl}\,P^l_{\;j},
+$$
+
+es decir,
+
+$$
+M_B'=P^{\mathsf T}M_BP.
+\tag{2}
+$$
+
+Las fórmulas (1) y (2) son las dos leyes que produjeron las dos tablas de la apertura. Que difieran no es un accidente del ejemplo. La aplicación $A$ recibe un vector y devuelve un vector; la forma $B$ recibe dos vectores y no devuelve ninguno. En (1), el factor $P$ de la derecha atiende al vector que entra y el factor $P^{-1}$ de la izquierda, al vector que sale; en (2), los dos vectores entran, y por eso aparecen dos factores $P$, uno de ellos transpuesto para que actúe sobre el primer índice. La ley de transformación es la huella que deja en las componentes la manera en que el objeto se relaciona con el espacio.
+
+Hay cantidades que las leyes conservan, y cada ley conserva las suyas. Bajo (1) se conservan la traza y el determinante, porque matrices semejantes los comparten: en el ejemplo, $M_A'$ tiene traza $4$ y determinante $3$, como $M$. Bajo (2) la traza cambia, ya que $M_B'$ tiene traza $10$, y el determinante se multiplica por $(\det P)^2=4$, de modo que pasa de $3$ a $12$. Para una forma bilineal real, lo que sobrevive del determinante es su signo, y con él la información que el teorema de inercia de Sylvester organiza. Quien calcule la «traza» de una forma bilineal estará calculando un número que depende de la base elegida y que, como propiedad de la forma, carece de sentido.
+
+## Vectores y covectores
+
+Los dos objetos más simples, el vector y la forma lineal, ya exhiben entre ellos una asimetría que la escalera de arreglos no registra, y merecen mirarse con cuidado antes de pasar a objetos más complicados.
+
+Un vector $v\in V$ tiene componentes $v^i$ definidas por $v=\sum_i v^ie_i$. Al cambiar de base,
+
+$$
+v=\sum_j v'^{\,j}e'_j=\sum_j v'^{\,j}\sum_i P^i_{\;j}e_i,
+$$
+
+y la comparación de coeficientes da $v^i=\sum_j P^i_{\;j}v'^{\,j}$. Si escribimos las componentes como una columna, la ley es
+
+$$
+v'=P^{-1}v.
+\tag{3}
+$$
+
+Las componentes se transforman con la inversa de la matriz que transforma la base. En el ejemplo inicial, el segundo vector de la base se duplicó y la segunda coordenada de cada vector se redujo a la mitad: un desplazamiento de $3$ unidades antiguas mide $1{,}5$ unidades nuevas cuando la unidad se duplica. Esta conducta, opuesta a la de la base, es la que la tradición llama **contravariante**.
+
+El espacio dual $V^*$ está formado por las formas lineales $\alpha\colon V\to\mathbb K$, a las que también llamaremos covectores. La base $(e_i)$ determina una base dual $(e^1,\ldots,e^n)$ de $V^*$ mediante la condición $e^i(e_j)=\delta^i_{\;j}$, donde $\delta^i_{\;j}$ vale $1$ si $i=j$ y $0$ en otro caso. La forma $e^i$ es la función que lee la $i$-ésima coordenada, y todo covector se escribe $\alpha=\sum_i\alpha_ie^i$ con $\alpha_i=\alpha(e_i)$. Las componentes de un covector se calculan, entonces, evaluándolo en los vectores de la base, y por eso al cambiar de base se obtiene
+
+$$
+\alpha'_j=\alpha(e'_j)=\sum_i P^i_{\;j}\,\alpha(e_i)=\sum_iP^i_{\;j}\,\alpha_i.
+$$
+
+Escritas como una fila, las componentes cumplen
+
+$$
+\alpha'=\alpha P.
+\tag{4}
+$$
+
+Las componentes de un covector se transforman con la misma matriz que la base, y por eso se dicen **covariantes**. En el ejemplo, la segunda componente de un covector se duplica cuando la unidad se duplica. Un ejemplo físico lo hace tangible: si una placa metálica tiene un gradiente de temperatura de $0{,}02$ grados por centímetro en cierta dirección, el mismo gradiente vale $2$ grados por metro. Al pasar de centímetros a metros, las componentes de un desplazamiento se dividen por cien y las del gradiente se multiplican por cien. El gradiente pertenece a la familia de los covectores, porque su oficio es recibir un desplazamiento y devolver un número, la variación de temperatura a lo largo de él.
+
+Las dos leyes están hechas para compensarse. El número $\alpha(v)$ no depende de ninguna base y, en efecto,
+
+$$
+\alpha'v'=(\alpha P)(P^{-1}v)=\alpha v=\sum_i\alpha_iv^i.
+$$
+
+Esta cancelación explica la convención tipográfica: los índices de arriba y los de abajo se emparejan en sumas cuyo resultado no depende de la base, y la posición del índice es un recordatorio de cuál de las dos leyes obedece cada componente. La base dual también se transforma, y lo hace como las componentes de los vectores, $e'^{\,j}=\sum_i(P^{-1})^j_{\;i}\,e^i$, como se comprueba evaluando ambos lados en $e'_k$.
+
+En la escalera de los arreglos, $v$ y $\alpha$ ocupan el mismo peldaño: los dos son listas de $n$ números. Las leyes (3) y (4) muestran que son objetos distintos, tan distintos como $A$ y $B$ en la apertura. Por eso ninguna definición que hable solo de listas puede distinguirlos.
+
+## Tensores como aplicaciones multilineales
+
+Las cuatro leyes encontradas, (1) a (4), tienen un patrón común. Cada objeto puede verse como una máquina que recibe cierto número de vectores y de covectores y devuelve un escalar, de manera lineal en cada entrada por separado:
+
+- un covector $\alpha$ recibe un vector $v$ y devuelve $\alpha(v)$;
+- una forma bilineal $B$ recibe dos vectores $u$, $v$ y devuelve $B(u,v)$;
+- una aplicación lineal $A$ puede leerse como la máquina que recibe un covector $\alpha$ y un vector $v$ y devuelve $\alpha(Av)$;
+- un vector $v$ puede leerse como la máquina que recibe un covector $\alpha$ y devuelve $\alpha(v)$.
+
+El último punto merece una línea de justificación. La aplicación $V\to V^{**}$ que envía $v$ en la función $\alpha\mapsto\alpha(v)$ es lineal e inyectiva, porque si $v\neq0$ existe una forma lineal que no se anula en $v$; como $V$ y $V^{**}$ tienen la misma dimensión finita, es un isomorfismo, y no depende de ninguna base. En dimensión finita, un vector y la máquina que lo evalúa son, a todos los efectos, lo mismo. Más adelante veremos que en dimensión infinita esta identificación falla, y que con ella falla la equivalencia entre las definiciones.
+
+Este patrón sugiere la definición.
+
+**Definición 1.** Sean $p,q\geq0$ enteros. Un **tensor de tipo $(p,q)$** sobre $V$ es una aplicación
+
+$$
+T\colon\underbrace{V^*\times\cdots\times V^*}_{p}\times\underbrace{V\times\cdots\times V}_{q}\longrightarrow\mathbb K
+$$
+
+que es lineal en cada una de sus $p+q$ variables cuando las demás quedan fijas. El conjunto de estos tensores se denota $T^p_q(V)$. Por convención, $T^0_0(V)=\mathbb K$.
+
+El número $p$ cuenta las ranuras donde entran covectores, y el número $q$, las ranuras donde entran vectores. Con la definición a la vista, el catálogo del comienzo queda ordenado: los escalares forman $T^0_0(V)$, los vectores (vía $V\cong V^{**}$) forman $T^1_0(V)$, los covectores forman $T^0_1(V)$, las formas bilineales forman $T^0_2(V)$ y las aplicaciones lineales de $V$ en $V$ forman $T^1_1(V)$. Que esta última identificación es biyectiva se ve con la misma idea del párrafo anterior: un tensor $T\in T^1_1(V)$ determina, para cada $v$ fijo, una forma lineal $\alpha\mapsto T(\alpha,v)$ sobre $V^*$, es decir, un elemento de $V^{**}=V$, que se llama $Av$; la linealidad de $T$ en su segunda variable hace que $A$ sea lineal.
+
+Las componentes de un tensor en una base son sus valores en las listas de vectores de la base y de su base dual:
+
+$$
+T^{i_1\cdots i_p}_{\;j_1\cdots j_q}=T\bigl(e^{i_1},\ldots,e^{i_p},e_{j_1},\ldots,e_{j_q}\bigr).
+$$
+
+Como una aplicación multilineal queda determinada por sus valores en las listas de vectores básicos, el tensor queda determinado por sus $n^{p+q}$ componentes, y cualquier elección de esos números proviene de un tensor. La ley de transformación ya no requiere ninguna idea nueva: basta sustituir $e'^{\,i}=\sum_k(P^{-1})^i_{\;k}e^k$ y $e'_j=\sum_lP^l_{\;j}e_l$ en la definición de las componentes nuevas y desarrollar por multilinealidad.
+
+**Proposición 2 (ley de transformación).** Si $P$ es la matriz de cambio de la base $(e_i)$ a la base $(e'_i)$, las componentes de $T\in T^p_q(V)$ cumplen
+
+$$
+T'^{\,i_1\cdots i_p}_{\;j_1\cdots j_q}
+=\sum_{k_1,\ldots,k_p}\ \sum_{l_1,\ldots,l_q}
+(P^{-1})^{i_1}_{\;k_1}\cdots(P^{-1})^{i_p}_{\;k_p}\,
+P^{l_1}_{\;j_1}\cdots P^{l_q}_{\;j_q}\,
+T^{k_1\cdots k_p}_{\;l_1\cdots l_q}.
+\tag{5}
+$$
+
+Cada índice de arriba aporta un factor $P^{-1}$ y cada índice de abajo, un factor $P$. Las leyes (1) a (4) son los casos de tipo $(1,1)$, $(0,2)$, $(1,0)$ y $(0,1)$, escritos con notación matricial.
+
+La fórmula (5) es la definición que suelen dar los textos de física: un tensor es una colección de $n^{p+q}$ números, uno por cada elección de índices, asociada a cada base, de tal modo que las colecciones de dos bases cualesquiera se relacionan por (5). Parece una definición de otra especie, porque habla de familias de arreglos y no de aplicaciones, pero define lo mismo.
+
+**Proposición 3.** Supongamos que a cada base $\mathfrak B$ de $V$ se le ha asociado un arreglo $\bigl(T_{\mathfrak B}\bigr)^{i_1\cdots i_p}_{\;j_1\cdots j_q}$ de elementos de $\mathbb K$, y que los arreglos de dos bases cualesquiera se relacionan por (5). Entonces existe un único $T\in T^p_q(V)$ cuyas componentes en cada base $\mathfrak B$ son las del arreglo $T_{\mathfrak B}$.
+
+*Demostración.* La unicidad es inmediata, porque un tensor queda determinado por sus componentes en una sola base. Para la existencia se fija una base $\mathfrak B_0$ y se define $T$ como el único tensor cuyas componentes en $\mathfrak B_0$ son las de $T_{\mathfrak B_0}$. Si $\mathfrak B$ es otra base y $P$ la matriz de cambio de $\mathfrak B_0$ a $\mathfrak B$, la Proposición 2 dice que las componentes de $T$ en $\mathfrak B$ se obtienen aplicando (5) a $T_{\mathfrak B_0}$; la hipótesis dice que el arreglo $T_{\mathfrak B}$ se obtiene de la misma manera. Los dos coinciden. $\square$
+
+La Proposición 3 es la versión seria de la broma del comienzo. «Un tensor es algo que se transforma como un tensor» parece circular porque usa la palabra que pretende definir, pero lo que afirma es que un tensor de tipo $(p,q)$ es una asignación de arreglos a bases que obedece la ley (5), y esa ley se escribe sin mencionar tensores: solo pide la matriz de cambio de base y la cuenta de cuántos índices van arriba y cuántos abajo. La circularidad era de vocabulario. Lo que la broma deja fuera, y lo que de verdad desconcierta al estudiante, es la pregunta por el objeto que hay detrás de tantas transformaciones.
+
+La definición del físico y la del algebrista miden el mismo objeto desde lugares distintos. La primera insiste en cómo se ve el tensor desde cada base y la segunda, en lo que el tensor hace. La primera tiene la ventaja de ser calculable y la desventaja de definir una cosa por su comportamiento ante observadores, como quien definiera una estatua por la colección de todas sus fotografías y la regla que convierte una en otra. La segunda dice qué es la estatua.
+
+## Los tensores también son vectores
+
+Con la Definición 1 se puede examinar la frase que dio origen a este artículo. Hay un sentido en que es correcta: los vectores forman $T^1_0(V)$, uno de los espacios de tensores, y en ese sentido los tensores los generalizan, como los polinomios generalizan a los monomios. Pero hay un hecho que obliga a matizarla, y es que cada $T^p_q(V)$ es a su vez un espacio vectorial. La suma de dos aplicaciones multilineales y el producto de una de ellas por un escalar, definidos punto a punto, vuelven a ser multilineales. Un tensor es un vector, un elemento de un espacio vectorial, y lo que lo distingue es el espacio al que pertenece y su relación con $V$.
+
+Para encontrar una base de $T^p_q(V)$ se necesita una operación que fabrique tensores grandes a partir de tensores pequeños. Si $S\in T^p_q(V)$ y $T\in T^r_s(V)$, su **producto tensorial** $S\otimes T\in T^{p+r}_{q+s}(V)$ es la aplicación que reparte sus argumentos entre $S$ y $T$ y multiplica los resultados:
+
+$$
+(S\otimes T)(\alpha^1,\ldots,\alpha^{p+r},v_1,\ldots,v_{q+s})
+=S(\alpha^1,\ldots,\alpha^p,v_1,\ldots,v_q)\;T(\alpha^{p+1},\ldots,\alpha^{p+r},v_{q+1},\ldots,v_{q+s}).
+$$
+
+La multilinealidad de $S\otimes T$ es consecuencia directa de la de cada factor. Por ejemplo, si $\alpha,\beta\in V^*$, el tensor $\alpha\otimes\beta$ es la forma bilineal $(u,v)\mapsto\alpha(u)\beta(v)$, y si $u\in V$, el tensor $u\otimes\beta$ es la aplicación lineal $v\mapsto\beta(v)\,u$, que envía todo el espacio a la recta generada por $u$.
+
+**Teorema 4.** Los $n^{p+q}$ tensores
+
+$$
+e_{i_1}\otimes\cdots\otimes e_{i_p}\otimes e^{j_1}\otimes\cdots\otimes e^{j_q}
+$$
+
+forman una base de $T^p_q(V)$. En particular, $\dim T^p_q(V)=n^{p+q}$, y todo $T\in T^p_q(V)$ se escribe
+
+$$
+T=\sum_{i_1,\ldots,i_p}\ \sum_{j_1,\ldots,j_q}T^{i_1\cdots i_p}_{\;j_1\cdots j_q}\;e_{i_1}\otimes\cdots\otimes e_{i_p}\otimes e^{j_1}\otimes\cdots\otimes e^{j_q}.
+\tag{6}
+$$
+
+*Demostración.* Por la definición del producto tensorial y por $e_i(e^k)=e^k(e_i)=\delta^k_{\;i}$, el tensor básico de índices $(i_1,\ldots,i_p;j_1,\ldots,j_q)$ evaluado en $(e^{k_1},\ldots,e^{k_p},e_{l_1},\ldots,e_{l_q})$ vale $1$ si $k_r=i_r$ y $l_s=j_s$ para todos $r$, $s$, y $0$ en otro caso. Los dos lados de (6) son, entonces, tensores que toman los mismos valores en todas las listas de vectores básicos, y por multilinealidad son iguales; esto prueba que los tensores básicos generan. Si una combinación lineal de ellos es el tensor nulo, al evaluarla en la lista básica de índices $(i_1,\ldots,i_p;j_1,\ldots,j_q)$ se obtiene que el coeficiente correspondiente es cero, lo que prueba la independencia. $\square$
+
+La fórmula (6) da un sentido preciso a la tabla de números: las componentes son las coordenadas del tensor en la base que la base de $V$ induce sobre $T^p_q(V)$. La tabla depende de la base del mismo modo que las coordenadas de un vector dependen de ella, y la ley (5) es la ley de cambio de coordenadas de ese espacio grande. La escalera de los arreglos confundía, así, un vector de $T^p_q(V)$ con su lista de coordenadas, que es la misma confusión que identificar una flecha del plano con el par de números que la describe en una base, solo que multiplicada por el número de índices.
+
+## Tensores descomponibles y rango
+
+El producto tensorial permite distinguir, entre los tensores, los más sencillos. Un tensor de la forma $u\otimes v$, o más generalmente $u_1\otimes\cdots\otimes u_m$ con cada $u_r$ en $V$ o en $V^*$, se llama **descomponible**. La pregunta natural es si todos lo son, y la respuesta, ya en el orden dos, es negativa.
+
+En $T^2_0(V)$, las componentes de $u\otimes v$ son $u^iv^j$, de modo que su matriz es el producto de la columna de $u$ por la fila de $v$. Una matriz así tiene rango a lo sumo uno, porque todas sus columnas son múltiplos de la columna $u$. El tensor $e_1\otimes e_1+e_2\otimes e_2$ tiene por matriz la identidad de orden dos, de rango dos, y por lo tanto no es descomponible. En general, todo tensor es suma de descomponibles, por (6), y el menor número de sumandos necesarios se llama **rango tensorial**. Para tensores de orden dos coincide con el rango de la matriz de componentes, que puede calcularse por eliminación gaussiana, y como el rango de una matriz no cambia al multiplicarla por matrices invertibles, la ley (5) garantiza que no depende de la base.
+
+En orden tres el panorama se vuelve agreste. Un ejemplo célebre muestra hasta qué punto: la multiplicación de matrices de $2\times2$ es una aplicación bilineal $(X,Y)\mapsto XY$ y, como tal, es un tensor de orden tres sobre un espacio de dimensión cuatro. Escribirla como suma de $r$ tensores descomponibles equivale a dar un algoritmo que multiplica matrices de $2\times2$ con $r$ multiplicaciones escalares. El algoritmo escolar usa ocho; Volker Strassen descubrió en 1969 una descomposición con siete, que aplicada recursivamente a matrices por bloques multiplica matrices de $N\times N$ con del orden de $N^{\log_27}\approx N^{2{,}81}$ operaciones, y Shmuel Winograd demostró en 1971 que siete es el mínimo, de modo que el rango de ese tensor es siete. La pregunta por la complejidad de multiplicar matrices grandes es, en el fondo, una pregunta por el rango de ciertos tensores, y sigue abierta. Calcular el rango de un tensor general de orden tres es, además, un problema computacionalmente difícil: Johan Håstad demostró en 1990 que es NP-completo sobre cuerpos finitos, y Christopher Hillar y Lek-Heng Lim probaron en 2013 que el problema sigue siendo NP-difícil sobre los números reales y sobre los complejos. Lo que en matrices resuelve un algoritmo de primer año se convierte, al añadir un índice, en una cuestión de investigación. La imagen de los tensores como matrices con más índices sugiere una continuidad suave entre ambos casos que la teoría desmiente.
+
+Hay tensores con simetrías especiales que merecen nombre propio. Un tensor de tipo $(0,q)$ es simétrico si su valor no cambia al permutar los argumentos, y antisimétrico si cambia de signo con cada transposición de dos de ellos. Los tensores antisimétricos de tipo $(0,n)$ forman un espacio de dimensión uno, y uno de sus elementos es un viejo conocido: el determinante, leído como función de las $n$ columnas de una matriz, es lineal en cada columna y cambia de signo al intercambiar dos de ellas. El determinante es, por lo tanto, un tensor de tipo $(0,n)$, y la regla $\det(AB)=\det A\det B$ es la manera en que ese espacio de dimensión uno registra la acción de las aplicaciones lineales.
+
+## El producto tensorial por su propiedad universal
+
+La Definición 1 es satisfactoria en dimensión finita, pero se apoya en el espacio dual y en la identificación $V\cong V^{**}$. Hay una definición que no usa ninguna de las dos cosas y que funciona en cualquier dimensión y aun sobre anillos, a cambio de ser más abstracta. Su punto de partida es una observación sobre las aplicaciones bilineales.
+
+Sean $V$ y $W$ espacios vectoriales. Una aplicación bilineal $\beta\colon V\times W\to U$ no es lineal en el par $(v,w)$, y las herramientas del álgebra lineal (núcleos, imágenes, dimensiones) no se le aplican directamente. Sería cómodo disponer de un espacio donde los pares $(v,w)$ se conviertan en vectores de tal manera que toda aplicación bilineal desde $V\times W$ pase a ser lineal desde ese espacio. El producto tensorial es ese espacio.
+
+**Definición 5.** Un **producto tensorial** de $V$ y $W$ es un par formado por un espacio vectorial $V\otimes W$ y una aplicación bilineal $\otimes\colon V\times W\to V\otimes W$, $(v,w)\mapsto v\otimes w$, con la siguiente propiedad: para todo espacio $U$ y toda aplicación bilineal $\beta\colon V\times W\to U$ existe una única aplicación lineal $\tilde\beta\colon V\otimes W\to U$ tal que $\tilde\beta(v\otimes w)=\beta(v,w)$ para todos $v\in V$, $w\in W$.
+
+La definición describe un objeto por la manera en que se relaciona con todos los demás, y lo primero que hay que comprobar es que esa descripción lo determina.
+
+**Proposición 6.** Si $(Z,\varphi)$ y $(Z',\varphi')$ son dos productos tensoriales de $V$ y $W$, existe un único isomorfismo lineal $L\colon Z\to Z'$ tal que $L\circ\varphi=\varphi'$.
+
+*Demostración.* La propiedad universal de $Z$ aplicada a la aplicación bilineal $\varphi'$ da una aplicación lineal $L\colon Z\to Z'$ con $L\circ\varphi=\varphi'$, y la de $Z'$ aplicada a $\varphi$ da $L'\colon Z'\to Z$ con $L'\circ\varphi'=\varphi$. La composición $L'\circ L\colon Z\to Z$ es lineal y cumple $(L'\circ L)\circ\varphi=\varphi$. La identidad de $Z$ también lo cumple, y la unicidad en la propiedad universal de $Z$, aplicada a la aplicación bilineal $\varphi$, obliga a que $L'\circ L$ sea la identidad. Del mismo modo, $L\circ L'$ es la identidad de $Z'$. La unicidad de $L$ es parte de la propiedad universal. $\square$
+
+Falta ver que el producto tensorial existe. En dimensión finita, los espacios de la sección anterior proporcionan un modelo.
+
+**Proposición 7.** Si $V$ y $W$ tienen dimensión finita, el espacio $Z$ de las formas bilineales sobre $V^*\times W^*$, junto con la aplicación $\varphi(v,w)(\alpha,\beta)=\alpha(v)\,\beta(w)$, es un producto tensorial de $V$ y $W$. Si $(e_i)$ es una base de $V$ y $(f_k)$ una de $W$, los vectores $\varphi(e_i,f_k)$ forman una base de $Z$, de modo que $\dim(V\otimes W)=\dim V\cdot\dim W$.
+
+*Demostración.* La bilinealidad de $\varphi$ es inmediata. El argumento del Teorema 4, con dos espacios en lugar de uno, prueba que los $\varphi(e_i,f_k)$ forman una base de $Z$. Dada una aplicación bilineal $\beta\colon V\times W\to U$, se define $\tilde\beta$ como la única aplicación lineal que envía cada $\varphi(e_i,f_k)$ en $\beta(e_i,f_k)$. Para $v=\sum_iv^ie_i$ y $w=\sum_kw^kf_k$, la bilinealidad de $\varphi$ y de $\beta$ da
+
+$$
+\tilde\beta(\varphi(v,w))=\sum_{i,k}v^iw^k\,\tilde\beta(\varphi(e_i,f_k))=\sum_{i,k}v^iw^k\,\beta(e_i,f_k)=\beta(v,w).
+$$
+
+Cualquier otra aplicación lineal con esta propiedad coincide con $\tilde\beta$ en la base $\varphi(e_i,f_k)$ y, por lo tanto, en todo $Z$. $\square$
+
+Con este modelo, el espacio $T^p_q(V)$ de la Definición 1 es un producto tensorial de $p$ copias de $V$ y $q$ copias de $V^*$:
+
+$$
+T^p_q(V)\cong\underbrace{V\otimes\cdots\otimes V}_{p}\otimes\underbrace{V^*\otimes\cdots\otimes V^*}_{q}.
+$$
+
+Las dos definiciones de tensor, la multilineal y la universal, coinciden en dimensión finita. La universal tiene una virtud que se aprecia enseguida: muchas aplicaciones naturales quedan definidas sin elegir bases, porque basta exhibir una aplicación bilineal. Por ejemplo, la aplicación bilineal $V^*\times W\to\operatorname{Hom}(V,W)$ que envía $(\alpha,w)$ en $v\mapsto\alpha(v)\,w$ induce una aplicación lineal
+
+$$
+V^*\otimes W\longrightarrow\operatorname{Hom}(V,W),\qquad \alpha\otimes w\longmapsto\bigl(v\mapsto\alpha(v)\,w\bigr).
+\tag{7}
+$$
+
+Su imagen contiene las aplicaciones $e^j\otimes f_i$, cuya matriz tiene un $1$ en el lugar $(i,j)$ y ceros en el resto; como esas matrices generan todas las matrices, (7) es suprayectiva, y como los dos espacios tienen dimensión $\dim V\cdot\dim W$, es un isomorfismo. En dimensión finita, las aplicaciones lineales son tensores de tipo «un covector y un vector», lo que reencuentra por otro camino la identificación de $T^1_1(V)$ con los endomorfismos.
+
+La existencia del producto tensorial en general, sin hipótesis de dimensión, se demuestra con una construcción que el lector encontrará en cualquier texto de álgebra: se toma el espacio vectorial libre que tiene por base todos los pares $(v,w)$ y se lo cociente por el subespacio generado por las expresiones que deben anularse para que la clase de $(v,w)$ sea bilineal, como $(v+v',w)-(v,w)-(v',w)$ y $(\lambda v,w)-\lambda(v,w)$. La construcción es enorme e incómoda, pero la Proposición 6 garantiza que el resultado no depende de ella, y después de comprobar que existe nadie vuelve a mirarla.
+
+## Lo que cambia fuera de la dimensión finita
+
+Las dos últimas secciones usaron la dimensión finita en lugares concretos: para identificar $V$ con $V^{**}$, para identificar las aplicaciones lineales con $V^*\otimes W$ y para identificar $V^*\otimes W^*$ con las formas bilineales sobre $V\times W$. Fuera de ella estas identificaciones dejan de valer, y las definiciones de tensor se separan.
+
+La identificación (7) sigue definida en dimensión infinita, pero su imagen está formada solo por las aplicaciones de rango finito: un tensor de $V^*\otimes W$ es una suma finita $\sum_{r=1}^m\alpha_r\otimes w_r$, y la aplicación que define toma valores en el subespacio generado por $w_1,\ldots,w_m$. La identidad de un espacio de dimensión infinita no es de rango finito y, por lo tanto, no es un tensor de $V^*\otimes V$.
+
+Algo análogo ocurre con las formas bilineales. Consideremos el espacio $V=\mathbb K^{(\mathbb N)}$ de las sucesiones $(x^1,x^2,\ldots)$ de elementos de $\mathbb K$ con solo un número finito de términos no nulos, y la forma bilineal
+
+$$
+\beta(x,y)=\sum_{k\in\mathbb N}x^ky^k,
+$$
+
+que es una suma finita para cada par de sucesiones. Cada elemento $\tau=\sum_{r=1}^m\alpha_r\otimes\alpha'_r$ de $V^*\otimes V^*$ define la forma bilineal $(x,y)\mapsto\sum_r\alpha_r(x)\,\alpha'_r(y)$, y para cada $x$ fijo la forma lineal $y\mapsto\sum_r\alpha_r(x)\,\alpha'_r(y)$ pertenece al subespacio de $V^*$ generado por $\alpha'_1,\ldots,\alpha'_m$, cuya dimensión es a lo sumo $m$. En cambio, para la forma $\beta$, la forma lineal $y\mapsto\beta(e_k,y)$ es la que lee la coordenada $k$-ésima, y estas formas, una para cada $k\in\mathbb N$, son linealmente independientes. Ningún subespacio de dimensión finita las contiene a todas, de modo que $\beta$ no proviene de ningún elemento de $V^*\otimes V^*$. En dimensión infinita, las formas bilineales son estrictamente más que los tensores de tipo $(0,2)$ en el sentido del producto tensorial, y la Definición 1 y la Definición 5 describen objetos diferentes. Por eso el análisis funcional, donde los espacios de dimensión infinita son la regla, trabaja con productos tensoriales topológicos y debe elegir entre varias completaciones, y la elección no es inocente.
+
+La propiedad universal tampoco necesita un cuerpo. Sobre un anillo conmutativo, como $\mathbb Z$, la Definición 5 se aplica palabra por palabra a módulos, y allí los productos tensoriales se comportan de un modo que ninguna tabla de números podría anticipar. En $\mathbb Z/2\otimes_{\mathbb Z}\mathbb Z/3$, para todo par de elementos se cumple
+
+$$
+a\otimes b=3(a\otimes b)-2(a\otimes b)=a\otimes 3b-2a\otimes b=a\otimes0-0\otimes b=0,
+$$
+
+porque $3b=0$ en $\mathbb Z/3$ y $2a=0$ en $\mathbb Z/2$. El producto tensorial de dos grupos no nulos es el grupo nulo. Los elementos de un módulo no tienen coordenadas en general, y la definición universal es la única de las tres que sobrevive.
+
+## Campos tensoriales y coordenadas
+
+Cuando un físico o un geómetra habla de tensores, casi nunca piensa en un tensor sobre un espacio fijo $V$. Piensa en un **campo tensorial**: una asignación que a cada punto de una región del espacio, o de una variedad, le asocia un tensor sobre el espacio tangente en ese punto. La métrica de la relatividad general, el tensor de tensiones de un sólido y el tensor de curvatura son campos de este tipo.
+
+La ley de transformación cambia de aspecto, aunque no de contenido. En una región con coordenadas $(x^1,\ldots,x^n)$, el espacio tangente en cada punto tiene la base formada por las derivadas parciales $\partial/\partial x^i$, que son los vectores velocidad de las curvas en que solo varía una coordenada. Si se pasa a otras coordenadas $(x'^1,\ldots,x'^n)$, la regla de la cadena da
+
+$$
+\frac{\partial}{\partial x'^j}=\sum_i\frac{\partial x^i}{\partial x'^j}\,\frac{\partial}{\partial x^i},
+$$
+
+de modo que la matriz de cambio de base en cada punto es la matriz jacobiana $P^i_{\;j}=\partial x^i/\partial x'^j$, y su inversa, la jacobiana del cambio contrario. La ley (5) toma la forma que aparece en todos los textos de física, ya con la convención de Einstein, según la cual un índice repetido una vez arriba y una vez abajo indica una suma sobre ese índice:
+
+$$
+T'^{\,i_1\cdots i_p}_{\;j_1\cdots j_q}
+=\frac{\partial x'^{\,i_1}}{\partial x^{k_1}}\cdots\frac{\partial x'^{\,i_p}}{\partial x^{k_p}}\,
+\frac{\partial x^{l_1}}{\partial x'^{\,j_1}}\cdots\frac{\partial x^{l_q}}{\partial x'^{\,j_q}}\;
+T^{k_1\cdots k_p}_{\;l_1\cdots l_q}.
+\tag{8}
+$$
+
+Esta forma de la ley tiene una consecuencia que el geómetra usa a diario: si todas las componentes de un campo tensorial se anulan en un punto en algún sistema de coordenadas, se anulan allí en todos, porque (8) es lineal y homogénea en las componentes. Esa propiedad sirve para reconocer a los impostores, y el impostor más célebre de la geometría diferencial son los símbolos de Christoffel. Son números con tres índices, $\Gamma^i_{jk}$, que describen cómo varían los vectores de la base de un punto a otro, y se transforman según
+
+$$
+\Gamma'^{\,i}_{jk}
+=\frac{\partial x'^{\,i}}{\partial x^{l}}\,\frac{\partial x^{m}}{\partial x'^{\,j}}\,\frac{\partial x^{n}}{\partial x'^{\,k}}\;\Gamma^{l}_{mn}
++\frac{\partial x'^{\,i}}{\partial x^{l}}\,\frac{\partial^2x^{l}}{\partial x'^{\,j}\,\partial x'^{\,k}}.
+$$
+
+El primer término es el de un tensor de tipo $(1,2)$. El segundo, que contiene derivadas segundas del cambio de coordenadas, no depende de los $\Gamma$ y arruina la homogeneidad. En el plano euclídeo con coordenadas cartesianas todos los $\Gamma^i_{jk}$ son nulos, porque los vectores de la base son los mismos en todos los puntos. En coordenadas polares $(r,\theta)$, en cambio, el segundo término produce
+
+$$
+\Gamma^r_{\theta\theta}=-r,\qquad \Gamma^\theta_{r\theta}=\Gamma^\theta_{\theta r}=\frac1r,
+$$
+
+y los demás son nulos. Un objeto nulo en un sistema de coordenadas y no nulo en otro no es un tensor, por mucho que tenga índices arriba y abajo. La diferencia entre dos familias de símbolos de Christoffel, en cambio, sí es un tensor, porque el término inhomogéneo se cancela al restar. La geometría diferencial aprovecha este hecho a cada paso.
+
+La física de los materiales, donde la palabra nació, ofrece el ejemplo más tangible de un tensor genuino. Si en el interior de un sólido se imagina un pequeño trozo de superficie con vector normal unitario $n$, el material de un lado ejerce sobre el del otro una fuerza por unidad de área, la tracción $t(n)$. Augustin Cauchy demostró en la década de 1820, mediante un argumento de equilibrio sobre un tetraedro infinitesimal, que $t(n)$ depende linealmente de $n$: existe una aplicación lineal $\sigma$ tal que $t(n)=\sigma n$. Esa aplicación, que varía de punto a punto, es el tensor de tensiones. Sus componentes cambian al rotar los ejes, pero las tracciones que predice no cambian, porque son fuerzas reales sobre superficies reales. Los tensores de Voigt eran de esta clase, y el tensor de elasticidad que relaciona tensiones con deformaciones en un cristal es de orden cuatro.
+
+## Bases ortonormales y la supervivencia de la escalera
+
+Si las leyes (1) y (2) son distintas, ¿cómo es posible que la escalera de los arreglos funcione bien en tantos cursos de ingeniería y de física? La respuesta está en una coincidencia que conviene examinar, porque explica tanto la utilidad de la imagen como sus límites.
+
+Supongamos que $V$ tiene un producto interior $g$ y que solo se admiten cambios entre bases ortonormales. Entonces la matriz de cambio $P$ es ortogonal, $P^{-1}=P^{\mathsf T}$, y las leyes (1) y (2) se convierten en la misma. Con la matriz de rotación de ángulo $\pi/6$, por ejemplo, la tabla $M$ de la apertura se transforma en la misma matriz nueva tanto si representa a $A$ como si representa a $B$. Lo mismo ocurre en general: si $P$ es ortogonal, el factor $P^{-1}$ y el factor $P^{\mathsf T}$ de (5) coinciden, y la distinción entre índices de arriba y de abajo deja de tener efectos visibles. Quien trabaja siempre con ejes cartesianos ortonormales, como el ingeniero que calcula tensiones en una viga, puede olvidarse de la variancia sin cometer errores, y es razonable que lo haga.
+
+Lo que el producto interior hace, en términos más intrínsecos, es identificar $V$ con $V^*$. A cada vector $v$ le corresponde el covector $g(v,\cdot)$, cuyas componentes son $v_i=g_{ij}v^j$, con la convención de Einstein; en una base ortonormal, $g_{ij}=\delta_{ij}$ y las componentes de arriba y las de abajo coinciden numéricamente. Esta operación se llama **bajar un índice**, y la inversa, **subirlo**. Con ella, un tensor de tipo $(1,1)$ puede convertirse en uno de tipo $(0,2)$ y viceversa: en un espacio con producto interior, la aplicación $A$ y la forma bilineal $(u,v)\mapsto g(u,Av)$ se determinan mutuamente. Pero la identificación depende de $g$, y en cuanto se usan coordenadas curvilíneas, como en relatividad o en mecánica de medios continuos con coordenadas polares, o en cuanto no hay producto interior a la vista, como en la mecánica hamiltoniana o en termodinámica, la distinción reaparece con toda su fuerza.
+
+Una operación que no depende de producto interior alguno es la **contracción**. La aplicación $V^*\times V\to\mathbb K$, $(\alpha,v)\mapsto\alpha(v)$, es bilineal, y por la propiedad universal induce una aplicación lineal $C\colon V^*\otimes V\to\mathbb K$ con $C(\alpha\otimes v)=\alpha(v)$. En componentes, por (6), $C(T)=\sum_iT^i_{\;i}$. Si $T$ es el tensor de tipo $(1,1)$ asociado a una aplicación lineal $A$, esta suma es la traza de la matriz de $A$. La contracción proporciona una demostración de que la traza de una aplicación lineal no depende de la base que no usa determinantes ni polinomios característicos: la traza es el valor de una aplicación lineal $C$ que se definió sin elegir base. La misma idea, aplicada a un par formado por un índice de arriba y uno de abajo, define contracciones $T^p_q(V)\to T^{p-1}_{q-1}(V)$ para todos los tipos, y las sumas sobre un índice repetido arriba y abajo que hace la convención de Einstein son siempre contracciones. La suma de dos índices de abajo, en cambio, no define nada intrínseco sin un producto interior que suba uno de ellos, y por eso la convención la prohíbe.
+
+En informática, y en particular en el aprendizaje automático, la palabra *tensor* designa hoy un arreglo multidimensional de números, y bibliotecas como TensorFlow o PyTorch llevan el nombre en ese sentido. Las operaciones que esas bibliotecas ofrecen, como la suma sobre índices repetidos, son las mismas de la contracción, y el uso del término es legítimo como nombre de una estructura de datos. Ese uso describe, sin embargo, las coordenadas de un tensor en una base fija, o simplemente una tabla, sin ninguna ley de transformación asociada. Es la acepción de la escalera, adoptada con plena conciencia por una disciplina a la que los cambios de base no le interesan.
+
+## Volver a la frase
+
+Con todo lo anterior a la vista, la frase «un tensor es la generalización del vector» puede examinarse cláusula por cláusula. Es correcta si significa que los vectores son tensores de tipo $(1,0)$, que los espacios $T^p_q(V)$ incluyen a $V$ como caso particular y que muchas construcciones sobre vectores se extienden a tensores. Es engañosa si sugiere que un tensor es algo esencialmente distinto de un vector, porque todo tensor es un vector de algún espacio $T^p_q(V)$. Y es incorrecta si se la lee como definición, porque no dice qué relación tiene el tensor con el espacio $V$, y esa relación es todo el contenido del concepto. La versión escolar, que hace del tensor una tabla de números con muchos índices, agrava el problema, ya que confunde el objeto con sus coordenadas en una base y borra la diferencia entre índices de arriba y de abajo, que es el motivo por el cual el concepto existe.
+
+Una formulación que conserva lo útil de la intuición sin heredar sus errores dice que un tensor de tipo $(p,q)$ sobre $V$ es una aplicación multilineal que recibe $p$ covectores y $q$ vectores, o, de manera equivalente en dimensión finita, un elemento del producto tensorial de $p$ copias de $V$ y $q$ copias de $V^*$; los escalares, los vectores, los covectores, las formas bilineales y las aplicaciones lineales son sus casos de orden más bajo.
+
+La matriz $M$ del comienzo puede leerse otra vez desde aquí. Si se la declara tensor de tipo $(1,1)$, es la aplicación lineal $A$, su traza $4$ es un invariante y en la base $(e_1,2e_2)$ se escribe con un $\tfrac12$ en la esquina inferior izquierda. Si se la declara tensor de tipo $(0,2)$, es la forma bilineal $B$, su traza no significa nada y en la misma base se escribe con un $8$ en la esquina inferior derecha. Si se la declara solamente una tabla de números, no hay nada más que decir de ella, porque una tabla sin su ley de transformación no sabe todavía qué es.
+
+## Ejercicios
+
+**Ejercicio 1.** Sea $B$ la forma bilineal sobre $\mathbb R^2$ cuya matriz en la base canónica es la matriz $M$ de la apertura. Demuestra que el signo del determinante de la matriz de $B$ no depende de la base, mientras que su valor sí depende de ella. Halla una base en la que la matriz de $B$ tenga determinante $1$.
+
+**Ejercicio 2.** Demuestra que el tensor $e_1\otimes e_2-e_2\otimes e_1\in T^2_0(V)$, con $\dim V\geq2$, no es descomponible. Demuestra después que todo tensor antisimétrico de $T^2_0(V)$ no nulo tiene rango tensorial par.
+
+**Ejercicio 3.** Demuestra que la delta de Kronecker define un tensor de tipo $(1,1)$ que tiene las mismas componentes en todas las bases. Demuestra que, en cambio, si se declara que el arreglo $\delta_{ij}$ son las componentes de un tensor de tipo $(0,2)$ en una base, ese tensor tiene componentes $\delta_{ij}$ en otra base si y solo si la matriz de cambio $P$ es ortogonal.
+
+**Ejercicio 4.** Sean $m,n\in\mathbb N$ y $d=\operatorname{mcd}(m,n)$. Demuestra que $\mathbb Z/m\otimes_{\mathbb Z}\mathbb Z/n\cong\mathbb Z/d$.
+
+### Soluciones
+
+**Solución 1.** Por (2), si $P$ es la matriz de cambio de base, la nueva matriz de $B$ es $P^{\mathsf T}MP$, cuyo determinante es $(\det P)^2\det M=3(\det P)^2$. Como $(\det P)^2>0$ para toda matriz invertible real, el signo es siempre positivo, y el valor puede ser cualquier número positivo, porque $(\det P)^2$ recorre todos los reales positivos cuando $P$ recorre las matrices diagonales $\operatorname{diag}(1,c)$ con $c\neq0$. Para obtener determinante $1$ basta $(\det P)^2=1/3$; por ejemplo, $P=\operatorname{diag}(1,1/\sqrt3)$, es decir, la base $(e_1,e_2/\sqrt3)$. La matriz nueva es entonces
+$$
+\begin{pmatrix}2&1/\sqrt3\\1/\sqrt3&2/3\end{pmatrix},
+$$
+cuyo determinante es $4/3-1/3=1$. Para la aplicación lineal $A$ representada por la misma tabla, en cambio, el determinante vale $3$ en todas las bases, porque por (1) las matrices nuevas son semejantes a $M$.
+
+**Solución 2.** Las componentes del tensor son $T^{12}=1$, $T^{21}=-1$ y las demás nulas; su matriz tiene un bloque $\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ en las dos primeras filas y columnas y ceros en el resto, y su rango es $2$. Como un tensor descomponible $u\otimes v$ tiene por matriz $uv^{\mathsf T}$, de rango a lo sumo uno, el tensor dado no es descomponible. Para la segunda parte, la matriz de componentes de un tensor antisimétrico de orden dos es una matriz antisimétrica, $M^{\mathsf T}=-M$, y el rango tensorial coincide con el rango de esa matriz. El rango de una matriz antisimétrica es par, y para verlo basta trabajar con la forma bilineal $\omega(x,y)=x^{\mathsf T}My$, que cumple $\omega(y,x)=-\omega(x,y)$ y, en particular, $\omega(x,x)=0$. Si $\omega\neq0$, existen $u$, $v$ con $\omega(u,v)\neq0$, y reescalando $u$ se consigue $\omega(u,v)=1$. Sea $W$ el plano generado por $u$ y $v$, y sea $W'$ el conjunto de los $x$ con $\omega(x,u)=\omega(x,v)=0$. Todo $x$ se escribe como
+$$
+x=\bigl(\omega(x,v)\,u-\omega(x,u)\,v\bigr)+\bigl(x-\omega(x,v)\,u+\omega(x,u)\,v\bigr),
+$$
+donde el primer sumando está en $W$ y el segundo en $W'$, como se comprueba evaluando $\omega$ contra $u$ y contra $v$; y $W\cap W'=\{0\}$, porque si $au+bv\in W'$, entonces $0=\omega(au+bv,u)=-b$ y $0=\omega(au+bv,v)=a$. En una base formada por $u$, $v$ y una base de $W'$, la matriz de $\omega$ es la suma por bloques de $\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ y de la matriz de la restricción de $\omega$ a $W'$, que vuelve a ser antisimétrica. Por inducción sobre la dimensión, en una base adecuada la matriz es una suma de bloques $\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ y de ceros, y su rango es el doble del número de bloques. Como el rango de la matriz de componentes no depende de la base, el rango tensorial es par.
+
+**Solución 3.** El tensor de tipo $(1,1)$ asociado a la aplicación identidad tiene componentes $\delta^i_{\;j}$ en la base $(e_i)$, porque la matriz de la identidad es la matriz identidad. Por (1), en otra base sus componentes forman la matriz $P^{-1}IP=I$, de modo que son otra vez $\delta^i_{\;j}$. Otra manera de verlo: el tensor es $(\alpha,v)\mapsto\alpha(v)$, que no menciona ninguna base, y sus componentes en una base cualquiera son $e^i(e_j)=\delta^i_{\;j}$. Si en cambio el arreglo $\delta_{ij}$ son las componentes de un tensor de tipo $(0,2)$ en la base $(e_i)$, ese tensor es el producto interior $g$ para el cual la base $(e_i)$ es ortonormal, y por (2) sus componentes en otra base forman la matriz $P^{\mathsf T}IP=P^{\mathsf T}P$. Esta matriz es la identidad si y solo si $P^{\mathsf T}P=I$, es decir, si y solo si $P$ es ortogonal. El arreglo es el mismo y los objetos son distintos: uno no depende de nada y el otro depende de la elección de qué bases se declaran ortonormales.
+
+**Solución 4.** Todo elemento de $\mathbb Z/m\otimes\mathbb Z/n$ es suma de elementos $a\otimes b$, y por bilinealidad $a\otimes b=ab\,(1\otimes1)$ si se escriben $a$ y $b$ como múltiplos enteros de $1$; por lo tanto, el grupo es cíclico y está generado por $1\otimes1$. Por la identidad de Bézout existen enteros $r$, $s$ con $d=rm+sn$, y entonces
+$$
+d\,(1\otimes1)=rm\,(1\otimes1)+sn\,(1\otimes1)=(rm\cdot1)\otimes1+1\otimes(sn\cdot1)=0\otimes1+1\otimes0=0.
+$$
+Así, el grupo es cíclico de orden a lo sumo $d$. Para ver que el orden es exactamente $d$ se usa la propiedad universal: la aplicación $\beta\colon\mathbb Z/m\times\mathbb Z/n\to\mathbb Z/d$ definida por $\beta(a,b)=ab\bmod d$ está bien definida, porque $d$ divide a $m$ y a $n$ y, por lo tanto, el producto $ab$ módulo $d$ no depende de los representantes elegidos; además es bilineal. La aplicación lineal inducida envía $1\otimes1$ en $1$, que tiene orden $d$ en $\mathbb Z/d$, de modo que $1\otimes1$ tiene orden al menos $d$. En conclusión, $\mathbb Z/m\otimes\mathbb Z/n$ es cíclico de orden $d$, isomorfo a $\mathbb Z/d$. El caso $m=2$, $n=3$ da el grupo nulo calculado en el texto.
+
+## Fuentes y referencias
+
+**[1]** Gregorio Ricci-Curbastro y Tullio Levi-Civita. «Méthodes de calcul différentiel absolu et leurs applications». *Mathematische Annalen*, 54 (1900), pp. 125–201.
+
+**[2]** Woldemar Voigt. *Die fundamentalen physikalischen Eigenschaften der Krystalle in elementarer Darstellung*. Veit, Leipzig, 1898.
+
+**[3]** Hassler Whitney. «Tensor products of Abelian groups». *Duke Mathematical Journal*, 4 (1938), pp. 495–528.
+
+**[4]** Paul R. Halmos. *Finite-Dimensional Vector Spaces*. 2.ª ed., Van Nostrand, 1958 (reedición Springer, Undergraduate Texts in Mathematics). Capítulos sobre espacios duales, productos tensoriales y álgebra multilineal.
+
+**[5]** Nicolas Bourbaki. *Algèbre*, capítulos II y III. Hermann, París (ed. revisada, Springer). Producto tensorial por propiedad universal y álgebra tensorial.
+
+**[6]** Alexei I. Kostrikin y Yuri I. Manin. *Linear Algebra and Geometry*. Gordon and Breach, 1989. Capítulo sobre álgebra tensorial.
+
+**[7]** Steven Roman. *Advanced Linear Algebra*. 3.ª ed., Springer, Graduate Texts in Mathematics 135, 2008. Capítulo sobre productos tensoriales, incluido el caso de dimensión infinita.
+
+**[8]** Charles W. Misner, Kip S. Thorne y John A. Wheeler. *Gravitation*. W. H. Freeman, 1973. Capítulos 2 y 3: tensores como máquinas multilineales y su uso en física.
+
+**[9]** Volker Strassen. «Gaussian elimination is not optimal». *Numerische Mathematik*, 13 (1969), pp. 354–356.
+
+**[10]** Shmuel Winograd. «On multiplication of 2 × 2 matrices». *Linear Algebra and its Applications*, 4 (1971), pp. 381–388.
+
+**[11]** Johan Håstad. «Tensor rank is NP-complete». *Journal of Algorithms*, 11 (1990), pp. 644–654.
+
+**[12]** Christopher J. Hillar y Lek-Heng Lim. «Most tensor problems are NP-hard». *Journal of the ACM*, 60 (2013), artículo 45.
