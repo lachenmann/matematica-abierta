@@ -1,7 +1,6 @@
 ---
 title: "Simetrías y conservación"
 subtitle: "Física para matemáticos · Tomo I · Capítulo 23"
-author: "A. Peña"
 description: "Capítulo 23 de la edición revisada, con problemas y soluciones desarrolladas."
 content-id: MA-BCH-0367
 source-id: FISPM-r20261021-C23

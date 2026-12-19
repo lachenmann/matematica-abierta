@@ -1,7 +1,6 @@
 ---
 title: "El problema de medir"
 subtitle: "Física para matemáticos · Tomo I · Capítulo 0"
-author: "A. Peña"
 description: "Capítulo 0 de la edición revisada, con problemas y soluciones desarrolladas."
 content-id: MA-BCH-0343
 source-id: FISPM-r20261021-C00

@@ -1,7 +1,6 @@
 ---
 title: "Momento lineal, impulso y centro de masa"
 subtitle: "Física para matemáticos · Tomo I · Capítulo 14"
-author: "A. Peña"
 description: "Capítulo 14 del Tomo I de Física para matemáticos, con ejercicios y soluciones desarrolladas."
 archived-content-id: MA-BCH-0354
 source-id: FISPM-T1-C14

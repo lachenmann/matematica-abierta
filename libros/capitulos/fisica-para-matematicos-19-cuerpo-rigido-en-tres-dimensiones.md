@@ -1,7 +1,6 @@
 ---
 title: "Cuerpo rígido en tres dimensiones"
 subtitle: "Física para matemáticos · Tomo I · Capítulo 19"
-author: "A. Peña"
 description: "Capítulo 19 de la edición revisada, con problemas y soluciones desarrolladas."
 content-id: MA-BCH-0361
 source-id: FISPM-r20261021-C19

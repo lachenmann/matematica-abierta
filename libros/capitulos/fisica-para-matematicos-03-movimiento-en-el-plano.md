@@ -1,7 +1,6 @@
 ---
 title: "Movimiento en el plano"
 subtitle: "Física para matemáticos · Tomo I · Capítulo 3"
-author: "A. Peña"
 description: "Capítulo 3 de la edición revisada, con problemas y soluciones desarrolladas."
 content-id: MA-BCH-0348
 source-id: FISPM-r20261021-C03

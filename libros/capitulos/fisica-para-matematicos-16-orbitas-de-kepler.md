@@ -1,7 +1,6 @@
 ---
 title: "Órbitas de Kepler"
 subtitle: "Física para matemáticos · Tomo I · Capítulo 16"
-author: "A. Peña"
 description: "Capítulo 16 de la edición revisada, con problemas y soluciones desarrolladas."
 content-id: MA-BCH-0358
 source-id: FISPM-r20261021-C16

@@ -1,7 +1,6 @@
 ---
 title: "Sistemas abiertos y transferencia de masa"
 subtitle: "Física para matemáticos · Tomo I · Capítulo 27"
-author: "A. Peña"
 description: "Capítulo 27 de la edición revisada, con problemas y soluciones desarrolladas."
 content-id: MA-BCH-0395
 source-id: FISPM-r20261021-C27

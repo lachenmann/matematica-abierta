@@ -1,7 +1,6 @@
 ---
 title: "Poisson y geometría del espacio de fases"
 subtitle: "Física para matemáticos · Tomo I · Capítulo 25"
-author: "A. Peña"
 description: "Capítulo 25 de la edición revisada, con problemas y soluciones desarrolladas."
 content-id: MA-BCH-0369
 source-id: FISPM-r20261021-C25

@@ -1,7 +1,6 @@
 ---
 title: "Marcos acelerados y giratorios"
 subtitle: "Física para matemáticos · Tomo I · Capítulo 18"
-author: "A. Peña"
 description: "Capítulo 18 de la edición revisada, con problemas y soluciones desarrolladas."
 content-id: MA-BCH-0360
 source-id: FISPM-r20261021-C18

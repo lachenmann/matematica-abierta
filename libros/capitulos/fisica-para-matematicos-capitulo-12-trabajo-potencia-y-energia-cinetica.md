@@ -1,7 +1,6 @@
 ---
 title: "Trabajo, potencia y energía cinética"
 subtitle: "Física para matemáticos · Tomo I · Capítulo 12"
-author: "A. Peña"
 description: "Capítulo 12 del Tomo I de Física para matemáticos, con ejercicios y soluciones desarrolladas."
 archived-content-id: MA-BCH-0352
 source-id: FISPM-T1-C12

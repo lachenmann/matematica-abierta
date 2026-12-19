@@ -1,7 +1,6 @@
 ---
 title: "Dos cuerpos y fuerzas centrales"
 subtitle: "Física para matemáticos · Tomo I · Capítulo 15"
-author: "A. Peña"
 description: "Capítulo 15 de la edición revisada, con problemas y soluciones desarrolladas."
 content-id: MA-BCH-0357
 source-id: FISPM-r20261021-C15

@@ -1,7 +1,6 @@
 ---
 title: "Sistemas dinámicos, estabilidad y caos"
 subtitle: "Física para matemáticos · Tomo I · Capítulo 30"
-author: "A. Peña"
 description: "Capítulo 30 del Tomo I de Física para matemáticos, con ejercicios y soluciones desarrolladas."
 archived-content-id: MA-BCH-0370
 source-id: FISPM-T1-C30

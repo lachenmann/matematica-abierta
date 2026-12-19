@@ -1,7 +1,6 @@
 ---
 title: "Trabajo virtual, coordenadas generalizadas y acción"
 subtitle: "Física para matemáticos · Tomo I · Capítulo 21"
-author: "A. Peña"
 description: "Capítulo 21 de la edición revisada, con problemas y soluciones desarrolladas."
 content-id: MA-BCH-0365
 source-id: FISPM-r20261021-C21

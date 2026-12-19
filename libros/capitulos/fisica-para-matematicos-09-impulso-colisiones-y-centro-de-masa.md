@@ -1,7 +1,6 @@
 ---
 title: "Impulso, colisiones y centro de masa"
 subtitle: "Física para matemáticos · Tomo I · Capítulo 9"
-author: "A. Peña"
 description: "Capítulo 9 de la edición revisada, con problemas y soluciones desarrolladas."
 content-id: MA-BCH-0354
 source-id: FISPM-r20261021-C09

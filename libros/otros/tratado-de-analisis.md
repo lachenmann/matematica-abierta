@@ -1,7 +1,7 @@
 ---
 title: "Tratado de análisis"
 description: "Tratado moderno de análisis que reconstruye los sistemas numéricos desde fundamentos explícitos y desarrolla progresivamente el análisis real."
-author: "Gustav A. Tacheck"
+author: "Gustav A. Tachek"
 content-id: MA-BOK-0003
 content-type: book
 status: published

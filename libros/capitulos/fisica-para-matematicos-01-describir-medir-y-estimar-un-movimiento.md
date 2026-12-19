@@ -1,7 +1,6 @@
 ---
 title: "Describir, medir y estimar un movimiento"
 subtitle: "Física para matemáticos · Tomo I · Capítulo 1"
-author: "A. Peña"
 description: "Capítulo 1 de la edición revisada, con problemas y soluciones desarrolladas."
 content-id: MA-BCH-0345
 source-id: FISPM-r20261021-C01

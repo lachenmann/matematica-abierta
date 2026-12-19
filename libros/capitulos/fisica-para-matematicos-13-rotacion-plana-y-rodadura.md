@@ -1,7 +1,6 @@
 ---
 title: "Rotación plana y rodadura"
 subtitle: "Física para matemáticos · Tomo I · Capítulo 13"
-author: "A. Peña"
 description: "Capítulo 13 de la edición revisada, con problemas y soluciones desarrolladas."
 content-id: MA-BCH-0362
 source-id: FISPM-r20261021-C13
