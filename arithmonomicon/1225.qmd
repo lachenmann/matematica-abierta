@@ -1,24 +1,21 @@
 ---
-title: "1225 · Del 6 al 35 de un salto"
-description: "Cómo pasar del 36 al 1225 y encontrar todos los cuadrados triangulares mediante una regla que se puede invertir."
+title: "1225 · La sucesión de los cuadrados triangulares"
+description: "¿Cómo obtener todos los números que son a la vez cuadrados y triangulares, sin omitir ninguno?"
 document-id: MA-ARN-N-1225
 toc: false
 ---
 
 [Arithmonomicón](index.qmd) · [Índice de números](index.qmd#numeros)
 
-En la entrada del [1296](1296.qmd) dejamos al lector la tarea de seguir sumando enteros hasta que, después del 36, volviera a aparecer un cuadrado. Hay que sumar cuarenta y un términos más.
+El 1225 es a la vez un cuadrado y un número triangular,
 
 $$
-\begin{aligned}
-1+2+\cdots+8&=6^2,\\
-1+2+\cdots+49&=35^2=1225.
-\end{aligned}
+1225=35^2=\frac{49\cdot50}{2}=1+2+\cdots+49.
 $$
 
-¿Se podrá pasar del 6 al 35 sin hacer las cuarenta y una sumas? La dificultad está en saber que, al dar el salto, no se ha dejado atrás otro cuadrado.
+El 1 y el 36 tienen la misma propiedad. Nos proponemos obtener todos los enteros positivos que la poseen, en orden creciente. Una regla que produzca indefinidamente nuevos ejemplos resolvería solo parte del problema. Habría que demostrar además que cualquier cuadrado triangular aparece al aplicar la regla un número finito de veces.
 
-## Dos cuentas que difieren en uno
+## La ecuación de Pell
 
 Una suma de la forma $1+2+\cdots+n$ se llama *número triangular*. Buscamos enteros positivos $n$ y $y$ tales que ese número sea $y^2$. Al escribir la suma dos veces, una al derecho y la otra al revés, se obtienen $n$ parejas que suman $n+1$. De ahí que
 
@@ -32,7 +29,9 @@ $$
 x^2-8y^2=1.
 $$
 
-También podemos volver. Si dos enteros positivos $x,y$ cumplen esta igualdad, $x^2$ es impar, de modo que $n=(x-1)/2$ es entero y la suma hasta $n$ vale $y^2$.
+Es un caso de la *ecuación de Pell*, de la forma $x^2-Dy^2=1$, donde $D$ es un entero positivo que no es un cuadrado. Aquí $D=8$. La transformación es reversible. Si dos enteros positivos $x,y$ cumplen esta igualdad, $x^2$ es impar, de modo que $n=(x-1)/2$ es un entero positivo, pues $x\geq3$, y la suma hasta $n$ vale $y^2$.
+
+## Cómo generar soluciones
 
 El primer ejemplo, $1=1^2$, nos da $x=3$, $y=1$. Conviene escribir la cuenta $3^2-8=1$ como un producto.
 
@@ -61,14 +60,14 @@ $$
 3\cdot17+8\cdot6=99,\qquad 17+3\cdot6=35.
 $$
 
-Ahí están el 35 y, escondido en el 99, el 49. Se puede comprobar la regla sin raíces. Al desarrollar los cuadrados se cancelan los dos términos en $xy$ y queda
+Esta pareja da $y=35$ y $n=(99-1)/2=49$. Se puede comprobar la regla sin raíces. Al desarrollar los cuadrados se cancelan los dos términos en $xy$ y queda
 
 $$
 (3x+8y)^2-8(x+3y)^2
 =(9-8)(x^2-8y^2).
 $$
 
-## El camino de vuelta
+## Demostración por descenso
 
 La regla nos dará tantos ejemplos como queramos. Para averiguar si nos dará *todos*, tomemos cualquier solución positiva e intentemos deshacer el último paso. El factor que deshace la multiplicación por $3+\sqrt{8}$ es $3-\sqrt{8}$. Al multiplicar ahora por él obtenemos la pareja
 
@@ -92,7 +91,7 @@ $$
 
 Por tanto, $2y<x<3y$, lo cual da $0<v<y$. Cada retroceso disminuye el valor de $y$. Forzosamente llegaremos a $y=1$, donde solo cabe $x=3$. Al recorrer en sentido inverso los pasos que acabamos de dar, la regla de ida recupera la solución de la que partimos.
 
-Ya podemos leer la tabla sin temor a los saltos. La segunda columna crece en cada paso de ida y toda solución figura en ella con su correspondiente $x$.
+Como $x+3y>y$, cada paso de ida aumenta estrictamente la raíz del cuadrado triangular. El descenso prueba que la tabla, prolongada indefinidamente, contiene todas las soluciones positivas y las contiene una sola vez.
 
 | $x$ | $y$ | Último sumando $(x-1)/2$ | Suma $y^2$ |
 | ---: | ---: | ---: | ---: |
@@ -101,6 +100,23 @@ Ya podemos leer la tabla sin temor a los saltos. La segunda columna crece en cad
 | 99 | 35 | 49 | 1225 |
 | 577 | 204 | 288 | 41616 |
 
-Entre el 36 y el 1225 no se perdió ningún cuadrado triangular. Para encontrar el siguiente por el procedimiento de la suma habría que añadir todavía 239 términos. Por el nuestro basta calcular $99+3\cdot35=204$ y elevarlo al cuadrado.
+## Una recurrencia para las raíces
+
+Si nos interesan únicamente las raíces de los cuadrados triangulares, podemos prescindir de la primera columna. Consideremos tres filas sucesivas. Si en la central figura la pareja $(x,y)$, en la columna de las raíces tenemos
+
+$$
+3y-x,\qquad y,\qquad 3y+x.
+$$
+
+La suma de las raíces vecinas es seis veces la raíz central. Si numeramos las raíces en orden creciente, obtenemos
+
+$$
+y_1=1,\qquad y_2=6,\qquad
+y_{k+1}=6y_k-y_{k-1}\quad(k\geq2).
+$$
+
+Por eso a 1 y 6 les sigue $6\cdot6-1=35$, y a 6 y 35 les sigue $6\cdot35-6=204$. La demostración por descenso es lo que permite afirmar que entre $6^2$ y $35^2$ no hay otro cuadrado triangular.
+
+La misma recurrencia resuelve una cuestión sobre los cubos. Puesto que la suma de los $n$ primeros cubos es el cuadrado del $n$-ésimo número triangular, las cuartas potencias que se obtienen de este modo son precisamente los $y_k^4$. La demostración de la identidad se encuentra en la entrada del [1296](1296.qmd).
 
 [Índice de números](index.qmd#numeros) · [Arithmonomicón](index.qmd)
