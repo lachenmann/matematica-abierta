@@ -6,9 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Cómo reconstruir el tablero del gato a partir de las ocho ternas de números distintos del 1 al 9 que suman 15.">
+<meta name="description" content="¿Qué determina la posición de cada número cuando las filas, las columnas y las diagonales suman 15?">
 
-<title>15 · El gato sin tablero – Matemática Abierta</title>
+<title>15 · La unicidad del cuadrado mágico de orden tres – Matemática Abierta</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -150,11 +150,11 @@ window.Quarto = {
 };
 </script>
 
-<meta property="og:title" content="15 · El gato sin tablero – Matemática Abierta">
-<meta property="og:description" content="Cómo reconstruir el tablero del gato a partir de las ocho ternas de números distintos del 1 al 9 que suman 15.">
+<meta property="og:title" content="15 · La unicidad del cuadrado mágico de orden tres – Matemática Abierta">
+<meta property="og:description" content="¿Qué determina la posición de cada número cuando las filas, las columnas y las diagonales suman 15?">
 <meta property="og:site_name" content="Matemática Abierta">
-<meta name="twitter:title" content="15 · El gato sin tablero – Matemática Abierta">
-<meta name="twitter:description" content="Cómo reconstruir el tablero del gato a partir de las ocho ternas de números distintos del 1 al 9 que suman 15.">
+<meta name="twitter:title" content="15 · La unicidad del cuadrado mágico de orden tres – Matemática Abierta">
+<meta name="twitter:description" content="¿Qué determina la posición de cada número cuando las filas, las columnas y las diagonales suman 15?">
 <meta name="twitter:card" content="summary">
 </head>
 
@@ -537,12 +537,12 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">15 · El gato sin tablero</h1>
+<h1 class="title">15 · La unicidad del cuadrado mágico de orden tres</h1>
 </div>
 
 <div>
   <div class="description">
-    Cómo reconstruir el tablero del gato a partir de las ocho ternas de números distintos del 1 al 9 que suman 15.
+    ¿Qué determina la posición de cada número cuando las filas, las columnas y las diagonales suman 15?
   </div>
 </div>
 
@@ -560,55 +560,80 @@ window.Quarto = {
 
 
 <p><a href="../arithmonomicon/index.html">Arithmonomicón</a> · <a href="../arithmonomicon/index.html#numeros">Índice de números</a></p>
-<p>Hay nueve papeles sobre la mesa, numerados del 1 al 9. Dos personas se turnan para retirar un papel cada vez. Gana la primera que reúna entre los suyos tres que sumen 15. Si se acaban los papeles sin que nadie lo consiga, hay empate.</p>
-<p>Usted ha retirado el 8 y el 1. Su adversario tiene el 5 y el 3. Le toca jugar a usted.</p>
-<p>Conviene tomar el 6. Si se ha demorado un momento en advertirlo, pruebe a jugar la misma partida sobre este tablero.</p>
+<style>
+.arn-complemento{margin:1.5rem 0;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 26%,transparent);border-radius:.4rem;padding:.75rem 1rem}
+.arn-complemento>summary{cursor:pointer;font-weight:600}
+.arn-complemento[open]>summary{margin-bottom:1rem}
+.arn-complemento>:last-child{margin-bottom:0}
+.arn-complemento table{font-variant-numeric:tabular-nums}
+@media print{.arn-complemento{border:0;padding:0}.arn-complemento::details-content{display:block!important}.arn-complemento>summary{list-style:none}}
+</style>
+<p>Si en un cuadrado de tres filas y tres columnas se escriben una sola vez los números del 1 al 9, la suma de las nueve casillas es 45. Si las tres filas tienen la misma suma, a cada una le corresponden 15 unidades. No hay libertad para elegir otra suma.</p>
+<p>¿Cuánta libertad queda para colocar los números si exigimos que también las tres columnas y las dos diagonales sumen 15?</p>
+<p>A una disposición que cumple estas condiciones se la llama <em>cuadrado mágico de orden tres</em>. Con los números del 1 al 9 hay <strong>un solo cuadrado de esta especie, salvo giros y reflexiones</strong>.</p>
+<section id="las-ternas-de-suma-15" class="level2">
+<h2 class="anchored" data-anchor-id="las-ternas-de-suma-15">Las ternas de suma 15</h2>
+<p>Conviene dejar por un momento el cuadrado y averiguar de cuántas maneras se puede escribir</p>
 <p><span class="math display">\[
-\begin{array}{c|c|c}
-\mathbf{8}&amp;\mathbf{1}&amp;6\\ \hline
-3&amp;5&amp;7\\ \hline
-4&amp;9&amp;2
-\end{array}
+a+b+c=15,\qquad 1\leq a&lt;b&lt;c\leq 9.
 \]</span></p>
-<p>Acaba de completar la primera fila. También habría ganado de haber reunido los tres números de cualquier otra fila, columna o diagonal. La duda es si se puede ganar <em>de alguna otra manera</em>.</p>
-<section id="las-ocho-ternas" class="level2">
-<h2 class="anchored" data-anchor-id="las-ocho-ternas">Las ocho ternas</h2>
-<p>Ordenemos de menor a mayor los tres números de una jugada ganadora. El primero a lo sumo vale 4, pues si fuese mayor la suma sería por lo menos <span class="math inline">\(5+6+7=18\)</span>.</p>
-<p>Si el primero es 1, los otros dos deben sumar 14. Como ninguno pasa de 9, el segundo vale por lo menos 5. Y como ha de ser menor que el tercero, vale menos de 7. Quedan las parejas <span class="math inline">\((5,9)\)</span> y <span class="math inline">\((6,8)\)</span>. Repitiendo la cuenta para cada comienzo se obtiene la lista entera.</p>
+<p>El menor sumando a lo sumo vale 4. Si valiera 5 o más, la suma sería por lo menos <span class="math inline">\(5+6+7=18\)</span>. Fijado <span class="math inline">\(a\)</span>, basta determinar <span class="math inline">\(b\)</span>, ya que <span class="math inline">\(c=15-a-b\)</span>. La condición <span class="math inline">\(c\leq 9\)</span> exige <span class="math inline">\(b\geq 6-a\)</span>, y la condición <span class="math inline">\(b&lt;c\)</span> exige <span class="math inline">\(2b&lt;15-a\)</span>.</p>
+<p>Para <span class="math inline">\(a=1\)</span>, por ejemplo, resulta <span class="math inline">\(5\leq b&lt;7\)</span>. En los cuatro casos, teniendo en cuenta también que <span class="math inline">\(b&gt;a\)</span>, obtenemos la tabla siguiente.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th style="text-align: right;">Primero</th>
-<th style="text-align: left;">Parejas que completan 15</th>
+<th style="text-align: right;"><span class="math inline">\(a\)</span></th>
+<th style="text-align: left;">Valores de <span class="math inline">\(b\)</span></th>
+<th style="text-align: left;">Parejas <span class="math inline">\((b,c)\)</span></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: right;">1</td>
+<td style="text-align: left;">5, 6</td>
 <td style="text-align: left;"><span class="math inline">\((5,9)\)</span>, <span class="math inline">\((6,8)\)</span></td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">2</td>
+<td style="text-align: left;">4, 5, 6</td>
 <td style="text-align: left;"><span class="math inline">\((4,9)\)</span>, <span class="math inline">\((5,8)\)</span>, <span class="math inline">\((6,7)\)</span></td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">3</td>
+<td style="text-align: left;">4, 5</td>
 <td style="text-align: left;"><span class="math inline">\((4,8)\)</span>, <span class="math inline">\((5,7)\)</span></td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">4</td>
+<td style="text-align: left;">5</td>
 <td style="text-align: left;"><span class="math inline">\((5,6)\)</span></td>
 </tr>
 </tbody>
 </table>
-<p>Hay ocho ternas. En el tablero ya habíamos encontrado ocho distintas. Podemos, pues, sustituir cada papel que se retira por una marca en su casilla y cada partida se convierte, jugada por jugada, en una partida de <strong>gato</strong>, también llamado <em>tres en raya</em>.</p>
+<p>Hay exactamente ocho ternas. También hay ocho líneas en el cuadrado, contando las filas, las columnas y las dos diagonales. Dos líneas distintas tienen a lo sumo una casilla en común y ningún número se repite. Por tanto, las ocho líneas han de emplear las ocho ternas, sin repetir ninguna.</p>
 </section>
-<section id="cómo-se-adivina-el-centro" class="level2">
-<h2 class="anchored" data-anchor-id="cómo-se-adivina-el-centro">Cómo se adivina el centro</h2>
-<p>Supongamos que alguien nos entrega la lista y se guarda el tablero. ¿Dónde pondremos el 5?</p>
-<p>En la lista aparece cuatro veces. La única casilla por la que pasan cuatro líneas es la central. El 5 tiene que ir allí. Los números pares aparecen tres veces cada uno y les corresponden las esquinas. Los cuatro impares restantes, que aparecen dos veces, ocuparán los centros de los lados.</p>
-<p>Pongamos el 8 arriba a la izquierda. En la esquina opuesta irá el 2, porque <span class="math inline">\(8+5+2=15\)</span>. Quedan el 4 y el 6 para las otras dos esquinas. Al escoger cuál de ellos va arriba a la derecha quedan determinados los cuatro números que faltan. Intercambiar el 4 y el 6 equivale a reflejar el tablero en la diagonal que pasa por el 8 y el 2.</p>
-<p>En la partida que dejamos sobre la mesa, el 6 le daba la victoria a usted. De haberle tocado jugar a su adversario, le habría bastado el 7.</p>
+<section id="lo-que-determina-cada-casilla" class="level2">
+<h2 class="anchored" data-anchor-id="lo-que-determina-cada-casilla">Lo que determina cada casilla</h2>
+<p>Contemos en cuántas ternas figura cada número. El 5 aparece cuatro veces, en compañía de las parejas</p>
+<p><span class="math display">\[
+(1,9),\quad(2,8),\quad(3,7),\quad(4,6).
+\]</span></p>
+<p>Cada uno de los números pares <span class="math inline">\(2,4,6,8\)</span> aparece tres veces. Cada uno de los impares restantes aparece dos. En el cuadrado, por el centro pasan cuatro líneas, por cada esquina tres y por el centro de cada lado dos. El 5 ocupa, pues, el centro y los números pares ocupan las esquinas.</p>
+<p>Las dos casillas opuestas respecto del centro suman 10. Giremos el cuadrado hasta dejar el 8 en la esquina superior izquierda. El 2 quedará abajo a la derecha. Si es preciso, reflejemos el cuadrado en la diagonal del 8 y el 2 para que el 6 quede arriba a la derecha. Abajo a la izquierda queda el 4.</p>
+<p>Conocidas dos casillas de una fila o de una columna, se obtiene la tercera por sustracción. En la primera fila, por ejemplo, falta <span class="math inline">\(15-8-6=1\)</span>. Al completar las demás resulta</p>
+<p><span class="math display">\[
+\begin{array}{c|c|c}
+8&amp;1&amp;6\\ \hline
+3&amp;5&amp;7\\ \hline
+4&amp;9&amp;2
+\end{array}
+\]</span></p>
+<p>Las ocho sumas valen efectivamente 15. Hemos probado la existencia al comprobar el cuadrado y la unicidad al ver que cualquier solución puede llevarse a esta por un giro y, a lo sumo, una reflexión. Si se distinguen las orientaciones, hay cuatro posiciones posibles para el 8 y dos para el 6 una vez fijado el 8. En total hay ocho cuadrados.</p>
+<details class="arn-complemento">
+<summary>Una consecuencia para el juego del gato</summary>
+<p>Dos jugadores retiran por turno uno de nueve papeles numerados del 1 al 9. Gana quien primero reúna entre los suyos tres que sumen 15. Si se agotan los papeles sin que nadie gane, hay empate.</p>
+<p>Marquemos en el cuadrado cada número retirado. Completar una línea da una suma de 15. La recíproca, que podría haber fallado si hubiese una novena terna, se sigue de la enumeración. Una partida con los papeles equivale así a una partida de gato o tres en raya. Quien tiene el 8 y el 1 gana tomando el 6, y quien tiene el 5 y el 3 gana tomando el 7.</p>
+</details>
 <p><a href="../arithmonomicon/index.html#numeros">Índice de números</a> · <a href="../arithmonomicon/index.html">Arithmonomicón</a></p>
 
 
