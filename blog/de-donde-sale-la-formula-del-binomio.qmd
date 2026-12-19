@@ -1,0 +1,841 @@
+---
+title: "¿De dónde sale la fórmula del binomio?"
+subtitle: "De los acentos de un compás al triángulo de Pascal y la distribución binomial"
+description: "Por qué aparecen tres factoriales en el coeficiente binomial. Dos demostraciones del teorema, su historia, la distribución binomial, la ley de los grandes números y la serie de Newton."
+content-type: article
+content-id: MA-ART-0035
+author: "Alevi Peña"
+status: published
+draft: false
+date: 2026-12-19
+license: GFDL-1.3-or-later
+source-document-id: MA-ART-0035
+canonical-source: "Obsidian/Vault/Matemática/Matemática Abierta/Artículos/MA-ART-0035 - De dónde sale la fórmula del binomio.md"
+publication-authorization: "Aprobación y solicitud expresa del autor, 2026-12-19, America/Santiago."
+provenance:
+  type: historical-mathematical-synthesis
+  note: "Derivación del manuscrito canónico de Matemática Abierta con dos laboratorios interactivos."
+date-created: 2026-12-19
+date-modified: 2026-12-19
+areas:
+  - combinatoria
+  - algebra
+  - probabilidad
+  - historia-de-las-matematicas
+topics:
+  - coeficientes-binomiales
+  - teorema-del-binomio
+  - triangulo-de-pascal
+  - distribucion-binomial
+  - ley-de-los-grandes-numeros
+  - binomio-generalizado
+level: introductorio
+prerequisites:
+  - propiedad-distributiva
+  - potencias
+related-content:
+  - "blog/newton-serie-seno-binomio.qmd"
+publication-target: "blog/de-donde-sale-la-formula-del-binomio.qmd"
+source-version: "1.0.0"
+lang: es
+source-sha256: b07b2882c3228065ceeef80c82ed6789229886b5ebb1c6384f2ef45ac1b77741
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    number-sections: false
+---
+
+```{=html}
+<style>
+main.content .math.display{max-width:100%;overflow-x:auto}
+.ma-bn{font:16px/1.5 system-ui,sans-serif;color:#172e36;background:#f4f7f6;border-block:1px solid #b7ccc9;margin:1.8em 0;padding:clamp(14px,3vw,28px);font-variant-numeric:tabular-nums}
+.ma-bn *{box-sizing:border-box}
+.ma-bn .bn-label{font-weight:700;font-size:.74em;color:#815025;letter-spacing:.13em;text-transform:uppercase}
+.ma-bn .bn-title{font: bold 1.5em/1.2 Georgia,serif;margin:.35em 0}
+.ma-bn .bn-ctrl,.ma-bn .bn-footer{display:flex;flex-wrap:wrap;align-items:center;gap:.65em;margin-top:1em}
+.ma-bn .bn-footer{border-top:1px solid #bfd1cc;padding-top:.9em;justify-content:space-between}
+.ma-bn button{font:inherit;border:1px solid #739b96;color:#124d49;background:white;border-radius:5px;cursor:pointer;min-height:44px;padding:.45em .9em}
+.ma-bn button:focus-visible,.ma-bn input:focus-visible{outline:3px solid #ae510e;outline-offset:3px}
+.ma-bn button:hover{border-color:#074841;box-shadow:0 1px 3px #104d4526}
+.ma-bn button:disabled{opacity:.65;cursor:wait}
+.ma-bn button.bn-main,.ma-bn button[aria-pressed=true]{color:white;background:#125b57}
+.ma-bn .bn-beats{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(4px,1vw,10px);margin:1.2em 0}
+.ma-bn .bn-beats button{padding:.5em 0;line-height:1.2}
+.ma-bn .bn-beats b{display:block;font-size:1.55em;font-family:Georgia,serif}
+.ma-bn .bn-beats button.bn-on{outline:3px solid #b65713;outline-offset:1px}
+.ma-bn .bn-footer strong{font-size:1.25em;font-family:Georgia,serif;color:#0b564d}
+.ma-bn label{display:grid;grid-template-columns:7.6em 1fr 3.4em;align-items:center;gap:.55em;margin:.5em 0;font-size:.96em}
+.ma-bn output{text-align:right;font-weight:650;color:#144f4c;font-size:1em}
+.ma-bn input{width:100%;margin:0;accent-color:#125b57;min-width:0;height:29px}
+.ma-bn svg{width:100%;display:block;overflow:visible;margin-top:.9em}
+.ma-bn .bn-muted{font-size:.9em;color:#40585e}
+.ma-bn .bn-key{color:#944411;font-weight:650}
+.ma-bn .bn-read{flex:1 1 12em}
+.ma-bn [hidden]{display:none!important}
+@media print{.ma-bn{break-inside:avoid}.ma-bn .bn-ctrl{display:none}}
+</style>
+```
+
+Imaginemos que un percusionista recibe una indicación muy sencilla. Debe tocar cinco golpes igualmente espaciados y acentuar exactamente dos. Puede elegir dónde poner los acentos. El director señala la entrada, de modo que sabemos dónde comienza el compás.
+
+¿Cuántas versiones distintas puede tocar?
+
+Probemos a decir en voz alta estas dos versiones. Las mayúsculas indican los acentos.
+
+$$
+\begin{array}{ccccc}
+1&2&3&4&5\\
+\mathbf{TA}&\mathbf{TA}&\mathrm{ta}&\mathrm{ta}&\mathrm{ta}\\
+\mathrm{ta}&\mathbf{TA}&\mathrm{ta}&\mathbf{TA}&\mathrm{ta}
+\end{array}
+$$
+
+En la primera, los dos acentos caen juntos al comienzo. En la segunda, entre ellos se intercala un golpe débil. Si desde el fondo de la sala alguien anota solamente «tres golpes débiles y dos fuertes», las dos ejecuciones quedarán registradas de la misma manera.
+
+Ahora abramos un libro de álgebra. En algún lugar encontraremos que
+
+$$
+(a+b)^5=a^5+5a^4b+10a^3b^2+10a^2b^3+5ab^4+b^5.
+$$
+
+El primero de los dos dieces es la respuesta a la pregunta del percusionista. ¿Qué hace ahí?
+
+Para averiguarlo tendremos que mirar el instante preciso en que, al hacer una multiplicación, **perdemos la información sobre el orden**. Después veremos qué ocurre si el percusionista deja cada acento al azar. La diferencia entre esas dos preguntas explicará por qué el mismo número aparece en un polinomio y en una distribución de probabilidad.
+
+> **Guía de lectura.** Las primeras ocho secciones requieren álgebra elemental. En las secciones 9 y 10 se usan derivadas y series de potencias. Los seis problemas de la sección 11 pueden resolverse sin cálculo.
+
+## 1. Lo que borramos al reducir términos semejantes
+
+Al calcular el cuadrado de una suma solemos escribir de una vez el término $2ab$. Retardemos un poco ese paso. Por la propiedad distributiva,
+
+$$
+\begin{aligned}
+(a+b)(a+b)
+&=a(a+b)+b(a+b)\\
+&=aa+ab+ba+bb.
+\end{aligned}
+$$
+
+El producto $ab$ procede de tomar $a$ en el primer paréntesis y $b$ en el segundo. El producto $ba$ tiene otra procedencia. Como estamos multiplicando números reales, $ab=ba$, y podemos reunir ambos sumandos en $2ab$.
+
+El orden se ha perdido, pero **el coeficiente conserva la cuenta de cuántas historias distintas desembocaron en el mismo producto**.
+
+En el cubo se ve mejor. Por un momento, usemos los subíndices para indicar el paréntesis de procedencia. En el producto
+
+$$
+(a_1+b_1)(a_2+b_2)(a_3+b_3)
+$$
+
+hay ocho elecciones. La tabla las agrupa según la cantidad de veces que se escogió la segunda letra. En la última columna hacemos $a_i=a$ y $b_i=b$.
+
+| Veces que se elige $b$ | Productos antes de agrupar | Suma |
+|:---:|:---|:---:|
+| $0$ | $a_1a_2a_3$ | $a^3$ |
+| $1$ | $b_1a_2a_3$, $a_1b_2a_3$, $a_1a_2b_3$ | $3a^2b$ |
+| $2$ | $b_1b_2a_3$, $b_1a_2b_3$, $a_1b_2b_3$ | $3ab^2$ |
+| $3$ | $b_1b_2b_3$ | $b^3$ |
+
+Cada paréntesis duplica el número de elecciones que traíamos del paso anterior. Tras tres paréntesis hay $2^3=8$ productos y, una vez reducidos los términos semejantes, quedan cuatro monomios.
+
+Aquí intervienen dos propiedades en momentos diferentes. La distributividad produce la lista. La conmutatividad permite reunir los productos que tienen las mismas letras con las mismas multiplicidades. Si $A$ y $B$ son matrices cuadradas del mismo tamaño, la lista del cuadrado sigue siendo
+
+$$
+A^2+AB+BA+B^2.
+$$
+
+Para reemplazar los dos términos centrales por $2AB$ necesitamos que $AB=BA$. Volveremos sobre este detalle en los problemas finales.
+
+## 2. Diez maneras de poner dos acentos
+
+Volvamos a los cinco pulsos. Escribamos $a$ por un golpe débil y $b$ por uno acentuado. El patrón $ababa$ queda enteramente determinado por el par de posiciones $\{2,4\}$. A la inversa, si conocemos ese par, sabemos qué tocar en los cinco pulsos.
+
+Podemos hacer la lista sin repetirnos si ordenamos los patrones según la posición del **primer** acento.
+
+| Primer acento | Posiciones posibles del segundo | Patrones | Total |
+|:---:|:---|:---|---:|
+| $1$ | $2,3,4,5$ | $bbaaa,\ babaa,\ baaba,\ baaab$ | $4$ |
+| $2$ | $3,4,5$ | $abbaa,\ ababa,\ abaab$ | $3$ |
+| $3$ | $4,5$ | $aabba,\ aabab$ | $2$ |
+| $4$ | $5$ | $aaabb$ | $1$ |
+
+El primer acento no puede caer en el quinto pulso, pues faltaría sitio para el segundo. Hay, por tanto, $4+3+2+1=10$ patrones. Al convertir las palabras en productos, cada una de las diez da $a^3b^2$.
+
+```{=html}
+<div class="ma-bn" id="ma-bn-ritmo" hidden>
+<div class="bn-label">Laboratorio 1 · Ritmo</div>
+<div class="bn-title">Cinco golpes, una partitura</div>
+<div>Activa o quita acentos. Prueba a mover uno sin cambiar el total. ¿Qué cambia al escuchar y qué se conserva en el producto?</div>
+<div class="bn-beats"></div>
+<div class="bn-ctrl"><button class="bn-main" type="button">▶ Escuchar</button><button type="button">Otro patrón con igual número de acentos</button></div>
+<div class="bn-footer" aria-live="polite"></div><div class="bn-msg bn-muted" role="status"></div>
+</div>
+<script>
+(function(){
+const r=document.getElementById('ma-bn-ritmo'), grid=r.querySelector('.bn-beats'), foot=r.querySelector('.bn-footer');
+const [play,other]=r.querySelectorAll('button'), beats=[], digits='⁰¹²³⁴⁵';
+let seq='11000',ctx;
+const patterns=Array.from({length:32},(_,i)=>(31-i).toString(2).padStart(5,'0'));
+const count=s=>s.split('1').length-1;
+const power=(v,n)=>n===0?'':v+(n===1?'':digits[n]);
+function draw(){
+const k=count(seq),list=patterns.filter(s=>count(s)===k);
+beats.forEach((b,i)=>{const on=seq[i]==='1';b.setAttribute('aria-pressed',String(on));b.innerHTML='<small>'+(i+1)+'</small><b>'+(on?'TA':'ta')+'</b>'});
+const word=seq.replace(/1/g,'b').replace(/0/g,'a');
+foot.innerHTML='<strong>'+word+' → '+power('a',5-k)+power('b',k)+'</strong><span>Acentos: '+k+' · Patrón '+(list.indexOf(seq)+1)+' de '+list.length+'</span>';
+other.hidden=list.length===1;
+other.onclick=()=>{seq=list[(list.indexOf(seq)+1)%list.length];draw()};
+}
+for(let i=0;i<5;i++){
+const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Acento en el pulso '+(i+1));
+b.onclick=()=>{seq=seq.slice(0,i)+(seq[i]==='1'?'0':'1')+seq.slice(i+1);draw()};grid.appendChild(b);beats.push(b);
+}
+play.onclick=async()=>{
+const buttons=[play,other,...beats];buttons.forEach(b=>b.disabled=true);
+try{
+ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();
+const start=ctx.currentTime+.05;
+beats.forEach((b,i)=>{
+const t=start+.39*i,amp=seq[i]==='1'?.21:.047;
+[415,862,1440].forEach((freq,j)=>{
+const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=freq;
+g.gain.setValueAtTime(.00001,t);g.gain.exponentialRampToValueAtTime(amp/(j+1),t+.003);g.gain.exponentialRampToValueAtTime(.00001,t+.20/(1+j*.3));
+o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.23);
+});
+setTimeout(()=>b.classList.add('bn-on'),50+i*390);setTimeout(()=>b.classList.remove('bn-on'),335+i*390);
+});
+await new Promise(done=>setTimeout(done,1960));
+}catch(e){r.querySelector('.bn-msg').textContent='Este visor no permite reproducir el audio. Abre el archivo en un navegador para escucharlo.'}
+finally{buttons.forEach(b=>b.disabled=false)}
+};
+draw();r.hidden=false;
+})();
+</script>
+```
+
+Vale la pena precisar qué hemos contado. Tocar un acento en el pulso 2 y otro en el 4 produce un patrón distinto de tocarlos en el 2 y en el 5. En cambio, **anotar** primero el 4 y después el 2 produce la misma partitura que anotarlos en el orden contrario. Una cosa es el orden en que suenan los golpes y otra el orden en que decidimos dónde van los acentos.
+
+Esa distinción explica el denominador de la fórmula.
+
+## 3. De dónde salen los tres factoriales
+
+Designemos por $\binom nk$ el número de maneras de elegir $k$ posiciones distintas entre $n$ posiciones numeradas. Se lee «$n$ sobre $k$». Por ahora es el nombre de un número que deseamos calcular. Su definición todavía no contiene factoriales.
+
+### Primero contamos con una libertad de más
+
+Si marcamos con lápiz un pulso cualquiera de los cinco y después marcamos otro, hay $5\cdot4=20$ maneras de mover el lápiz. Cada partitura aparece exactamente dos veces. Por ejemplo,
+
+$$
+(2,4)\longmapsto\{2,4\},\qquad
+(4,2)\longmapsto\{2,4\}.
+$$
+
+Así recuperamos $20/2=10$. Con tres marcas, el exceso sería mayor. Para el conjunto $\{1,3,5\}$ tendríamos las seis listas
+
+$$
+\begin{array}{ccc}
+(1,3,5)&(3,1,5)&(5,1,3)\\
+(1,5,3)&(3,5,1)&(5,3,1).
+\end{array}
+$$
+
+¿Por qué seis? Cualquiera de las tres marcas puede ser la primera, cualquiera de las dos restantes puede ser la segunda y la última queda determinada. Son $3\cdot2\cdot1=6$ órdenes.
+
+En general, escribimos $m!=m(m-1)\cdots2\cdot1$ para el número de maneras de ordenar $m$ objetos distintos. Se llama *factorial de $m$*.
+
+### La cuenta general
+
+Sea $1\leq k\leq n$. Para anotar una lista de $k$ posiciones distintas tenemos $n$ opciones en el primer paso, $n-1$ en el segundo y, cuando ya hemos hecho $k-1$ marcas, quedan $n-(k-1)$ opciones. El número de listas es
+
+$$
+\underbrace{n(n-1)\cdots(n-k+1)}_{k\ \text{factores}}.
+$$
+
+Por otra parte, toda lista puede construirse eligiendo primero el conjunto de sus posiciones y ordenándolo después. Hay $\binom nk$ conjuntos y cada uno admite exactamente $k!$ órdenes. Hemos contado las mismas listas de dos maneras. Por eso
+
+$$
+\binom nk\,k!=n(n-1)\cdots(n-k+1).
+$$
+
+La división es legítima porque **todos** los conjuntos poseen el mismo número de listas. Si unos aparecieran dos veces y otros seis, dividir el total por un único número exigiría otra justificación.
+
+Ya tenemos una fórmula útil. Para ponerla en la forma habitual basta observar dónde se interrumpe el producto de la derecha.
+
+$$
+n!=\underbrace{n(n-1)\cdots(n-k+1)}_{\text{factores usados}}\,
+\underbrace{(n-k)!}_{\text{factores restantes}}.
+$$
+
+De ambas igualdades se obtiene
+
+$$
+\boxed{\displaystyle \binom nk=\frac{n!}{k!(n-k)!}}.
+$$
+
+Cuando $k=0$ hay una única elección, dejar todas las posiciones sin marcar. También hay un solo orden para la lista vacía. De ahí la convención $0!=1$, que además mantiene la relación $1!=1\cdot0!$. La expresión vale asimismo para $k=n$ y para $n=k=0$.
+
+### Otra demostración que explica la simetría
+
+Podemos hacer que los tres factoriales aparezcan desde el principio. Tomemos cinco fichas distintas,
+
+$$
+a_1,\ a_2,\ a_3,\ b_1,\ b_2,
+$$
+
+y ordenémoslas de todas las maneras posibles. Hay $5!=120$ filas. Después borremos los subíndices. ¿Cuántas filas se transforman en $ababa$?
+
+Las fichas $a_1,a_2,a_3$ se pueden distribuir en las posiciones $1,3,5$ de $3!$ maneras. Por cada una de ellas, las fichas $b_1,b_2$ se pueden distribuir en las posiciones $2,4$ de $2!$ maneras. Cada palabra sin subíndices tiene, por tanto, $3!\,2!=12$ antecedentes. El cociente es
+
+$$
+\frac{5!}{3!\,2!}=\frac{120}{12}=10.
+$$
+
+Aquí los dos factoriales del denominador tienen exactamente el mismo oficio. Uno elimina la numeración auxiliar de los golpes débiles y el otro la de los fuertes. Esto permite comprender de inmediato que
+
+$$
+\binom nk=\binom n{n-k}.
+$$
+
+En efecto, indicar qué pulsos se acentúan equivale a indicar cuáles se dejan sin acentuar. De ahí también el segundo diez en la quinta potencia.
+
+## 4. El teorema del binomio
+
+**Teorema.** Para todo entero $n\geq0$ y para indeterminadas conmutativas $a,b$ se tiene la identidad polinómica
+
+$$
+\boxed{\displaystyle
+(a+b)^n=\sum_{k=0}^{n}\binom nk a^{n-k}b^k.}
+$$
+
+**Demostración.** Numeremos del 1 al $n$ los factores del producto. A cada subconjunto $S$ de $\{1,\ldots,n\}$ asignémosle la instrucción de elegir $b$ en los factores cuyos índices pertenecen a $S$ y $a$ en los demás.
+
+Cada subconjunto determina una elección completa y, recíprocamente, de cada elección se recupera un único subconjunto leyendo dónde se eligió $b$. Por la distributividad, al recorrer los subconjuntos aparecen todos los sumandos del desarrollo una sola vez, antes de agrupar.
+
+Si $S$ tiene $k$ elementos, su producto es $a^{n-k}b^k$. Hay $\binom nk$ subconjuntos de ese tamaño. Al reunirlos y recorrer $k=0,1,\ldots,n$ obtenemos la identidad. Para $n=0$ el producto vacío vale $1$ y el único subconjunto es el vacío. $\square$
+
+La fórmula factorial nos dice cómo **calcular** cada coeficiente. La demostración del teorema explica **por qué ese coeficiente ocupa ese lugar**. Habríamos podido demostrar el teorema antes de aprender a calcular factoriales.
+
+### Dos comprobaciones que también son teoremas
+
+Tomemos $a=b=1$. Todos los productos valen uno. Obtenemos
+
+$$
+\sum_{k=0}^{n}\binom nk=2^n.
+$$
+
+A la izquierda contamos los subconjuntos según su tamaño. A la derecha decidimos para cada elemento, por separado, si entra o queda fuera. Para cinco pulsos hay $1+5+10+10+5+1=32$ patrones si se permite cualquier número de acentos.
+
+Ahora tomemos $a=1$, $b=-1$ y $n\geq1$. Resulta
+
+$$
+\sum_{k=0}^{n}(-1)^k\binom nk=0.
+$$
+
+Los patrones con un número par de acentos son tantos como los que tienen un número impar. Hay una forma de verlo sin hacer ninguna suma. Cambiemos solamente el primer golpe de cada patrón, de débil a fuerte o de fuerte a débil. La paridad cambia y, al repetir la operación, recuperamos el patrón de partida. Cada patrón par queda emparejado con uno impar. ¿Por qué falla el argumento para $n=0$? Porque no hay primer golpe.
+
+## 5. El triángulo se construye mirando el último golpe
+
+Para organizar los diez patrones originales también podríamos haber preguntado cómo terminan.
+
+- Si el quinto golpe es débil, los dos acentos están entre los cuatro primeros. Hay $\binom42=6$ posibilidades.
+- Si el quinto golpe es fuerte, entre los cuatro primeros queda un solo acento. Hay $\binom41=4$ posibilidades.
+
+Los dos casos son incompatibles y agotan la lista. Así, $10=6+4$. El mismo razonamiento, aplicado a $n$ golpes y $k$ acentos, da la **regla de Pascal**
+
+$$
+\binom nk=\binom{n-1}k+\binom{n-1}{k-1},
+\qquad 1\leq k<n.
+$$
+
+Con los valores de borde $\binom n0=\binom nn=1$ podemos producir una fila tras otra sin dividir.
+
+$$
+\begin{array}{c|rrrrrrr}
+n\backslash k&0&1&2&3&4&5&6\\ \hline
+0&1\\
+1&1&1\\
+2&1&2&1\\
+3&1&3&3&1\\
+4&1&\mathbf4&\mathbf6&4&1\\
+5&1&5&\mathbf{10}&10&5&1\\
+6&1&6&15&20&15&6&1
+\end{array}
+$$
+
+En esta disposición, el $10$ destacado recoge el $6$ que está encima y el $4$ que está en diagonal, arriba y a la izquierda. Al centrar las filas aparece la figura triangular habitual.
+
+### Una segunda prueba del teorema
+
+También podemos avanzar de una potencia a la siguiente. El caso inicial es $(a+b)^0=1$. Supongamos probado el desarrollo para la potencia $n-1$ y multipliquémoslo por $a+b$. Para obtener $a^{n-k}b^k$ en un término interior hay exactamente dos contribuciones,
+
+$$
+\begin{aligned}
+a\cdot\binom{n-1}k a^{n-1-k}b^k,\\
+b\cdot\binom{n-1}{k-1}a^{n-k}b^{k-1}.
+\end{aligned}
+$$
+
+Al sumar los coeficientes obtenemos $\binom nk$ por la regla de Pascal. Los extremos $a^n$ y $b^n$ proceden cada uno de una sola multiplicación y tienen coeficiente uno. Esto completa la inducción.
+
+En el argumento anterior el último golpe era débil o fuerte. En esta demostración el último factor aporta $a$ o $b$. Leyendo las dos pruebas en paralelo se puede traducir cada paso de una al lenguaje de la otra.
+
+### Cómo calcular una fila sin factoriales grandes
+
+También hay una regla para avanzar dentro de la misma fila. Al dividir dos coeficientes consecutivos se cancelan casi todos los factores y queda
+
+$$
+\frac{\binom n{k+1}}{\binom nk}=\frac{n-k}{k+1},
+\qquad 0\leq k<n.
+$$
+
+En la fila de $n=5$ empezamos con $1$. Multiplicamos sucesivamente por $5/1$, $4/2$, $3/3$, $2/4$ y $1/5$. Así aparecen $5,10,10,5,1$. El empate entre los dos dieces se debe a que el tercer multiplicador es exactamente uno.
+
+## 6. ¿Quién descubrió el binomio?
+
+La pregunta histórica se vuelve más precisa después de haber hecho las cuentas. Podemos conocer una identidad para el cuadrado, saber contar elecciones, disponer de una tabla para potencias sucesivas o tener una regla para exponentes fraccionarios. Cada uno de estos conocimientos resuelve un problema diferente. Las semejanzas matemáticas entre ellos, por sí solas, tampoco prueban una transmisión directa de una cultura a otra.
+
+### El cuadrado y la métrica
+
+En el libro II, proposición 4, de los *Elementos*, Euclides corta un segmento en dos. El cuadrado construido sobre el segmento entero equivale a los dos cuadrados construidos sobre las partes y a dos veces el rectángulo comprendido por ellas. Si llamamos $a$ y $b$ a las longitudes, reconocemos $(a+b)^2=a^2+2ab+b^2$. Al trazar por el punto de corte las divisiones correspondientes en ambas direcciones, los dos rectángulos de lados $a$ y $b$ explican geométricamente el $2$. La escritura algebraica es nuestra.[^euclides]
+
+En la tradición sánscrita, la clasificación de versos por sílabas breves y largas dio lugar a procedimientos de enumeración. En una reconstrucción moderna, fijar el número de sílabas y preguntar cuántos esquemas contienen exactamente dos breves conduce al mismo conteo que nuestros acentos. Una sílaba larga se distingue por su cantidad, mientras que nuestros golpes se distinguen por su intensidad. La correspondencia es combinatoria.
+
+Entre los aforismos de Piṅgala y el comentario de Halāyudha, del siglo X, media una larga tradición. En este último encontramos la construcción triangular llamada *meru-prastāra*. Jayant Shah examina las dificultades de atribuir esa construcción precisa a Piṅgala a partir de un aforismo especialmente escueto. Conviene distinguir la antigüedad del problema métrico de la fecha en que podemos documentar una determinada solución.[^shah]
+
+### De extraer raíces a desarrollar potencias
+
+En China, los escritos de Yang Hui conservan noticias de los métodos de Jia Xian, del siglo XI, para el cálculo de raíces y la resolución numérica de ecuaciones. En ese contexto aparecen coeficientes organizados triangularmente.[^china] Podemos entender la utilidad de una tabla de potencias con un ejemplo moderno. Si ya disponemos de una aproximación $u$ a una raíz cúbica y la corregimos en $h$, necesitamos saber cuánto cambia el cubo. La fila $1,3,3,1$ da
+
+$$
+(u+h)^3-u^3=3u^2h+3uh^2+h^3.
+$$
+
+En la matemática medieval escrita en árabe, la historia suele remontarse a al-Karají, en torno al año 1000. Hay un testimonio particularmente concreto en la obra de al-Zanjaní, fallecido en 1262. El pasaje traducido por Mohammad Yadegari desarrolla la potencia de una suma hasta el séptimo grado. Ese texto permite hablar de la circulación de la regla con mayor seguridad que de su primer descubridor.[^yadegari]
+
+### Pascal y el precio de una partida inconclusa
+
+El *Traité du triangle arithmétique*, redactado en 1654 y publicado en 1665, estudia la tabla y reúne entre sus aplicaciones las combinaciones, el reparto de apuestas y las potencias de un binomio. En 1654 Pascal y Fermat habían intercambiado cartas sobre problemas de juegos de azar.[^pascal]
+
+Consideremos una versión del problema del reparto. A una jugadora, Ana, le falta una victoria para ganar la apuesta. A Beatriz le faltan dos. Cada ronda es independiente, ambas tienen la misma probabilidad de ganarla y no hay empates. Se interrumpe el juego. ¿Cuánto corresponde a cada una de un fondo de 80 pesos?
+
+Imaginemos que ya hay dos resultados escritos en sobres cerrados. Son igualmente posibles $AA,AB,BA,BB$. Si Ana gana la primera ronda, el segundo sobre ni siquiera se abre. Aun así, $AA$ y $AB$ representan dos posibilidades diferentes de lo que se había guardado. Beatriz solo gana con $BB$. Así, las probabilidades son $3/4$ y $1/4$, y las partes correspondientes son 60 y 20 pesos.
+
+¿Por qué no contar simplemente los finales efectivos $A,BA,BB$ y darles un tercio a cada uno? Porque el primero tiene probabilidad $1/2$ y los otros dos, $1/4$ cada uno. **Contar casos exige saber cuánto pesa cada caso.** Precisamente aquí comienza la cuestión probabilística.
+
+## 7. Cuando cada golpe se decide al azar
+
+Volvamos al percusionista. Esta vez un dispositivo decide, antes de cada golpe, si habrá acento. Supongamos que realiza $n$ ensayos independientes y que en todos ellos la probabilidad de acento es el mismo número $p$. Llamaremos éxito al acento y escribiremos $q=1-p$ para la probabilidad del golpe débil. La palabra *éxito* sirve para nombrar el resultado que queremos contar.
+
+Sea $X$ el número total de acentos. Distingamos dos preguntas.
+
+**¿Qué probabilidad tiene el patrón $ababa$?** La independencia permite multiplicar las probabilidades de los cinco resultados prescritos. Obtenemos
+
+$$
+q\cdot p\cdot q\cdot p\cdot q=p^2q^3.
+$$
+
+**¿Qué probabilidad hay de oír exactamente dos acentos?** Cualquiera de los diez patrones de la tabla sirve. Todos tienen la misma probabilidad $p^2q^3$ y en una ejecución solo puede ocurrir uno de ellos. Sumamos, pues, diez probabilidades iguales.
+
+$$
+P(X=2)=10p^2q^3.
+$$
+
+Si el dispositivo acentúa con probabilidad $p=1/3$, un patrón concreto tiene probabilidad $8/243$, mientras que el conjunto de los diez tiene probabilidad $80/243$, aproximadamente un $32{,}92\,\%$.
+
+Este ejemplo deja ver una sutileza. Los 32 patrones de cinco golpes **no son todos equiprobables** cuando $p=1/3$. El patrón de cinco golpes débiles tiene probabilidad $32/243$ y el de cinco fuertes, $1/243$. Basta con que sean equiprobables los patrones que tienen el mismo número de acentos para poder reunirlos de la manera anterior.
+
+### La fórmula de la distribución
+
+En $n$ ensayos, una secuencia concreta con $k$ éxitos y $n-k$ fracasos tiene probabilidad $p^kq^{n-k}$. El suceso $X=k$ es la unión disjunta de $\binom nk$ secuencias de ese tipo. Por tanto,
+
+$$
+\boxed{\displaystyle P(X=k)=\binom nk p^k(1-p)^{n-k}},
+\qquad k=0,\ldots,n.
+$$
+
+Decimos que $X$ tiene **distribución binomial** de parámetros $n$ y $p$, y escribimos $X\sim\operatorname{Bin}(n,p)$. Para $p=0$ siempre se obtiene $X=0$ y para $p=1$ siempre se obtiene $X=n$. En los productos, un factor que no aparece aporta el valor $1$.
+
+La suma de todas las probabilidades debe ser uno. Podemos verificarlo con el teorema que ya conocemos.
+
+$$
+\sum_{k=0}^{n}\binom nk q^{n-k}p^k=(q+p)^n=1.
+$$
+
+Esta comprobación por sí sola no explica el modelo. Hay muchas listas de números que suman uno. Lo que identifica aquí las probabilidades es la combinación de independencia, probabilidad constante y recuento de secuencias incompatibles.
+
+```{=html}
+<div class="ma-bn" id="ma-bn-azar" hidden>
+<div class="bn-label">Laboratorio 2 · Probabilidad</div>
+<div class="bn-title">Exactamente o al menos</div>
+<div>Fija la probabilidad de acento en 0,50 y compara las barras. Luego bájala a 0,25. ¿Hacia qué lado se desplaza la mayor parte de la probabilidad?</div>
+<label>Pulsos (n)<input type="range" min="1" max="30" value="5"><output>5</output></label>
+<label>Probabilidad (p)<input type="range" min="0" max="100" value="50"><output>0,50</output></label>
+<label>Acentos (k)<input type="range" min="0" max="5" value="2"><output>2</output></label>
+<svg role="img" aria-label="Probabilidades por número de acentos"></svg>
+<div class="bn-muted">Número de acentos · <span class="bn-key">La barra naranja señala el valor elegido.</span></div>
+<div class="bn-footer" aria-live="polite"></div>
+<div class="bn-ctrl"><button type="button">Volver a cinco pulsos</button></div>
+</div>
+<script>
+(function(){
+const r=document.getElementById('ma-bn-azar'),[N,P,K]=r.querySelectorAll('input'),svg=r.querySelector('svg'),outputs=r.querySelectorAll('output');
+const fmt=(x,d)=>x.toFixed(d).replace('.',',');
+const pct=x=>x>0&&x<.00005?'&lt;0,005 %':(x<1&&x>.99995?'&gt;99,995 %':fmt(100*x,2)+' %');
+function draw(){
+const n=+N.value,p=P.value/100;K.max=n;const k=+K.value;
+[n,fmt(p,2),k].forEach((x,i)=>outputs[i].value=x);
+let c=1,dist=[],coef=1;
+for(let i=0;i<=n;i++){if(i===k)coef=c;dist.push(c*Math.pow(p,i)*Math.pow(1-p,n-i));c=c*(n-i)/(i+1)}
+const top=Math.min(1,Math.ceil(10*Math.max(...dist)-1e-10)/10), w=Math.max(260,Math.floor(svg.getBoundingClientRect().width)), dx=(w-47)/(n+1), step=Math.ceil(24/dx);
+svg.setAttribute('viewBox','0 0 '+w+' 211');
+let s='';
+for(let j=0;j<=4;j++){const y=174-39*j;
+s+='<path stroke="#bdd0cb" d="M39 '+y+' H'+(w-4)+'"/><text x="34" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#3b5359">'+fmt(top*j/4,3).replace(/0$/,'')+'</text>'}
+dist.forEach((v,i)=>{
+const x=40+(i+.5)*dx,h=156*v/top,color=i===k?'#ae5015':'#24726e';
+s+='<rect x="'+(x-dx*.37)+'" y="'+(174-h)+'" width="'+(.74*dx)+'" height="'+h+'" fill="'+color+'"><title>'+i+' → '+fmt(100*v,5)+' %</title></rect>';
+if(i===k||(i%step===0&&Math.abs(i-k)*dx>18))s+='<text x="'+x+'" y="194" text-anchor="middle" font-weight="'+(i===k?'bold':'normal')+'" font-size="12" fill="'+color+'">'+i+'</text>';
+});
+svg.innerHTML=s;svg.setAttribute('aria-label',dist.map((v,i)=>i+' acentos, probabilidad '+fmt(v,5)).join('. '));
+const right=dist.slice(k).reduce((a,b)=>a+b,0);
+r.querySelector('.bn-footer').innerHTML='<div class="bn-read">Exactamente '+k+'<br><strong>'+pct(dist[k])+'</strong></div><div class="bn-read">Al menos '+k+'<br><strong>'+pct(k===0||p===1?1:Math.min(right,1-Number.EPSILON))+'</strong></div><div class="bn-muted" style="flex-basis:100%">Patrones con '+k+' acentos: '+coef.toLocaleString('es-CL')+'</div>';
+}
+r.oninput=draw;r.querySelector('button').onclick=()=>{N.value=5;P.value=50;K.max=5;K.value=2;draw()};
+r.hidden=false;draw();if(window.ResizeObserver)new ResizeObserver(draw).observe(r);else window.addEventListener('resize',draw)
+})();
+</script>
+```
+
+### Cuándo se rompe la cuenta
+
+Supongamos que el dispositivo lanza una sola moneda equilibrada antes de comenzar y repite cinco veces el resultado. Cada golpe por separado tiene probabilidad $1/2$ de ser fuerte. Sin embargo, solo oiremos $aaaaa$ o $bbbbb$. La probabilidad de dos acentos es cero, aunque el modelo binomial con $p=1/2$ daría $10/32$. Ha fallado la independencia.
+
+Podemos perder también la igualdad de probabilidades manteniendo la independencia. Sean dos golpes y supongamos que las probabilidades de acento son $1/4$ y $3/4$, respectivamente. Entonces
+
+$$
+P(ba)=\frac14\cdot\frac14=\frac1{16},
+\qquad
+P(ab)=\frac34\cdot\frac34=\frac9{16}.
+$$
+
+Siguen existiendo dos formas de colocar un acento. Ahora pesan distinto y hay que sumarlas por separado. La probabilidad de un solo acento es $10/16$. Sustituir ambas probabilidades por su promedio $1/2$ habría dado $8/16$.
+
+## 8. Los dados de Samuel Pepys
+
+En 1693 Samuel Pepys consultó a Isaac Newton sobre un problema de dados. En la formulación que Newton distinguió en su respuesta, hay que comparar tres apuestas.[^pepys]
+
+| Apuesta | Dados lanzados | Condición para ganar |
+|:---:|---:|:---|
+| A | 6 | Al menos un seis |
+| B | 12 | Al menos dos seises |
+| C | 18 | Al menos tres seises |
+
+Supongamos que los dados están equilibrados y son independientes. En los tres casos el umbral es la sexta parte del número total de dados. ¿Tienen las mismas probabilidades?
+
+Usaremos notación moderna. Sea $X_n$ el número de seises en $n$ dados. Para un dado hay una cara favorable y cinco desfavorables. De las $6^n$ tiradas ordenadas, exactamente $\binom nk5^{n-k}$ contienen $k$ seises. Elegimos dónde caen los seises y completamos los demás puestos con cualquiera de las otras cinco caras.
+
+Es más corto contar las formas de perder. En A solo se pierde con cero seises. En B se pierde con cero o uno. En C hay que incluir también el caso de dos seises. Así obtenemos
+
+$$
+\begin{aligned}
+P(A)&=1-\frac{5^6}{6^6},\\
+P(B)&=1-\frac{5^{12}+12\cdot5^{11}}{6^{12}},\\
+P(C)&=1-\frac{5^{18}+18\cdot5^{17}+153\cdot5^{16}}{6^{18}}.
+\end{aligned}
+$$
+
+El $153$ procede de $\binom{18}2=18\cdot17/2$. Evaluando las tres expresiones resulta
+
+$$
+P(A)\approx0{,}66510,\quad
+P(B)\approx0{,}61867,\quad
+P(C)\approx0{,}59735.
+$$
+
+La primera apuesta es la más favorable. Las tres exigen alcanzar el número medio de seises de su respectivo experimento. La probabilidad de alcanzar la media depende de cómo se reparte la masa a ambos lados de ella y de cuánta se concentra en la media misma.
+
+## 9. Bernoulli cambia la pregunta
+
+Hasta aquí hemos fijado el mecanismo del azar y calculado las probabilidades de sus resultados. Supongamos ahora que el mecanismo está oculto. Si oímos una secuencia muy larga, ¿con qué precisión podremos estimar la probabilidad de acento?
+
+En la cuarta parte del *Ars conjectandi*, publicado póstumamente en 1713, Jacob Bernoulli estudió la relación entre la proporción de éxitos observada y la probabilidad subyacente. Una versión de su problema consiste en extraer una piedra de una urna, anotar su color, devolverla y mezclar antes de volver a extraer. El observador desconoce la composición de la urna.[^bernoulli]
+
+Vamos a deducir una forma moderna de su resultado. Necesitaremos la media y una medida de la dispersión. Ambas salen del mismo binomio.
+
+### Una letra que lleva la cuenta
+
+Si en el desarrollo de $(q+p)^n$ hacemos de inmediato $q+p=1$, se nos pierde la información sobre cada suceso. Introduzcamos una letra auxiliar $t$ junto a $p$. Cada éxito aportará una potencia de $t$. Resulta el polinomio
+
+$$
+G(t)=(q+pt)^n=\sum_{k=0}^{n}P(X=k)t^k,
+$$
+
+llamado *función generadora de probabilidades*. Para dos golpes,
+
+$$
+G(t)=q^2+2pqt+p^2t^2.
+$$
+
+El coeficiente de $t$ da la probabilidad de un acento, el de $t^2$ da la de dos y el término constante da la de ninguno. Al sustituir $t=1$ recuperamos la suma de las probabilidades.
+
+¿Qué operación hace bajar el exponente $k$ y lo convierte en un factor? La derivación. Al derivar y evaluar en uno obtenemos la **esperanza** o media ponderada de los valores posibles,
+
+$$
+G'(1)=\sum_{k=1}^{n}kP(X=k)=\mathbb E[X].
+$$
+
+Como $G'(t)=np(q+pt)^{n-1}$ para $n\geq1$, se sigue que $\mathbb E[X]=np$. En particular, las medias de los tres juegos de Pepys eran efectivamente $1,2,3$.
+
+Una segunda derivación produce $k(k-1)$ en lugar de $k^2$. Para $n\geq2$,
+
+$$
+G''(1)=\mathbb E[X(X-1)]=n(n-1)p^2.
+$$
+
+Usamos $X^2=X(X-1)+X$ y obtenemos $\mathbb E[X^2]=n(n-1)p^2+np$. La **varianza** es la media del cuadrado de la distancia a la media. Si escribimos $\mu=\mathbb E[X]$ y desarrollamos el cuadrado, resulta
+
+$$
+\begin{aligned}
+\operatorname{Var}(X)
+&=\mathbb E[(X-\mu)^2]\\
+&=\mathbb E[X^2]-2\mu\mathbb E[X]+\mu^2\\
+&=n(n-1)p^2+np-n^2p^2\\
+&=np(1-p).
+\end{aligned}
+$$
+
+Para $n=1$ se llega a lo mismo observando que $X^2=X$, y para $n=0$ la variable es constantemente cero.
+
+### Por qué se estabiliza la frecuencia
+
+Sea $F_n=X_n/n$ la proporción de éxitos en $n\geq1$ ensayos. Su media es $p$. Al dividir la distancia a la media por $n$, el cuadrado de esa distancia queda dividido por $n^2$. Por tanto,
+
+$$
+\mathbb E[(F_n-p)^2]=\frac{p(1-p)}{n}.
+$$
+
+Fijemos una tolerancia $\varepsilon>0$. En cada resultado para el cual $|F_n-p|\geq\varepsilon$, el cuadrado del error aporta por lo menos $\varepsilon^2$. En los demás aporta una cantidad no negativa. Así,
+
+$$
+\mathbb E[(F_n-p)^2]\geq
+\varepsilon^2 P(|F_n-p|\geq\varepsilon).
+$$
+
+Despejando y usando $p(1-p)=1/4-(p-1/2)^2\leq1/4$ llegamos a
+
+$$
+P(|F_n-p|\geq\varepsilon)
+\leq\frac{p(1-p)}{n\varepsilon^2}
+\leq\frac1{4n\varepsilon^2}.
+$$
+
+Para cualquier tolerancia fija, el último miembro tiende a cero. Es la **ley débil de los grandes números para ensayos de Bernoulli**. Hemos usado el argumento de la desigualdad de Bienaymé y Chebyshev, posterior a Bernoulli.[^seneta]
+
+Por ejemplo, si $n=10\,000$ y toleramos un error de dos puntos porcentuales, la probabilidad de errar en al menos esa cantidad es a lo sumo $1/16$. La cota es válida aun sin conocer $p$ y puede ser bastante conservadora. Tampoco promete que el error disminuya en cada nueva observación.
+
+### Dos escalas y una campana
+
+Con $p=1/2$, al pasar de 100 a 10 000 ensayos, la desviación típica del **número** de éxitos, que es la raíz cuadrada de su varianza, crece de $5$ a $50$. La desviación típica de la **proporción** baja de $0{,}05$ a $0{,}005$. El recuento fluctúa más en términos absolutos y la frecuencia se vuelve más precisa.
+
+¿Qué forma tienen las fluctuaciones si las medimos en unidades de su propia desviación típica? En 1733 Abraham de Moivre abordó la aproximación normal de las probabilidades binomiales en el caso simétrico. Laplace extendió después el alcance de la aproximación.[^normal] En lenguaje actual, para $0<p<1$ fijo y $u<v$ reales, el teorema de De Moivre y Laplace afirma que
+
+$$
+\lim_{n\to\infty}
+P\left(u\leq\frac{X_n-np}{\sqrt{np(1-p)}}\leq v\right)
+=\frac1{\sqrt{2\pi}}\int_u^v e^{-x^2/2}\,dx.
+$$
+
+A la izquierda sumamos probabilidades de valores discretos. A la derecha calculamos el área de una franja bajo la campana normal. La ley débil que acabamos de demostrar explica la concentración de las frecuencias. Identificar la forma de la campana exige un teorema adicional, que aquí dejamos enunciado.
+
+## 10. El salto de Newton a los exponentes fraccionarios
+
+Queda una dificultad. Hemos explicado $\binom52$ eligiendo dos lugares entre cinco. ¿Qué podría significar $\binom{1/2}2$? No tenemos medio paréntesis del cual elegir dos posiciones.
+
+En un relato retrospectivo, Newton situó a comienzos de 1665 su hallazgo de una regla para desarrollar potencias de un binomio en serie.[^newton] Podemos reconstruir el paso matemático con herramientas actuales. La clave está en detenerse **un paso antes** de introducir los tres factoriales.
+
+Para $k$ fijo, la expresión
+
+$$
+\frac{n(n-1)\cdots(n-k+1)}{k!}
+$$
+
+es un polinomio en $n$. Tiene sentido evaluarlo en cualquier número real $\alpha$. Definimos
+
+$$
+\binom{\alpha}0=1,\qquad
+\binom{\alpha}k=
+\frac{\alpha(\alpha-1)\cdots(\alpha-k+1)}{k!}
+\quad(k\geq1).
+$$
+
+Cuando $\alpha=5$, el primer coeficiente que se anula es el de $k=6$, porque en su numerador aparece $5-5$. Ese factor seguirá presente para todo $k>6$. En cambio, para $\alpha=1/2$ el producto nunca contiene un cero. Además,
+
+$$
+\binom{1/2}2=\frac{(1/2)(-1/2)}2=-\frac18.
+$$
+
+Un número negativo difícilmente podría contar maneras de colocar acentos. Hemos extendido una expresión algebraica más allá del dominio de su interpretación original.
+
+### ¿Por qué la serie da la potencia correcta?
+
+Escribir los coeficientes sugiere una serie. Justificar que converge y que su suma es la función deseada requiere un argumento. El siguiente utiliza derivación de series de potencias en el interior de su intervalo de convergencia.
+
+Sea $c_k=\binom{\alpha}k$. Por la definición,
+
+$$
+(k+1)c_{k+1}=(\alpha-k)c_k.
+$$
+
+Si $\alpha$ es un entero no negativo, ya tenemos un polinomio. En los demás casos, para $0<|x|<1$,
+
+$$
+\left|\frac{c_{k+1}x^{k+1}}{c_kx^k}\right|
+=\frac{|\alpha-k|}{k+1}|x|
+\longrightarrow |x|<1.
+$$
+
+Por el criterio del cociente, $f(x)=\sum_{k=0}^{\infty}c_kx^k$ converge absolutamente en ese intervalo y también en $x=0$. Derivando término a término obtenemos
+
+$$
+\begin{aligned}
+f'(x)
+&=\sum_{k=0}^{\infty}(k+1)c_{k+1}x^k\\
+&=\sum_{k=0}^{\infty}(\alpha-k)c_kx^k\\
+&=\alpha f(x)-xf'(x).
+\end{aligned}
+$$
+
+Por tanto, $(1+x)f'(x)=\alpha f(x)$. Como $1+x>0$ en el intervalo considerado, podemos calcular
+
+$$
+\frac{d}{dx}\left[(1+x)^{-\alpha}f(x)\right]
+=(1+x)^{-\alpha-1}\big[(1+x)f'(x)-\alpha f(x)\big]=0.
+$$
+
+La expresión entre corchetes en el lado izquierdo es constante. En $x=0$ vale $1$. Acabamos de demostrar que
+
+$$
+\boxed{\displaystyle
+(1+x)^\alpha=\sum_{k=0}^{\infty}\binom{\alpha}k x^k},
+\qquad |x|<1.
+$$
+
+Los extremos $x=\pm1$ requieren un estudio aparte. Para $\alpha=1/2$ obtenemos
+
+$$
+\sqrt{1+x}=1+\frac{x}{2}-\frac{x^2}{8}+\frac{x^3}{16}
+-\frac{5x^4}{128}+\cdots.
+$$
+
+Con el cambio $x=-u^2$ aparece $\sqrt{1-u^2}$, la altura del semicírculo unitario superior. El artículo [Cómo Newton obtuvo la serie del seno a partir del binomio](newton-serie-seno-binomio.qmd) continúa precisamente desde esa construcción.
+
+## 11. Seis problemas para volver sobre la idea
+
+### 1. Un coeficiente sin desarrollar toda la potencia
+
+¿Cuál es el coeficiente de $x^7$ en $(2-3x)^{10}$?
+
+**Solución.** Hay que tomar $-3x$ en siete de los diez factores. Los tres restantes aportan $2$. El coeficiente es
+
+$$
+\binom{10}7 2^3(-3)^7
+=120\cdot8\cdot(-2187)=-2\,099\,520.
+$$
+
+El signo proviene de las siete elecciones del término negativo. El $120$ solo cuenta posiciones.
+
+### 2. Un acento señalado por el director
+
+Entre todos los patrones de $n$ pulsos con $k$ acentos, donde $1\leq k\leq n$, se pide destacar uno de los acentos con una indicación especial. Demuestre que
+
+$$
+k\binom nk=n\binom{n-1}{k-1}.
+$$
+
+**Solución.** Podemos escribir primero el patrón y señalar luego uno de sus $k$ acentos. También podemos fijar primero el pulso que llevará la indicación especial y distribuir los $k-1$ acentos restantes entre los otros $n-1$ pulsos. Ambos procedimientos producen exactamente las mismas partituras marcadas. Con cinco pulsos y dos acentos obtenemos $2\cdot10=5\cdot4$.
+
+### 3. ¿Y si el director no da la entrada?
+
+Un percusionista repite cíclicamente los cinco golpes con dos acentos. Ahora consideramos iguales los patrones que difieren solo en el punto donde comenzamos a escuchar. ¿Cuántos quedan?
+
+**Solución.** Si los acentos son vecinos en el círculo, podemos empezar en el primero de los dos y escribir $bbaaa$. Si están separados, en uno de los dos trayectos entre ellos hay un golpe débil y en el otro hay dos. Podemos escribir $babaa$. Son dos clases, cada una con cinco rotaciones distintas.
+
+Aquí dividir diez por cinco funciona. Para cuatro golpes y dos acentos, $bbaa$ tiene cuatro rotaciones distintas y $baba$ solo dos. Por eso no podríamos dividir los seis patrones por cuatro. Volvemos a la condición que justificó la división por $k!$.
+
+### 4. Dos muestras de una misma urna
+
+Una urna contiene tres piedras blancas y dos negras. ¿Qué probabilidad hay de extraer exactamente una blanca en dos extracciones, con reposición y sin ella?
+
+**Solución.** Con reposición y mezcla, los ensayos son independientes y obtenemos
+
+$$
+2\cdot\frac35\cdot\frac25=\frac{12}{25}.
+$$
+
+Sin reposición, las parejas de piedras distintas son equiprobables. De las $\binom52=10$ parejas, hay $3\cdot2=6$ con una piedra de cada color. La probabilidad es $6/10=3/5$. La primera extracción cambia la composición disponible para la segunda. Este es un ejemplo de distribución hipergeométrica.
+
+### 5. Sumar cuadrados de coeficientes
+
+Dos grupos tienen $n$ músicos cada uno. Se formará un conjunto de $n$ músicos elegidos entre ambos grupos. Demuestre que
+
+$$
+\sum_{k=0}^{n}{\binom nk}^2=\binom{2n}n.
+$$
+
+**Solución.** Hay $\binom{2n}n$ maneras de escoger el conjunto. Si se eligen $k$ músicos del primer grupo, hay que elegir $n-k$ del segundo. Para ese valor de $k$ tenemos $\binom nk\binom n{n-k}={\binom nk}^2$ posibilidades. Al sumar sobre todos los valores de $k$ contamos cada conjunto exactamente una vez.
+
+También podemos buscar el coeficiente de $x^n$ en ambos miembros de $(1+x)^n(1+x)^n=(1+x)^{2n}$. Elegir $x^k$ en el primer factor obliga a elegir $x^{n-k}$ en el segundo.
+
+### 6. Un cuadrado en el que desaparece el dos
+
+Considere las matrices
+
+$$
+A=\begin{pmatrix}0&1\\0&0\end{pmatrix},
+\qquad
+B=\begin{pmatrix}0&0\\1&0\end{pmatrix}.
+$$
+
+¿Es cierto que $(A+B)^2=A^2+2AB+B^2$?
+
+**Solución.** Las dos matrices tienen cuadrado cero, pero
+
+$$
+AB=\begin{pmatrix}1&0\\0&0\end{pmatrix},
+\qquad
+BA=\begin{pmatrix}0&0\\0&1\end{pmatrix}.
+$$
+
+Por tanto, $(A+B)^2=AB+BA$ es la identidad, mientras que $2AB$ tiene entradas diagonales $2$ y $0$. La distributividad sigue produciendo las cuatro elecciones. Lo que falla es la identificación de las dos palabras centrales.
+
+## 12. Lo que se oye y lo que se cuenta
+
+Probemos por última vez los dos patrones del comienzo. En $bbaaa$ los dos acentos se suceden en pulsos consecutivos. En $ababa$ el primero llega después de un golpe débil y el segundo queda separado del primero. Al oído, la diferencia es inmediata.
+
+Sobre el papel podemos pedirle a la escritura que conserve toda esa información, o solamente una parte. La palabra $ababa$ conserva la sucesión. El monomio $a^3b^2$ conserva las cantidades. El coeficiente $10$ nos dice cuántas sucesiones distintas han quedado reunidas al pasar de una escritura a la otra.
+
+Si mañana olvidamos la fórmula, bastará recordar la pregunta del lápiz. ¿Cuántas listas puedo escribir y cuántas de ellas dejan exactamente las mismas marcas sobre la partitura?
+
+## Fuentes y notas de lectura
+
+Las demostraciones y los ejemplos numéricos se presentan en notación actual. Para distinguir las reconstrucciones matemáticas de los testimonios históricos, se indican a continuación los textos y estudios que sustentan cada episodio.
+
+[^euclides]: Euclides, *Elementos*, [libro II, proposición 4](https://www.euclids-elements.org/elements/books/bookII/propositions/propII4/). El enunciado geométrico permite localizar los dos rectángulos en la figura.
+
+[^shah]: Jayant Shah, [*A History of Piṅgala’s Combinatorics*](https://sanskrit.uohyd.ac.in/faculty/amba/PUBLICATIONS/Lectures/UoHyd/Material/Pingala.pdf), en especial la introducción y la discusión sobre la atribución del *meru-prastāra*. La lectura de los aforismos y la del comentario posterior plantean problemas filológicos distintos.
+
+[^china]: J. J. O’Connor y E. F. Robertson, [*An overview of Chinese mathematics*](https://mathshistory.st-andrews.ac.uk/HistTopics/Chinese_overview/), MacTutor, Universidad de St Andrews. Véase el pasaje sobre Jia Xian y la conservación indirecta de su obra en los escritos de Yang Hui.
+
+[^yadegari]: Mohammad Yadegari, [«The binomial theorem: A widespread concept in medieval Islamic mathematics»](https://doi.org/10.1016/0315-0860(80)90004-X), *Historia Mathematica* 7 (1980), 401–406. El resumen identifica el ejemplo de al-Zanjaní y matiza la atribución a al-Karají.
+
+[^pascal]: A. W. F. Edwards, [«Traité du triangle arithmétique, 1654»](https://api.repository.cam.ac.uk/server/api/core/bitstreams/9bfbc9c8-fa56-4694-b96d-fc18db0f562f/content), Universidad de Cambridge. Para la formulación de Pascal, véase el [comienzo de su exposición sobre los repartos](https://fr.wikisource.org/wiki/Page:Œuvres_de_Blaise_Pascal,_III.djvu/494). Los dos sobres son una ilustración moderna de la prolongación de partidas.
+
+[^pepys]: David Brewster, *Memoirs of the Life, Writings, and Discoveries of Sir Isaac Newton*, vol. II (1855), [capítulo XVII](https://www.newtonproject.ox.ac.uk/view/texts/normalized/OTHE00078), pp. 146–147, transcripción del Newton Project. Brewster reproduce la formulación de las tres apuestas en la correspondencia de 1693. El cálculo por complementos es una reconstrucción.
+
+[^bernoulli]: Jacob Bernoulli, [*Ars conjectandi*](https://doi.org/10.3931/e-rara-9001), Basilea, 1713, cuarta parte, capítulos IV y V. Facsímil de la ETH-Bibliothek Zürich, signatura Rar 4983.
+
+[^seneta]: Eugene Seneta, [«A Tricentenary history of the Law of Large Numbers»](https://doi.org/10.3150/12-BEJSP12), *Bernoulli* 19 (2013), 1088–1121. Reconstruye el problema de Bernoulli y distingue la búsqueda de un tamaño de muestra suficiente del enunciado asintótico.
+
+[^normal]: Para el paso de las sumas binomiales a la aproximación normal, véanse el estudio de Seneta y la [semblanza de Abraham de Moivre](https://mathshistory.st-andrews.ac.uk/Strick/de_moivre.pdf) de Heinz Klaus Strick, MacTutor.
+
+[^newton]: Isaac Newton, [*History of the Method of Fluxions*](https://www.newtonproject.ox.ac.uk/view/texts/diplomatic/NATP00356), Cambridge University Library, MS Add. 3968, ff. 146r–171r, transcripción diplomática del Newton Project. El manuscrito recoge la datación retrospectiva y la regla de formación de los términos sucesivos. La prueba mediante una ecuación diferencial es una justificación moderna.
