@@ -6,7 +6,7 @@
 |---|---|
 | Concepto | MA-CON-0021 |
 | Problema | MA-PRB-0007 |
-| Artículo | MA-ART-0021 |
+| Artículo | MA-ART-0036 |
 | Aplicación interactiva | MA-APP-0006 |
 | Lección | MA-LES-0005 |
 | Capítulo | MA-BCH-0464 |
@@ -62,7 +62,7 @@
 | MA-ART-0020-HIST | article | La prueba histórica de Euler del problema de Basilea | `blog/euler-basilea-prueba-historica.qmd` | published; complemento canónico de MA-ART-0020; autorización 16-10-2026 |
 | MA-ART-0032 | article | ¿Qué dice realmente Jámblico sobre Hipaso? | `blog/que-dice-realmente-jamblico-sobre-hipaso.qmd` | published; maestro Obsidian MA-ART-0032 v0.2.5; autorización 07-12-2026 |
 | MA-ART-0034 | article | ¿Qué es un tensor? | `blog/que-es-un-tensor.qmd` | published; maestro Obsidian MA-ART-0034 v0.1.1; autorización 19-12-2026 |
-| MA-ART-0035 | article | ¿De dónde sale la fórmula del binomio? | `blog/de-donde-sale-la-formula-del-binomio.qmd` | published · maestro Obsidian MA-ART-0035 v1.0.0 · autorización 19-12-2026 |
+| MA-ART-0035 | article | ¿De dónde sale la fórmula del binomio? | `blog/de-donde-sale-la-formula-del-binomio.qmd` | published · maestro Obsidian MA-ART-0035 v1.1.0 · autorización 19-12-2026 |
 | MA-APP-0001 | interactive-application | Laboratorio interactivo de la desigualdad triangular | `teoria/resultados/laboratorio-desigualdad-triangular.qmd` | review |
 | MA-APP-0002 | interactive-application | Laboratorio de Cauchy–Schwarz: del cuadrado a la geometría | `teoria/resultados/laboratorio-cauchy-schwarz.qmd` | published; canonical-web reconciliation + M11 publication QA PASS 2026-09-29 |
 | MA-APP-0003 | interactive-application | Laboratorio de cotas óptimas: recta, banda épsilon y disco | `assets/labs/MA-APP-0003-supremo-infimo.html` | published |
