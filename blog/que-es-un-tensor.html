@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Alevi Peña">
+<meta name="description" content="Por qué un tensor no es solo una tabla de números: leyes de transformación, aplicaciones multilineales, producto tensorial, campos tensoriales y la frase «un tensor es algo que se transforma como un tensor».">
+
+<title>¿Qué es un tensor? – Matemática Abierta</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../assets/brand/ma-mark-light.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-56a52a9b596439d46ef3e601e76902b0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-e5f854981ebe1864f8d47bbca18a7b28.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+<!-- Paleta de la interfaz nativa de Chrome/Android para la PWA instalada. -->
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark light">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>
+(() => {
+  'use strict';
+
+  const colors = { dark: '#000000', light: '#f7f2e8' };
+  const theme = document.querySelector('meta[name="theme-color"]');
+  const scheme = document.querySelector('meta[name="color-scheme"]');
+
+  const syncSystemUi = () => {
+    const body = document.body;
+    if (!body) return;
+    const dark = body.classList.contains('quarto-dark');
+    const light = body.classList.contains('quarto-light');
+    if (!dark && !light) return;
+
+    const mode = dark ? 'dark' : 'light';
+    theme.setAttribute('content', colors[mode]);
+    scheme.setAttribute('content', mode);
+    document.documentElement.style.colorScheme = mode;
+    document.documentElement.style.backgroundColor = colors[mode];
+  };
+
+  const initialize = () => {
+    syncSystemUi();
+    new MutationObserver(syncSystemUi).observe(document.body, {
+      attributes: true,
+      attributeFilter: ['class']
+    });
+    window.addEventListener('pageshow', syncSystemUi);
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initialize, { once: true });
+  } else {
+    initialize();
+  }
+})();
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="¿Qué es un tensor? – Matemática Abierta">
+<meta property="og:description" content="Por qué un tensor no es solo una tabla de números: leyes de transformación, aplicaciones multilineales, producto tensorial, campos tensoriales y la frase «un tensor es algo que se transforma como un tensor».">
+<meta property="og:site_name" content="Matemática Abierta">
+<meta name="twitter:title" content="¿Qué es un tensor? – Matemática Abierta">
+<meta name="twitter:description" content="Por qué un tensor no es solo una tabla de números: leyes de transformación, aplicaciones multilineales, producto tensorial, campos tensoriales y la frase «un tensor es algo que se transforma como un tensor».">
+<meta name="twitter:card" content="summary">
+</head>
+
+<body class="nav-fixed quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../assets/brand/ma-navbar-light.svg" alt="Matemática Abierta" class="navbar-logo light-content">
+    <img src="../assets/brand/ma-navbar-dark.svg" alt="Matemática Abierta" class="navbar-logo dark-content">
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Buscar"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Inicio</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-teoría" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Teoría</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-teoría">    
+        <li>
+    <a class="dropdown-item" href="../teoria/index.html">
+ <span class="dropdown-text">Portada de Teoría</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../conceptos/index.html">
+ <span class="dropdown-text">Conceptos</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../teoria/resultados/index.html">
+ <span class="dropdown-text">Resultados y teoremas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../teoria/metodos/index.html">
+ <span class="dropdown-text">Métodos y técnicas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../teoria/mapas/index.html">
+ <span class="dropdown-text">Mapas y conexiones</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-problemas" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Problemas</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-problemas">    
+        <li>
+    <a class="dropdown-item" href="../problemas/index.html">
+ <span class="dropdown-text">Todos los problemas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../problemas/por-area/index.html">
+ <span class="dropdown-text">Por área</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../problemas/por-tecnica/index.html">
+ <span class="dropdown-text">Por técnica</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../problemas/por-dificultad/index.html">
+ <span class="dropdown-text">Por dificultad</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../problemas/colecciones/index.html">
+ <span class="dropdown-text">Colecciones</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-cursos" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Cursos</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-cursos">    
+        <li>
+    <a class="dropdown-item" href="../cursos/index.html">
+ <span class="dropdown-text">Portada de Cursos</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../cursos/calculo-i/index.html">
+ <span class="dropdown-text">Cálculo para matemáticos — Cálculo I</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../cursos/rutas/index.html">
+ <span class="dropdown-text">Rutas de estudio</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../cursos/lecciones/index.html">
+ <span class="dropdown-text">Lecciones</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-libros" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Libros</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-libros">    
+        <li>
+    <a class="dropdown-item" href="../libros/index.html">
+ <span class="dropdown-text">Portada de Libros</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../libros/para-matematicos/index.html">
+ <span class="dropdown-text">Para matemáticos</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../libros/tratados/index.html">
+ <span class="dropdown-text">Tratados</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../libros/otros/index.html">
+ <span class="dropdown-text">Otros libros y monografías</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../libros/capitulos/index.html">
+ <span class="dropdown-text">Capítulos publicados</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../arithmonomicon/index.html"> 
+<span class="menu-text">Arithmonomicón</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-explorar" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Explorar</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-explorar">    
+        <li>
+    <a class="dropdown-item" href="../explorar/index.html">
+ <span class="dropdown-text">Portada de Explorar</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../explorar/areas/index.html">
+ <span class="dropdown-text">Áreas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../explorar/temas/index.html">
+ <span class="dropdown-text">Índice temático</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../blog/index.html">
+ <span class="dropdown-text">Artículos</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../explorar/bibliografia/index.html">
+ <span class="dropdown-text">Bibliografía</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../explorar/notacion/index.html">
+ <span class="dropdown-text">Notación y convenciones</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../explorar/glosario/index.html">
+ <span class="dropdown-text">Glosario</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-proyecto" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Proyecto</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-proyecto">    
+        <li>
+    <a class="dropdown-item" href="../proyecto/index.html">
+ <span class="dropdown-text">Portada del Proyecto</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../acerca-de.html">
+ <span class="dropdown-text">Acerca de</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../proyecto/politica-editorial.html">
+ <span class="dropdown-text">Política editorial</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../proyecto/procedencia-y-derechos.html">
+ <span class="dropdown-text">Procedencia y derechos</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../licencia.html">
+ <span class="dropdown-text">Licencia</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../proyecto/como-citar.html">
+ <span class="dropdown-text">Cómo citar</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../proyecto/estado-y-hoja-de-ruta.html">
+ <span class="dropdown-text">Estado y hoja de ruta</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo oscuro"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">En esta página</h2>
+   
+  <ul class="collapse">
+  <li><a href="#lo-que-una-tabla-no-dice" id="toc-lo-que-una-tabla-no-dice" class="nav-link active" data-scroll-target="#lo-que-una-tabla-no-dice">Lo que una tabla no dice</a></li>
+  <li><a href="#vectores-y-covectores" id="toc-vectores-y-covectores" class="nav-link" data-scroll-target="#vectores-y-covectores">Vectores y covectores</a></li>
+  <li><a href="#tensores-como-aplicaciones-multilineales" id="toc-tensores-como-aplicaciones-multilineales" class="nav-link" data-scroll-target="#tensores-como-aplicaciones-multilineales">Tensores como aplicaciones multilineales</a></li>
+  <li><a href="#los-tensores-también-son-vectores" id="toc-los-tensores-también-son-vectores" class="nav-link" data-scroll-target="#los-tensores-también-son-vectores">Los tensores también son vectores</a></li>
+  <li><a href="#tensores-descomponibles-y-rango" id="toc-tensores-descomponibles-y-rango" class="nav-link" data-scroll-target="#tensores-descomponibles-y-rango">Tensores descomponibles y rango</a></li>
+  <li><a href="#el-producto-tensorial-por-su-propiedad-universal" id="toc-el-producto-tensorial-por-su-propiedad-universal" class="nav-link" data-scroll-target="#el-producto-tensorial-por-su-propiedad-universal">El producto tensorial por su propiedad universal</a></li>
+  <li><a href="#lo-que-cambia-fuera-de-la-dimensión-finita" id="toc-lo-que-cambia-fuera-de-la-dimensión-finita" class="nav-link" data-scroll-target="#lo-que-cambia-fuera-de-la-dimensión-finita">Lo que cambia fuera de la dimensión finita</a></li>
+  <li><a href="#campos-tensoriales-y-coordenadas" id="toc-campos-tensoriales-y-coordenadas" class="nav-link" data-scroll-target="#campos-tensoriales-y-coordenadas">Campos tensoriales y coordenadas</a></li>
+  <li><a href="#bases-ortonormales-y-la-supervivencia-de-la-escalera" id="toc-bases-ortonormales-y-la-supervivencia-de-la-escalera" class="nav-link" data-scroll-target="#bases-ortonormales-y-la-supervivencia-de-la-escalera">Bases ortonormales y la supervivencia de la escalera</a></li>
+  <li><a href="#volver-a-la-frase" id="toc-volver-a-la-frase" class="nav-link" data-scroll-target="#volver-a-la-frase">Volver a la frase</a></li>
+  <li><a href="#ejercicios" id="toc-ejercicios" class="nav-link" data-scroll-target="#ejercicios">Ejercicios</a></li>
+  <li><a href="#fuentes-y-referencias" id="toc-fuentes-y-referencias" class="nav-link" data-scroll-target="#fuentes-y-referencias">Fuentes y referencias</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">¿Qué es un tensor?</h1>
+<p class="subtitle lead">La generalización del vector, la tabla de números y la multilinealidad</p>
+</div>
+
+<div>
+  <div class="description">
+    Por qué un tensor no es solo una tabla de números: leyes de transformación, aplicaciones multilineales, producto tensorial, campos tensoriales y la frase «un tensor es algo que se transforma como un tensor».
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Autor/a</div>
+    <div class="quarto-title-meta-contents">
+             <p>Alevi Peña </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Fecha de publicación</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">19 de diciembre de 2026</p>
+    </div>
+  </div>
+  
+    <div>
+    <div class="quarto-title-meta-heading">Fecha de última modificación</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">19 de diciembre de 2026</p>
+    </div>
+  </div>
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Entre estudiantes de física circula una definición que se repite medio en broma: <em>un tensor es algo que se transforma como un tensor</em>. La frase tiene la forma de una tautología, y su gracia está en que retrata con bastante fidelidad lo que ofrecen muchos cursos: una colección de números con índices, una fórmula de cambio de coordenadas cargada de derivadas parciales y la advertencia de que todo lo que obedezca esa fórmula merece el nombre. El estudiante sale de la clase sabiendo reconocer un tensor cuando lo ve transformarse y sin saber qué es. La broma, leída con cuidado, esconde una definición correcta, y una de las tareas de este artículo es mostrar dónde se disuelve su circularidad.</p>
+<p>La otra respuesta que suele encontrar quien busca por primera vez qué es un tensor es una escalera. En el primer peldaño están los escalares, que son números sueltos; en el segundo, los vectores, que son listas de números; en el tercero, las matrices, que son tablas; y más arriba, los tensores, que serían tablas con tres, cuatro o más índices. Según esa escalera, un tensor es la generalización del vector, del mismo modo que el cubo generaliza al cuadrado. La imagen tiene algo de verdad y se graba con facilidad, pero basta una matriz de dos por dos para que empiece a crujir.</p>
+<p>Tomemos</p>
+<p><span class="math display">\[
+M=\begin{pmatrix}2&amp;1\\1&amp;2\end{pmatrix}
+\]</span></p>
+<p>y preguntémonos qué objeto describe. Puede describir la aplicación lineal <span class="math inline">\(A\colon\mathbb R^2\to\mathbb R^2\)</span> que envía <span class="math inline">\(e_1\)</span> en <span class="math inline">\(2e_1+e_2\)</span> y <span class="math inline">\(e_2\)</span> en <span class="math inline">\(e_1+2e_2\)</span>. Puede describir también la forma bilineal <span class="math inline">\(B(x,y)=2x^1y^1+x^1y^2+x^2y^1+2x^2y^2\)</span>, que a cada par de vectores le asigna un número. Son objetos de naturaleza distinta, uno devuelve vectores y el otro devuelve escalares, y sin embargo en la base canónica comparten la misma tabla.</p>
+<p>La diferencia aparece en cuanto se cambia de base. Supongamos que conservamos el primer vector de la base y duplicamos el segundo, como quien decide medir la segunda coordenada con una regla cuya unidad es el doble de larga: <span class="math inline">\(e'_1=e_1\)</span>, <span class="math inline">\(e'_2=2e_2\)</span>. En la nueva base, la aplicación <span class="math inline">\(A\)</span> y la forma <span class="math inline">\(B\)</span> quedan representadas por</p>
+<p><span class="math display">\[
+M_A'=\begin{pmatrix}2&amp;2\\ \tfrac12&amp;2\end{pmatrix},
+\qquad
+M_B'=\begin{pmatrix}2&amp;2\\2&amp;8\end{pmatrix}.
+\]</span></p>
+<p>Una misma tabla de partida produjo dos tablas de llegada diferentes. La matriz <span class="math inline">\(M\)</span>, por sí sola, no sabía cuál de los dos destinos le correspondía, porque esa información no estaba escrita en sus cuatro números: estaba en la regla que dice cómo deben cambiar esos números cuando cambia la base. Un tensor es un objeto que lleva consigo esa regla, y la escalera de los arreglos de números la omite. Reconstruir el concepto desde esa regla permite decidir en qué sentido la frase «un tensor es la generalización del vector» es correcta y en qué sentido extravía, y también entender por qué la broma del comienzo, tomada en serio, deja de ser una broma.</p>
+<p>La palabra tiene una historia accidentada. William Rowan Hamilton la usó hacia 1846 para el módulo de un cuaternión, con un significado que ya nadie emplea. El sentido moderno nace en la física de los materiales: Woldemar Voigt, en su tratado de 1898 sobre las propiedades físicas de los cristales, llamó <em>Tensoren</em> a las magnitudes que describen tensiones y deformaciones, y de allí, de la tensión mecánica, viene el nombre. Dos años después, Gregorio Ricci-Curbastro y su discípulo Tullio Levi-Civita publicaron en los <em>Mathematische Annalen</em> la memoria que sistematizó el «cálculo diferencial absoluto», con sus sistemas covariantes y contravariantes de componentes. Ese cálculo, rebautizado como cálculo tensorial, fue el lenguaje en que Einstein y Marcel Grossmann formularon en 1913 su primer esbozo de la relatividad general. La definición intrínseca, sin componentes ni coordenadas, llegó más tarde por el lado del álgebra: Hassler Whitney definió en 1938 el producto tensorial de grupos abelianos, y la escuela de Bourbaki lo caracterizó por una propiedad universal. Cada una de estas etapas dejó una definición distinta del mismo objeto, y las tres conviven todavía en los libros.</p>
+<p>En lo que sigue, <span class="math inline">\(V\)</span> es un espacio vectorial de dimensión finita <span class="math inline">\(n\)</span> sobre un cuerpo <span class="math inline">\(\mathbb K\)</span> (el lector puede pensar en <span class="math inline">\(\mathbb R\)</span>), los índices recorren <span class="math inline">\(\{1,\ldots,n\}\)</span> y <span class="math inline">\(\mathbb N=\{1,2,3,\ldots\}\)</span>. Los índices de las componentes de un vector se escriben arriba y los de los vectores de una base, abajo; la razón de esta costumbre quedará clara antes de que haga falta usarla.</p>
+<section id="lo-que-una-tabla-no-dice" class="level2">
+<h2 class="anchored" data-anchor-id="lo-que-una-tabla-no-dice">Lo que una tabla no dice</h2>
+<p>El cálculo de la apertura, repetido en general, contiene la semilla de todo lo que sigue. Sea <span class="math inline">\((e_1,\ldots,e_n)\)</span> una base de <span class="math inline">\(V\)</span> y sea <span class="math inline">\((e'_1,\ldots,e'_n)\)</span> otra. Cada vector nuevo se escribe en la base antigua,</p>
+<p><span class="math display">\[
+e'_j=\sum_{i=1}^n P^i_{\;j}\,e_i,
+\]</span></p>
+<p>y la matriz <span class="math inline">\(P=(P^i_{\;j})\)</span>, cuya columna <span class="math inline">\(j\)</span> contiene las coordenadas de <span class="math inline">\(e'_j\)</span>, es invertible. La llamaremos matriz de cambio de base. En el ejemplo inicial, <span class="math inline">\(P=\operatorname{diag}(1,2)\)</span>.</p>
+<p>Una aplicación lineal <span class="math inline">\(A\colon V\to V\)</span> queda representada en la base <span class="math inline">\((e_i)\)</span> por la matriz <span class="math inline">\((A^i_{\;j})\)</span> definida por <span class="math inline">\(Ae_j=\sum_i A^i_{\;j}e_i\)</span>. Para obtener la matriz en la base nueva se aplica <span class="math inline">\(A\)</span> a <span class="math inline">\(e'_j\)</span> y se reexpresa el resultado:</p>
+<p><span class="math display">\[
+Ae'_j=\sum_k P^k_{\;j}\,Ae_k=\sum_k\sum_l P^k_{\;j}A^l_{\;k}\,e_l=\sum_i\Bigl(\sum_{k,l}(P^{-1})^i_{\;l}A^l_{\;k}P^k_{\;j}\Bigr)e'_i,
+\]</span></p>
+<p>donde en el último paso se usó <span class="math inline">\(e_l=\sum_i(P^{-1})^i_{\;l}e'_i\)</span>. La matriz nueva es, por lo tanto,</p>
+<p><span class="math display">\[
+M_A'=P^{-1}M_AP.
+\tag{1}
+\]</span></p>
+<p>Una forma bilineal <span class="math inline">\(B\colon V\times V\to\mathbb K\)</span> queda representada por los números <span class="math inline">\(B_{ij}=B(e_i,e_j)\)</span>. Su matriz nueva se obtiene evaluando directamente en los vectores nuevos, y la bilinealidad hace el resto:</p>
+<p><span class="math display">\[
+B(e'_i,e'_j)=B\Bigl(\sum_k P^k_{\;i}e_k,\ \sum_l P^l_{\;j}e_l\Bigr)=\sum_{k,l}P^k_{\;i}\,B_{kl}\,P^l_{\;j},
+\]</span></p>
+<p>es decir,</p>
+<p><span class="math display">\[
+M_B'=P^{\mathsf T}M_BP.
+\tag{2}
+\]</span></p>
+<p>Las fórmulas (1) y (2) son las dos leyes que produjeron las dos tablas de la apertura. Que difieran no es un accidente del ejemplo. La aplicación <span class="math inline">\(A\)</span> recibe un vector y devuelve un vector; la forma <span class="math inline">\(B\)</span> recibe dos vectores y no devuelve ninguno. En (1), el factor <span class="math inline">\(P\)</span> de la derecha atiende al vector que entra y el factor <span class="math inline">\(P^{-1}\)</span> de la izquierda, al vector que sale; en (2), los dos vectores entran, y por eso aparecen dos factores <span class="math inline">\(P\)</span>, uno de ellos transpuesto para que actúe sobre el primer índice. La ley de transformación es la huella que deja en las componentes la manera en que el objeto se relaciona con el espacio.</p>
+<p>Hay cantidades que las leyes conservan, y cada ley conserva las suyas. Bajo (1) se conservan la traza y el determinante, porque matrices semejantes los comparten: en el ejemplo, <span class="math inline">\(M_A'\)</span> tiene traza <span class="math inline">\(4\)</span> y determinante <span class="math inline">\(3\)</span>, como <span class="math inline">\(M\)</span>. Bajo (2) la traza cambia, ya que <span class="math inline">\(M_B'\)</span> tiene traza <span class="math inline">\(10\)</span>, y el determinante se multiplica por <span class="math inline">\((\det P)^2=4\)</span>, de modo que pasa de <span class="math inline">\(3\)</span> a <span class="math inline">\(12\)</span>. Para una forma bilineal real, lo que sobrevive del determinante es su signo, y con él la información que el teorema de inercia de Sylvester organiza. Quien calcule la «traza» de una forma bilineal estará calculando un número que depende de la base elegida y que, como propiedad de la forma, carece de sentido.</p>
+</section>
+<section id="vectores-y-covectores" class="level2">
+<h2 class="anchored" data-anchor-id="vectores-y-covectores">Vectores y covectores</h2>
+<p>Los dos objetos más simples, el vector y la forma lineal, ya exhiben entre ellos una asimetría que la escalera de arreglos no registra, y merecen mirarse con cuidado antes de pasar a objetos más complicados.</p>
+<p>Un vector <span class="math inline">\(v\in V\)</span> tiene componentes <span class="math inline">\(v^i\)</span> definidas por <span class="math inline">\(v=\sum_i v^ie_i\)</span>. Al cambiar de base,</p>
+<p><span class="math display">\[
+v=\sum_j v'^{\,j}e'_j=\sum_j v'^{\,j}\sum_i P^i_{\;j}e_i,
+\]</span></p>
+<p>y la comparación de coeficientes da <span class="math inline">\(v^i=\sum_j P^i_{\;j}v'^{\,j}\)</span>. Si escribimos las componentes como una columna, la ley es</p>
+<p><span class="math display">\[
+v'=P^{-1}v.
+\tag{3}
+\]</span></p>
+<p>Las componentes se transforman con la inversa de la matriz que transforma la base. En el ejemplo inicial, el segundo vector de la base se duplicó y la segunda coordenada de cada vector se redujo a la mitad: un desplazamiento de <span class="math inline">\(3\)</span> unidades antiguas mide <span class="math inline">\(1{,}5\)</span> unidades nuevas cuando la unidad se duplica. Esta conducta, opuesta a la de la base, es la que la tradición llama <strong>contravariante</strong>.</p>
+<p>El espacio dual <span class="math inline">\(V^*\)</span> está formado por las formas lineales <span class="math inline">\(\alpha\colon V\to\mathbb K\)</span>, a las que también llamaremos covectores. La base <span class="math inline">\((e_i)\)</span> determina una base dual <span class="math inline">\((e^1,\ldots,e^n)\)</span> de <span class="math inline">\(V^*\)</span> mediante la condición <span class="math inline">\(e^i(e_j)=\delta^i_{\;j}\)</span>, donde <span class="math inline">\(\delta^i_{\;j}\)</span> vale <span class="math inline">\(1\)</span> si <span class="math inline">\(i=j\)</span> y <span class="math inline">\(0\)</span> en otro caso. La forma <span class="math inline">\(e^i\)</span> es la función que lee la <span class="math inline">\(i\)</span>-ésima coordenada, y todo covector se escribe <span class="math inline">\(\alpha=\sum_i\alpha_ie^i\)</span> con <span class="math inline">\(\alpha_i=\alpha(e_i)\)</span>. Las componentes de un covector se calculan, entonces, evaluándolo en los vectores de la base, y por eso al cambiar de base se obtiene</p>
+<p><span class="math display">\[
+\alpha'_j=\alpha(e'_j)=\sum_i P^i_{\;j}\,\alpha(e_i)=\sum_iP^i_{\;j}\,\alpha_i.
+\]</span></p>
+<p>Escritas como una fila, las componentes cumplen</p>
+<p><span class="math display">\[
+\alpha'=\alpha P.
+\tag{4}
+\]</span></p>
+<p>Las componentes de un covector se transforman con la misma matriz que la base, y por eso se dicen <strong>covariantes</strong>. En el ejemplo, la segunda componente de un covector se duplica cuando la unidad se duplica. Un ejemplo físico lo hace tangible: si una placa metálica tiene un gradiente de temperatura de <span class="math inline">\(0{,}02\)</span> grados por centímetro en cierta dirección, el mismo gradiente vale <span class="math inline">\(2\)</span> grados por metro. Al pasar de centímetros a metros, las componentes de un desplazamiento se dividen por cien y las del gradiente se multiplican por cien. El gradiente pertenece a la familia de los covectores, porque su oficio es recibir un desplazamiento y devolver un número, la variación de temperatura a lo largo de él.</p>
+<p>Las dos leyes están hechas para compensarse. El número <span class="math inline">\(\alpha(v)\)</span> no depende de ninguna base y, en efecto,</p>
+<p><span class="math display">\[
+\alpha'v'=(\alpha P)(P^{-1}v)=\alpha v=\sum_i\alpha_iv^i.
+\]</span></p>
+<p>Esta cancelación explica la convención tipográfica: los índices de arriba y los de abajo se emparejan en sumas cuyo resultado no depende de la base, y la posición del índice es un recordatorio de cuál de las dos leyes obedece cada componente. La base dual también se transforma, y lo hace como las componentes de los vectores, <span class="math inline">\(e'^{\,j}=\sum_i(P^{-1})^j_{\;i}\,e^i\)</span>, como se comprueba evaluando ambos lados en <span class="math inline">\(e'_k\)</span>.</p>
+<p>En la escalera de los arreglos, <span class="math inline">\(v\)</span> y <span class="math inline">\(\alpha\)</span> ocupan el mismo peldaño: los dos son listas de <span class="math inline">\(n\)</span> números. Las leyes (3) y (4) muestran que son objetos distintos, tan distintos como <span class="math inline">\(A\)</span> y <span class="math inline">\(B\)</span> en la apertura. Por eso ninguna definición que hable solo de listas puede distinguirlos.</p>
+</section>
+<section id="tensores-como-aplicaciones-multilineales" class="level2">
+<h2 class="anchored" data-anchor-id="tensores-como-aplicaciones-multilineales">Tensores como aplicaciones multilineales</h2>
+<p>Las cuatro leyes encontradas, (1) a (4), tienen un patrón común. Cada objeto puede verse como una máquina que recibe cierto número de vectores y de covectores y devuelve un escalar, de manera lineal en cada entrada por separado:</p>
+<ul>
+<li>un covector <span class="math inline">\(\alpha\)</span> recibe un vector <span class="math inline">\(v\)</span> y devuelve <span class="math inline">\(\alpha(v)\)</span>;</li>
+<li>una forma bilineal <span class="math inline">\(B\)</span> recibe dos vectores <span class="math inline">\(u\)</span>, <span class="math inline">\(v\)</span> y devuelve <span class="math inline">\(B(u,v)\)</span>;</li>
+<li>una aplicación lineal <span class="math inline">\(A\)</span> puede leerse como la máquina que recibe un covector <span class="math inline">\(\alpha\)</span> y un vector <span class="math inline">\(v\)</span> y devuelve <span class="math inline">\(\alpha(Av)\)</span>;</li>
+<li>un vector <span class="math inline">\(v\)</span> puede leerse como la máquina que recibe un covector <span class="math inline">\(\alpha\)</span> y devuelve <span class="math inline">\(\alpha(v)\)</span>.</li>
+</ul>
+<p>El último punto merece una línea de justificación. La aplicación <span class="math inline">\(V\to V^{**}\)</span> que envía <span class="math inline">\(v\)</span> en la función <span class="math inline">\(\alpha\mapsto\alpha(v)\)</span> es lineal e inyectiva, porque si <span class="math inline">\(v\neq0\)</span> existe una forma lineal que no se anula en <span class="math inline">\(v\)</span>; como <span class="math inline">\(V\)</span> y <span class="math inline">\(V^{**}\)</span> tienen la misma dimensión finita, es un isomorfismo, y no depende de ninguna base. En dimensión finita, un vector y la máquina que lo evalúa son, a todos los efectos, lo mismo. Más adelante veremos que en dimensión infinita esta identificación falla, y que con ella falla la equivalencia entre las definiciones.</p>
+<p>Este patrón sugiere la definición.</p>
+<p><strong>Definición 1.</strong> Sean <span class="math inline">\(p,q\geq0\)</span> enteros. Un <strong>tensor de tipo <span class="math inline">\((p,q)\)</span></strong> sobre <span class="math inline">\(V\)</span> es una aplicación</p>
+<p><span class="math display">\[
+T\colon\underbrace{V^*\times\cdots\times V^*}_{p}\times\underbrace{V\times\cdots\times V}_{q}\longrightarrow\mathbb K
+\]</span></p>
+<p>que es lineal en cada una de sus <span class="math inline">\(p+q\)</span> variables cuando las demás quedan fijas. El conjunto de estos tensores se denota <span class="math inline">\(T^p_q(V)\)</span>. Por convención, <span class="math inline">\(T^0_0(V)=\mathbb K\)</span>.</p>
+<p>El número <span class="math inline">\(p\)</span> cuenta las ranuras donde entran covectores, y el número <span class="math inline">\(q\)</span>, las ranuras donde entran vectores. Con la definición a la vista, el catálogo del comienzo queda ordenado: los escalares forman <span class="math inline">\(T^0_0(V)\)</span>, los vectores (vía <span class="math inline">\(V\cong V^{**}\)</span>) forman <span class="math inline">\(T^1_0(V)\)</span>, los covectores forman <span class="math inline">\(T^0_1(V)\)</span>, las formas bilineales forman <span class="math inline">\(T^0_2(V)\)</span> y las aplicaciones lineales de <span class="math inline">\(V\)</span> en <span class="math inline">\(V\)</span> forman <span class="math inline">\(T^1_1(V)\)</span>. Que esta última identificación es biyectiva se ve con la misma idea del párrafo anterior: un tensor <span class="math inline">\(T\in T^1_1(V)\)</span> determina, para cada <span class="math inline">\(v\)</span> fijo, una forma lineal <span class="math inline">\(\alpha\mapsto T(\alpha,v)\)</span> sobre <span class="math inline">\(V^*\)</span>, es decir, un elemento de <span class="math inline">\(V^{**}=V\)</span>, que se llama <span class="math inline">\(Av\)</span>; la linealidad de <span class="math inline">\(T\)</span> en su segunda variable hace que <span class="math inline">\(A\)</span> sea lineal.</p>
+<p>Las componentes de un tensor en una base son sus valores en las listas de vectores de la base y de su base dual:</p>
+<p><span class="math display">\[
+T^{i_1\cdots i_p}_{\;j_1\cdots j_q}=T\bigl(e^{i_1},\ldots,e^{i_p},e_{j_1},\ldots,e_{j_q}\bigr).
+\]</span></p>
+<p>Como una aplicación multilineal queda determinada por sus valores en las listas de vectores básicos, el tensor queda determinado por sus <span class="math inline">\(n^{p+q}\)</span> componentes, y cualquier elección de esos números proviene de un tensor. La ley de transformación ya no requiere ninguna idea nueva: basta sustituir <span class="math inline">\(e'^{\,i}=\sum_k(P^{-1})^i_{\;k}e^k\)</span> y <span class="math inline">\(e'_j=\sum_lP^l_{\;j}e_l\)</span> en la definición de las componentes nuevas y desarrollar por multilinealidad.</p>
+<p><strong>Proposición 2 (ley de transformación).</strong> Si <span class="math inline">\(P\)</span> es la matriz de cambio de la base <span class="math inline">\((e_i)\)</span> a la base <span class="math inline">\((e'_i)\)</span>, las componentes de <span class="math inline">\(T\in T^p_q(V)\)</span> cumplen</p>
+<p><span class="math display">\[
+T'^{\,i_1\cdots i_p}_{\;j_1\cdots j_q}
+=\sum_{k_1,\ldots,k_p}\ \sum_{l_1,\ldots,l_q}
+(P^{-1})^{i_1}_{\;k_1}\cdots(P^{-1})^{i_p}_{\;k_p}\,
+P^{l_1}_{\;j_1}\cdots P^{l_q}_{\;j_q}\,
+T^{k_1\cdots k_p}_{\;l_1\cdots l_q}.
+\tag{5}
+\]</span></p>
+<p>Cada índice de arriba aporta un factor <span class="math inline">\(P^{-1}\)</span> y cada índice de abajo, un factor <span class="math inline">\(P\)</span>. Las leyes (1) a (4) son los casos de tipo <span class="math inline">\((1,1)\)</span>, <span class="math inline">\((0,2)\)</span>, <span class="math inline">\((1,0)\)</span> y <span class="math inline">\((0,1)\)</span>, escritos con notación matricial.</p>
+<p>La fórmula (5) es la definición que suelen dar los textos de física: un tensor es una colección de <span class="math inline">\(n^{p+q}\)</span> números, uno por cada elección de índices, asociada a cada base, de tal modo que las colecciones de dos bases cualesquiera se relacionan por (5). Parece una definición de otra especie, porque habla de familias de arreglos y no de aplicaciones, pero define lo mismo.</p>
+<p><strong>Proposición 3.</strong> Supongamos que a cada base <span class="math inline">\(\mathfrak B\)</span> de <span class="math inline">\(V\)</span> se le ha asociado un arreglo <span class="math inline">\(\bigl(T_{\mathfrak B}\bigr)^{i_1\cdots i_p}_{\;j_1\cdots j_q}\)</span> de elementos de <span class="math inline">\(\mathbb K\)</span>, y que los arreglos de dos bases cualesquiera se relacionan por (5). Entonces existe un único <span class="math inline">\(T\in T^p_q(V)\)</span> cuyas componentes en cada base <span class="math inline">\(\mathfrak B\)</span> son las del arreglo <span class="math inline">\(T_{\mathfrak B}\)</span>.</p>
+<p><em>Demostración.</em> La unicidad es inmediata, porque un tensor queda determinado por sus componentes en una sola base. Para la existencia se fija una base <span class="math inline">\(\mathfrak B_0\)</span> y se define <span class="math inline">\(T\)</span> como el único tensor cuyas componentes en <span class="math inline">\(\mathfrak B_0\)</span> son las de <span class="math inline">\(T_{\mathfrak B_0}\)</span>. Si <span class="math inline">\(\mathfrak B\)</span> es otra base y <span class="math inline">\(P\)</span> la matriz de cambio de <span class="math inline">\(\mathfrak B_0\)</span> a <span class="math inline">\(\mathfrak B\)</span>, la Proposición 2 dice que las componentes de <span class="math inline">\(T\)</span> en <span class="math inline">\(\mathfrak B\)</span> se obtienen aplicando (5) a <span class="math inline">\(T_{\mathfrak B_0}\)</span>; la hipótesis dice que el arreglo <span class="math inline">\(T_{\mathfrak B}\)</span> se obtiene de la misma manera. Los dos coinciden. <span class="math inline">\(\square\)</span></p>
+<p>La Proposición 3 es la versión seria de la broma del comienzo. «Un tensor es algo que se transforma como un tensor» parece circular porque usa la palabra que pretende definir, pero lo que afirma es que un tensor de tipo <span class="math inline">\((p,q)\)</span> es una asignación de arreglos a bases que obedece la ley (5), y esa ley se escribe sin mencionar tensores: solo pide la matriz de cambio de base y la cuenta de cuántos índices van arriba y cuántos abajo. La circularidad era de vocabulario. Lo que la broma deja fuera, y lo que de verdad desconcierta al estudiante, es la pregunta por el objeto que hay detrás de tantas transformaciones.</p>
+<p>La definición del físico y la del algebrista miden el mismo objeto desde lugares distintos. La primera insiste en cómo se ve el tensor desde cada base y la segunda, en lo que el tensor hace. La primera tiene la ventaja de ser calculable y la desventaja de definir una cosa por su comportamiento ante observadores, como quien definiera una estatua por la colección de todas sus fotografías y la regla que convierte una en otra. La segunda dice qué es la estatua.</p>
+</section>
+<section id="los-tensores-también-son-vectores" class="level2">
+<h2 class="anchored" data-anchor-id="los-tensores-también-son-vectores">Los tensores también son vectores</h2>
+<p>Con la Definición 1 se puede examinar la frase que dio origen a este artículo. Hay un sentido en que es correcta: los vectores forman <span class="math inline">\(T^1_0(V)\)</span>, uno de los espacios de tensores, y en ese sentido los tensores los generalizan, como los polinomios generalizan a los monomios. Pero hay un hecho que obliga a matizarla, y es que cada <span class="math inline">\(T^p_q(V)\)</span> es a su vez un espacio vectorial. La suma de dos aplicaciones multilineales y el producto de una de ellas por un escalar, definidos punto a punto, vuelven a ser multilineales. Un tensor es un vector, un elemento de un espacio vectorial, y lo que lo distingue es el espacio al que pertenece y su relación con <span class="math inline">\(V\)</span>.</p>
+<p>Para encontrar una base de <span class="math inline">\(T^p_q(V)\)</span> se necesita una operación que fabrique tensores grandes a partir de tensores pequeños. Si <span class="math inline">\(S\in T^p_q(V)\)</span> y <span class="math inline">\(T\in T^r_s(V)\)</span>, su <strong>producto tensorial</strong> <span class="math inline">\(S\otimes T\in T^{p+r}_{q+s}(V)\)</span> es la aplicación que reparte sus argumentos entre <span class="math inline">\(S\)</span> y <span class="math inline">\(T\)</span> y multiplica los resultados:</p>
+<p><span class="math display">\[
+(S\otimes T)(\alpha^1,\ldots,\alpha^{p+r},v_1,\ldots,v_{q+s})
+=S(\alpha^1,\ldots,\alpha^p,v_1,\ldots,v_q)\;T(\alpha^{p+1},\ldots,\alpha^{p+r},v_{q+1},\ldots,v_{q+s}).
+\]</span></p>
+<p>La multilinealidad de <span class="math inline">\(S\otimes T\)</span> es consecuencia directa de la de cada factor. Por ejemplo, si <span class="math inline">\(\alpha,\beta\in V^*\)</span>, el tensor <span class="math inline">\(\alpha\otimes\beta\)</span> es la forma bilineal <span class="math inline">\((u,v)\mapsto\alpha(u)\beta(v)\)</span>, y si <span class="math inline">\(u\in V\)</span>, el tensor <span class="math inline">\(u\otimes\beta\)</span> es la aplicación lineal <span class="math inline">\(v\mapsto\beta(v)\,u\)</span>, que envía todo el espacio a la recta generada por <span class="math inline">\(u\)</span>.</p>
+<p><strong>Teorema 4.</strong> Los <span class="math inline">\(n^{p+q}\)</span> tensores</p>
+<p><span class="math display">\[
+e_{i_1}\otimes\cdots\otimes e_{i_p}\otimes e^{j_1}\otimes\cdots\otimes e^{j_q}
+\]</span></p>
+<p>forman una base de <span class="math inline">\(T^p_q(V)\)</span>. En particular, <span class="math inline">\(\dim T^p_q(V)=n^{p+q}\)</span>, y todo <span class="math inline">\(T\in T^p_q(V)\)</span> se escribe</p>
+<p><span class="math display">\[
+T=\sum_{i_1,\ldots,i_p}\ \sum_{j_1,\ldots,j_q}T^{i_1\cdots i_p}_{\;j_1\cdots j_q}\;e_{i_1}\otimes\cdots\otimes e_{i_p}\otimes e^{j_1}\otimes\cdots\otimes e^{j_q}.
+\tag{6}
+\]</span></p>
+<p><em>Demostración.</em> Por la definición del producto tensorial y por <span class="math inline">\(e_i(e^k)=e^k(e_i)=\delta^k_{\;i}\)</span>, el tensor básico de índices <span class="math inline">\((i_1,\ldots,i_p;j_1,\ldots,j_q)\)</span> evaluado en <span class="math inline">\((e^{k_1},\ldots,e^{k_p},e_{l_1},\ldots,e_{l_q})\)</span> vale <span class="math inline">\(1\)</span> si <span class="math inline">\(k_r=i_r\)</span> y <span class="math inline">\(l_s=j_s\)</span> para todos <span class="math inline">\(r\)</span>, <span class="math inline">\(s\)</span>, y <span class="math inline">\(0\)</span> en otro caso. Los dos lados de (6) son, entonces, tensores que toman los mismos valores en todas las listas de vectores básicos, y por multilinealidad son iguales; esto prueba que los tensores básicos generan. Si una combinación lineal de ellos es el tensor nulo, al evaluarla en la lista básica de índices <span class="math inline">\((i_1,\ldots,i_p;j_1,\ldots,j_q)\)</span> se obtiene que el coeficiente correspondiente es cero, lo que prueba la independencia. <span class="math inline">\(\square\)</span></p>
+<p>La fórmula (6) da un sentido preciso a la tabla de números: las componentes son las coordenadas del tensor en la base que la base de <span class="math inline">\(V\)</span> induce sobre <span class="math inline">\(T^p_q(V)\)</span>. La tabla depende de la base del mismo modo que las coordenadas de un vector dependen de ella, y la ley (5) es la ley de cambio de coordenadas de ese espacio grande. La escalera de los arreglos confundía, así, un vector de <span class="math inline">\(T^p_q(V)\)</span> con su lista de coordenadas, que es la misma confusión que identificar una flecha del plano con el par de números que la describe en una base, solo que multiplicada por el número de índices.</p>
+</section>
+<section id="tensores-descomponibles-y-rango" class="level2">
+<h2 class="anchored" data-anchor-id="tensores-descomponibles-y-rango">Tensores descomponibles y rango</h2>
+<p>El producto tensorial permite distinguir, entre los tensores, los más sencillos. Un tensor de la forma <span class="math inline">\(u\otimes v\)</span>, o más generalmente <span class="math inline">\(u_1\otimes\cdots\otimes u_m\)</span> con cada <span class="math inline">\(u_r\)</span> en <span class="math inline">\(V\)</span> o en <span class="math inline">\(V^*\)</span>, se llama <strong>descomponible</strong>. La pregunta natural es si todos lo son, y la respuesta, ya en el orden dos, es negativa.</p>
+<p>En <span class="math inline">\(T^2_0(V)\)</span>, las componentes de <span class="math inline">\(u\otimes v\)</span> son <span class="math inline">\(u^iv^j\)</span>, de modo que su matriz es el producto de la columna de <span class="math inline">\(u\)</span> por la fila de <span class="math inline">\(v\)</span>. Una matriz así tiene rango a lo sumo uno, porque todas sus columnas son múltiplos de la columna <span class="math inline">\(u\)</span>. El tensor <span class="math inline">\(e_1\otimes e_1+e_2\otimes e_2\)</span> tiene por matriz la identidad de orden dos, de rango dos, y por lo tanto no es descomponible. En general, todo tensor es suma de descomponibles, por (6), y el menor número de sumandos necesarios se llama <strong>rango tensorial</strong>. Para tensores de orden dos coincide con el rango de la matriz de componentes, que puede calcularse por eliminación gaussiana, y como el rango de una matriz no cambia al multiplicarla por matrices invertibles, la ley (5) garantiza que no depende de la base.</p>
+<p>En orden tres el panorama se vuelve agreste. Un ejemplo célebre muestra hasta qué punto: la multiplicación de matrices de <span class="math inline">\(2\times2\)</span> es una aplicación bilineal <span class="math inline">\((X,Y)\mapsto XY\)</span> y, como tal, es un tensor de orden tres sobre un espacio de dimensión cuatro. Escribirla como suma de <span class="math inline">\(r\)</span> tensores descomponibles equivale a dar un algoritmo que multiplica matrices de <span class="math inline">\(2\times2\)</span> con <span class="math inline">\(r\)</span> multiplicaciones escalares. El algoritmo escolar usa ocho; Volker Strassen descubrió en 1969 una descomposición con siete, que aplicada recursivamente a matrices por bloques multiplica matrices de <span class="math inline">\(N\times N\)</span> con del orden de <span class="math inline">\(N^{\log_27}\approx N^{2{,}81}\)</span> operaciones, y Shmuel Winograd demostró en 1971 que siete es el mínimo, de modo que el rango de ese tensor es siete. La pregunta por la complejidad de multiplicar matrices grandes es, en el fondo, una pregunta por el rango de ciertos tensores, y sigue abierta. Calcular el rango de un tensor general de orden tres es, además, un problema computacionalmente difícil: Johan Håstad demostró en 1990 que es NP-completo sobre cuerpos finitos, y Christopher Hillar y Lek-Heng Lim probaron en 2013 que el problema sigue siendo NP-difícil sobre los números reales y sobre los complejos. Lo que en matrices resuelve un algoritmo de primer año se convierte, al añadir un índice, en una cuestión de investigación. La imagen de los tensores como matrices con más índices sugiere una continuidad suave entre ambos casos que la teoría desmiente.</p>
+<p>Hay tensores con simetrías especiales que merecen nombre propio. Un tensor de tipo <span class="math inline">\((0,q)\)</span> es simétrico si su valor no cambia al permutar los argumentos, y antisimétrico si cambia de signo con cada transposición de dos de ellos. Los tensores antisimétricos de tipo <span class="math inline">\((0,n)\)</span> forman un espacio de dimensión uno, y uno de sus elementos es un viejo conocido: el determinante, leído como función de las <span class="math inline">\(n\)</span> columnas de una matriz, es lineal en cada columna y cambia de signo al intercambiar dos de ellas. El determinante es, por lo tanto, un tensor de tipo <span class="math inline">\((0,n)\)</span>, y la regla <span class="math inline">\(\det(AB)=\det A\det B\)</span> es la manera en que ese espacio de dimensión uno registra la acción de las aplicaciones lineales.</p>
+</section>
+<section id="el-producto-tensorial-por-su-propiedad-universal" class="level2">
+<h2 class="anchored" data-anchor-id="el-producto-tensorial-por-su-propiedad-universal">El producto tensorial por su propiedad universal</h2>
+<p>La Definición 1 es satisfactoria en dimensión finita, pero se apoya en el espacio dual y en la identificación <span class="math inline">\(V\cong V^{**}\)</span>. Hay una definición que no usa ninguna de las dos cosas y que funciona en cualquier dimensión y aun sobre anillos, a cambio de ser más abstracta. Su punto de partida es una observación sobre las aplicaciones bilineales.</p>
+<p>Sean <span class="math inline">\(V\)</span> y <span class="math inline">\(W\)</span> espacios vectoriales. Una aplicación bilineal <span class="math inline">\(\beta\colon V\times W\to U\)</span> no es lineal en el par <span class="math inline">\((v,w)\)</span>, y las herramientas del álgebra lineal (núcleos, imágenes, dimensiones) no se le aplican directamente. Sería cómodo disponer de un espacio donde los pares <span class="math inline">\((v,w)\)</span> se conviertan en vectores de tal manera que toda aplicación bilineal desde <span class="math inline">\(V\times W\)</span> pase a ser lineal desde ese espacio. El producto tensorial es ese espacio.</p>
+<p><strong>Definición 5.</strong> Un <strong>producto tensorial</strong> de <span class="math inline">\(V\)</span> y <span class="math inline">\(W\)</span> es un par formado por un espacio vectorial <span class="math inline">\(V\otimes W\)</span> y una aplicación bilineal <span class="math inline">\(\otimes\colon V\times W\to V\otimes W\)</span>, <span class="math inline">\((v,w)\mapsto v\otimes w\)</span>, con la siguiente propiedad: para todo espacio <span class="math inline">\(U\)</span> y toda aplicación bilineal <span class="math inline">\(\beta\colon V\times W\to U\)</span> existe una única aplicación lineal <span class="math inline">\(\tilde\beta\colon V\otimes W\to U\)</span> tal que <span class="math inline">\(\tilde\beta(v\otimes w)=\beta(v,w)\)</span> para todos <span class="math inline">\(v\in V\)</span>, <span class="math inline">\(w\in W\)</span>.</p>
+<p>La definición describe un objeto por la manera en que se relaciona con todos los demás, y lo primero que hay que comprobar es que esa descripción lo determina.</p>
+<p><strong>Proposición 6.</strong> Si <span class="math inline">\((Z,\varphi)\)</span> y <span class="math inline">\((Z',\varphi')\)</span> son dos productos tensoriales de <span class="math inline">\(V\)</span> y <span class="math inline">\(W\)</span>, existe un único isomorfismo lineal <span class="math inline">\(L\colon Z\to Z'\)</span> tal que <span class="math inline">\(L\circ\varphi=\varphi'\)</span>.</p>
+<p><em>Demostración.</em> La propiedad universal de <span class="math inline">\(Z\)</span> aplicada a la aplicación bilineal <span class="math inline">\(\varphi'\)</span> da una aplicación lineal <span class="math inline">\(L\colon Z\to Z'\)</span> con <span class="math inline">\(L\circ\varphi=\varphi'\)</span>, y la de <span class="math inline">\(Z'\)</span> aplicada a <span class="math inline">\(\varphi\)</span> da <span class="math inline">\(L'\colon Z'\to Z\)</span> con <span class="math inline">\(L'\circ\varphi'=\varphi\)</span>. La composición <span class="math inline">\(L'\circ L\colon Z\to Z\)</span> es lineal y cumple <span class="math inline">\((L'\circ L)\circ\varphi=\varphi\)</span>. La identidad de <span class="math inline">\(Z\)</span> también lo cumple, y la unicidad en la propiedad universal de <span class="math inline">\(Z\)</span>, aplicada a la aplicación bilineal <span class="math inline">\(\varphi\)</span>, obliga a que <span class="math inline">\(L'\circ L\)</span> sea la identidad. Del mismo modo, <span class="math inline">\(L\circ L'\)</span> es la identidad de <span class="math inline">\(Z'\)</span>. La unicidad de <span class="math inline">\(L\)</span> es parte de la propiedad universal. <span class="math inline">\(\square\)</span></p>
+<p>Falta ver que el producto tensorial existe. En dimensión finita, los espacios de la sección anterior proporcionan un modelo.</p>
+<p><strong>Proposición 7.</strong> Si <span class="math inline">\(V\)</span> y <span class="math inline">\(W\)</span> tienen dimensión finita, el espacio <span class="math inline">\(Z\)</span> de las formas bilineales sobre <span class="math inline">\(V^*\times W^*\)</span>, junto con la aplicación <span class="math inline">\(\varphi(v,w)(\alpha,\beta)=\alpha(v)\,\beta(w)\)</span>, es un producto tensorial de <span class="math inline">\(V\)</span> y <span class="math inline">\(W\)</span>. Si <span class="math inline">\((e_i)\)</span> es una base de <span class="math inline">\(V\)</span> y <span class="math inline">\((f_k)\)</span> una de <span class="math inline">\(W\)</span>, los vectores <span class="math inline">\(\varphi(e_i,f_k)\)</span> forman una base de <span class="math inline">\(Z\)</span>, de modo que <span class="math inline">\(\dim(V\otimes W)=\dim V\cdot\dim W\)</span>.</p>
+<p><em>Demostración.</em> La bilinealidad de <span class="math inline">\(\varphi\)</span> es inmediata. El argumento del Teorema 4, con dos espacios en lugar de uno, prueba que los <span class="math inline">\(\varphi(e_i,f_k)\)</span> forman una base de <span class="math inline">\(Z\)</span>. Dada una aplicación bilineal <span class="math inline">\(\beta\colon V\times W\to U\)</span>, se define <span class="math inline">\(\tilde\beta\)</span> como la única aplicación lineal que envía cada <span class="math inline">\(\varphi(e_i,f_k)\)</span> en <span class="math inline">\(\beta(e_i,f_k)\)</span>. Para <span class="math inline">\(v=\sum_iv^ie_i\)</span> y <span class="math inline">\(w=\sum_kw^kf_k\)</span>, la bilinealidad de <span class="math inline">\(\varphi\)</span> y de <span class="math inline">\(\beta\)</span> da</p>
+<p><span class="math display">\[
+\tilde\beta(\varphi(v,w))=\sum_{i,k}v^iw^k\,\tilde\beta(\varphi(e_i,f_k))=\sum_{i,k}v^iw^k\,\beta(e_i,f_k)=\beta(v,w).
+\]</span></p>
+<p>Cualquier otra aplicación lineal con esta propiedad coincide con <span class="math inline">\(\tilde\beta\)</span> en la base <span class="math inline">\(\varphi(e_i,f_k)\)</span> y, por lo tanto, en todo <span class="math inline">\(Z\)</span>. <span class="math inline">\(\square\)</span></p>
+<p>Con este modelo, el espacio <span class="math inline">\(T^p_q(V)\)</span> de la Definición 1 es un producto tensorial de <span class="math inline">\(p\)</span> copias de <span class="math inline">\(V\)</span> y <span class="math inline">\(q\)</span> copias de <span class="math inline">\(V^*\)</span>:</p>
+<p><span class="math display">\[
+T^p_q(V)\cong\underbrace{V\otimes\cdots\otimes V}_{p}\otimes\underbrace{V^*\otimes\cdots\otimes V^*}_{q}.
+\]</span></p>
+<p>Las dos definiciones de tensor, la multilineal y la universal, coinciden en dimensión finita. La universal tiene una virtud que se aprecia enseguida: muchas aplicaciones naturales quedan definidas sin elegir bases, porque basta exhibir una aplicación bilineal. Por ejemplo, la aplicación bilineal <span class="math inline">\(V^*\times W\to\operatorname{Hom}(V,W)\)</span> que envía <span class="math inline">\((\alpha,w)\)</span> en <span class="math inline">\(v\mapsto\alpha(v)\,w\)</span> induce una aplicación lineal</p>
+<p><span class="math display">\[
+V^*\otimes W\longrightarrow\operatorname{Hom}(V,W),\qquad \alpha\otimes w\longmapsto\bigl(v\mapsto\alpha(v)\,w\bigr).
+\tag{7}
+\]</span></p>
+<p>Su imagen contiene las aplicaciones <span class="math inline">\(e^j\otimes f_i\)</span>, cuya matriz tiene un <span class="math inline">\(1\)</span> en el lugar <span class="math inline">\((i,j)\)</span> y ceros en el resto; como esas matrices generan todas las matrices, (7) es suprayectiva, y como los dos espacios tienen dimensión <span class="math inline">\(\dim V\cdot\dim W\)</span>, es un isomorfismo. En dimensión finita, las aplicaciones lineales son tensores de tipo «un covector y un vector», lo que reencuentra por otro camino la identificación de <span class="math inline">\(T^1_1(V)\)</span> con los endomorfismos.</p>
+<p>La existencia del producto tensorial en general, sin hipótesis de dimensión, se demuestra con una construcción que el lector encontrará en cualquier texto de álgebra: se toma el espacio vectorial libre que tiene por base todos los pares <span class="math inline">\((v,w)\)</span> y se lo cociente por el subespacio generado por las expresiones que deben anularse para que la clase de <span class="math inline">\((v,w)\)</span> sea bilineal, como <span class="math inline">\((v+v',w)-(v,w)-(v',w)\)</span> y <span class="math inline">\((\lambda v,w)-\lambda(v,w)\)</span>. La construcción es enorme e incómoda, pero la Proposición 6 garantiza que el resultado no depende de ella, y después de comprobar que existe nadie vuelve a mirarla.</p>
+</section>
+<section id="lo-que-cambia-fuera-de-la-dimensión-finita" class="level2">
+<h2 class="anchored" data-anchor-id="lo-que-cambia-fuera-de-la-dimensión-finita">Lo que cambia fuera de la dimensión finita</h2>
+<p>Las dos últimas secciones usaron la dimensión finita en lugares concretos: para identificar <span class="math inline">\(V\)</span> con <span class="math inline">\(V^{**}\)</span>, para identificar las aplicaciones lineales con <span class="math inline">\(V^*\otimes W\)</span> y para identificar <span class="math inline">\(V^*\otimes W^*\)</span> con las formas bilineales sobre <span class="math inline">\(V\times W\)</span>. Fuera de ella estas identificaciones dejan de valer, y las definiciones de tensor se separan.</p>
+<p>La identificación (7) sigue definida en dimensión infinita, pero su imagen está formada solo por las aplicaciones de rango finito: un tensor de <span class="math inline">\(V^*\otimes W\)</span> es una suma finita <span class="math inline">\(\sum_{r=1}^m\alpha_r\otimes w_r\)</span>, y la aplicación que define toma valores en el subespacio generado por <span class="math inline">\(w_1,\ldots,w_m\)</span>. La identidad de un espacio de dimensión infinita no es de rango finito y, por lo tanto, no es un tensor de <span class="math inline">\(V^*\otimes V\)</span>.</p>
+<p>Algo análogo ocurre con las formas bilineales. Consideremos el espacio <span class="math inline">\(V=\mathbb K^{(\mathbb N)}\)</span> de las sucesiones <span class="math inline">\((x^1,x^2,\ldots)\)</span> de elementos de <span class="math inline">\(\mathbb K\)</span> con solo un número finito de términos no nulos, y la forma bilineal</p>
+<p><span class="math display">\[
+\beta(x,y)=\sum_{k\in\mathbb N}x^ky^k,
+\]</span></p>
+<p>que es una suma finita para cada par de sucesiones. Cada elemento <span class="math inline">\(\tau=\sum_{r=1}^m\alpha_r\otimes\alpha'_r\)</span> de <span class="math inline">\(V^*\otimes V^*\)</span> define la forma bilineal <span class="math inline">\((x,y)\mapsto\sum_r\alpha_r(x)\,\alpha'_r(y)\)</span>, y para cada <span class="math inline">\(x\)</span> fijo la forma lineal <span class="math inline">\(y\mapsto\sum_r\alpha_r(x)\,\alpha'_r(y)\)</span> pertenece al subespacio de <span class="math inline">\(V^*\)</span> generado por <span class="math inline">\(\alpha'_1,\ldots,\alpha'_m\)</span>, cuya dimensión es a lo sumo <span class="math inline">\(m\)</span>. En cambio, para la forma <span class="math inline">\(\beta\)</span>, la forma lineal <span class="math inline">\(y\mapsto\beta(e_k,y)\)</span> es la que lee la coordenada <span class="math inline">\(k\)</span>-ésima, y estas formas, una para cada <span class="math inline">\(k\in\mathbb N\)</span>, son linealmente independientes. Ningún subespacio de dimensión finita las contiene a todas, de modo que <span class="math inline">\(\beta\)</span> no proviene de ningún elemento de <span class="math inline">\(V^*\otimes V^*\)</span>. En dimensión infinita, las formas bilineales son estrictamente más que los tensores de tipo <span class="math inline">\((0,2)\)</span> en el sentido del producto tensorial, y la Definición 1 y la Definición 5 describen objetos diferentes. Por eso el análisis funcional, donde los espacios de dimensión infinita son la regla, trabaja con productos tensoriales topológicos y debe elegir entre varias completaciones, y la elección no es inocente.</p>
+<p>La propiedad universal tampoco necesita un cuerpo. Sobre un anillo conmutativo, como <span class="math inline">\(\mathbb Z\)</span>, la Definición 5 se aplica palabra por palabra a módulos, y allí los productos tensoriales se comportan de un modo que ninguna tabla de números podría anticipar. En <span class="math inline">\(\mathbb Z/2\otimes_{\mathbb Z}\mathbb Z/3\)</span>, para todo par de elementos se cumple</p>
+<p><span class="math display">\[
+a\otimes b=3(a\otimes b)-2(a\otimes b)=a\otimes 3b-2a\otimes b=a\otimes0-0\otimes b=0,
+\]</span></p>
+<p>porque <span class="math inline">\(3b=0\)</span> en <span class="math inline">\(\mathbb Z/3\)</span> y <span class="math inline">\(2a=0\)</span> en <span class="math inline">\(\mathbb Z/2\)</span>. El producto tensorial de dos grupos no nulos es el grupo nulo. Los elementos de un módulo no tienen coordenadas en general, y la definición universal es la única de las tres que sobrevive.</p>
+</section>
+<section id="campos-tensoriales-y-coordenadas" class="level2">
+<h2 class="anchored" data-anchor-id="campos-tensoriales-y-coordenadas">Campos tensoriales y coordenadas</h2>
+<p>Cuando un físico o un geómetra habla de tensores, casi nunca piensa en un tensor sobre un espacio fijo <span class="math inline">\(V\)</span>. Piensa en un <strong>campo tensorial</strong>: una asignación que a cada punto de una región del espacio, o de una variedad, le asocia un tensor sobre el espacio tangente en ese punto. La métrica de la relatividad general, el tensor de tensiones de un sólido y el tensor de curvatura son campos de este tipo.</p>
+<p>La ley de transformación cambia de aspecto, aunque no de contenido. En una región con coordenadas <span class="math inline">\((x^1,\ldots,x^n)\)</span>, el espacio tangente en cada punto tiene la base formada por las derivadas parciales <span class="math inline">\(\partial/\partial x^i\)</span>, que son los vectores velocidad de las curvas en que solo varía una coordenada. Si se pasa a otras coordenadas <span class="math inline">\((x'^1,\ldots,x'^n)\)</span>, la regla de la cadena da</p>
+<p><span class="math display">\[
+\frac{\partial}{\partial x'^j}=\sum_i\frac{\partial x^i}{\partial x'^j}\,\frac{\partial}{\partial x^i},
+\]</span></p>
+<p>de modo que la matriz de cambio de base en cada punto es la matriz jacobiana <span class="math inline">\(P^i_{\;j}=\partial x^i/\partial x'^j\)</span>, y su inversa, la jacobiana del cambio contrario. La ley (5) toma la forma que aparece en todos los textos de física, ya con la convención de Einstein, según la cual un índice repetido una vez arriba y una vez abajo indica una suma sobre ese índice:</p>
+<p><span class="math display">\[
+T'^{\,i_1\cdots i_p}_{\;j_1\cdots j_q}
+=\frac{\partial x'^{\,i_1}}{\partial x^{k_1}}\cdots\frac{\partial x'^{\,i_p}}{\partial x^{k_p}}\,
+\frac{\partial x^{l_1}}{\partial x'^{\,j_1}}\cdots\frac{\partial x^{l_q}}{\partial x'^{\,j_q}}\;
+T^{k_1\cdots k_p}_{\;l_1\cdots l_q}.
+\tag{8}
+\]</span></p>
+<p>Esta forma de la ley tiene una consecuencia que el geómetra usa a diario: si todas las componentes de un campo tensorial se anulan en un punto en algún sistema de coordenadas, se anulan allí en todos, porque (8) es lineal y homogénea en las componentes. Esa propiedad sirve para reconocer a los impostores, y el impostor más célebre de la geometría diferencial son los símbolos de Christoffel. Son números con tres índices, <span class="math inline">\(\Gamma^i_{jk}\)</span>, que describen cómo varían los vectores de la base de un punto a otro, y se transforman según</p>
+<p><span class="math display">\[
+\Gamma'^{\,i}_{jk}
+=\frac{\partial x'^{\,i}}{\partial x^{l}}\,\frac{\partial x^{m}}{\partial x'^{\,j}}\,\frac{\partial x^{n}}{\partial x'^{\,k}}\;\Gamma^{l}_{mn}
++\frac{\partial x'^{\,i}}{\partial x^{l}}\,\frac{\partial^2x^{l}}{\partial x'^{\,j}\,\partial x'^{\,k}}.
+\]</span></p>
+<p>El primer término es el de un tensor de tipo <span class="math inline">\((1,2)\)</span>. El segundo, que contiene derivadas segundas del cambio de coordenadas, no depende de los <span class="math inline">\(\Gamma\)</span> y arruina la homogeneidad. En el plano euclídeo con coordenadas cartesianas todos los <span class="math inline">\(\Gamma^i_{jk}\)</span> son nulos, porque los vectores de la base son los mismos en todos los puntos. En coordenadas polares <span class="math inline">\((r,\theta)\)</span>, en cambio, el segundo término produce</p>
+<p><span class="math display">\[
+\Gamma^r_{\theta\theta}=-r,\qquad \Gamma^\theta_{r\theta}=\Gamma^\theta_{\theta r}=\frac1r,
+\]</span></p>
+<p>y los demás son nulos. Un objeto nulo en un sistema de coordenadas y no nulo en otro no es un tensor, por mucho que tenga índices arriba y abajo. La diferencia entre dos familias de símbolos de Christoffel, en cambio, sí es un tensor, porque el término inhomogéneo se cancela al restar. La geometría diferencial aprovecha este hecho a cada paso.</p>
+<p>La física de los materiales, donde la palabra nació, ofrece el ejemplo más tangible de un tensor genuino. Si en el interior de un sólido se imagina un pequeño trozo de superficie con vector normal unitario <span class="math inline">\(n\)</span>, el material de un lado ejerce sobre el del otro una fuerza por unidad de área, la tracción <span class="math inline">\(t(n)\)</span>. Augustin Cauchy demostró en la década de 1820, mediante un argumento de equilibrio sobre un tetraedro infinitesimal, que <span class="math inline">\(t(n)\)</span> depende linealmente de <span class="math inline">\(n\)</span>: existe una aplicación lineal <span class="math inline">\(\sigma\)</span> tal que <span class="math inline">\(t(n)=\sigma n\)</span>. Esa aplicación, que varía de punto a punto, es el tensor de tensiones. Sus componentes cambian al rotar los ejes, pero las tracciones que predice no cambian, porque son fuerzas reales sobre superficies reales. Los tensores de Voigt eran de esta clase, y el tensor de elasticidad que relaciona tensiones con deformaciones en un cristal es de orden cuatro.</p>
+</section>
+<section id="bases-ortonormales-y-la-supervivencia-de-la-escalera" class="level2">
+<h2 class="anchored" data-anchor-id="bases-ortonormales-y-la-supervivencia-de-la-escalera">Bases ortonormales y la supervivencia de la escalera</h2>
+<p>Si las leyes (1) y (2) son distintas, ¿cómo es posible que la escalera de los arreglos funcione bien en tantos cursos de ingeniería y de física? La respuesta está en una coincidencia que conviene examinar, porque explica tanto la utilidad de la imagen como sus límites.</p>
+<p>Supongamos que <span class="math inline">\(V\)</span> tiene un producto interior <span class="math inline">\(g\)</span> y que solo se admiten cambios entre bases ortonormales. Entonces la matriz de cambio <span class="math inline">\(P\)</span> es ortogonal, <span class="math inline">\(P^{-1}=P^{\mathsf T}\)</span>, y las leyes (1) y (2) se convierten en la misma. Con la matriz de rotación de ángulo <span class="math inline">\(\pi/6\)</span>, por ejemplo, la tabla <span class="math inline">\(M\)</span> de la apertura se transforma en la misma matriz nueva tanto si representa a <span class="math inline">\(A\)</span> como si representa a <span class="math inline">\(B\)</span>. Lo mismo ocurre en general: si <span class="math inline">\(P\)</span> es ortogonal, el factor <span class="math inline">\(P^{-1}\)</span> y el factor <span class="math inline">\(P^{\mathsf T}\)</span> de (5) coinciden, y la distinción entre índices de arriba y de abajo deja de tener efectos visibles. Quien trabaja siempre con ejes cartesianos ortonormales, como el ingeniero que calcula tensiones en una viga, puede olvidarse de la variancia sin cometer errores, y es razonable que lo haga.</p>
+<p>Lo que el producto interior hace, en términos más intrínsecos, es identificar <span class="math inline">\(V\)</span> con <span class="math inline">\(V^*\)</span>. A cada vector <span class="math inline">\(v\)</span> le corresponde el covector <span class="math inline">\(g(v,\cdot)\)</span>, cuyas componentes son <span class="math inline">\(v_i=g_{ij}v^j\)</span>, con la convención de Einstein; en una base ortonormal, <span class="math inline">\(g_{ij}=\delta_{ij}\)</span> y las componentes de arriba y las de abajo coinciden numéricamente. Esta operación se llama <strong>bajar un índice</strong>, y la inversa, <strong>subirlo</strong>. Con ella, un tensor de tipo <span class="math inline">\((1,1)\)</span> puede convertirse en uno de tipo <span class="math inline">\((0,2)\)</span> y viceversa: en un espacio con producto interior, la aplicación <span class="math inline">\(A\)</span> y la forma bilineal <span class="math inline">\((u,v)\mapsto g(u,Av)\)</span> se determinan mutuamente. Pero la identificación depende de <span class="math inline">\(g\)</span>, y en cuanto se usan coordenadas curvilíneas, como en relatividad o en mecánica de medios continuos con coordenadas polares, o en cuanto no hay producto interior a la vista, como en la mecánica hamiltoniana o en termodinámica, la distinción reaparece con toda su fuerza.</p>
+<p>Una operación que no depende de producto interior alguno es la <strong>contracción</strong>. La aplicación <span class="math inline">\(V^*\times V\to\mathbb K\)</span>, <span class="math inline">\((\alpha,v)\mapsto\alpha(v)\)</span>, es bilineal, y por la propiedad universal induce una aplicación lineal <span class="math inline">\(C\colon V^*\otimes V\to\mathbb K\)</span> con <span class="math inline">\(C(\alpha\otimes v)=\alpha(v)\)</span>. En componentes, por (6), <span class="math inline">\(C(T)=\sum_iT^i_{\;i}\)</span>. Si <span class="math inline">\(T\)</span> es el tensor de tipo <span class="math inline">\((1,1)\)</span> asociado a una aplicación lineal <span class="math inline">\(A\)</span>, esta suma es la traza de la matriz de <span class="math inline">\(A\)</span>. La contracción proporciona una demostración de que la traza de una aplicación lineal no depende de la base que no usa determinantes ni polinomios característicos: la traza es el valor de una aplicación lineal <span class="math inline">\(C\)</span> que se definió sin elegir base. La misma idea, aplicada a un par formado por un índice de arriba y uno de abajo, define contracciones <span class="math inline">\(T^p_q(V)\to T^{p-1}_{q-1}(V)\)</span> para todos los tipos, y las sumas sobre un índice repetido arriba y abajo que hace la convención de Einstein son siempre contracciones. La suma de dos índices de abajo, en cambio, no define nada intrínseco sin un producto interior que suba uno de ellos, y por eso la convención la prohíbe.</p>
+<p>En informática, y en particular en el aprendizaje automático, la palabra <em>tensor</em> designa hoy un arreglo multidimensional de números, y bibliotecas como TensorFlow o PyTorch llevan el nombre en ese sentido. Las operaciones que esas bibliotecas ofrecen, como la suma sobre índices repetidos, son las mismas de la contracción, y el uso del término es legítimo como nombre de una estructura de datos. Ese uso describe, sin embargo, las coordenadas de un tensor en una base fija, o simplemente una tabla, sin ninguna ley de transformación asociada. Es la acepción de la escalera, adoptada con plena conciencia por una disciplina a la que los cambios de base no le interesan.</p>
+</section>
+<section id="volver-a-la-frase" class="level2">
+<h2 class="anchored" data-anchor-id="volver-a-la-frase">Volver a la frase</h2>
+<p>Con todo lo anterior a la vista, la frase «un tensor es la generalización del vector» puede examinarse cláusula por cláusula. Es correcta si significa que los vectores son tensores de tipo <span class="math inline">\((1,0)\)</span>, que los espacios <span class="math inline">\(T^p_q(V)\)</span> incluyen a <span class="math inline">\(V\)</span> como caso particular y que muchas construcciones sobre vectores se extienden a tensores. Es engañosa si sugiere que un tensor es algo esencialmente distinto de un vector, porque todo tensor es un vector de algún espacio <span class="math inline">\(T^p_q(V)\)</span>. Y es incorrecta si se la lee como definición, porque no dice qué relación tiene el tensor con el espacio <span class="math inline">\(V\)</span>, y esa relación es todo el contenido del concepto. La versión escolar, que hace del tensor una tabla de números con muchos índices, agrava el problema, ya que confunde el objeto con sus coordenadas en una base y borra la diferencia entre índices de arriba y de abajo, que es el motivo por el cual el concepto existe.</p>
+<p>Una formulación que conserva lo útil de la intuición sin heredar sus errores dice que un tensor de tipo <span class="math inline">\((p,q)\)</span> sobre <span class="math inline">\(V\)</span> es una aplicación multilineal que recibe <span class="math inline">\(p\)</span> covectores y <span class="math inline">\(q\)</span> vectores, o, de manera equivalente en dimensión finita, un elemento del producto tensorial de <span class="math inline">\(p\)</span> copias de <span class="math inline">\(V\)</span> y <span class="math inline">\(q\)</span> copias de <span class="math inline">\(V^*\)</span>; los escalares, los vectores, los covectores, las formas bilineales y las aplicaciones lineales son sus casos de orden más bajo.</p>
+<p>La matriz <span class="math inline">\(M\)</span> del comienzo puede leerse otra vez desde aquí. Si se la declara tensor de tipo <span class="math inline">\((1,1)\)</span>, es la aplicación lineal <span class="math inline">\(A\)</span>, su traza <span class="math inline">\(4\)</span> es un invariante y en la base <span class="math inline">\((e_1,2e_2)\)</span> se escribe con un <span class="math inline">\(\tfrac12\)</span> en la esquina inferior izquierda. Si se la declara tensor de tipo <span class="math inline">\((0,2)\)</span>, es la forma bilineal <span class="math inline">\(B\)</span>, su traza no significa nada y en la misma base se escribe con un <span class="math inline">\(8\)</span> en la esquina inferior derecha. Si se la declara solamente una tabla de números, no hay nada más que decir de ella, porque una tabla sin su ley de transformación no sabe todavía qué es.</p>
+</section>
+<section id="ejercicios" class="level2">
+<h2 class="anchored" data-anchor-id="ejercicios">Ejercicios</h2>
+<p><strong>Ejercicio 1.</strong> Sea <span class="math inline">\(B\)</span> la forma bilineal sobre <span class="math inline">\(\mathbb R^2\)</span> cuya matriz en la base canónica es la matriz <span class="math inline">\(M\)</span> de la apertura. Demuestra que el signo del determinante de la matriz de <span class="math inline">\(B\)</span> no depende de la base, mientras que su valor sí depende de ella. Halla una base en la que la matriz de <span class="math inline">\(B\)</span> tenga determinante <span class="math inline">\(1\)</span>.</p>
+<p><strong>Ejercicio 2.</strong> Demuestra que el tensor <span class="math inline">\(e_1\otimes e_2-e_2\otimes e_1\in T^2_0(V)\)</span>, con <span class="math inline">\(\dim V\geq2\)</span>, no es descomponible. Demuestra después que todo tensor antisimétrico de <span class="math inline">\(T^2_0(V)\)</span> no nulo tiene rango tensorial par.</p>
+<p><strong>Ejercicio 3.</strong> Demuestra que la delta de Kronecker define un tensor de tipo <span class="math inline">\((1,1)\)</span> que tiene las mismas componentes en todas las bases. Demuestra que, en cambio, si se declara que el arreglo <span class="math inline">\(\delta_{ij}\)</span> son las componentes de un tensor de tipo <span class="math inline">\((0,2)\)</span> en una base, ese tensor tiene componentes <span class="math inline">\(\delta_{ij}\)</span> en otra base si y solo si la matriz de cambio <span class="math inline">\(P\)</span> es ortogonal.</p>
+<p><strong>Ejercicio 4.</strong> Sean <span class="math inline">\(m,n\in\mathbb N\)</span> y <span class="math inline">\(d=\operatorname{mcd}(m,n)\)</span>. Demuestra que <span class="math inline">\(\mathbb Z/m\otimes_{\mathbb Z}\mathbb Z/n\cong\mathbb Z/d\)</span>.</p>
+<section id="soluciones" class="level3">
+<h3 class="anchored" data-anchor-id="soluciones">Soluciones</h3>
+<p><strong>Solución 1.</strong> Por (2), si <span class="math inline">\(P\)</span> es la matriz de cambio de base, la nueva matriz de <span class="math inline">\(B\)</span> es <span class="math inline">\(P^{\mathsf T}MP\)</span>, cuyo determinante es <span class="math inline">\((\det P)^2\det M=3(\det P)^2\)</span>. Como <span class="math inline">\((\det P)^2&gt;0\)</span> para toda matriz invertible real, el signo es siempre positivo, y el valor puede ser cualquier número positivo, porque <span class="math inline">\((\det P)^2\)</span> recorre todos los reales positivos cuando <span class="math inline">\(P\)</span> recorre las matrices diagonales <span class="math inline">\(\operatorname{diag}(1,c)\)</span> con <span class="math inline">\(c\neq0\)</span>. Para obtener determinante <span class="math inline">\(1\)</span> basta <span class="math inline">\((\det P)^2=1/3\)</span>; por ejemplo, <span class="math inline">\(P=\operatorname{diag}(1,1/\sqrt3)\)</span>, es decir, la base <span class="math inline">\((e_1,e_2/\sqrt3)\)</span>. La matriz nueva es entonces <span class="math display">\[
+\begin{pmatrix}2&amp;1/\sqrt3\\1/\sqrt3&amp;2/3\end{pmatrix},
+\]</span> cuyo determinante es <span class="math inline">\(4/3-1/3=1\)</span>. Para la aplicación lineal <span class="math inline">\(A\)</span> representada por la misma tabla, en cambio, el determinante vale <span class="math inline">\(3\)</span> en todas las bases, porque por (1) las matrices nuevas son semejantes a <span class="math inline">\(M\)</span>.</p>
+<p><strong>Solución 2.</strong> Las componentes del tensor son <span class="math inline">\(T^{12}=1\)</span>, <span class="math inline">\(T^{21}=-1\)</span> y las demás nulas; su matriz tiene un bloque <span class="math inline">\(\begin{pmatrix}0&amp;1\\-1&amp;0\end{pmatrix}\)</span> en las dos primeras filas y columnas y ceros en el resto, y su rango es <span class="math inline">\(2\)</span>. Como un tensor descomponible <span class="math inline">\(u\otimes v\)</span> tiene por matriz <span class="math inline">\(uv^{\mathsf T}\)</span>, de rango a lo sumo uno, el tensor dado no es descomponible. Para la segunda parte, la matriz de componentes de un tensor antisimétrico de orden dos es una matriz antisimétrica, <span class="math inline">\(M^{\mathsf T}=-M\)</span>, y el rango tensorial coincide con el rango de esa matriz. El rango de una matriz antisimétrica es par, y para verlo basta trabajar con la forma bilineal <span class="math inline">\(\omega(x,y)=x^{\mathsf T}My\)</span>, que cumple <span class="math inline">\(\omega(y,x)=-\omega(x,y)\)</span> y, en particular, <span class="math inline">\(\omega(x,x)=0\)</span>. Si <span class="math inline">\(\omega\neq0\)</span>, existen <span class="math inline">\(u\)</span>, <span class="math inline">\(v\)</span> con <span class="math inline">\(\omega(u,v)\neq0\)</span>, y reescalando <span class="math inline">\(u\)</span> se consigue <span class="math inline">\(\omega(u,v)=1\)</span>. Sea <span class="math inline">\(W\)</span> el plano generado por <span class="math inline">\(u\)</span> y <span class="math inline">\(v\)</span>, y sea <span class="math inline">\(W'\)</span> el conjunto de los <span class="math inline">\(x\)</span> con <span class="math inline">\(\omega(x,u)=\omega(x,v)=0\)</span>. Todo <span class="math inline">\(x\)</span> se escribe como <span class="math display">\[
+x=\bigl(\omega(x,v)\,u-\omega(x,u)\,v\bigr)+\bigl(x-\omega(x,v)\,u+\omega(x,u)\,v\bigr),
+\]</span> donde el primer sumando está en <span class="math inline">\(W\)</span> y el segundo en <span class="math inline">\(W'\)</span>, como se comprueba evaluando <span class="math inline">\(\omega\)</span> contra <span class="math inline">\(u\)</span> y contra <span class="math inline">\(v\)</span>; y <span class="math inline">\(W\cap W'=\{0\}\)</span>, porque si <span class="math inline">\(au+bv\in W'\)</span>, entonces <span class="math inline">\(0=\omega(au+bv,u)=-b\)</span> y <span class="math inline">\(0=\omega(au+bv,v)=a\)</span>. En una base formada por <span class="math inline">\(u\)</span>, <span class="math inline">\(v\)</span> y una base de <span class="math inline">\(W'\)</span>, la matriz de <span class="math inline">\(\omega\)</span> es la suma por bloques de <span class="math inline">\(\begin{pmatrix}0&amp;1\\-1&amp;0\end{pmatrix}\)</span> y de la matriz de la restricción de <span class="math inline">\(\omega\)</span> a <span class="math inline">\(W'\)</span>, que vuelve a ser antisimétrica. Por inducción sobre la dimensión, en una base adecuada la matriz es una suma de bloques <span class="math inline">\(\begin{pmatrix}0&amp;1\\-1&amp;0\end{pmatrix}\)</span> y de ceros, y su rango es el doble del número de bloques. Como el rango de la matriz de componentes no depende de la base, el rango tensorial es par.</p>
+<p><strong>Solución 3.</strong> El tensor de tipo <span class="math inline">\((1,1)\)</span> asociado a la aplicación identidad tiene componentes <span class="math inline">\(\delta^i_{\;j}\)</span> en la base <span class="math inline">\((e_i)\)</span>, porque la matriz de la identidad es la matriz identidad. Por (1), en otra base sus componentes forman la matriz <span class="math inline">\(P^{-1}IP=I\)</span>, de modo que son otra vez <span class="math inline">\(\delta^i_{\;j}\)</span>. Otra manera de verlo: el tensor es <span class="math inline">\((\alpha,v)\mapsto\alpha(v)\)</span>, que no menciona ninguna base, y sus componentes en una base cualquiera son <span class="math inline">\(e^i(e_j)=\delta^i_{\;j}\)</span>. Si en cambio el arreglo <span class="math inline">\(\delta_{ij}\)</span> son las componentes de un tensor de tipo <span class="math inline">\((0,2)\)</span> en la base <span class="math inline">\((e_i)\)</span>, ese tensor es el producto interior <span class="math inline">\(g\)</span> para el cual la base <span class="math inline">\((e_i)\)</span> es ortonormal, y por (2) sus componentes en otra base forman la matriz <span class="math inline">\(P^{\mathsf T}IP=P^{\mathsf T}P\)</span>. Esta matriz es la identidad si y solo si <span class="math inline">\(P^{\mathsf T}P=I\)</span>, es decir, si y solo si <span class="math inline">\(P\)</span> es ortogonal. El arreglo es el mismo y los objetos son distintos: uno no depende de nada y el otro depende de la elección de qué bases se declaran ortonormales.</p>
+<p><strong>Solución 4.</strong> Todo elemento de <span class="math inline">\(\mathbb Z/m\otimes\mathbb Z/n\)</span> es suma de elementos <span class="math inline">\(a\otimes b\)</span>, y por bilinealidad <span class="math inline">\(a\otimes b=ab\,(1\otimes1)\)</span> si se escriben <span class="math inline">\(a\)</span> y <span class="math inline">\(b\)</span> como múltiplos enteros de <span class="math inline">\(1\)</span>; por lo tanto, el grupo es cíclico y está generado por <span class="math inline">\(1\otimes1\)</span>. Por la identidad de Bézout existen enteros <span class="math inline">\(r\)</span>, <span class="math inline">\(s\)</span> con <span class="math inline">\(d=rm+sn\)</span>, y entonces <span class="math display">\[
+d\,(1\otimes1)=rm\,(1\otimes1)+sn\,(1\otimes1)=(rm\cdot1)\otimes1+1\otimes(sn\cdot1)=0\otimes1+1\otimes0=0.
+\]</span> Así, el grupo es cíclico de orden a lo sumo <span class="math inline">\(d\)</span>. Para ver que el orden es exactamente <span class="math inline">\(d\)</span> se usa la propiedad universal: la aplicación <span class="math inline">\(\beta\colon\mathbb Z/m\times\mathbb Z/n\to\mathbb Z/d\)</span> definida por <span class="math inline">\(\beta(a,b)=ab\bmod d\)</span> está bien definida, porque <span class="math inline">\(d\)</span> divide a <span class="math inline">\(m\)</span> y a <span class="math inline">\(n\)</span> y, por lo tanto, el producto <span class="math inline">\(ab\)</span> módulo <span class="math inline">\(d\)</span> no depende de los representantes elegidos; además es bilineal. La aplicación lineal inducida envía <span class="math inline">\(1\otimes1\)</span> en <span class="math inline">\(1\)</span>, que tiene orden <span class="math inline">\(d\)</span> en <span class="math inline">\(\mathbb Z/d\)</span>, de modo que <span class="math inline">\(1\otimes1\)</span> tiene orden al menos <span class="math inline">\(d\)</span>. En conclusión, <span class="math inline">\(\mathbb Z/m\otimes\mathbb Z/n\)</span> es cíclico de orden <span class="math inline">\(d\)</span>, isomorfo a <span class="math inline">\(\mathbb Z/d\)</span>. El caso <span class="math inline">\(m=2\)</span>, <span class="math inline">\(n=3\)</span> da el grupo nulo calculado en el texto.</p>
+</section>
+</section>
+<section id="fuentes-y-referencias" class="level2">
+<h2 class="anchored" data-anchor-id="fuentes-y-referencias">Fuentes y referencias</h2>
+<p><strong>[1]</strong> Gregorio Ricci-Curbastro y Tullio Levi-Civita. «Méthodes de calcul différentiel absolu et leurs applications». <em>Mathematische Annalen</em>, 54 (1900), pp.&nbsp;125–201.</p>
+<p><strong>[2]</strong> Woldemar Voigt. <em>Die fundamentalen physikalischen Eigenschaften der Krystalle in elementarer Darstellung</em>. Veit, Leipzig, 1898.</p>
+<p><strong>[3]</strong> Hassler Whitney. «Tensor products of Abelian groups». <em>Duke Mathematical Journal</em>, 4 (1938), pp.&nbsp;495–528.</p>
+<p><strong>[4]</strong> Paul R. Halmos. <em>Finite-Dimensional Vector Spaces</em>. 2.ª ed., Van Nostrand, 1958 (reedición Springer, Undergraduate Texts in Mathematics). Capítulos sobre espacios duales, productos tensoriales y álgebra multilineal.</p>
+<p><strong>[5]</strong> Nicolas Bourbaki. <em>Algèbre</em>, capítulos II y III. Hermann, París (ed.&nbsp;revisada, Springer). Producto tensorial por propiedad universal y álgebra tensorial.</p>
+<p><strong>[6]</strong> Alexei I. Kostrikin y Yuri I. Manin. <em>Linear Algebra and Geometry</em>. Gordon and Breach, 1989. Capítulo sobre álgebra tensorial.</p>
+<p><strong>[7]</strong> Steven Roman. <em>Advanced Linear Algebra</em>. 3.ª ed., Springer, Graduate Texts in Mathematics 135, 2008. Capítulo sobre productos tensoriales, incluido el caso de dimensión infinita.</p>
+<p><strong>[8]</strong> Charles W. Misner, Kip S. Thorne y John A. Wheeler. <em>Gravitation</em>. W. H. Freeman, 1973. Capítulos 2 y 3: tensores como máquinas multilineales y su uso en física.</p>
+<p><strong>[9]</strong> Volker Strassen. «Gaussian elimination is not optimal». <em>Numerische Mathematik</em>, 13 (1969), pp.&nbsp;354–356.</p>
+<p><strong>[10]</strong> Shmuel Winograd. «On multiplication of 2 × 2 matrices». <em>Linear Algebra and its Applications</em>, 4 (1971), pp.&nbsp;381–388.</p>
+<p><strong>[11]</strong> Johan Håstad. «Tensor rank is NP-complete». <em>Journal of Algorithms</em>, 11 (1990), pp.&nbsp;644–654.</p>
+<p><strong>[12]</strong> Christopher J. Hillar y Lek-Heng Lim. «Most tensor problems are NP-hard». <em>Journal of the ACM</em>, 60 (2013), artículo 45.</p>
+
+
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-reuse"><h2 class="anchored quarto-appendix-heading">Reutilización</h2><div class="quarto-appendix-contents"><div>GFDL-1.3-or-later</div></div></section></div></main> <!-- /main -->
+<script>
+(() => {
+  'use strict';
+
+  const attach = () => {
+    const main = document.querySelector('main.content');
+    if (!main || main.querySelector(':scope > .ma-reader-tools')) return;
+
+    const rootPx = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    const step = 0.08 * rootPx;
+    const min = 0.90 * rootPx;
+    const max = 1.50 * rootPx;
+    let size = parseFloat(getComputedStyle(main).fontSize) || (1.06 * rootPx);
+
+    const bar = document.createElement('div');
+    bar.className = 'ma-reader-tools';
+    bar.setAttribute('role', 'group');
+    bar.setAttribute('aria-label', 'Tamaño del texto');
+
+    const label = document.createElement('span');
+    label.textContent = 'Lectura';
+    bar.append(label);
+
+    const apply = next => {
+      size = Math.max(min, Math.min(max, next));
+      main.style.setProperty('--ma-reader-size', size + 'px');
+    };
+
+    const button = (text, name, handler) => {
+      const el = document.createElement('button');
+      el.type = 'button';
+      el.textContent = text;
+      el.setAttribute('aria-label', name);
+      el.addEventListener('click', handler);
+      bar.append(el);
+    };
+
+    button('A−', 'Reducir tamaño de letra', () => apply(size - step));
+    button('A+', 'Aumentar tamaño de letra', () => apply(size + step));
+    button('Restablecer', 'Restablecer tamaño de letra', () => {
+      main.style.removeProperty('--ma-reader-size');
+      size = parseFloat(getComputedStyle(main).fontSize) || (1.06 * rootPx);
+    });
+
+    const title = main.querySelector('#title-block-header');
+    if (title) title.after(bar);
+    else main.prepend(bar);
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', attach, { once: true });
+  } else {
+    attach();
+  }
+})();
+</script>
+
+<script>
+/* ANM C00: progressive-enhancement link to the original full-size SVG.
+   Only published C00 figures are targeted; no SVG or chapter sources change. */
+(() => {
+  'use strict';
+
+  const attachC00Links = () => {
+    const main = document.querySelector('main.content');
+    if (!main) return;
+
+    main.querySelectorAll('div[id^="fig-anm-c00-f"]').forEach(container => {
+      const match = /^fig-anm-c00-(f\d{2})$/.exec(container.id);
+      if (!match || container.querySelector('.ma-anm-c00-fullsize')) return;
+
+      const image = container.querySelector('figure img[src]');
+      if (!image) return;
+      const src = image.getAttribute('src');
+      const expected = '../../assets/books/anm/C00-' + match[1].toUpperCase() + '.svg';
+      if (src !== expected) return;
+
+      const access = document.createElement('p');
+      access.className = 'ma-anm-c00-fullsize';
+      const link = document.createElement('a');
+      link.href = src;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'Abrir figura a tamaño natural ↗';
+      link.setAttribute('aria-label', 'Abrir figura C00-' + match[1].toUpperCase() +
+        ' a tamaño natural en otra pestaña para ampliar');
+      link.title = 'Puedes ampliarla con el zoom del navegador';
+      access.append(link);
+      container.append(access);
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', attachC00Links, { once: true });
+  } else {
+    attachC00Links();
+  }
+})();
+</script>
+<script>
+(() => {
+  'use strict';
+
+  const CATALOGS = [
+    {
+      url: new URL('/teoria/resultados/index.html', window.location.origin),
+      defaultKind: 'result'
+    },
+    {
+      url: new URL('/teoria/metodos/index.html', window.location.origin),
+      defaultKind: 'method'
+    }
+  ];
+  const PREVIEW_HASH = /^#(?:res|met|def)-/i;
+  const CATALOG_PATH_HINT = /^\/(?:teoria\/(?:resultados|metodos)\/|conceptos\/|libros\/capitulos\/)/i;
+  const cache = new Map();
+  let catalog = null;
+  let catalogPromise = null;
+  let activeLink = null;
+  let requestToken = 0;
+
+  const panel = document.createElement('div');
+  panel.className = 'ma-result-preview';
+  panel.id = 'ma-result-preview';
+  panel.setAttribute('role', 'tooltip');
+  panel.hidden = true;
+  panel.innerHTML = [
+    '<div class="ma-result-preview-kicker"></div>',
+    '<div class="ma-result-preview-title"></div>',
+    '<div class="ma-result-preview-summary"></div>'
+  ].join('');
+  document.body.append(panel);
+
+  const kickerEl = panel.querySelector('.ma-result-preview-kicker');
+  const titleEl = panel.querySelector('.ma-result-preview-title');
+  const summaryEl = panel.querySelector('.ma-result-preview-summary');
+
+  const normalizePath = pathname => pathname
+    .replace(/\.(?:md|qmd)$/i, '.html')
+    .replace(/\/index\.html$/i, '/');
+
+  const keyFor = (href, base = document.baseURI) => {
+    try {
+      const url = new URL(href, base);
+      if (url.origin !== window.location.origin) return null;
+      return normalizePath(url.pathname) + url.hash;
+    } catch (_) {
+      return null;
+    }
+  };
+
+  const kindForHash = (hash, fallback = 'result') => {
+    if (/^#res-/i.test(hash)) return 'result';
+    if (/^#met-/i.test(hash)) return 'method';
+    if (/^#def-/i.test(hash)) return 'definition';
+    return fallback;
+  };
+
+  const labelForKind = kind => ({
+    result: 'Resultado',
+    method: 'Método',
+    definition: 'Definición'
+  }[kind] || 'Referencia');
+
+  const cleanText = text => (text || '')
+    .replace(/\(\s*MA-[^)]+\)/g, '')
+    .replace(/^\s*[—–-]\s*/, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  const truncate = (text, max = 430) => {
+    const clean = cleanText(text);
+    if (clean.length <= max) return clean;
+    let cut = clean.slice(0, max);
+    const lastSpace = cut.lastIndexOf(' ');
+    cut = cut.slice(0, lastSpace > 300 ? lastSpace : max);
+    const lastOpen = Math.max(cut.lastIndexOf('\\('), cut.lastIndexOf('\\['));
+    const lastClose = Math.max(cut.lastIndexOf('\\)'), cut.lastIndexOf('\\]'));
+    if (lastOpen > lastClose) cut = cut.slice(0, lastOpen);
+    return cut.trimEnd() + '…';
+  };
+
+  const extractCleanText = (node, extraSelector = '') => {
+    const clone = node.cloneNode(true);
+    const selector = extraSelector
+      ? `script, style, button, nav, mjx-assistive-mml, ${extraSelector}`
+      : 'script, style, button, nav, mjx-assistive-mml';
+    clone.querySelectorAll(selector).forEach(el => el.remove());
+    return cleanText(clone.textContent);
+  };
+
+  const readCatalog = async ({ url: catalogUrl, defaultKind }) => {
+    try {
+      const response = await fetch(catalogUrl, { credentials: 'same-origin' });
+      if (!response.ok) return [];
+      const html = await response.text();
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const entries = [];
+
+      doc.querySelectorAll('main.content li').forEach(li => {
+        const link = li.querySelector('a[href]');
+        if (!link) return;
+        const key = keyFor(link.getAttribute('href'), catalogUrl);
+        if (!key) return;
+
+        const url = new URL(link.getAttribute('href'), catalogUrl);
+        const summary = extractCleanText(li, 'a, code');
+
+        entries.push([key, {
+          title: cleanText(link.textContent),
+          summary,
+          kind: kindForHash(url.hash, defaultKind)
+        }]);
+      });
+
+      return entries;
+    } catch (_) {
+      return [];
+    }
+  };
+
+  const loadCatalog = async () => {
+    const groups = await Promise.all(CATALOGS.map(readCatalog));
+    const next = new Map();
+
+    groups.flat().forEach(([key, value]) => {
+      const existing = next.get(key);
+      if (!existing || (!existing.summary && value.summary)) next.set(key, value);
+    });
+
+    return next;
+  };
+
+  const ensureCatalog = () => {
+    if (catalog) return Promise.resolve(catalog);
+    if (!catalogPromise) {
+      catalogPromise = loadCatalog().then(loaded => {
+        catalog = loaded;
+        document.querySelectorAll('main.content a[href]').forEach(link => {
+          const key = keyFor(link.href);
+          if (key && catalog.has(key)) {
+            link.classList.add('ma-result-link');
+            link.dataset.maPreviewKind = catalog.get(key).kind;
+          }
+        });
+        return catalog;
+      });
+    }
+    return catalogPromise;
+  };
+
+  const fallbackFromTarget = async url => {
+    const cacheKey = normalizePath(url.pathname) + url.hash;
+    if (cache.has(cacheKey)) return cache.get(cacheKey);
+
+    const promise = (async () => {
+      try {
+        let doc;
+        if (normalizePath(url.pathname) === normalizePath(window.location.pathname)) {
+          doc = document;
+        } else {
+          const response = await fetch(url.pathname, { credentials: 'same-origin' });
+          if (!response.ok) return null;
+          doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+        }
+
+        const id = decodeURIComponent(url.hash.slice(1));
+        const target = doc.getElementById(id);
+        if (!target) return null;
+
+        let title = '';
+        let text = '';
+
+        if (/^H[1-6]$/.test(target.tagName)) {
+          title = extractCleanText(target);
+          const level = Number(target.tagName.slice(1));
+          const parts = [];
+          let node = target.nextElementSibling;
+          while (node && parts.length < 5) {
+            if (/^H[1-6]$/.test(node.tagName) && Number(node.tagName.slice(1)) <= level) break;
+            const value = extractCleanText(node);
+            if (value) parts.push(value);
+            node = node.nextElementSibling;
+          }
+          text = parts.join(' ');
+        } else {
+          const heading = target.querySelector('h1,h2,h3,h4,h5,h6');
+          const blockLabel = heading
+            ? null
+            : target.querySelector(':scope > p:first-child > strong');
+          title = heading
+            ? extractCleanText(heading)
+            : blockLabel
+              ? extractCleanText(blockLabel)
+              : '';
+
+          const clone = target.cloneNode(true);
+          clone.querySelectorAll('script, style, button, nav, mjx-assistive-mml').forEach(el => el.remove());
+
+          if (heading) {
+            const clonedHeading = clone.querySelector('h1,h2,h3,h4,h5,h6');
+            if (clonedHeading) clonedHeading.remove();
+          } else if (blockLabel) {
+            const clonedLabel = clone.querySelector(':scope > p:first-child > strong');
+            const labelParagraph = clonedLabel?.parentElement;
+            if (labelParagraph?.parentElement === clone) labelParagraph.remove();
+          }
+
+          text = cleanText(clone.textContent);
+        }
+
+        return {
+          title: title || labelForKind(kindForHash(url.hash)),
+          summary: truncate(text),
+          kind: kindForHash(url.hash)
+        };
+      } catch (_) {
+        return null;
+      }
+    })();
+
+    cache.set(cacheKey, promise);
+    return promise;
+  };
+
+  const position = link => {
+    if (panel.hidden || !link) return;
+    const margin = 12;
+    const gap = 10;
+    const rect = link.getBoundingClientRect();
+    const box = panel.getBoundingClientRect();
+
+    let left = rect.left + (rect.width / 2) - (box.width / 2);
+    left = Math.max(margin, Math.min(left, window.innerWidth - box.width - margin));
+
+    let top = rect.bottom + gap;
+    if (top + box.height > window.innerHeight - margin) {
+      const above = rect.top - box.height - gap;
+      if (above >= margin) top = above;
+    }
+
+    panel.style.left = Math.round(left) + 'px';
+    panel.style.top = Math.round(top) + 'px';
+  };
+
+  const hide = () => {
+    requestToken += 1;
+    if (activeLink) activeLink.removeAttribute('aria-describedby');
+    activeLink = null;
+    panel.hidden = true;
+  };
+
+  const show = async link => {
+    const url = new URL(link.href, document.baseURI);
+    const token = ++requestToken;
+    const key = keyFor(url.href);
+    const loadedCatalog = await ensureCatalog();
+    if (token !== requestToken) return;
+    let item = key ? loadedCatalog.get(key) : null;
+
+    if ((!item || !item.summary) && PREVIEW_HASH.test(url.hash)) {
+      item = await fallbackFromTarget(url);
+    }
+
+    if (token !== requestToken || !item || !item.summary) return;
+
+    const kind = item.kind || kindForHash(url.hash);
+    activeLink = link;
+    panel.dataset.kind = kind;
+    const mj = window.MathJax;
+    if (mj && typeof mj.typesetClear === 'function') mj.typesetClear([panel]);
+    kickerEl.textContent = labelForKind(kind);
+    titleEl.textContent = item.title || cleanText(link.textContent) || labelForKind(kind);
+    summaryEl.textContent = truncate(item.summary);
+    link.dataset.maPreviewKind = kind;
+    link.classList.add('ma-result-link');
+    link.setAttribute('aria-describedby', panel.id);
+    panel.hidden = false;
+    requestAnimationFrame(() => position(link));
+
+    if (mj && typeof mj.typesetPromise === 'function' && /\\\(|\\\[|\$/.test(panel.textContent || '')) {
+      try {
+        await mj.typesetPromise([panel]);
+      } catch (_) {
+        /* Conservar el texto plano si MathJax no puede procesar el tooltip. */
+      }
+      if (token !== requestToken || panel.hidden) return;
+      requestAnimationFrame(() => position(link));
+    }
+  };
+
+  const attachLink = link => {
+    if (link.dataset.maResultPreview === '1') return false;
+    const url = new URL(link.href, document.baseURI);
+    const key = keyFor(url.href);
+    if (!key) return false;
+
+    const hasPreviewHash = PREVIEW_HASH.test(url.hash);
+    const isCandidate = hasPreviewHash || CATALOG_PATH_HINT.test(normalizePath(url.pathname));
+    if (!isCandidate) return false;
+
+    link.dataset.maResultPreview = '1';
+    if (hasPreviewHash) {
+      link.dataset.maPreviewKind = kindForHash(url.hash);
+      link.classList.add('ma-result-link');
+    }
+
+    link.addEventListener('mouseenter', () => show(link));
+    link.addEventListener('mouseleave', () => {
+      if (document.activeElement !== link) hide();
+    });
+    link.addEventListener('focus', () => show(link));
+    link.addEventListener('blur', hide);
+    return true;
+  };
+
+  const attach = () => {
+    let candidates = 0;
+    document.querySelectorAll('main.content a[href]').forEach(link => {
+      if (attachLink(link)) candidates += 1;
+    });
+    if (!candidates) return;
+
+    window.addEventListener('scroll', () => position(activeLink), { passive: true });
+    window.addEventListener('resize', () => position(activeLink), { passive: true });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') hide();
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', attach, { once: true });
+  } else {
+    attach();
+  }
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/matematicaabierta\.cl\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
