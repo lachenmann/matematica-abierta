@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 from datetime import datetime, timezone
 from pathlib import Path
@@ -75,6 +76,10 @@ IGNORED_DIRS = {
     "_freeze",
     "_site",
     "node_modules",
+    ".ma-build",
+    "editorial",
+    "audiovisual",
+    "lean",
 }
 
 FRONT_MATTER_RE = re.compile(r"\A---\s*\r?\n(.*?)\r?\n---\s*(?:\r?\n|\Z)", re.S)
@@ -143,15 +148,19 @@ def parse_front_matter(text: str) -> dict[str, Any]:
             while i < len(lines):
                 candidate = lines[i]
                 stripped = candidate.strip()
-                if not candidate[:1].isspace():
+                if not stripped.startswith("- "):
                     break
-                if stripped.startswith("- "):
-                    values.append(_parse_scalar(stripped[2:].strip()))
+                values.append(_parse_scalar(stripped[2:].strip()))
                 i += 1
             data[key] = values
             continue
 
         if key in SCALAR_FIELDS or key in {"draft", "archive"}:
+            # Fold continuation lines for wrapped plain or quoted summaries.
+            if key in {"title", "description"}:
+                while i + 1 < len(lines) and lines[i + 1][:1].isspace():
+                    i += 1
+                    raw_value += " " + lines[i].strip()
             data[key] = _parse_scalar(raw_value)
 
         i += 1
@@ -165,13 +174,12 @@ def source_to_public_path(relative_path: Path) -> str:
 
 
 def iter_source_documents(root: Path):
-    for path in root.rglob("*"):
-        if not path.is_file() or path.suffix.lower() not in {".md", ".qmd"}:
-            continue
-        relative = path.relative_to(root)
-        if any(part in IGNORED_DIRS for part in relative.parts):
-            continue
-        yield path, relative
+    for parent, dirs, files in os.walk(root):
+        dirs[:] = [d for d in dirs if d not in IGNORED_DIRS and not d.startswith("_site-")]
+        for name in files:
+            path = Path(parent, name)
+            if path.suffix.lower() in {".md", ".qmd"}:
+                yield path, path.relative_to(root)
 
 
 def _utc_now_iso() -> str:

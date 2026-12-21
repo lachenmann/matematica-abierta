@@ -113,7 +113,9 @@ def front(title, description, **extra):
 def expected_files(master: str):
     introduction, parts, chapters, appendices = split_master(master)
     files = {}
-    index = front('Introducción al cálculo', 'Del número real a la derivada; edición temática de las clases de Jorge San Martín (2021)',subtitle='Del número real a la derivada')
+    index = front('Introducción al cálculo', 'Del número real a la derivada; edición temática de las clases de Jorge San Martín (2021)',
+                  subtitle='Del número real a la derivada', areas='calculo',
+                  **{'content-id': 'MA-BOK-0020', 'content-type': 'book'})
     index += '> **Edición no oficial de estudio.** Reconstrucción temática a partir de las cátedras públicas de Jorge San Martín (2021). La organización, las notas y las ampliaciones editoriales pertenecen a esta edición; las grabaciones conservan sus propios derechos y procedencia.\n\n'
     # The introductory original text is retained verbatim, except for changing H2 to H2.
     index += introduction+'\n\n'

@@ -15,7 +15,7 @@ La estructura debe poder crecer sin exigir reorganizaciones frecuentes ni romper
 - Teoría
 - Problemas
 - Cursos
-- Libros
+- Biblioteca
 - Explorar
 - Proyecto
 
@@ -105,11 +105,11 @@ Recorridos que combinan teoría, problemas, capítulos y artículos sin necesida
 
 Índice de las unidades pedagógicas publicadas, navegables también fuera de la estructura de un curso.
 
-## 5. Libros
+## 5. Biblioteca
 
-Portada existente: `libros/index.qmd`.
+La portada en `libros/index.qmd` da acceso directo a las seis colecciones. Una obra con lectura disponible aparece una vez, aunque reúna varios tomos o pertenezca a varias áreas. Las obras en preparación se anuncian en el plan editorial.
 
-Subsecciones canónicas:
+Para publicar un libro, registra su identificador, completa los metadatos de la ficha y añade su tarjeta a la colección correspondiente. Ejecuta `python tools/sync_library.py` para actualizar las rutas y las áreas a partir de las fichas y `python tools/generate_app_catalog.py` para generar el catálogo móvil. La opción `--check` del primer comando comprueba la sincronización sin editar archivos.
 
 ### 5.1 Colección Para matemáticos
 
@@ -131,9 +131,9 @@ Colección editorial principal.
 
 Los capítulos pueden publicarse progresivamente sin esperar al cierre del libro completo.
 
-### 5.2 Otros libros y monografías
+### 5.2 Otras colecciones
 
-Espacio para futuros libros abiertos que no pertenezcan a la colección Para matemáticos.
+Tratados distingue el mapa de lecturas disponibles del programa editorial. Preuniversitaria, Manuales, Ediciones y traducciones y Monografías tienen filtros propios en la Biblioteca y conservan un índice detallado en `libros/otros/index.qmd`.
 
 ### 5.3 Capítulos publicados
 
@@ -276,9 +276,13 @@ Cursos
   Cursos
   Rutas de estudio
   Lecciones
-Libros
+Biblioteca
   Para matemáticos
-  Otros libros y monografías
+  Preuniversitaria
+  Tratados
+  Manuales
+  Ediciones y traducciones
+  Monografías
   Capítulos publicados
 Explorar
   Áreas
