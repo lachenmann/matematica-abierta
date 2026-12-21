@@ -10,6 +10,28 @@ from generate_app_catalog import build_catalog, parse_front_matter, source_to_pu
 
 
 class FrontMatterTests(unittest.TestCase):
+    def test_wrapped_book_metadata_and_unindented_lists(self):
+        data = parse_front_matter(
+            """---
+title: "Libro de
+  matemáticas"
+description: Edición de estudio
+  con ejercicios
+areas:
+- algebra
+- fundamentos
+topics:
+  - demostraciones
+status: published
+---
+"""
+        )
+        self.assertEqual(data["title"], "Libro de matemáticas")
+        self.assertEqual(data["description"], "Edición de estudio con ejercicios")
+        self.assertEqual(data["areas"], ["algebra", "fundamentos"])
+        self.assertEqual(data["topics"], ["demostraciones"])
+        self.assertEqual(data["status"], "published")
+
     def test_parses_catalog_fields(self):
         data = parse_front_matter(
             """---

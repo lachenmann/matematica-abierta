@@ -11,6 +11,7 @@ areas:
   - fundamentos
   - calculo
   - analisis
+  - ecuaciones-diferenciales
 level: introductorio
 topics:
   - lenguaje-matematico

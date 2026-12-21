@@ -11,7 +11,7 @@
 | Lección | MA-LES-0005 |
 | Capítulo | MA-BCH-0464 |
 | Curso | MA-CRS-0002 |
-| Libro | MA-BOK-0019 |
+| Libro | MA-BOK-0021 |
 
 ## IDs asignados
 
@@ -683,6 +683,8 @@ Se conservan `MA-BOK-0016` y `MA-BCH-0396`–`MA-BCH-0418` para el alta anterior
 | ID | Tipo | Título | Ruta | Estado |
 |---|---|---|---|---|
 | MA-BOK-0018 | book | Curso de matemáticas puras | `libros/otros/curso-de-matematicas-puras/index.qmd` | published |
+| MA-BOK-0019 | book | Linear Algebra Done Right — edición de estudio en español | `libros/axler-ladr-es/index.qmd` | published |
+| MA-BOK-0020 | book | Introducción al cálculo | `libros/otros/introduccion-al-calculo/index.qmd` | published |
 | MA-BCH-0448 | book-chapter | Preliminares | `libros/otros/curso-de-matematicas-puras/preliminares.qmd` | published |
 | MA-BCH-0449 | book-chapter | Índice de la edición de 1921 | `libros/otros/curso-de-matematicas-puras/indice-de-1921.qmd` | published |
 | MA-BCH-0450 | book-chapter | Capítulo I. Variables reales | `libros/otros/curso-de-matematicas-puras/capitulo-01.qmd` | published |
