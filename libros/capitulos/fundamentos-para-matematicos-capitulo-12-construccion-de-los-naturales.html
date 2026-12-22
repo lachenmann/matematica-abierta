@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Fundamentos para matemáticos, capítulo 12: naturales como clases de equivalencia y leyes aritméticas.">
+
+<title>Capítulo 12 — ¿Cómo puede una colección convertirse en un número? – Matemática Abierta</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../assets/brand/ma-mark-light.svg" rel="icon" type="image/svg+xml">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-9d33bab7ca35b7d6ccddbb7ad12bb3dc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-5b989089ec1cd4007c2a37a582055b3f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+<!-- Paleta de la interfaz nativa de Chrome/Android para la PWA instalada. -->
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark light">
+<link rel="manifest" href="../../manifest.webmanifest">
+<script>
+(() => {
+  'use strict';
+
+  const colors = { dark: '#000000', light: '#f7f2e8' };
+  const theme = document.querySelector('meta[name="theme-color"]');
+  const scheme = document.querySelector('meta[name="color-scheme"]');
+
+  const syncSystemUi = () => {
+    const body = document.body;
+    if (!body) return;
+    const dark = body.classList.contains('quarto-dark');
+    const light = body.classList.contains('quarto-light');
+    if (!dark && !light) return;
+
+    const mode = dark ? 'dark' : 'light';
+    theme.setAttribute('content', colors[mode]);
+    scheme.setAttribute('content', mode);
+    document.documentElement.style.colorScheme = mode;
+    document.documentElement.style.backgroundColor = colors[mode];
+  };
+
+  const initialize = () => {
+    syncSystemUi();
+    new MutationObserver(syncSystemUi).observe(document.body, {
+      attributes: true,
+      attributeFilter: ['class']
+    });
+    window.addEventListener('pageshow', syncSystemUi);
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initialize, { once: true });
+  } else {
+    initialize();
+  }
+})();
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../assets/books/reader.css">
+<meta property="og:title" content="Capítulo 12 — ¿Cómo puede una colección convertirse en un número? – Matemática Abierta">
+<meta property="og:description" content="Fundamentos para matemáticos, capítulo 12: naturales como clases de equivalencia y leyes aritméticas.">
+<meta property="og:site_name" content="Matemática Abierta">
+<meta name="twitter:title" content="Capítulo 12 — ¿Cómo puede una colección convertirse en un número? – Matemática Abierta">
+<meta name="twitter:description" content="Fundamentos para matemáticos, capítulo 12: naturales como clases de equivalencia y leyes aritméticas.">
+<meta name="twitter:card" content="summary">
+</head>
+
+<body class="nav-fixed quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../assets/brand/ma-navbar-light.svg" alt="Matemática Abierta" class="navbar-logo light-content">
+    <img src="../../assets/brand/ma-navbar-dark.svg" alt="Matemática Abierta" class="navbar-logo dark-content">
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Buscar"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Inicio</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../libros/index.html"> 
+<span class="menu-text">Biblioteca</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../cursos/index.html"> 
+<span class="menu-text">Cursos</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../problemas/index.html"> 
+<span class="menu-text">Problemas</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../teoria/index.html"> 
+<span class="menu-text">Teoría</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../explorar/index.html"> 
+<span class="menu-text">Explorar</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo oscuro"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">En esta página</h2>
+   
+  <ul>
+  <li><a href="#fnd-section-12-1" id="toc-fnd-section-12-1" class="nav-link active" data-scroll-target="#fnd-section-12-1">12.1. Cuando todavía no hemos dado nombre a una cantidad</a></li>
+  <li><a href="#fnd-section-12-2" id="toc-fnd-section-12-2" class="nav-link" data-scroll-target="#fnd-section-12-2">12.2. Primer momento de construcción: los naturales como clases de colecciones finitas</a></li>
+  <li><a href="#fnd-section-12-3" id="toc-fnd-section-12-3" class="nav-link" data-scroll-target="#fnd-section-12-3">12.3. Hacer aritmética con los naturales que acabamos de construir</a></li>
+  <li><a href="#fnd-section-12-4" id="toc-fnd-section-12-4" class="nav-link" data-scroll-target="#fnd-section-12-4">12.4. Definir una operación no demuestra sus leyes</a>
+  <ul class="collapse">
+  <li><a href="#la-unión-disjunta-reunir-sin-confundir" id="toc-la-unión-disjunta-reunir-sin-confundir" class="nav-link" data-scroll-target="#la-unión-disjunta-reunir-sin-confundir">La unión disjunta: reunir sin confundir</a></li>
+  </ul></li>
+  <li><a href="#fnd-section-12-5" id="toc-fnd-section-12-5" class="nav-link" data-scroll-target="#fnd-section-12-5">12.5. Las leyes de los naturales nacen de las correspondencias</a>
+  <ul class="collapse">
+  <li><a href="#reunir-colecciones-de-distintas-maneras" id="toc-reunir-colecciones-de-distintas-maneras" class="nav-link" data-scroll-target="#reunir-colecciones-de-distintas-maneras">Reunir colecciones de distintas maneras</a></li>
+  <li><a href="#por-qué-se-pueden-cancelar-sumandos" id="toc-por-qué-se-pueden-cancelar-sumandos" class="nav-link" data-scroll-target="#por-qué-se-pueden-cancelar-sumandos">Por qué se pueden cancelar sumandos</a></li>
+  <li><a href="#comparar-cantidades-finitas" id="toc-comparar-cantidades-finitas" class="nav-link" data-scroll-target="#comparar-cantidades-finitas">Comparar cantidades finitas</a></li>
+  </ul></li>
+  <li><a href="#fnd-section-12-6" id="toc-fnd-section-12-6" class="nav-link" data-scroll-target="#fnd-section-12-6">12.6. Una equivalencia <em>entre</em> naturales: los restos no construyen los naturales</a></li>
+  <li><a href="#fnd-section-12-7" id="toc-fnd-section-12-7" class="nav-link" data-scroll-target="#fnd-section-12-7">12.7. Ejercicios</a>
+  <ul class="collapse">
+  <li><a href="#comprender-los-representantes-y-las-clases" id="toc-comprender-los-representantes-y-las-clases" class="nav-link" data-scroll-target="#comprender-los-representantes-y-las-clases">Comprender los representantes y las clases</a></li>
+  <li><a href="#de-las-colecciones-a-las-operaciones" id="toc-de-las-colecciones-a-las-operaciones" class="nav-link" data-scroll-target="#de-las-colecciones-a-las-operaciones">De las colecciones a las operaciones</a></li>
+  <li><a href="#demostrar-y-reparar" id="toc-demostrar-y-reparar" class="nav-link" data-scroll-target="#demostrar-y-reparar">Demostrar y reparar</a></li>
+  </ul></li>
+  <li><a href="#fnd-section-12-8" id="toc-fnd-section-12-8" class="nav-link" data-scroll-target="#fnd-section-12-8">12.8. Soluciones desarrolladas</a>
+  <ul class="collapse">
+  <li><a href="#soluciones-12.112.5" id="toc-soluciones-12.112.5" class="nav-link" data-scroll-target="#soluciones-12.112.5">Soluciones 12.1–12.5</a></li>
+  <li><a href="#soluciones-12.612.10" id="toc-soluciones-12.612.10" class="nav-link" data-scroll-target="#soluciones-12.612.10">Soluciones 12.6–12.10</a></li>
+  <li><a href="#soluciones-12.1112.15" id="toc-soluciones-12.1112.15" class="nav-link" data-scroll-target="#soluciones-12.1112.15">Soluciones 12.11–12.15</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Capítulo 12 — ¿Cómo puede una colección convertirse en un número?</h1>
+</div>
+
+<div>
+  <div class="description">
+    Fundamentos para matemáticos, capítulo 12: naturales como clases de equivalencia y leyes aritméticas.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    <div>
+    <div class="quarto-title-meta-heading">Fecha de última modificación</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">21 de diciembre de 2026</p>
+    </div>
+  </div>
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a href="../../libros/para-matematicos/fundamentos-para-matematicos.html">Índice del libro</a></p>
+<section id="fnd-section-12-1" class="level2">
+<h2 class="anchored" data-anchor-id="fnd-section-12-1">12.1. Cuando todavía no hemos dado nombre a una cantidad</h2>
+<p>Sobre una mesa hay cuatro piedras; en otra, cuatro conchas. Los objetos son diferentes y tampoco existe una manera privilegiada de ordenar unos junto a otros. Sin embargo, podemos poner una piedra frente a cada concha hasta agotar ambas colecciones. Esa posibilidad de formar parejas, sin dejar objetos sobrantes en ninguna mesa, permite afirmar que tienen la misma cantidad incluso antes de haber elegido la palabra «cuatro».</p>
+<p>Probemos con una colección de tres lápices y otra de cinco botones. Podemos emparejar cada lápiz con un botón, pero quedarán dos botones sin pareja. La dificultad no depende del orden en que hagamos los emparejamientos. Tampoco cambiará si trasladamos los objetos, los reemplazamos por otros o modificamos sus colores. Todo ello sugiere que la cantidad es una propiedad que queremos conservar al olvidar casi todo lo demás acerca de una colección.</p>
+<p>Una correspondencia que empareja cada elemento de <span class="math inline">\(A\)</span> con uno y sólo uno de <span class="math inline">\(B\)</span>, y recíprocamente, es una <strong>biyección</strong> <span class="math inline">\(f:A\to B\)</span>. Escribiremos</p>
+<p><span class="math display">\[
+A\approx B\quad\Longleftrightarrow\quad
+\text{existe una biyección }f:A\longrightarrow B.
+\]</span></p>
+<p>La existencia de una biyección se puede comprobar sin asignar números a los objetos: basta producir el emparejamiento. En una colección de piedras y conchas de igual cantidad, el emparejamiento puede hacerse de muchas maneras; cualquiera de ellas sirve para establecer la relación <span class="math inline">\(A\approx B\)</span>.</p>
+<p>Esta relación tiene tres propiedades que hacen posible construir a partir de ella. Cada colección se corresponde consigo misma por la aplicación identidad, de modo que <span class="math inline">\(A\approx A\)</span>. Si una biyección lleva <span class="math inline">\(A\)</span> sobre <span class="math inline">\(B\)</span>, su inversa lleva <span class="math inline">\(B\)</span> sobre <span class="math inline">\(A\)</span>; por eso <span class="math inline">\(A\approx B\)</span> implica <span class="math inline">\(B\approx A\)</span>. Finalmente, si <span class="math inline">\(f:A\to B\)</span> y <span class="math inline">\(g:B\to C\)</span> son biyectivas, su composición <span class="math inline">\(g\circ f:A\to C\)</span> también lo es: de <span class="math inline">\(A\approx B\)</span> y <span class="math inline">\(B\approx C\)</span> se sigue <span class="math inline">\(A\approx C\)</span>. Son, respectivamente, la <strong>reflexividad</strong>, la <strong>simetría</strong> y la <strong>transitividad</strong>.</p>
+<p>Para comprender por qué las tres propiedades importan, pensemos en un conjunto <span class="math inline">\(X\)</span> de objetos, provisto de una relación <span class="math inline">\(\sim\)</span> que las cumpla. Dado <span class="math inline">\(x\in X\)</span>, reunimos todos los objetos relacionados con él en un solo conjunto:</p>
+<p><span class="math display">\[
+[x]=\{y\in X:y\sim x\}.
+\]</span></p>
+<p>Ésta es la <strong>clase de equivalencia</strong> de <span class="math inline">\(x\)</span>. El propio <span class="math inline">\(x\)</span> pertenece a su clase por reflexividad, pero otros objetos también pueden pertenecer a ella. Una clase admite diversos nombres, según el representante escogido. Si <span class="math inline">\(x\sim y\)</span>, la transitividad muestra que cada elemento de <span class="math inline">\([x]\)</span> pertenece a <span class="math inline">\([y]\)</span>; la simetría permite demostrar la inclusión inversa. De aquí obtenemos <span class="math inline">\([x]=[y]\)</span>. Recíprocamente, si ambas clases son iguales, entonces <span class="math inline">\(x\in[x]=[y]\)</span> y, por definición, <span class="math inline">\(x\sim y\)</span>. Hemos establecido una regla que utilizaremos constantemente:</p>
+<p><span class="math display">\[
+\boxed{x\sim y\quad\Longleftrightarrow\quad[x]=[y].}
+\]</span></p>
+<p>Podemos comprobar la necesidad de la transitividad con una comparación tentadora: declarar que dos colecciones están relacionadas cuando comparten alguna marca. Las colecciones <span class="math inline">\(\{p\}\)</span> y <span class="math inline">\(\{p,q\}\)</span> comparten <span class="math inline">\(p\)</span>, y <span class="math inline">\(\{p,q\}\)</span> y <span class="math inline">\(\{q\}\)</span> comparten <span class="math inline">\(q\)</span>, pero <span class="math inline">\(\{p\}\)</span> y <span class="math inline">\(\{q\}\)</span> no comparten ninguna. Esta comparación no es transitiva y, por eso, no podría organizar las colecciones en clases que se comporten como bloques de una partición.</p>
+<p>Si dos clases tienen un elemento en común, la simetría y la transitividad obligan a que sean la misma clase. Así, las clases forman una <strong>partición</strong> del conjunto de partida: todos sus elementos quedan agrupados, cada clase es no vacía y dos clases distintas nunca se solapan. El <strong>conjunto cociente</strong> reúne esos grupos como elementos de un conjunto nuevo:</p>
+<p><span class="math display">\[
+X/{\sim}=\{[x]:x\in X\}.
+\]</span></p>
+<p>El capítulo 11 mostró cómo las clases de equivalencia forman particiones y conjuntos cociente. Con las colecciones de este ejemplo podemos dar un paso más: si <span class="math inline">\(x\)</span> es una colección y <span class="math inline">\([x]\)</span> reúne todas las que pueden emparejarse exactamente con ella, quizá la cantidad que buscamos pueda identificarse con esa clase. Para que esa idea se convierta en una construcción matemática necesitamos fijar primero de qué colecciones podemos hablar y evitar que la palabra «todas» nos lleve fuera de un conjunto bien definido.</p>
+</section>
+<section id="fnd-section-12-2" class="level2">
+<h2 class="anchored" data-anchor-id="fnd-section-12-2">12.2. Primer momento de construcción: los naturales como clases de colecciones finitas</h2>
+<p>Podemos tener dos colecciones diferentes que admitan el mismo emparejamiento: tres lápices y tres conchas, o tres marcas escritas sobre una hoja y otras tres sobre una piedra. Si queremos llamar <em>tres</em> a algo que no dependa de las marcas particulares, la relación <span class="math inline">\(A\approx B\)</span> nos ofrece una posibilidad exacta: tomar <strong>como número</strong> la clase de todas las colecciones que son biyectivas con una colección elegida. La palabra «todas» exige, sin embargo, una precaución. No podemos formar indiscriminadamente un conjunto con todas las colecciones de cualquier procedencia; trabajaremos dentro de un conjunto previamente fijado de marcas.</p>
+<p>Elijamos un conjunto infinito <span class="math inline">\(U\)</span> cuyos elementos llamaremos <em>marcas</em>. Pensamos en él como una reserva que siempre permite escoger marcas nuevas después de haber empleado una cantidad finita de ellas. Necesitamos, entre sus subconjuntos, aquellos que puedan construirse comenzando con el vacío y agregando marcas una tras otra. <strong>Ésta será nuestra noción de colección finita.</strong> Su formulación conjuntista puede darse sin introducir los naturales que todavía queremos construir.</p>
+<p>En efecto, consideremos las familias <span class="math inline">\(\mathcal G\subseteq\mathcal P(U)\)</span> que cumplen estas dos condiciones: <span class="math inline">\(\varnothing\in\mathcal G\)</span>, y si <span class="math inline">\(A\in\mathcal G\)</span> y <span class="math inline">\(u\in U\)</span>, entonces <span class="math inline">\(A\cup\{u\}\in\mathcal G\)</span>. La intersección de todas esas familias vuelve a satisfacer ambas condiciones; la llamaremos <span class="math inline">\(\mathcal F(U)\)</span>. De este modo,</p>
+<p><span class="math display">\[
+\mathcal F(U)=\bigcap\left\{\mathcal G\subseteq\mathcal P(U):
+\varnothing\in\mathcal G,\quad
+\forall A\in\mathcal G\ \forall u\in U,\;
+A\cup\{u\}\in\mathcal G
+\right\}.
+\]</span></p>
+<p>La fórmula es una manera rigurosa de indicar que no incorporamos colecciones porque nos parezcan pequeñas ni porque ya sepamos contar sus elementos. Incorporamos el vacío y todo lo que sea obligatorio al agregar una marca a una colección admitida. Esta descripción, que utiliza una teoría de conjuntos de fondo y un conjunto infinito <span class="math inline">\(U\)</span>, no pretende deducir la existencia de <span class="math inline">\(U\)</span> desde cero. Su ventaja es impedir un círculo lógico: <em>no hemos definido «finito» como «tener <span class="math inline">\(n\)</span> elementos», para luego definir <span class="math inline">\(n\)</span> mediante las colecciones finitas</em>. La propiedad de ser la menor familia cerrada bajo adjunción proporciona además el principio inductivo que usaremos en el capítulo.</p>
+<p>Sobre <span class="math inline">\(\mathcal F(U)\)</span> conservamos la relación <span class="math inline">\(A\approx B\)</span> cuando existe una biyección <span class="math inline">\(A\to B\)</span>. Cada clase <span class="math inline">\([A]\)</span> agrupa las colecciones que pueden emparejarse exactamente con <span class="math inline">\(A\)</span>. Si <span class="math inline">\(A=\{p,q,r\}\)</span>, pertenecen a <span class="math inline">\([A]\)</span> las ternas de marcas cualesquiera de <span class="math inline">\(U\)</span>, aunque sus elementos no coincidan con <span class="math inline">\(p,q,r\)</span>. El vacío tiene una clase especial: una biyección <span class="math inline">\(\varnothing\to B\)</span> sólo es posible cuando <span class="math inline">\(B=\varnothing\)</span>; por eso <span class="math inline">\([\varnothing]=\{\varnothing\}\)</span>. En cambio, la clase de una colección unitaria contiene muchos representantes diferentes.</p>
+<p>Estamos en condiciones de realizar el <strong>primer momento de construcción numérica</strong>:</p>
+<p><span class="math display">\[
+\boxed{\mathbb N_U=\mathcal F(U)/{\approx}.}
+\]</span></p>
+<p>Cada elemento de <span class="math inline">\(\mathbb N_U\)</span> es una clase de colecciones. Designamos <span class="math inline">\(0=[\varnothing]\)</span>, <span class="math inline">\(1=[\{p\}]\)</span>, <span class="math inline">\(2=[\{p,q\}]\)</span> para <span class="math inline">\(p\ne q\)</span>, y así sucesivamente. Los nombres tradicionales se aplican a clases, aunque para exhibirlas o calcular con ellas elijamos representantes. Con dos colecciones <span class="math inline">\(A=\{p,q\}\)</span> y <span class="math inline">\(B=\{r,s\}\)</span> de marcas distintas, la afirmación <span class="math inline">\(A=B\)</span> es falsa, mientras que <span class="math inline">\([A]=[B]\)</span> es verdadera: basta una biyección que lleve <span class="math inline">\(p\)</span> a <span class="math inline">\(r\)</span> y <span class="math inline">\(q\)</span> a <span class="math inline">\(s\)</span>. El número que llamamos dos es esta clase completa; ninguna de las dos colecciones se convierte por sí sola en el número.</p>
+<p>Conviene mantener separadas tres afirmaciones. <span class="math inline">\(A\in\mathcal F(U)\)</span> dice que <span class="math inline">\(A\)</span> es una colección finita de marcas; <span class="math inline">\([A]\in\mathbb N_U\)</span> dice que su clase es un número natural de esta realización; <span class="math inline">\(B\in[A]\)</span> significa que <span class="math inline">\(B\)</span> y <span class="math inline">\(A\)</span> admiten una biyección. Confundir <span class="math inline">\(A\)</span> con <span class="math inline">\([A]\)</span> borra justamente la construcción que intentábamos comprender. Una vez fijada esta realización podremos escribir simplemente <span class="math inline">\(\mathbb N\)</span> cuando no haya ambigüedad, sin olvidar que otras construcciones conjuntistas de los naturales producen objetos distintos aunque aritméticamente equivalentes.</p>
+<blockquote class="blockquote">
+<p>[!note] Dos caminos hacia la idea de número En 1895, Georg Cantor formuló una pregunta que se parece mucho a la que nos ha acompañado: ¿qué queda de una colección cuando prescindimos de la naturaleza de sus elementos y del orden en que aparecen? Llamó <em>número cardinal</em> a la noción resultante y relacionó la igualdad de cardinales con la posibilidad de establecer una correspondencia uno a uno entre conjuntos. En el primer apartado de sus <em>Beiträge zur Begründung der transfiniten Mengenlehre</em> (§1) aparece expresamente esa relación.</p>
+<p>Richard Dedekind había elegido otro punto de partida en <em>Was sind und was sollen die Zahlen?</em> (1888). En vez de caracterizar la cantidad mediante emparejamientos, investigó los sistemas organizados por una operación sucesor y la menor cadena generada a partir de un elemento inicial. Los dos planteamientos iluminan aspectos complementarios: Cantor ayuda a comprender por qué colecciones diferentes pueden compartir una cantidad; Dedekind ayuda a reconocer qué estructura sostiene la sucesión de los números y la inducción. Nuestra construcción de <span class="math inline">\(\mathbb N_U\)</span> mediante clases de subconjuntos de un universo fijo es una <strong>realización moderna elegida con fines pedagógicos</strong>: no debe confundirse literalmente con las definiciones históricas de ninguno de los dos.</p>
+<p>Fuentes: <a href="https://eudml.org/doc/157768">Cantor, <em>Beiträge</em>, <em>Mathematische Annalen</em> 46 (1895), pp.&nbsp;481–512, §1</a>; <a href="https://plato.stanford.edu/entries/dedekind-foundations/"><em>Stanford Encyclopedia of Philosophy</em>, «Dedekind’s Contributions to the Foundations of Mathematics»</a>.</p>
+</blockquote>
+<p><strong>Comprobación 1.</strong> Si <span class="math inline">\(A=\{\alpha,\beta,\gamma\}\)</span> y <span class="math inline">\(B=\{u,v,w\}\)</span> tienen tres elementos distintos cada uno, ¿es verdadera la igualdad <span class="math inline">\(A=B\)</span>? ¿Qué ocurre con <span class="math inline">\([A]=[B]\)</span>? ¿Qué objeto hemos llamado <span class="math inline">\(3\)</span>?</p>
+<p><strong>Solución razonada.</strong> No se puede afirmar <span class="math inline">\(A=B\)</span>; de hecho, si sus marcas son diferentes, los conjuntos también lo son. Sí existe una biyección entre <span class="math inline">\(A\)</span> y <span class="math inline">\(B\)</span>, por ejemplo la que asigna sucesivamente <span class="math inline">\(\alpha\mapsto u\)</span>, <span class="math inline">\(\beta\mapsto v\)</span> y <span class="math inline">\(\gamma\mapsto w\)</span>. Por eso <span class="math inline">\([A]=[B]\)</span>. El símbolo <span class="math inline">\(3\)</span> nombra esta clase, cuyos elementos son colecciones finitas de tres marcas, y no una colección particular.</p>
+</section>
+<section id="fnd-section-12-3" class="level2">
+<h2 class="anchored" data-anchor-id="fnd-section-12-3">12.3. Hacer aritmética con los naturales que acabamos de construir</h2>
+<p>Reconocer que dos colecciones tienen la misma cantidad es apenas el comienzo. Queremos reunir colecciones, formar filas de objetos, hablar de la cantidad siguiente y comparar cantidades. Para que esas operaciones pertenezcan realmente a <span class="math inline">\(\mathbb N_U\)</span>, su resultado debe depender de la <strong>clase</strong>, sin cambiar cuando elijamos otros representantes.</p>
+<p>Para sumar las clases de dos colecciones <span class="math inline">\(A\)</span> y <span class="math inline">\(B\)</span>, elegimos representantes <span class="math inline">\(A'\)</span> y <span class="math inline">\(B'\)</span> cuyas marcas sean distintas entre sí, y reunimos ambas colecciones. Siempre podemos hacerlo porque <span class="math inline">\(U\)</span> contiene marcas nuevas fuera de cualquier colección finita. Proponemos</p>
+<p><span class="math display">\[
+\boxed{[A]+[B]=[A'\cup B'],\qquad A'\approx A,\quad B'\approx B,\quad A'\cap B'=\varnothing.}
+\]</span></p>
+<p>¿Por qué la exigencia de que sean disjuntas? Si <span class="math inline">\(A=\{p,q\}\)</span> y <span class="math inline">\(B=\{q,r\}\)</span>, su unión ordinaria tiene tres elementos, aunque las cantidades que queríamos reunir son dos y dos. Tomar marcas nuevas evita contar una misma marca dos veces. Podemos, por ejemplo, reemplazar la segunda colección por <span class="math inline">\(B'=\{s,t\}\)</span>, disjunta de <span class="math inline">\(A\)</span>, y obtener una colección de cuatro marcas.</p>
+<p>Falta el argumento que permite abandonar esta elección concreta. Supongamos que también utilizamos <span class="math inline">\(C',D'\)</span> como representantes disjuntos de las mismas clases. Una biyección <span class="math inline">\(f:A'\to C'\)</span> y otra <span class="math inline">\(g:B'\to D'\)</span> se pueden reunir en una función sobre <span class="math inline">\(A'\cup B'\)</span>: utilizamos <span class="math inline">\(f\)</span> en la primera parte y <span class="math inline">\(g\)</span> en la segunda. Como los dominios y las imágenes son disjuntos, la función resultante es una biyección de <span class="math inline">\(A'\cup B'\)</span> sobre <span class="math inline">\(C'\cup D'\)</span>. Por eso ambas uniones pertenecen a la misma clase. <strong>La suma está bien definida.</strong> El lector puede comprobar que aquí hemos demostrado la independencia de dos elecciones a la vez: qué colección representa a cada sumando y qué marcas utilizamos para que los conjuntos reunidos no se solapen.</p>
+<p>El producto corresponde a organizar una colección de filas <span class="math inline">\(A\)</span> y columnas <span class="math inline">\(B\)</span>. Cada casilla lleva el par ordenado <span class="math inline">\((a,b)\)</span>, con <span class="math inline">\(a\in A\)</span> y <span class="math inline">\(b\in B\)</span>, de modo que la cuadrícula queda representada por <span class="math inline">\(A\times B\)</span>. Podemos justificar que esta colección de casillas es finita sin recurrir todavía a la multiplicación numérica: si <span class="math inline">\(A\)</span> está vacía, el producto está vacío; y cada vez que agregamos una marca <span class="math inline">\(a\)</span> a <span class="math inline">\(A\)</span>, añadimos al producto una copia de <span class="math inline">\(B\)</span>, formada por los pares <span class="math inline">\((a,b)\)</span> con <span class="math inline">\(b\in B\)</span>. Como <span class="math inline">\(B\)</span> es finita y sólo agregamos un número finito de marcas a <span class="math inline">\(A\)</span>, la construcción inductiva de finitud garantiza que <span class="math inline">\(A\times B\)</span> también es finito. Podemos, por tanto, copiar sus casillas mediante marcas distintas de <span class="math inline">\(U\)</span>. Si <span class="math inline">\(C\subseteq U\)</span> es una de esas copias, definimos</p>
+<p><span class="math display">\[
+\boxed{[A]\cdot[B]=[C]\quad\text{cuando }C\approx A\times B.}
+\]</span></p>
+<p>Puede parecer más complicado que multiplicar cantidades conocidas, pero tiene una ventaja: si cambiamos <span class="math inline">\(A\)</span> por una colección biyectiva <span class="math inline">\(A'\)</span> y <span class="math inline">\(B\)</span> por otra <span class="math inline">\(B'\)</span>, las biyecciones se combinan y producen una biyección <span class="math inline">\(A\times B\to A'\times B'\)</span>, dada por <span class="math inline">\((a,b)\mapsto(f(a),g(b))\)</span>. Las cuadrículas tienen por tanto la misma clase, cualquiera que sea la copia de marcas utilizada. También el producto está bien definido. Una biyección entre los dos conjuntos de filas y otra entre los dos conjuntos de columnas producen el emparejamiento de casillas que necesitamos; no hemos dado por supuesto que multiplicar números naturales ya estuviera disponible.</p>
+<p>Podemos expresar la idea de «un número más» sin recurrir a una suma ya conocida. Dada una colección <span class="math inline">\(A\)</span>, elegimos <span class="math inline">\(u\in U\setminus A\)</span> y definimos el <strong>sucesor</strong> de su clase por</p>
+<p><span class="math display">\[
+\boxed{S([A])=[A\cup\{u\}].}
+\]</span></p>
+<p>La marca nueva no debe ser alguna que ya pertenezca a <span class="math inline">\(A\)</span>, porque entonces la unión no añadiría nada. Si elegimos otra marca nueva, o reemplazamos <span class="math inline">\(A\)</span> por una colección equivalente, el emparejamiento se prolonga enviando la marca añadida de una colección a la de la otra; obtenemos clases iguales. En particular, <span class="math inline">\(S(0)=1\)</span>, <span class="math inline">\(S(1)=2\)</span>, y así sucesivamente. Para ver que <span class="math inline">\(S\)</span> es inyectiva, consideremos una biyección entre dos colecciones obtenidas añadiendo una marca nueva. Si hace falta, podemos intercambiar dos imágenes para que la primera marca nueva corresponda a la segunda; al quitar esas dos marcas, queda una biyección entre las colecciones originales. El sucesor nunca es cero, porque una colección con al menos una marca no puede estar en biyección con la colección vacía.</p>
+<p>Hay además un principio de inducción encerrado en la propia construcción. Si una propiedad de las clases vale para <span class="math inline">\(0\)</span> y se conserva cada vez que añadimos una marca nueva, vale para todas las clases de <span class="math inline">\(\mathbb N_U\)</span>: la familia de colecciones sobre las que la propiedad es verdadera contiene la colección vacía y es estable bajo la adjunción de una marca, de modo que contiene toda la familia <span class="math inline">\(\mathcal F(U)\)</span>. Éste es el motivo por el cual la inducción puede describirse como una ley del sistema recién construido, y también explica por qué su uso no depende de una lista escrita de números.</p>
+<p>Las leyes familiares de la suma y el producto —asociatividad, conmutatividad y distributividad— pueden obtenerse mediante biyecciones entre uniones disjuntas y productos de colecciones; algunas requieren más detalle que el empleado aquí. Tampoco hemos desarrollado aún toda la teoría del orden. La construcción ya nos proporciona objetos y operaciones bien definidos; el tratamiento completo de sus leyes exige demostrar los resultados correspondientes, no darlos por ciertos por la semejanza con la aritmética habitual.</p>
+<p><strong>Comprobación 2.</strong> ¿Por qué no podemos definir <span class="math inline">\([A]+[B]=[A\cup B]\)</span> sin ninguna condición? ¿Qué cambio sencillo repara el problema?</p>
+<p><strong>Solución razonada.</strong> Si <span class="math inline">\(A=B=\{p\}\)</span>, la fórmula propuesta daría <span class="math inline">\([A\cup B]=[\{p\}]=1\)</span> para la suma de las clases de dos colecciones unitarias. Si sustituimos el segundo representante por <span class="math inline">\(\{q\}\)</span>, con <span class="math inline">\(q\ne p\)</span>, obtendríamos <span class="math inline">\([\{p,q\}]=2\)</span>. La misma pareja de clases recibiría dos resultados distintos. Basta exigir que los representantes elegidos sean disjuntos, y después demostrar que todas esas elecciones disjuntas conducen a la misma clase.</p>
+</section>
+<section id="fnd-section-12-4" class="level2">
+<h2 class="anchored" data-anchor-id="fnd-section-12-4">12.4. Definir una operación no demuestra sus leyes</h2>
+<p>La suma que acabamos de definir obliga a escoger representantes disjuntos; la elección puede hacerse siempre, pero su razón matemática merece una imagen que podamos conservar en las pruebas. Una vez entendida esa reunión de colecciones, será posible estudiar las leyes de la suma sin confundir dos cuestiones: que una operación exista sobre las clases y que satisfaga las identidades que esperamos de ella.</p>
+<section id="la-unión-disjunta-reunir-sin-confundir" class="level3">
+<h3 class="anchored" data-anchor-id="la-unión-disjunta-reunir-sin-confundir">La unión disjunta: reunir sin confundir</h3>
+<p>La dificultad se ve si renunciamos por un momento a escoger representantes disjuntos. Tomemos dos colecciones de marcas,</p>
+<p><span class="math display">\[
+A=\{p,q\},\qquad B=\{q,r\}.
+\]</span></p>
+<p>Cada colección tiene dos elementos. Sin embargo, <span class="math inline">\(A\cup B=\{p,q,r\}\)</span> tiene solamente tres, porque una misma marca, <span class="math inline">\(q\)</span>, pertenece a ambas colecciones y en un conjunto no se escribe dos veces. La unión ordinaria responde correctamente a la pregunta por las marcas que aparecen en alguna de las dos colecciones; al sumar queremos conservar las dos aportaciones, incluso si los representantes elegidos comparten una marca.</p>
+<p>Podemos lograrlo sin exigir que <span class="math inline">\(A\)</span> y <span class="math inline">\(B\)</span> sean disjuntos desde el comienzo. A cada elemento de <span class="math inline">\(A\)</span> le adjuntamos la etiqueta <span class="math inline">\(0\)</span>, y a cada elemento de <span class="math inline">\(B\)</span> la etiqueta <span class="math inline">\(1\)</span>. Las etiquetas permiten distinguir dos apariciones de una misma marca según su procedencia. La colección que resulta recibe el nombre de <strong>unión disjunta</strong>, y se representa mediante el símbolo <span class="math inline">\(\sqcup\)</span>:</p>
+<p><span class="math display">\[
+\boxed{A\sqcup B=(A\times\{0\})\cup(B\times\{1\}).}
+\]</span></p>
+<p>En nuestro ejemplo obtenemos</p>
+<p><span class="math display">\[
+A\sqcup B=\{(p,0),(q,0),(q,1),(r,1)\}.
+\]</span></p>
+<p>Los pares <span class="math inline">\((q,0)\)</span> y <span class="math inline">\((q,1)\)</span> son distintos, aunque llevan la misma marca en su primera coordenada. Contamos así cuatro elementos, como corresponde a reunir dos colecciones de dos elementos cada una. La unión se llama <em>disjunta</em> porque las dos copias etiquetadas, <span class="math inline">\(A\times\{0\}\)</span> y <span class="math inline">\(B\times\{1\}\)</span>, no tienen ningún elemento en común. Si <span class="math inline">\(A\)</span> y <span class="math inline">\(B\)</span> ya eran disjuntos, podemos olvidarnos de las etiquetas y obtener una biyección natural entre <span class="math inline">\(A\sqcup B\)</span> y <span class="math inline">\(A\cup B\)</span>. Son conjuntos naturalmente correspondientes, aunque sus elementos no tengan literalmente la misma forma.</p>
+<p>En nuestra realización <span class="math inline">\(\mathbb N_U=\mathcal F(U)/{\approx}\)</span>, los pares etiquetados de <span class="math inline">\(A\sqcup B\)</span> y las casillas de <span class="math inline">\(A\times B\)</span> no tienen por qué pertenecer a <span class="math inline">\(U\)</span>. Cuando pongamos corchetes alrededor de esos conjuntos entenderemos la clase de <strong>cualquier copia finita de ellos formada con marcas de <span class="math inline">\(U\)</span></strong>. Dos copias así son biyectivas, y el número que representan es el mismo. Con esta convención, la suma de la sección anterior admite la escritura más cómoda</p>
+<p><span class="math display">\[
+\boxed{[A]+[B]=[A\sqcup B].}
+\]</span></p>
+<p>Ya comprobamos que la clase resultante no cambia si sustituimos <span class="math inline">\(A\)</span> y <span class="math inline">\(B\)</span> por representantes equivalentes. Eso demuestra que la suma está bien definida. Aún queda por averiguar si la nueva operación es conmutativa y asociativa: para lo primero necesitaremos comparar <span class="math inline">\(A\sqcup B\)</span> con <span class="math inline">\(B\sqcup A\)</span>; para lo segundo, las dos formas de reunir tres colecciones. Demostrar esas leyes supone un trabajo adicional al de definir correctamente la operación.</p>
+</section>
+</section>
+<section id="fnd-section-12-5" class="level2">
+<h2 class="anchored" data-anchor-id="fnd-section-12-5">12.5. Las leyes de los naturales nacen de las correspondencias</h2>
+<section id="reunir-colecciones-de-distintas-maneras" class="level3">
+<h3 class="anchored" data-anchor-id="reunir-colecciones-de-distintas-maneras">Reunir colecciones de distintas maneras</h3>
+<p>Si reunimos las colecciones <span class="math inline">\(A\)</span> y <span class="math inline">\(B\)</span> como dos grupos etiquetados, podemos intercambiar sus etiquetas: a cada <span class="math inline">\((a,0)\)</span> le hacemos corresponder <span class="math inline">\((a,1)\)</span>, y a cada <span class="math inline">\((b,1)\)</span> le hacemos corresponder <span class="math inline">\((b,0)\)</span> en la reunión de orden inverso. Esta regla es biyectiva, porque puede deshacerse mediante el mismo intercambio. De ahí se deduce</p>
+<p><span class="math display">\[
+[A]+[B]=[B]+[A].
+\]</span></p>
+<p>En una suma de tres cantidades parece haber dos decisiones de agrupación, <span class="math inline">\((A\sqcup B)\sqcup C\)</span> y <span class="math inline">\(A\sqcup(B\sqcup C)\)</span>. Las etiquetas que aparecen en los conjuntos anidados son diferentes, pero cada elemento procede de exactamente una de las colecciones originales. La regla que conserva el elemento y su procedencia —primera, segunda o tercera colección— establece una biyección entre ambos conjuntos. Por ello</p>
+<p><span class="math display">\[
+([A]+[B])+[C]=[A]+([B]+[C]).
+\]</span></p>
+<p>Las clases de <span class="math inline">\(A\sqcup\varnothing\)</span> y de <span class="math inline">\(A\)</span> coinciden: basta olvidar la etiqueta de los elementos de <span class="math inline">\(A\)</span>. Como <span class="math inline">\(0=[\varnothing]\)</span>, obtenemos <span class="math inline">\([A]+0=[A]\)</span>. Estas pruebas muestran de dónde proceden la conmutatividad, la asociatividad y el cero aditivo; no necesitamos presuponer las mismas leyes para las cantidades que estamos definiendo.</p>
+<p>Para la multiplicación observemos una cuadrícula con filas indexadas por <span class="math inline">\(A\)</span> y columnas indexadas por <span class="math inline">\(B\)</span>. Intercambiar filas y columnas define la biyección <span class="math inline">\((a,b)\mapsto(b,a)\)</span> entre <span class="math inline">\(A\times B\)</span> y <span class="math inline">\(B\times A\)</span>, de modo que <span class="math inline">\([A][B]=[B][A]\)</span>. Si las casillas tienen, además, una tercera coordenada, las correspondencias</p>
+<p><span class="math display">\[
+((a,b),c)\longleftrightarrow(a,(b,c))
+\]</span></p>
+<p>entre <span class="math inline">\((A\times B)\times C\)</span> y <span class="math inline">\(A\times(B\times C)\)</span> prueban la asociatividad del producto. Si <span class="math inline">\(E\)</span> es una colección de una sola marca, las parejas <span class="math inline">\((a,e)\)</span> están en correspondencia biyectiva con los elementos <span class="math inline">\(a\in A\)</span>; así, <span class="math inline">\([A]\cdot1=[A]\)</span>. En cambio, <span class="math inline">\(A\times\varnothing\)</span> es vacío, y por eso <span class="math inline">\([A]\cdot0=0\)</span>.</p>
+<p>La distributividad puede reconocerse en una cuadrícula cuyas columnas provienen de dos grupos diferentes. Cada elemento de <span class="math inline">\(A\times(B\sqcup C)\)</span> pertenece a una de dos regiones, según la etiqueta de su segunda coordenada. En la primera región corresponde a una casilla de <span class="math inline">\(A\times B\)</span> y en la segunda a una de <span class="math inline">\(A\times C\)</span>. Ésa es una biyección explícita</p>
+<p><span class="math display">\[
+A\times(B\sqcup C)\longrightarrow
+(A\times B)\sqcup(A\times C),
+\]</span></p>
+<p>que envía <span class="math inline">\((a,(b,0))\)</span> a <span class="math inline">\(((a,b),0)\)</span> y <span class="math inline">\((a,(c,1))\)</span> a <span class="math inline">\(((a,c),1)\)</span>. Al tomar clases se obtiene</p>
+<p><span class="math display">\[
+[A]\bigl([B]+[C]\bigr)=[A][B]+[A][C].
+\]</span></p>
+<p>Las leyes que acabamos de demostrar justifican que <span class="math inline">\(\mathbb N_U\)</span>, con estas operaciones, sea un <strong>semianillo conmutativo con unidad</strong>. La terminología reúne en un solo nombre las propiedades ya probadas; no hace falta conocerla para comprender las biyecciones. Una vez probadas estas leyes, podremos preguntarnos por la capacidad que todavía nos falta: efectuar una resta cuando la cantidad sustraída es mayor que la cantidad inicial.</p>
+</section>
+<section id="por-qué-se-pueden-cancelar-sumandos" class="level3">
+<h3 class="anchored" data-anchor-id="por-qué-se-pueden-cancelar-sumandos">Por qué se pueden cancelar sumandos</h3>
+<p>Consideremos una igualdad de clases <span class="math inline">\([A]+[C]=[B]+[C]\)</span>. Es natural querer concluir <span class="math inline">\([A]=[B]\)</span>, como hacemos cuando cancelamos una cantidad igual en ambos miembros de una ecuación. Sin embargo, la cancelación no se desprende de la mera asociatividad y conmutatividad: necesita una propiedad de las <strong>colecciones finitas</strong>. Vamos a demostrarla sin introducir todavía números negativos.</p>
+<p>La igualdad de las sumas afirma que existe una biyección</p>
+<p><span class="math display">\[
+f:A\sqcup C\longrightarrow B\sqcup C.
+\]</span></p>
+<p>Si <span class="math inline">\(C\)</span> es vacío, la correspondencia requerida entre <span class="math inline">\(A\)</span> y <span class="math inline">\(B\)</span> ya está ante nosotros. Si <span class="math inline">\(C\)</span> contiene una marca <span class="math inline">\(c\)</span>, atendamos a la copia etiquetada de <span class="math inline">\(c\)</span> en el dominio y a la correspondiente copia de <span class="math inline">\(c\)</span> en el codominio. Puede ocurrir que <span class="math inline">\(f\)</span> lleve una a la otra; en ese caso, al retirar ambas marcas queda una biyección entre <span class="math inline">\(A\sqcup(C\setminus\{c\})\)</span> y <span class="math inline">\(B\sqcup(C\setminus\{c\})\)</span>. Si <span class="math inline">\(f\)</span> envía la marca elegida a otro elemento del codominio, podemos <strong>intercambiar allí las dos imágenes</strong>: componemos <span class="math inline">\(f\)</span> con la permutación que intercambia su imagen actual y la copia de <span class="math inline">\(c\)</span> en el codominio. La nueva función sigue siendo una biyección y ya empareja las dos copias de <span class="math inline">\(c\)</span>, por lo que podemos retirarlas.</p>
+<p>El procedimiento reduce en una marca la colección común. La definición inductiva de finitud asegura que podemos repetir esta operación hasta eliminar todas las marcas de <span class="math inline">\(C\)</span>; formalmente, es una inducción sobre su construcción por adjunción de marcas. Queda una biyección <span class="math inline">\(A\to B\)</span>, y concluimos</p>
+<p><span class="math display">\[
+\boxed{[A]+[C]=[B]+[C]\quad\Longrightarrow\quad[A]=[B].}
+\]</span></p>
+<p>Esta <strong>ley de cancelación aditiva</strong> es el puente que necesitaremos enseguida. La relación sobre pares de naturales con la que formamos los enteros emplea igualdades de sumas cruzadas, y su transitividad requiere cancelar una cantidad común. Esa cancelación pertenece legítimamente a la aritmética natural recién construida.</p>
+</section>
+<section id="comparar-cantidades-finitas" class="level3">
+<h3 class="anchored" data-anchor-id="comparar-cantidades-finitas">Comparar cantidades finitas</h3>
+<p>El orden también puede describirse sin contar previamente los elementos de una colección. Diremos que <span class="math inline">\([A]\le[B]\)</span> cuando existe una aplicación inyectiva de <span class="math inline">\(A\)</span> en <span class="math inline">\(B\)</span>. La definición sólo depende de las clases, porque una inyección sigue siendo inyección si antes y después componemos con biyecciones que cambian los representantes. Además, una inyección <span class="math inline">\(j:A\to B\)</span> identifica <span class="math inline">\(A\)</span> con una parte de <span class="math inline">\(B\)</span>; el complemento de esa parte es una colección finita <span class="math inline">\(C\)</span>. Esto permite escribir <span class="math inline">\([B]=[A]+[C]\)</span>. Recíprocamente, si <span class="math inline">\([B]=[A]+[C]\)</span>, la inclusión de <span class="math inline">\(A\)</span> en <span class="math inline">\(A\sqcup C\)</span>, seguida de una biyección hacia un representante de <span class="math inline">\([B]\)</span>, proporciona una inyección. Hemos demostrado la caracterización</p>
+<p><span class="math display">\[
+\boxed{n\le m\quad\Longleftrightarrow\quad
+\exists k\in\mathbb N\;(m=n+k).}
+\]</span></p>
+<p>La comparación es total: dadas dos colecciones finitas, una admite una inyección en la otra. Podemos probarlo mediante inducción sobre la primera colección. Si está vacía, la función vacía es una inyección de ella en cualquier otra. Para el paso inductivo consideremos una colección no vacía <span class="math inline">\(A\)</span> y otra <span class="math inline">\(B\)</span>. Si <span class="math inline">\(B\)</span> es vacía, tenemos una inyección de <span class="math inline">\(B\)</span> en <span class="math inline">\(A\)</span>. Si ambas contienen marcas, elegimos <span class="math inline">\(a\in A\)</span> y <span class="math inline">\(b\in B\)</span>, y aplicamos la hipótesis inductiva a <span class="math inline">\(A\setminus\{a\}\)</span> y <span class="math inline">\(B\setminus\{b\}\)</span>. Si la primera colección reducida se inyecta en la segunda, extendemos la aplicación enviando <span class="math inline">\(a\)</span> a <span class="math inline">\(b\)</span>, y obtenemos una inyección <span class="math inline">\(A\to B\)</span>; si la dirección es la inversa, la extendemos enviando <span class="math inline">\(b\)</span> a <span class="math inline">\(a\)</span> y conseguimos una inyección <span class="math inline">\(B\to A\)</span>. En cualquier caso existe una comparación entre las clases originales.</p>
+<p>La reflexividad de <span class="math inline">\(\le\)</span> procede de la identidad, y su transitividad de la composición de inyecciones. Para la antisimetría supongamos <span class="math inline">\(n\le m\)</span> y <span class="math inline">\(m\le n\)</span>. Existen <span class="math inline">\(k,\ell\in\mathbb N\)</span> tales que <span class="math inline">\(m=n+k\)</span> y <span class="math inline">\(n=m+\ell\)</span>. Sustituyendo, obtenemos <span class="math inline">\(n=n+(k+\ell)\)</span>; la cancelación aditiva da <span class="math inline">\(0=k+\ell\)</span>. Pero una unión disjunta sólo es vacía cuando sus dos partes lo son, así que <span class="math inline">\(k=\ell=0\)</span> y <span class="math inline">\(m=n\)</span>. Hemos probado un orden total sin recurrir a la aritmética de enteros que todavía no existe.</p>
+<p><strong>Comprobación 3.</strong> Alguien intenta demostrar la cancelación natural diciendo: «Si <span class="math inline">\(n+k=m+k\)</span>, restamos <span class="math inline">\(k\)</span> y queda <span class="math inline">\(n=m\)</span>». Señala qué paso tiene que justificarse en nuestra construcción y explica cómo se consigue sin restar.</p>
+<p><strong>Solución razonada.</strong> El paso «restamos <span class="math inline">\(k\)</span>» presupone justamente la cancelación que se pretende demostrar. Representamos la igualdad mediante una biyección <span class="math inline">\(A\sqcup C\to B\sqcup C\)</span>, emparejamos una por una las marcas del grupo común —reajustando la biyección mediante un intercambio cuando sea necesario— y las retiramos. La finitud permite terminar el procedimiento y obtener una biyección entre <span class="math inline">\(A\)</span> y <span class="math inline">\(B\)</span>, de donde <span class="math inline">\(n=m\)</span>.</p>
+</section>
+</section>
+<section id="fnd-section-12-6" class="level2">
+<h2 class="anchored" data-anchor-id="fnd-section-12-6">12.6. Una equivalencia <em>entre</em> naturales: los restos no construyen los naturales</h2>
+<p>Construidos los naturales, podemos utilizarlos para formar un cociente diferente. Pensemos en el reparto de ocho fichas en montones de tres: sobran dos. Si comenzamos con once fichas, sobran también dos. Lo mismo sucede con dos, cinco, catorce y todos los números que aumentan de tres en tres. Si nuestro problema sólo registra el resto, ocho y once resultan indistinguibles <strong>para ese problema</strong>, aunque representan cantidades distintas en <span class="math inline">\(\mathbb N\)</span>.</p>
+<p>Definimos <span class="math inline">\(a\sim_3 b\)</span> cuando <span class="math inline">\(a\)</span> y <span class="math inline">\(b\)</span> dejan el mismo resto al dividir por tres. El resto se apoya en un resultado que podemos justificar a partir de la inducción y el orden que ya construimos. Fijado un natural <span class="math inline">\(m&gt;0\)</span>, todo <span class="math inline">\(n\in\mathbb N\)</span> se escribe de una única manera como <span class="math inline">\(n=mq+r\)</span>, donde <span class="math inline">\(q\in\mathbb N\)</span> y <span class="math inline">\(0\le r&lt;m\)</span>. Para la existencia comenzamos con <span class="math inline">\(n=0\)</span>, <span class="math inline">\(q=r=0\)</span>, y avanzamos por inducción: al pasar de <span class="math inline">\(n\)</span> a <span class="math inline">\(n+1\)</span>, o bien aumentamos el resto <span class="math inline">\(r\)</span> en una unidad si <span class="math inline">\(r+1&lt;m\)</span>, o bien, cuando <span class="math inline">\(r+1=m\)</span>, lo devolvemos a cero y aumentamos <span class="math inline">\(q\)</span> en una unidad. Para la unicidad, dos cocientes diferentes estarían ordenados; si <span class="math inline">\(q&lt;q'\)</span>, entonces <span class="math inline">\(mq+r&lt;m(q+1)\le mq'\le mq'+r'\)</span>, de modo que dos representaciones del mismo <span class="math inline">\(n\)</span> no pueden tener cocientes distintos. Una vez fijado el cociente, la cancelación aditiva obliga a que sus restos coincidan. Ésta es la <strong>división euclídea</strong> en los naturales, y para <span class="math inline">\(m=3\)</span> permite separarlos en tres conjuntos:</p>
+<p><span class="math display">\[
+\begin{aligned}
+C_0&amp;=\{0,3,6,9,\ldots\},\\
+C_1&amp;=\{1,4,7,10,\ldots\},\\
+C_2&amp;=\{2,5,8,11,\ldots\}.
+\end{aligned}
+\]</span></p>
+<p>La relación es reflexiva, simétrica y transitiva porque estas tres propiedades las posee la igualdad de los restos. Al formar las clases obtenemos</p>
+<p><span class="math display">\[
+\mathbb N/{\sim_3}=\{C_0,C_1,C_2\}.
+\]</span></p>
+<p>El signo de cociente es el mismo que utilizamos en la construcción de <span class="math inline">\(\mathbb N_U\)</span>, pero los dos procedimientos tienen resultados y propósitos distintos. Antes tomamos colecciones finitas y, al identificarlas cuando tenían igual cantidad, <strong>obtuvimos los propios números naturales</strong>. Aquí tomamos números naturales ya disponibles y los identificamos cuando comparten un resto; hemos obtenido un conjunto de sólo tres clases. Es un ejemplo de equivalencia <em>en</em> <span class="math inline">\(\mathbb N\)</span>, distinto de la construcción de <span class="math inline">\(\mathbb N\)</span> <em>mediante</em> equivalencia.</p>
+<p>Podemos probar, además, que la suma descendente de los representantes define una operación sobre estas nuevas clases:</p>
+<p><span class="math display">\[
+\boxed{[a]+[b]=[a+b]\quad\text{en }\mathbb N/{\sim_3}.}
+\]</span></p>
+<p>La expresión merece una prueba. Si <span class="math inline">\(a\sim_3 a'\)</span> y <span class="math inline">\(b\sim_3 b'\)</span>, existen <span class="math inline">\(p,p',q,q'\in\mathbb N\)</span> y restos <span class="math inline">\(r,s\in\{0,1,2\}\)</span> tales que</p>
+<p><span class="math display">\[
+\begin{aligned}
+a&amp;=3p+r,&amp;a'&amp;=3p'+r,\\
+b&amp;=3q+s,&amp;b'&amp;=3q'+s.
+\end{aligned}
+\]</span></p>
+<p>Entonces <span class="math inline">\(a+b=3(p+q)+(r+s)\)</span> y <span class="math inline">\(a'+b'=3(p'+q')+(r+s)\)</span>. Si <span class="math inline">\(r+s&lt;3\)</span>, las sumas tienen ese resto; si <span class="math inline">\(r+s\ge3\)</span>, ambas tienen el resto <span class="math inline">\(r+s-3\)</span>. Los representantes elegidos para las dos clases pueden variar, pero el resto de la suma no cambia. Esto prueba <span class="math inline">\([a+b]=[a'+b']\)</span> y, por tanto, que la suma está bien definida.</p>
+<p>La aparente regla <span class="math inline">\([a]\mapsto a\)</span>, en cambio, no define una función sobre el cociente: la entrada <span class="math inline">\([1]=[4]\)</span> produciría dos salidas diferentes, <span class="math inline">\(1\)</span> y <span class="math inline">\(4\)</span>. Una fórmula sobre clases sólo tiene sentido si todo representante de una misma clase conduce al mismo resultado.</p>
+<p><strong>Comprobación 4.</strong> ¿Cuántos elementos tiene <span class="math inline">\(\mathbb N/{\sim_5}\)</span>? ¿Son iguales <span class="math inline">\(2\)</span> y <span class="math inline">\(12\)</span> como naturales? ¿Son iguales sus clases de restos? ¿Por qué ese cociente no es otra construcción de todo <span class="math inline">\(\mathbb N\)</span>?</p>
+<p><strong>Solución razonada.</strong> El cociente tiene cinco elementos, uno por cada resto <span class="math inline">\(0,1,2,3,4\)</span>. Los números <span class="math inline">\(2\)</span> y <span class="math inline">\(12\)</span> son diferentes, pero sus clases son iguales porque dejan el mismo resto al dividir por cinco. El cociente no es un nuevo modelo de todos los naturales: identifica números que eran distintos y sólo conserva cinco posibilidades.</p>
+<p>La construcción ha dejado preparadas las herramientas que necesitaremos al estudiar los enteros. Sabemos que las clases pueden representar cantidades, que las operaciones sobre ellas necesitan independencia de los representantes y que el orden y la cancelación aditiva se justifican desde la aritmética natural. Si más adelante representamos un saldo mediante dos naturales, podremos utilizar esas propiedades sin suponer de antemano que la resta siempre está permitida.</p>
+</section>
+<section id="fnd-section-12-7" class="level2">
+<h2 class="anchored" data-anchor-id="fnd-section-12-7">12.7. Ejercicios</h2>
+<p>Las pruebas anteriores han usado emparejamientos, elecciones de representantes y comparaciones que cambian de significado si se altera una hipótesis. Los ejercicios piden recuperar esos argumentos y ensayarlos en situaciones nuevas, sin depender de la explicación inmediata. En todos ellos, salvo indicación contraria, <span class="math inline">\(U\)</span> es el conjunto de marcas fijado en §12.2 y <span class="math inline">\(\mathbb N=\mathcal F(U)/{\approx}\)</span>.</p>
+<section id="comprender-los-representantes-y-las-clases" class="level3">
+<h3 class="anchored" data-anchor-id="comprender-los-representantes-y-las-clases">Comprender los representantes y las clases</h3>
+<p><strong>Ejercicio 12.1. Dos conjuntos distintos, un mismo número.</strong> Sean <span class="math inline">\(A=\{p,q\}\)</span> y <span class="math inline">\(B=\{r,s\}\)</span>, con cuatro marcas diferentes. Determina cuáles de las expresiones <span class="math inline">\(A=B\)</span>, <span class="math inline">\(A\approx B\)</span>, <span class="math inline">\([A]=[B]\)</span>, <span class="math inline">\(A\in[B]\)</span> y <span class="math inline">\([A]\in\mathbb N\)</span> son verdaderas. Indica en cada caso qué tipo de objeto aparece a cada lado.</p>
+<p><strong>Ejercicio 12.2. Una relación que parece razonable.</strong> En <span class="math inline">\(X=\mathcal P(\{p,q\})\setminus\{\varnothing\}\)</span> definamos <span class="math inline">\(A\,R\,B\)</span> si <span class="math inline">\(A\cap B\ne\varnothing\)</span>. Decide si es reflexiva, simétrica y transitiva; construye un ejemplo concreto que permita justificar cada respuesta. Explica por qué no se puede formar un cociente por clases de equivalencia usando <span class="math inline">\(R\)</span>.</p>
+<p><strong>Ejercicio 12.3. Particiones y cocientes.</strong> En <span class="math inline">\(X=\{a,b,c,d,e\}\)</span> consideremos la partición <span class="math inline">\(\mathcal P=\bigl\{\{a,c\},\{b,d,e\}\bigr\}\)</span>. Define <span class="math inline">\(x\sim y\)</span> cuando pertenecen a un mismo bloque. Encuentra <span class="math inline">\([a]\)</span>, <span class="math inline">\([c]\)</span>, <span class="math inline">\([d]\)</span>, y <span class="math inline">\(X/{\sim}\)</span>. Demuestra que <span class="math inline">\([a]=[c]\)</span> y que <span class="math inline">\([a]\cap[d]=\varnothing\)</span>, justificando el paso desde la relación hasta las clases.</p>
+<p><strong>Ejercicio 12.4. La proyección que olvida el representante.</strong> Para una equivalencia <span class="math inline">\(\sim\)</span> en <span class="math inline">\(X\)</span>, definimos <span class="math inline">\(q:X\to X/{\sim}\)</span> mediante <span class="math inline">\(q(x)=[x]\)</span>. Demuestra que <span class="math inline">\(q\)</span> es sobreyectiva. Prueba además que <span class="math inline">\(q\)</span> es inyectiva si y sólo si cada clase tiene un único elemento. Aplica el resultado a las colecciones finitas de marcas de <span class="math inline">\(U\)</span>.</p>
+<p><strong>Ejercicio 12.5. Finitud sin números previamente construidos.</strong> Sea <span class="math inline">\(P\)</span> una propiedad de subconjuntos de <span class="math inline">\(U\)</span> que se cumple para <span class="math inline">\(\varnothing\)</span> y que satisface: si vale para <span class="math inline">\(A\)</span> y <span class="math inline">\(u\in U\)</span>, vale también para <span class="math inline">\(A\cup\{u\}\)</span>. Demuestra, usando exclusivamente la definición de <span class="math inline">\(\mathcal F(U)\)</span> como menor familia cerrada, que <span class="math inline">\(P\)</span> se cumple para todas las colecciones finitas. Explica por qué esta prueba no depende de suponer que ya existe la sucesión <span class="math inline">\(0,1,2,\ldots\)</span>.</p>
+</section>
+<section id="de-las-colecciones-a-las-operaciones" class="level3">
+<h3 class="anchored" data-anchor-id="de-las-colecciones-a-las-operaciones">De las colecciones a las operaciones</h3>
+<p><strong>Ejercicio 12.6. La misma suma, dos resultados aparentes.</strong> Calcula <span class="math inline">\(A\cup B\)</span> y <span class="math inline">\(A\sqcup B\)</span> cuando <span class="math inline">\(A=B=\{p,q\}\)</span>, indicando los elementos del segundo conjunto mediante pares ordenados. Explica por qué la primera operación no puede definir <span class="math inline">\([A]+[B]\)</span> sin restricciones sobre los representantes y por qué la segunda sí permite hacerlo.</p>
+<p><strong>Ejercicio 12.7. La independencia del representante en un producto.</strong> Supongamos que <span class="math inline">\(f:A\to A'\)</span> y <span class="math inline">\(g:B\to B'\)</span> son biyecciones entre colecciones finitas. Construye explícitamente una función <span class="math inline">\(h:A\times B\to A'\times B'\)</span>, escribe su inversa y demuestra que es una biyección. Concluye que <span class="math inline">\([A][B]\)</span> es independiente de los representantes escogidos.</p>
+<p><strong>Ejercicio 12.8. Una regla que no desciende al cociente.</strong> Fijemos dos marcas distintas <span class="math inline">\(p,q\in U\)</span>. Alguien propone definir <span class="math inline">\(T([A])=1\)</span> si <span class="math inline">\(p\in A\)</span> y <span class="math inline">\(T([A])=0\)</span> en caso contrario. ¿Define esto una función <span class="math inline">\(T:\mathbb N\to\{0,1\}\)</span>? Justifica la respuesta con dos representantes de una misma clase. Diseña una condición sobre <span class="math inline">\(A\)</span> que sí dependa exclusivamente de <span class="math inline">\([A]\)</span>.</p>
+<p><strong>Ejercicio 12.9. El sucesor no pierde información.</strong> Sean <span class="math inline">\(A,B\)</span> colecciones finitas y <span class="math inline">\(u\notin A\)</span>, <span class="math inline">\(v\notin B\)</span>. Supongamos que <span class="math inline">\(A\cup\{u\}\approx B\cup\{v\}\)</span>. Demuestra que <span class="math inline">\(A\approx B\)</span>, explicando qué debe hacerse cuando la biyección inicial no envía <span class="math inline">\(u\)</span> a <span class="math inline">\(v\)</span>. Concluye que <span class="math inline">\(S\)</span> es inyectiva.</p>
+<p><strong>Ejercicio 12.10. Una distributividad que puede verse.</strong> Escribe la biyección natural</p>
+<p><span class="math display">\[
+A\times(B\sqcup C)\longrightarrow
+(A\times B)\sqcup(A\times C)
+\]</span></p>
+<p>y su inversa. Comprueba por separado las entradas provenientes de <span class="math inline">\(B\)</span> y de <span class="math inline">\(C\)</span>, y deduce la ley distributiva <span class="math inline">\(n(m+k)=nm+nk\)</span> para las clases correspondientes.</p>
+</section>
+<section id="demostrar-y-reparar" class="level3">
+<h3 class="anchored" data-anchor-id="demostrar-y-reparar">Demostrar y reparar</h3>
+<p><strong>Ejercicio 12.11. Cancelar sin restar.</strong> Se sabe que <span class="math inline">\([A]+[C]=[B]+[C]\)</span>, con <span class="math inline">\(C\)</span> finita. Demuestra que <span class="math inline">\([A]=[B]\)</span> sin utilizar restas de números naturales. Escribe la demostración por inducción sobre la adjunción de marcas a <span class="math inline">\(C\)</span>, aclarando cómo se corrige una biyección que no empareje la marca añadida consigo misma.</p>
+<p><strong>Ejercicio 12.12. Comparar colecciones por inyecciones.</strong> Sea <span class="math inline">\(j:A\to B\)</span> una inyección entre colecciones finitas. Construye una colección <span class="math inline">\(C\)</span> tal que <span class="math inline">\([B]=[A]+[C]\)</span>. Demuestra también el recíproco: si <span class="math inline">\([B]=[A]+[C]\)</span> para alguna <span class="math inline">\(C\)</span>, existe una inyección de <span class="math inline">\(A\)</span> en <span class="math inline">\(B\)</span>. ¿Por qué esta equivalencia permite definir un orden sobre las clases?</p>
+<p><strong>Ejercicio 12.13. Dividir sin negativos.</strong> Demuestra por inducción que, para <span class="math inline">\(m\in\mathbb N\)</span> con <span class="math inline">\(m&gt;0\)</span> y para cada <span class="math inline">\(n\in\mathbb N\)</span>, existen <span class="math inline">\(q,r\in\mathbb N\)</span> con <span class="math inline">\(n=mq+r\)</span> y <span class="math inline">\(0\le r&lt;m\)</span>. Justifica también la unicidad del par <span class="math inline">\((q,r)\)</span> sin utilizar enteros negativos.</p>
+<p><strong>Ejercicio 12.14. Aritmética de restos.</strong> Para <span class="math inline">\(m=4\)</span>, escribe las cuatro clases de congruencia de <span class="math inline">\(\mathbb N/{\sim_4}\)</span> y calcula <span class="math inline">\([3]+[3]\)</span> de dos maneras, usando respectivamente <span class="math inline">\((3,3)\)</span> y <span class="math inline">\((7,11)\)</span> como representantes de las entradas. Demuestra en general que la regla <span class="math inline">\([a]+[b]=[a+b]\)</span> está bien definida en <span class="math inline">\(\mathbb N/{\sim_4}\)</span>.</p>
+<p><strong>Ejercicio 12.15. Un argumento defectuoso.</strong> Una persona sostiene: «Si <span class="math inline">\(A\approx B\)</span>, entonces <span class="math inline">\(A\cup C\approx B\cup C\)</span>, porque sólo hemos añadido el mismo conjunto a ambos». Refuta la afirmación con conjuntos finitos explícitos e identifica el dato que se ha perdido. Repara el argumento usando <span class="math inline">\(A\sqcup C\)</span> y <span class="math inline">\(B\sqcup C\)</span>, y explica por qué este contraste importa al construir <span class="math inline">\(\mathbb N\)</span> como cociente.</p>
+</section>
+</section>
+<section id="fnd-section-12-8" class="level2">
+<h2 class="anchored" data-anchor-id="fnd-section-12-8">12.8. Soluciones desarrolladas</h2>
+<section id="soluciones-12.112.5" class="level3">
+<h3 class="anchored" data-anchor-id="soluciones-12.112.5">Soluciones 12.1–12.5</h3>
+<p><strong>Solución 12.1.</strong> Los conjuntos <span class="math inline">\(A\)</span> y <span class="math inline">\(B\)</span> tienen elementos diferentes, de modo que <span class="math inline">\(A=B\)</span> es falso; ambos son conjuntos de marcas y no deben identificarse por el hecho de tener el mismo tamaño. Existe la biyección <span class="math inline">\(p\mapsto r\)</span>, <span class="math inline">\(q\mapsto s\)</span>, así que <span class="math inline">\(A\approx B\)</span> es verdadero. Por la definición de las clases y la propiedad de las equivalencias, <span class="math inline">\([A]=[B]\)</span> también es verdadero. La expresión <span class="math inline">\(A\in[B]\)</span> dice que el conjunto <span class="math inline">\(A\)</span> pertenece a la clase cuyo representante es <span class="math inline">\(B\)</span>; equivale precisamente a <span class="math inline">\(A\approx B\)</span>, por lo que es verdadera. Finalmente, <span class="math inline">\([A]\in\mathbb N\)</span> es verdadero porque <span class="math inline">\([A]\)</span> es una de las clases que forman el cociente <span class="math inline">\(\mathcal F(U)/{\approx}\)</span>. La distinción que conviene retener es ésta: <span class="math inline">\(A\)</span> y <span class="math inline">\(B\)</span> son colecciones, <span class="math inline">\([A]\)</span> es un conjunto de colecciones, y <span class="math inline">\(\mathbb N\)</span> es el conjunto de tales clases.</p>
+<p><strong>Solución 12.2.</strong> La relación es reflexiva sobre <span class="math inline">\(X\)</span>, porque cada <span class="math inline">\(A\in X\)</span> es no vacío y satisface <span class="math inline">\(A\cap A=A\ne\varnothing\)</span>. Es simétrica, pues <span class="math inline">\(A\cap B=B\cap A\)</span>. No es transitiva: con <span class="math inline">\(A=\{p\}\)</span>, <span class="math inline">\(B=\{p,q\}\)</span> y <span class="math inline">\(C=\{q\}\)</span> tenemos <span class="math inline">\(A\,R\,B\)</span> y <span class="math inline">\(B\,R\,C\)</span>, pero <span class="math inline">\(A\cap C=\varnothing\)</span> y, por tanto, <span class="math inline">\(A\)</span> no está relacionado con <span class="math inline">\(C\)</span>. Si intentáramos formar <span class="math inline">\([A]_R=\{D\in X:D\,R\,A\}\)</span>, el conjunto <span class="math inline">\(B\)</span> pertenecería tanto a <span class="math inline">\([A]_R\)</span> como a <span class="math inline">\([C]_R\)</span>, pero ambas clases no serían iguales. No obtendríamos una partición, requisito del cociente por equivalencia que hemos definido. La falla está localizada en la transitividad, no en una elección desafortunada de símbolos.</p>
+<p><strong>Solución 12.3.</strong> Por definición, las clases son los bloques de la partición: <span class="math inline">\([a]=[c]=\{a,c\}\)</span> y <span class="math inline">\([d]=\{b,d,e\}\)</span>. Así,</p>
+<p><span class="math display">\[
+X/{\sim}=\bigl\{\{a,c\},\{b,d,e\}\bigr\}.
+\]</span></p>
+<p>Puesto que <span class="math inline">\(a\)</span> y <span class="math inline">\(c\)</span> pertenecen al mismo bloque, se cumple <span class="math inline">\(a\sim c\)</span>, y para una relación de equivalencia eso implica <span class="math inline">\([a]=[c]\)</span>. En cambio, <span class="math inline">\(a\)</span> y <span class="math inline">\(d\)</span> pertenecen a bloques distintos. Estos bloques son disjuntos por hipótesis de partición, por lo que <span class="math inline">\([a]\cap[d]=\varnothing\)</span>. El cociente tiene dos elementos, y cada uno de esos elementos es a su vez un subconjunto de <span class="math inline">\(X\)</span>.</p>
+<p><strong>Solución 12.4.</strong> Todo elemento <span class="math inline">\(K\)</span> de <span class="math inline">\(X/{\sim}\)</span> es, por definición, una clase <span class="math inline">\([x]\)</span> de algún <span class="math inline">\(x\in X\)</span>. En consecuencia <span class="math inline">\(q(x)=K\)</span>, lo que prueba la sobreyectividad. Supongamos que <span class="math inline">\(q\)</span> es inyectiva y que <span class="math inline">\(y\in[x]\)</span>. Entonces <span class="math inline">\(x\sim y\)</span>, de donde <span class="math inline">\(q(x)=q(y)\)</span>. La inyectividad obliga a <span class="math inline">\(x=y\)</span>. Como <span class="math inline">\(x\)</span> pertenece a <span class="math inline">\([x]\)</span> por reflexividad, resulta <span class="math inline">\([x]=\{x\}\)</span>. Recíprocamente, si cada clase es unitaria y <span class="math inline">\(q(x)=q(y)\)</span>, ambas entradas pertenecen a la misma clase <span class="math inline">\(\{x\}=\{y\}\)</span>, luego <span class="math inline">\(x=y\)</span> y <span class="math inline">\(q\)</span> es inyectiva. En <span class="math inline">\(\mathcal F(U)\)</span> no ocurre esto: las colecciones <span class="math inline">\(\{p\}\)</span> y <span class="math inline">\(\{q\}\)</span>, con <span class="math inline">\(p\ne q\)</span>, son representantes distintos de la misma clase; por tanto, la proyección que envía una colección finita a su número no es inyectiva.</p>
+<p><strong>Solución 12.5.</strong> Consideremos <span class="math inline">\(\mathcal G=\{A\subseteq U:P(A)\}\)</span>. La hipótesis inicial asegura <span class="math inline">\(\varnothing\in\mathcal G\)</span>. La segunda hipótesis dice que <span class="math inline">\(\mathcal G\)</span> permanece cerrada al agregar cualquier marca <span class="math inline">\(u\in U\)</span> a cualquiera de sus elementos. Por lo tanto, <span class="math inline">\(\mathcal G\)</span> es una de las familias cuya intersección define <span class="math inline">\(\mathcal F(U)\)</span>. Como esa intersección está contenida en cada familia participante, <span class="math inline">\(\mathcal F(U)\subseteq\mathcal G\)</span>, y toda colección finita cumple <span class="math inline">\(P\)</span>. No fue necesario atribuir un número a cada colección ni invocar propiedades de suma o de sucesor numérico; bastó la caracterización de la menor familia cerrada bajo adjunción. Este argumento explica de dónde procede una forma de inducción sobre colecciones finitas.</p>
+</section>
+<section id="soluciones-12.612.10" class="level3">
+<h3 class="anchored" data-anchor-id="soluciones-12.612.10">Soluciones 12.6–12.10</h3>
+<p><strong>Solución 12.6.</strong> La unión ordinaria es <span class="math inline">\(A\cup B=\{p,q\}\)</span>. Con etiquetas,</p>
+<p><span class="math display">\[
+A\sqcup B=\{(p,0),(q,0),(p,1),(q,1)\}.
+\]</span></p>
+<p>La primera colección tiene dos elementos y la segunda cuatro. La suma buscada debe reunir dos cantidades de dos elementos y conservar las cuatro aportaciones. Si usáramos <span class="math inline">\([A\cup B]\)</span> sin exigir <span class="math inline">\(A\cap B=\varnothing\)</span>, el resultado variaría al cambiar de representantes: usando <span class="math inline">\(B'=\{r,s\}\)</span> con <span class="math inline">\(r,s\)</span> ajenos a <span class="math inline">\(A\)</span>, la unión ordinaria de <span class="math inline">\(A\)</span> y <span class="math inline">\(B'\)</span> tendría cuatro elementos. La unión disjunta no presenta ese defecto: una biyección entre representantes se prolonga, conservando la etiqueta, a una biyección de las uniones disjuntas. Por eso <span class="math inline">\([A\sqcup B]\)</span> depende únicamente de las dos clases sumadas.</p>
+<p><strong>Solución 12.7.</strong> Definimos <span class="math inline">\(h(a,b)=(f(a),g(b))\)</span>. Cada valor pertenece a <span class="math inline">\(A'\times B'\)</span> porque <span class="math inline">\(f(a)\in A'\)</span> y <span class="math inline">\(g(b)\in B'\)</span>. Las inversas <span class="math inline">\(f^{-1}\)</span> y <span class="math inline">\(g^{-1}\)</span> existen por la biyectividad; por ello</p>
+<p><span class="math display">\[
+h^{-1}(a',b')=\bigl(f^{-1}(a'),g^{-1}(b')\bigr).
+\]</span></p>
+<p>La composición de las dos reglas en cualquier orden devuelve cada par original, de modo que <span class="math inline">\(h\)</span> es una biyección. Si <span class="math inline">\(A\approx A'\)</span> y <span class="math inline">\(B\approx B'\)</span>, los productos cartesianos también son equivalentes. Al pasar a las clases, <span class="math inline">\([A\times B]=[A'\times B']\)</span>, donde cada expresión designa la clase de una copia finita dentro de <span class="math inline">\(U\)</span>. Esto prueba la buena definición de la multiplicación.</p>
+<p><strong>Solución 12.8.</strong> No define una función sobre las clases. Tomemos <span class="math inline">\(A=\{p\}\)</span> y <span class="math inline">\(B=\{q\}\)</span>, con <span class="math inline">\(p\ne q\)</span>. Existe una biyección entre ambas colecciones, así que <span class="math inline">\([A]=[B]\)</span>. La regla daría <span class="math inline">\(T([A])=1\)</span> porque <span class="math inline">\(p\in A\)</span>, pero <span class="math inline">\(T([B])=0\)</span> porque <span class="math inline">\(p\notin B\)</span>, es decir, dos resultados distintos para una misma entrada. Una condición que sí depende únicamente de la clase es «<span class="math inline">\(A\)</span> es vacía»: ninguna colección no vacía es biyectiva con <span class="math inline">\(\varnothing\)</span>. La asignación <span class="math inline">\(F([A])=0\)</span> si <span class="math inline">\(A=\varnothing\)</span> y <span class="math inline">\(F([A])=1\)</span> en caso contrario está bien definida, pues la vaciedad se conserva bajo biyecciones.</p>
+<p><strong>Solución 12.9.</strong> Sea <span class="math inline">\(f:A\cup\{u\}\to B\cup\{v\}\)</span> una biyección. Si <span class="math inline">\(f(u)=v\)</span>, la restricción de <span class="math inline">\(f\)</span> a <span class="math inline">\(A\)</span> es una biyección de <span class="math inline">\(A\)</span> en <span class="math inline">\(B\)</span>, porque el valor <span class="math inline">\(v\)</span> tiene como preimagen únicamente a <span class="math inline">\(u\)</span>. Si <span class="math inline">\(f(u)=w\in B\)</span>, existe un único <span class="math inline">\(t\in A\)</span> con <span class="math inline">\(f(t)=v\)</span>. Podemos intercambiar en el codominio <span class="math inline">\(w\)</span> y <span class="math inline">\(v\)</span> mediante una permutación <span class="math inline">\(\tau\)</span>, y la biyección <span class="math inline">\(\tau\circ f\)</span> envía <span class="math inline">\(u\)</span> a <span class="math inline">\(v\)</span> y <span class="math inline">\(t\)</span> a <span class="math inline">\(w\)</span>; sus demás valores permanecen bien definidos. En ambos casos, al retirar <span class="math inline">\(u\)</span> y <span class="math inline">\(v\)</span> queda una biyección <span class="math inline">\(A\to B\)</span>, así que <span class="math inline">\([A]=[B]\)</span>. Puesto que <span class="math inline">\(S([A])=S([B])\)</span> implica la hipótesis, concluimos que <span class="math inline">\(S\)</span> es inyectiva. La posibilidad de intercambiar dos valores es el paso que la expresión «retirar una marca» no debe esconder.</p>
+<p><strong>Solución 12.10.</strong> Los elementos de <span class="math inline">\(B\sqcup C\)</span> son pares <span class="math inline">\((b,0)\)</span> o <span class="math inline">\((c,1)\)</span>. Definimos</p>
+<p><span class="math display">\[
+\begin{aligned}
+\Phi(a,(b,0))&amp;=((a,b),0),\\
+\Phi(a,(c,1))&amp;=((a,c),1).
+\end{aligned}
+\]</span></p>
+<p>No hay ambigüedad porque las etiquetas <span class="math inline">\(0\)</span> y <span class="math inline">\(1\)</span> distinguen los dos casos. La inversa se obtiene recuperando la segunda etiqueta: <span class="math inline">\(\Phi^{-1}((a,b),0)=(a,(b,0))\)</span> y <span class="math inline">\(\Phi^{-1}((a,c),1)=(a,(c,1))\)</span>. Cada composición es la identidad en su dominio, luego <span class="math inline">\(\Phi\)</span> es biyectiva. Al pasar a clases, el lado izquierdo representa <span class="math inline">\(n(m+k)\)</span> y el derecho <span class="math inline">\(nm+nk\)</span>, lo que demuestra <span class="math inline">\(n(m+k)=nm+nk\)</span> sin presuponer la distributividad numérica.</p>
+</section>
+<section id="soluciones-12.1112.15" class="level3">
+<h3 class="anchored" data-anchor-id="soluciones-12.1112.15">Soluciones 12.11–12.15</h3>
+<p><strong>Solución 12.11.</strong> Sea <span class="math inline">\(f:A\sqcup C\to B\sqcup C\)</span> la biyección que expresa la igualdad de clases. Inducimos sobre la construcción finita de <span class="math inline">\(C\)</span>. Para <span class="math inline">\(C=\varnothing\)</span>, la función <span class="math inline">\(f\)</span> se reduce a una biyección entre las copias etiquetadas de <span class="math inline">\(A\)</span> y <span class="math inline">\(B\)</span>, con lo que <span class="math inline">\(A\approx B\)</span>. En el paso, escribamos <span class="math inline">\(C=C_0\cup\{c\}\)</span> con <span class="math inline">\(c\notin C_0\)</span>, y distinguamos el elemento etiquetado <span class="math inline">\((c,1)\)</span> del dominio y el del codominio. Si <span class="math inline">\(f(c,1)=(c,1)\)</span>, al suprimirlo la restricción es una biyección <span class="math inline">\(A\sqcup C_0\to B\sqcup C_0\)</span>. Si no, <span class="math inline">\(f(c,1)=y\)</span> y existe un único elemento <span class="math inline">\(x\)</span> con <span class="math inline">\(f(x)=(c,1)\)</span>. Componiendo con la permutación del codominio que intercambia <span class="math inline">\(y\)</span> y <span class="math inline">\((c,1)\)</span> obtenemos una biyección que ya empareja ambos elementos etiquetados. Al retirarlos queda otra biyección <span class="math inline">\(A\sqcup C_0\to B\sqcup C_0\)</span>, a la que se aplica la hipótesis inductiva. Por consiguiente, <span class="math inline">\(A\approx B\)</span> y <span class="math inline">\([A]=[B]\)</span>. En ningún punto se utilizó una resta de naturales; la cancelación se obtuvo de una construcción finita de biyecciones.</p>
+<p><strong>Solución 12.12.</strong> La imagen <span class="math inline">\(j(A)\)</span> es un subconjunto de <span class="math inline">\(B\)</span> en biyección con <span class="math inline">\(A\)</span>. Definamos <span class="math inline">\(C=B\setminus j(A)\)</span>, que es finito por ser subconjunto de una colección finita. Las partes <span class="math inline">\(j(A)\)</span> y <span class="math inline">\(C\)</span> son disjuntas y su unión es <span class="math inline">\(B\)</span>; de aquí <span class="math inline">\([B]=[j(A)]+[C]=[A]+[C]\)</span>. Recíprocamente, si <span class="math inline">\([B]=[A]+[C]\)</span>, existe una biyección <span class="math inline">\(f:A\sqcup C\to B\)</span>. La aplicación <span class="math inline">\(a\mapsto f(a,0)\)</span> es una inyección de <span class="math inline">\(A\)</span> en <span class="math inline">\(B\)</span>, porque es la restricción de una biyección a la copia etiquetada de <span class="math inline">\(A\)</span>. La relación depende únicamente de las clases: cualquier cambio de representantes se transporta mediante biyecciones antes y después de la inyección. La reflexividad se obtiene de la identidad; la transitividad, de la composición de inyecciones; la antisimetría y totalidad necesitan además la finitud y se demuestran en §12.5. Esa precisión impide tomar la definición por una prueba automática de todas las propiedades de orden.</p>
+<p><strong>Solución 12.13.</strong> Para <span class="math inline">\(n=0\)</span>, tomamos <span class="math inline">\(q=r=0\)</span>; la desigualdad <span class="math inline">\(0&lt;m\)</span> se cumple por hipótesis. Supongamos que <span class="math inline">\(n=mq+r\)</span> con <span class="math inline">\(0\le r&lt;m\)</span>. Al sumar uno tenemos <span class="math inline">\(n+1=mq+(r+1)\)</span>. Como <span class="math inline">\(r&lt;m\)</span>, se cumple <span class="math inline">\(r+1\le m\)</span>. Si <span class="math inline">\(r+1&lt;m\)</span>, conservamos <span class="math inline">\(q\)</span> y usamos el resto <span class="math inline">\(r+1\)</span>. Si <span class="math inline">\(r+1=m\)</span>, escribimos <span class="math inline">\(n+1=m(q+1)+0\)</span>. En ambos casos existe la representación requerida. Para la unicidad, supongamos <span class="math inline">\(mq+r=mq'+r'\)</span> con <span class="math inline">\(0\le r,r'&lt;m\)</span>. Si <span class="math inline">\(q&lt;q'\)</span>, entonces <span class="math inline">\(q+1\le q'\)</span> y, como <span class="math inline">\(m&gt;0\)</span>, se deduce</p>
+<p><span class="math display">\[
+mq+r&lt;m(q+1)\le mq'\le mq'+r',
+\]</span></p>
+<p>contradicción con la igualdad. El caso <span class="math inline">\(q'&lt;q\)</span> conduce a la contradicción simétrica. Así <span class="math inline">\(q=q'\)</span> y la cancelación aditiva en <span class="math inline">\(mq+r=mq+r'\)</span> da <span class="math inline">\(r=r'\)</span>. Hemos usado orden, inducción y cancelación de naturales, ya disponibles, pero ninguna resta negativa.</p>
+<p><strong>Solución 12.14.</strong> Las cuatro clases son <span class="math inline">\(C_0=\{0,4,8,\ldots\}\)</span>, <span class="math inline">\(C_1=\{1,5,9,\ldots\}\)</span>, <span class="math inline">\(C_2=\{2,6,10,\ldots\}\)</span> y <span class="math inline">\(C_3=\{3,7,11,\ldots\}\)</span>. Los representantes <span class="math inline">\(3\)</span> y <span class="math inline">\(7\)</span> corresponden a la primera clase de entrada, y <span class="math inline">\(3\)</span> y <span class="math inline">\(11\)</span> a la segunda, pues dejan todos resto <span class="math inline">\(3\)</span>. Con los primeros obtenemos <span class="math inline">\([3]+[3]=[6]=C_2\)</span>; con los otros, <span class="math inline">\([7]+[11]=[18]=C_2\)</span>. Para justificar la independencia en general, escribamos <span class="math inline">\(a=4p+r\)</span>, <span class="math inline">\(a'=4p'+r\)</span> y <span class="math inline">\(b=4q+s\)</span>, <span class="math inline">\(b'=4q'+s\)</span> con los mismos restos respectivos <span class="math inline">\(r,s\in\{0,1,2,3\}\)</span>. Entonces</p>
+<p><span class="math display">\[
+a+b=4(p+q)+(r+s),\qquad a'+b'=4(p'+q')+(r+s).
+\]</span></p>
+<p>El resto de ambas sumas coincide, ya sea <span class="math inline">\(r+s\)</span> si es menor que <span class="math inline">\(4\)</span> o <span class="math inline">\(r+s-4\)</span> si está entre <span class="math inline">\(4\)</span> y <span class="math inline">\(6\)</span>. Por ello <span class="math inline">\(a+b\sim_4 a'+b'\)</span> y la regla <span class="math inline">\([a]+[b]=[a+b]\)</span> está bien definida.</p>
+<p><strong>Solución 12.15.</strong> Tomemos tres marcas distintas <span class="math inline">\(p,q,r\)</span> y elijamos <span class="math inline">\(A=\{p\}\)</span>, <span class="math inline">\(B=\{q\}\)</span> y <span class="math inline">\(C=\{p\}\)</span>. Tenemos <span class="math inline">\(A\approx B\)</span> mediante <span class="math inline">\(p\mapsto q\)</span>. Sin embargo, <span class="math inline">\(A\cup C=\{p\}\)</span>, mientras que <span class="math inline">\(B\cup C=\{p,q\}\)</span>; una colección tiene una marca y la otra dos, de modo que no admiten una biyección. La unión ordinaria ha olvidado que una aparición de <span class="math inline">\(p\)</span> procedía de <span class="math inline">\(A\)</span> y otra de <span class="math inline">\(C\)</span>. Para repararlo, definamos <span class="math inline">\(h:A\sqcup C\to B\sqcup C\)</span> enviando <span class="math inline">\((a,0)\)</span> a <span class="math inline">\((f(a),0)\)</span>, donde <span class="math inline">\(f:A\to B\)</span> es la biyección dada, y dejando fijas las entradas <span class="math inline">\((c,1)\)</span>. La regla es una biyección, con inversa que utiliza <span class="math inline">\(f^{-1}\)</span> en la copia etiquetada <span class="math inline">\(0\)</span> y la identidad en la copia <span class="math inline">\(1\)</span>. Por tanto <span class="math inline">\(A\sqcup C\approx B\sqcup C\)</span>. Ésta es la propiedad que permite sumar clases sin que una coincidencia de marcas cambie el resultado.</p>
+<hr>
+<p><a href="../../libros/para-matematicos/fundamentos-para-matematicos.html">Índice del libro y bibliografía</a> · <a href="../../libros/capitulos/fundamentos-para-matematicos-capitulo-11-familias-productos-cocientes-y-tamano.html">← Capítulo 11</a> · <a href="../../libros/capitulos/fundamentos-para-matematicos-capitulo-13-construccion-de-los-enteros.html">Capítulo 13 →</a></p>
+
+
+</section>
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-reuse"><h2 class="anchored quarto-appendix-heading">Reutilización</h2><div class="quarto-appendix-contents"><div>GFDL-1.3-or-later</div></div></section></div></main> <!-- /main -->
+<script>
+(() => {
+  'use strict';
+
+  const attach = () => {
+    const main = document.querySelector('main.content');
+    if (!main || main.querySelector('#ma-inicio, #biblioteca, :scope > .ma-reader-tools')) return;
+
+    const rootPx = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    const step = 0.08 * rootPx;
+    const min = 0.90 * rootPx;
+    const max = 1.50 * rootPx;
+    let size = parseFloat(getComputedStyle(main).fontSize) || (1.06 * rootPx);
+
+    const bar = document.createElement('div');
+    bar.className = 'ma-reader-tools';
+    bar.setAttribute('role', 'group');
+    bar.setAttribute('aria-label', 'Tamaño del texto');
+
+    const label = document.createElement('span');
+    label.textContent = 'Lectura';
+    bar.append(label);
+
+    const apply = next => {
+      size = Math.max(min, Math.min(max, next));
+      main.style.setProperty('--ma-reader-size', size + 'px');
+    };
+
+    const button = (text, name, handler) => {
+      const el = document.createElement('button');
+      el.type = 'button';
+      el.textContent = text;
+      el.setAttribute('aria-label', name);
+      el.addEventListener('click', handler);
+      bar.append(el);
+    };
+
+    button('A−', 'Reducir tamaño de letra', () => apply(size - step));
+    button('A+', 'Aumentar tamaño de letra', () => apply(size + step));
+    button('Restablecer', 'Restablecer tamaño de letra', () => {
+      main.style.removeProperty('--ma-reader-size');
+      size = parseFloat(getComputedStyle(main).fontSize) || (1.06 * rootPx);
+    });
+
+    const title = main.querySelector('#title-block-header');
+    if (title) title.after(bar);
+    else main.prepend(bar);
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', attach, { once: true });
+  } else {
+    attach();
+  }
+})();
+</script>
+
+<script>
+/* ANM C00: progressive-enhancement link to the original full-size SVG.
+   Only published C00 figures are targeted; no SVG or chapter sources change. */
+(() => {
+  'use strict';
+
+  const attachC00Links = () => {
+    const main = document.querySelector('main.content');
+    if (!main) return;
+
+    main.querySelectorAll('div[id^="fig-anm-c00-f"]').forEach(container => {
+      const match = /^fig-anm-c00-(f\d{2})$/.exec(container.id);
+      if (!match || container.querySelector('.ma-anm-c00-fullsize')) return;
+
+      const image = container.querySelector('figure img[src]');
+      if (!image) return;
+      const src = image.getAttribute('src');
+      const expected = '../../assets/books/anm/C00-' + match[1].toUpperCase() + '.svg';
+      if (src !== expected) return;
+
+      const access = document.createElement('p');
+      access.className = 'ma-anm-c00-fullsize';
+      const link = document.createElement('a');
+      link.href = src;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'Abrir figura a tamaño natural ↗';
+      link.setAttribute('aria-label', 'Abrir figura C00-' + match[1].toUpperCase() +
+        ' a tamaño natural en otra pestaña para ampliar');
+      link.title = 'Puedes ampliarla con el zoom del navegador';
+      access.append(link);
+      container.append(access);
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', attachC00Links, { once: true });
+  } else {
+    attachC00Links();
+  }
+})();
+</script>
+<script>
+(() => {
+  'use strict';
+
+  const CATALOGS = [
+    {
+      url: new URL('/teoria/resultados/index.html', window.location.origin),
+      defaultKind: 'result'
+    },
+    {
+      url: new URL('/teoria/metodos/index.html', window.location.origin),
+      defaultKind: 'method'
+    }
+  ];
+  const PREVIEW_HASH = /^#(?:res|met|def)-/i;
+  const CATALOG_PATH_HINT = /^\/(?:teoria\/(?:resultados|metodos)\/|conceptos\/|libros\/capitulos\/)/i;
+  const cache = new Map();
+  let catalog = null;
+  let catalogPromise = null;
+  let activeLink = null;
+  let requestToken = 0;
+
+  const panel = document.createElement('div');
+  panel.className = 'ma-result-preview';
+  panel.id = 'ma-result-preview';
+  panel.setAttribute('role', 'tooltip');
+  panel.hidden = true;
+  panel.innerHTML = [
+    '<div class="ma-result-preview-kicker"></div>',
+    '<div class="ma-result-preview-title"></div>',
+    '<div class="ma-result-preview-summary"></div>'
+  ].join('');
+  document.body.append(panel);
+
+  const kickerEl = panel.querySelector('.ma-result-preview-kicker');
+  const titleEl = panel.querySelector('.ma-result-preview-title');
+  const summaryEl = panel.querySelector('.ma-result-preview-summary');
+
+  const normalizePath = pathname => pathname
+    .replace(/\.(?:md|qmd)$/i, '.html')
+    .replace(/\/index\.html$/i, '/');
+
+  const keyFor = (href, base = document.baseURI) => {
+    try {
+      const url = new URL(href, base);
+      if (url.origin !== window.location.origin) return null;
+      return normalizePath(url.pathname) + url.hash;
+    } catch (_) {
+      return null;
+    }
+  };
+
+  const kindForHash = (hash, fallback = 'result') => {
+    if (/^#res-/i.test(hash)) return 'result';
+    if (/^#met-/i.test(hash)) return 'method';
+    if (/^#def-/i.test(hash)) return 'definition';
+    return fallback;
+  };
+
+  const labelForKind = kind => ({
+    result: 'Resultado',
+    method: 'Método',
+    definition: 'Definición'
+  }[kind] || 'Referencia');
+
+  const cleanText = text => (text || '')
+    .replace(/\(\s*MA-[^)]+\)/g, '')
+    .replace(/^\s*[—–-]\s*/, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  const truncate = (text, max = 430) => {
+    const clean = cleanText(text);
+    if (clean.length <= max) return clean;
+    let cut = clean.slice(0, max);
+    const lastSpace = cut.lastIndexOf(' ');
+    cut = cut.slice(0, lastSpace > 300 ? lastSpace : max);
+    const lastOpen = Math.max(cut.lastIndexOf('\\('), cut.lastIndexOf('\\['));
+    const lastClose = Math.max(cut.lastIndexOf('\\)'), cut.lastIndexOf('\\]'));
+    if (lastOpen > lastClose) cut = cut.slice(0, lastOpen);
+    return cut.trimEnd() + '…';
+  };
+
+  const extractCleanText = (node, extraSelector = '') => {
+    const clone = node.cloneNode(true);
+    const selector = extraSelector
+      ? `script, style, button, nav, mjx-assistive-mml, ${extraSelector}`
+      : 'script, style, button, nav, mjx-assistive-mml';
+    clone.querySelectorAll(selector).forEach(el => el.remove());
+    return cleanText(clone.textContent);
+  };
+
+  const readCatalog = async ({ url: catalogUrl, defaultKind }) => {
+    try {
+      const response = await fetch(catalogUrl, { credentials: 'same-origin' });
+      if (!response.ok) return [];
+      const html = await response.text();
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const entries = [];
+
+      doc.querySelectorAll('main.content li').forEach(li => {
+        const link = li.querySelector('a[href]');
+        if (!link) return;
+        const key = keyFor(link.getAttribute('href'), catalogUrl);
+        if (!key) return;
+
+        const url = new URL(link.getAttribute('href'), catalogUrl);
+        const summary = extractCleanText(li, 'a, code');
+
+        entries.push([key, {
+          title: cleanText(link.textContent),
+          summary,
+          kind: kindForHash(url.hash, defaultKind)
+        }]);
+      });
+
+      return entries;
+    } catch (_) {
+      return [];
+    }
+  };
+
+  const loadCatalog = async () => {
+    const groups = await Promise.all(CATALOGS.map(readCatalog));
+    const next = new Map();
+
+    groups.flat().forEach(([key, value]) => {
+      const existing = next.get(key);
+      if (!existing || (!existing.summary && value.summary)) next.set(key, value);
+    });
+
+    return next;
+  };
+
+  const ensureCatalog = () => {
+    if (catalog) return Promise.resolve(catalog);
+    if (!catalogPromise) {
+      catalogPromise = loadCatalog().then(loaded => {
+        catalog = loaded;
+        document.querySelectorAll('main.content a[href]').forEach(link => {
+          const key = keyFor(link.href);
+          if (key && catalog.has(key)) {
+            link.classList.add('ma-result-link');
+            link.dataset.maPreviewKind = catalog.get(key).kind;
+          }
+        });
+        return catalog;
+      });
+    }
+    return catalogPromise;
+  };
+
+  const fallbackFromTarget = async url => {
+    const cacheKey = normalizePath(url.pathname) + url.hash;
+    if (cache.has(cacheKey)) return cache.get(cacheKey);
+
+    const promise = (async () => {
+      try {
+        let doc;
+        if (normalizePath(url.pathname) === normalizePath(window.location.pathname)) {
+          doc = document;
+        } else {
+          const response = await fetch(url.pathname, { credentials: 'same-origin' });
+          if (!response.ok) return null;
+          doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+        }
+
+        const id = decodeURIComponent(url.hash.slice(1));
+        const target = doc.getElementById(id);
+        if (!target) return null;
+
+        let title = '';
+        let text = '';
+
+        if (/^H[1-6]$/.test(target.tagName)) {
+          title = extractCleanText(target);
+          const level = Number(target.tagName.slice(1));
+          const parts = [];
+          let node = target.nextElementSibling;
+          while (node && parts.length < 5) {
+            if (/^H[1-6]$/.test(node.tagName) && Number(node.tagName.slice(1)) <= level) break;
+            const value = extractCleanText(node);
+            if (value) parts.push(value);
+            node = node.nextElementSibling;
+          }
+          text = parts.join(' ');
+        } else {
+          const heading = target.querySelector('h1,h2,h3,h4,h5,h6');
+          const blockLabel = heading
+            ? null
+            : target.querySelector(':scope > p:first-child > strong');
+          title = heading
+            ? extractCleanText(heading)
+            : blockLabel
+              ? extractCleanText(blockLabel)
+              : '';
+
+          const clone = target.cloneNode(true);
+          clone.querySelectorAll('script, style, button, nav, mjx-assistive-mml').forEach(el => el.remove());
+
+          if (heading) {
+            const clonedHeading = clone.querySelector('h1,h2,h3,h4,h5,h6');
+            if (clonedHeading) clonedHeading.remove();
+          } else if (blockLabel) {
+            const clonedLabel = clone.querySelector(':scope > p:first-child > strong');
+            const labelParagraph = clonedLabel?.parentElement;
+            if (labelParagraph?.parentElement === clone) labelParagraph.remove();
+          }
+
+          text = cleanText(clone.textContent);
+        }
+
+        return {
+          title: title || labelForKind(kindForHash(url.hash)),
+          summary: truncate(text),
+          kind: kindForHash(url.hash)
+        };
+      } catch (_) {
+        return null;
+      }
+    })();
+
+    cache.set(cacheKey, promise);
+    return promise;
+  };
+
+  const position = link => {
+    if (panel.hidden || !link) return;
+    const margin = 12;
+    const gap = 10;
+    const rect = link.getBoundingClientRect();
+    const box = panel.getBoundingClientRect();
+
+    let left = rect.left + (rect.width / 2) - (box.width / 2);
+    left = Math.max(margin, Math.min(left, window.innerWidth - box.width - margin));
+
+    let top = rect.bottom + gap;
+    if (top + box.height > window.innerHeight - margin) {
+      const above = rect.top - box.height - gap;
+      if (above >= margin) top = above;
+    }
+
+    panel.style.left = Math.round(left) + 'px';
+    panel.style.top = Math.round(top) + 'px';
+  };
+
+  const hide = () => {
+    requestToken += 1;
+    if (activeLink) activeLink.removeAttribute('aria-describedby');
+    activeLink = null;
+    panel.hidden = true;
+  };
+
+  const show = async link => {
+    const url = new URL(link.href, document.baseURI);
+    const token = ++requestToken;
+    const key = keyFor(url.href);
+    const loadedCatalog = await ensureCatalog();
+    if (token !== requestToken) return;
+    let item = key ? loadedCatalog.get(key) : null;
+
+    if ((!item || !item.summary) && PREVIEW_HASH.test(url.hash)) {
+      item = await fallbackFromTarget(url);
+    }
+
+    if (token !== requestToken || !item || !item.summary) return;
+
+    const kind = item.kind || kindForHash(url.hash);
+    activeLink = link;
+    panel.dataset.kind = kind;
+    const mj = window.MathJax;
+    if (mj && typeof mj.typesetClear === 'function') mj.typesetClear([panel]);
+    kickerEl.textContent = labelForKind(kind);
+    titleEl.textContent = item.title || cleanText(link.textContent) || labelForKind(kind);
+    summaryEl.textContent = truncate(item.summary);
+    link.dataset.maPreviewKind = kind;
+    link.classList.add('ma-result-link');
+    link.setAttribute('aria-describedby', panel.id);
+    panel.hidden = false;
+    requestAnimationFrame(() => position(link));
+
+    if (mj && typeof mj.typesetPromise === 'function' && /\\\(|\\\[|\$/.test(panel.textContent || '')) {
+      try {
+        await mj.typesetPromise([panel]);
+      } catch (_) {
+        /* Conservar el texto plano si MathJax no puede procesar el tooltip. */
+      }
+      if (token !== requestToken || panel.hidden) return;
+      requestAnimationFrame(() => position(link));
+    }
+  };
+
+  const attachLink = link => {
+    if (link.dataset.maResultPreview === '1') return false;
+    const url = new URL(link.href, document.baseURI);
+    const key = keyFor(url.href);
+    if (!key) return false;
+
+    const hasPreviewHash = PREVIEW_HASH.test(url.hash);
+    const isCandidate = hasPreviewHash || CATALOG_PATH_HINT.test(normalizePath(url.pathname));
+    if (!isCandidate) return false;
+
+    link.dataset.maResultPreview = '1';
+    if (hasPreviewHash) {
+      link.dataset.maPreviewKind = kindForHash(url.hash);
+      link.classList.add('ma-result-link');
+    }
+
+    link.addEventListener('mouseenter', () => show(link));
+    link.addEventListener('mouseleave', () => {
+      if (document.activeElement !== link) hide();
+    });
+    link.addEventListener('focus', () => show(link));
+    link.addEventListener('blur', hide);
+    return true;
+  };
+
+  const attach = () => {
+    let candidates = 0;
+    document.querySelectorAll('main.content a[href]').forEach(link => {
+      if (attachLink(link)) candidates += 1;
+    });
+    if (!candidates) return;
+
+    window.addEventListener('scroll', () => position(activeLink), { passive: true });
+    window.addEventListener('resize', () => position(activeLink), { passive: true });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') hide();
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', attach, { once: true });
+  } else {
+    attach();
+  }
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/matematicaabierta\.cl\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="../../arithmonomicon/index.html">
+<p>Arithmonomicón</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../../blog/index.html">
+<p>Artículos</p>
+</a>
+  </li>  
+</ul>
+    </div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="../../proyecto/index.html">
+<p>Proyecto</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../../acerca-de.html">
+<p>Acerca de</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../../proyecto/como-citar.html">
+<p>Cómo citar</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../../proyecto/procedencia-y-derechos.html">
+<p>Procedencia y derechos</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../../licencia.html">
+<p>Licencia</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

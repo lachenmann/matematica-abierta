@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Fundamentos para matemáticos, capítulo 13: enteros como clases de pares; signos, operaciones y orden.">
+
+<title>Capítulo 13 — ¿De dónde salen los enteros? – Matemática Abierta</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../assets/brand/ma-mark-light.svg" rel="icon" type="image/svg+xml">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-9d33bab7ca35b7d6ccddbb7ad12bb3dc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-5b989089ec1cd4007c2a37a582055b3f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+<!-- Paleta de la interfaz nativa de Chrome/Android para la PWA instalada. -->
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark light">
+<link rel="manifest" href="../../manifest.webmanifest">
+<script>
+(() => {
+  'use strict';
+
+  const colors = { dark: '#000000', light: '#f7f2e8' };
+  const theme = document.querySelector('meta[name="theme-color"]');
+  const scheme = document.querySelector('meta[name="color-scheme"]');
+
+  const syncSystemUi = () => {
+    const body = document.body;
+    if (!body) return;
+    const dark = body.classList.contains('quarto-dark');
+    const light = body.classList.contains('quarto-light');
+    if (!dark && !light) return;
+
+    const mode = dark ? 'dark' : 'light';
+    theme.setAttribute('content', colors[mode]);
+    scheme.setAttribute('content', mode);
+    document.documentElement.style.colorScheme = mode;
+    document.documentElement.style.backgroundColor = colors[mode];
+  };
+
+  const initialize = () => {
+    syncSystemUi();
+    new MutationObserver(syncSystemUi).observe(document.body, {
+      attributes: true,
+      attributeFilter: ['class']
+    });
+    window.addEventListener('pageshow', syncSystemUi);
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initialize, { once: true });
+  } else {
+    initialize();
+  }
+})();
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../assets/books/reader.css">
+<meta property="og:title" content="Capítulo 13 — ¿De dónde salen los enteros? – Matemática Abierta">
+<meta property="og:description" content="Fundamentos para matemáticos, capítulo 13: enteros como clases de pares; signos, operaciones y orden.">
+<meta property="og:site_name" content="Matemática Abierta">
+<meta name="twitter:title" content="Capítulo 13 — ¿De dónde salen los enteros? – Matemática Abierta">
+<meta name="twitter:description" content="Fundamentos para matemáticos, capítulo 13: enteros como clases de pares; signos, operaciones y orden.">
+<meta name="twitter:card" content="summary">
+</head>
+
+<body class="nav-fixed quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../assets/brand/ma-navbar-light.svg" alt="Matemática Abierta" class="navbar-logo light-content">
+    <img src="../../assets/brand/ma-navbar-dark.svg" alt="Matemática Abierta" class="navbar-logo dark-content">
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Buscar"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Inicio</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../libros/index.html"> 
+<span class="menu-text">Biblioteca</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../cursos/index.html"> 
+<span class="menu-text">Cursos</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../problemas/index.html"> 
+<span class="menu-text">Problemas</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../teoria/index.html"> 
+<span class="menu-text">Teoría</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../explorar/index.html"> 
+<span class="menu-text">Explorar</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo oscuro"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">En esta página</h2>
+   
+  <ul>
+  <li><a href="#fnd-section-13-1" id="toc-fnd-section-13-1" class="nav-link active" data-scroll-target="#fnd-section-13-1">13.1. Segundo momento de construcción: los enteros a partir de los naturales</a>
+  <ul class="collapse">
+  <li><a href="#la-suma-de-enteros" id="toc-la-suma-de-enteros" class="nav-link" data-scroll-target="#la-suma-de-enteros">La suma de enteros</a></li>
+  <li><a href="#la-multiplicación-y-el-orden" id="toc-la-multiplicación-y-el-orden" class="nav-link" data-scroll-target="#la-multiplicación-y-el-orden">La multiplicación y el orden</a></li>
+  </ul></li>
+  <li><a href="#fnd-section-13-2" id="toc-fnd-section-13-2" class="nav-link" data-scroll-target="#fnd-section-13-2">13.2. Los enteros heredan unas leyes y adquieren otras</a>
+  <ul class="collapse">
+  <li><a href="#el-grupo-aditivo-y-la-multiplicación" id="toc-el-grupo-aditivo-y-la-multiplicación" class="nav-link" data-scroll-target="#el-grupo-aditivo-y-la-multiplicación">El grupo aditivo y la multiplicación</a></li>
+  <li><a href="#ceros-signos-y-ausencia-de-divisores-de-cero" id="toc-ceros-signos-y-ausencia-de-divisores-de-cero" class="nav-link" data-scroll-target="#ceros-signos-y-ausencia-de-divisores-de-cero">Ceros, signos y ausencia de divisores de cero</a></li>
+  <li><a href="#una-aritmética-de-fortunas-y-deudas-en-la-historia" id="toc-una-aritmética-de-fortunas-y-deudas-en-la-historia" class="nav-link" data-scroll-target="#una-aritmética-de-fortunas-y-deudas-en-la-historia">Una aritmética de fortunas y deudas en la historia</a></li>
+  </ul></li>
+  <li><a href="#fnd-section-13-3" id="toc-fnd-section-13-3" class="nav-link" data-scroll-target="#fnd-section-13-3">13.3. El orden de los enteros y el sentido de la ampliación</a></li>
+  <li><a href="#fnd-section-13-4" id="toc-fnd-section-13-4" class="nav-link" data-scroll-target="#fnd-section-13-4">13.4. Las congruencias en los enteros: construir un cociente no es ampliar el sistema</a></li>
+  <li><a href="#fnd-section-13-5" id="toc-fnd-section-13-5" class="nav-link" data-scroll-target="#fnd-section-13-5">13.5. Ejercicios</a>
+  <ul class="collapse">
+  <li><a href="#comprender-las-clases-y-construir-el-nuevo-sistema" id="toc-comprender-las-clases-y-construir-el-nuevo-sistema" class="nav-link" data-scroll-target="#comprender-las-clases-y-construir-el-nuevo-sistema">Comprender las clases y construir el nuevo sistema</a></li>
+  <li><a href="#operaciones-y-orden-probar-antes-de-utilizar" id="toc-operaciones-y-orden-probar-antes-de-utilizar" class="nav-link" data-scroll-target="#operaciones-y-orden-probar-antes-de-utilizar">Operaciones y orden: probar antes de utilizar</a></li>
+  <li><a href="#generalizar-diagnosticar-y-regresar-a-los-restos" id="toc-generalizar-diagnosticar-y-regresar-a-los-restos" class="nav-link" data-scroll-target="#generalizar-diagnosticar-y-regresar-a-los-restos">Generalizar, diagnosticar y regresar a los restos</a></li>
+  </ul></li>
+  <li><a href="#fnd-section-13-6" id="toc-fnd-section-13-6" class="nav-link" data-scroll-target="#fnd-section-13-6">13.6. Soluciones desarrolladas</a>
+  <ul class="collapse">
+  <li><a href="#soluciones-13.113.5" id="toc-soluciones-13.113.5" class="nav-link" data-scroll-target="#soluciones-13.113.5">Soluciones 13.1–13.5</a></li>
+  <li><a href="#soluciones-13.613.10" id="toc-soluciones-13.613.10" class="nav-link" data-scroll-target="#soluciones-13.613.10">Soluciones 13.6–13.10</a></li>
+  <li><a href="#soluciones-13.1113.15" id="toc-soluciones-13.1113.15" class="nav-link" data-scroll-target="#soluciones-13.1113.15">Soluciones 13.11–13.15</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Capítulo 13 — ¿De dónde salen los enteros?</h1>
+</div>
+
+<div>
+  <div class="description">
+    Fundamentos para matemáticos, capítulo 13: enteros como clases de pares; signos, operaciones y orden.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    <div>
+    <div class="quarto-title-meta-heading">Fecha de última modificación</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">21 de diciembre de 2026</p>
+    </div>
+  </div>
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a href="../../libros/para-matematicos/fundamentos-para-matematicos.html">Índice del libro</a></p>
+<section id="fnd-section-13-1" class="level2">
+<h2 class="anchored" data-anchor-id="fnd-section-13-1">13.1. Segundo momento de construcción: los enteros a partir de los naturales</h2>
+<p>El capítulo anterior nos permitió construir cantidades naturales y justificar sus operaciones a partir de colecciones. También mostró una limitación que el uso corriente de los números puede hacernos olvidar: <span class="math inline">\(7-4\)</span> se interpreta dentro de <span class="math inline">\(\mathbb N\)</span> como el natural que, sumado a <span class="math inline">\(4\)</span>, produce <span class="math inline">\(7\)</span>, mientras que no existe ningún natural que, sumado a <span class="math inline">\(7\)</span>, produzca <span class="math inline">\(4\)</span>. Estamos acostumbrados a escribir <span class="math inline">\(4-7=-3\)</span>; falta construir el objeto que pueda recibir ese nombre, utilizando sólo las propiedades de <span class="math inline">\(\mathbb N\)</span> que ya demostramos.</p>
+<p>Un camino consiste en registrar por separado dos cantidades naturales. Pensemos en una cuenta donde anotamos unidades a favor y unidades en contra. El par <span class="math inline">\((4,7)\)</span> expresa cuatro unidades a favor y siete en contra; el par <span class="math inline">\((2,5)\)</span> describe una cuenta diferente, pero el saldo que queremos conservar es el mismo. Lo mismo sucede con <span class="math inline">\((0,3)\)</span> y <span class="math inline">\((10,13)\)</span>. Podemos agregar la misma cantidad a ambas columnas o retirarla de ambas, siempre que sea posible hacerlo, y la comparación que nos interesa no cambiará. En cambio, si cambiamos una sola columna, alteramos el saldo. Las distintas cuentas sugieren un saldo común, aunque todavía no contamos con un número de nuestro sistema que lo exprese.</p>
+<p>Cada par es una representación posible; ninguno tiene por qué convertirse en la representación oficial. Elegir <span class="math inline">\((0,3)\)</span> como la forma más breve puede ayudar a calcular, pero la construcción no debe depender de esa preferencia. Buscamos una relación que diga cuándo <strong>dos pares describen el mismo saldo</strong>, utilizando exclusivamente la suma natural que construimos en el capítulo anterior.</p>
+<p>Sería tentador declarar equivalentes <span class="math inline">\((a,b)\)</span> y <span class="math inline">\((c,d)\)</span> cuando <span class="math inline">\(a-b=c-d\)</span>. El problema es que, si <span class="math inline">\(b&gt;a\)</span> o <span class="math inline">\(d&gt;c\)</span>, las restas todavía no están definidas dentro de los naturales. Podemos expresar la misma comparación sin efectuar ninguna de ellas: trasladamos las cantidades a ambos lados de una igualdad y exigimos</p>
+<p><span class="math display">\[
+\boxed{(a,b)\sim(c,d)\quad\Longleftrightarrow\quad a+d=b+c.}
+\]</span></p>
+<p>La condición sólo utiliza sumas de naturales. Con ella, <span class="math inline">\((4,7)\sim(2,5)\)</span> porque <span class="math inline">\(4+5=7+2\)</span>, y <span class="math inline">\((4,7)\sim(0,3)\)</span> porque <span class="math inline">\(4+3=7+0\)</span>. En cambio, <span class="math inline">\((4,7)\not\sim(4,6)\)</span>: al comparar las sumas cruzadas aparecen <span class="math inline">\(4+6\)</span> y <span class="math inline">\(7+4\)</span>, que son diferentes. Las cuentas pueden parecer parecidas sin representar el mismo saldo.</p>
+<p>También resulta esclarecedor escribir la relación como igualdad de dos sumas completas: <span class="math inline">\((a,b)\sim(c,d)\)</span> significa que la cantidad a favor de la primera cuenta, junto con la cantidad en contra de la segunda, equilibra exactamente la cantidad en contra de la primera junto con la cantidad a favor de la segunda. El símbolo <span class="math inline">\(\sim\)</span> compara pares; todavía no hemos definido una resta para expresarlos mediante un solo número.</p>
+<p>Antes de formar clases, la nueva relación debe superar las tres pruebas que ya conocemos. Es <strong>reflexiva</strong>, pues <span class="math inline">\((a,b)\sim(a,b)\)</span> equivale a <span class="math inline">\(a+b=b+a\)</span>. Es <strong>simétrica</strong> porque la igualdad <span class="math inline">\(a+d=b+c\)</span> sigue siendo válida si intercambiamos los miembros. Para la <strong>transitividad</strong> hace falta enlazar dos comparaciones. Supongamos que <span class="math inline">\((a,b)\sim(c,d)\)</span> y <span class="math inline">\((c,d)\sim(e,f)\)</span>; entonces</p>
+<p><span class="math display">\[
+a+d=b+c,\qquad c+f=d+e.
+\]</span></p>
+<p>Si sumamos estas igualdades, reordenamos sus términos y agrupamos la cantidad que aparece en ambos lados, obtenemos</p>
+<p><span class="math display">\[
+a+f+(c+d)=b+e+(c+d).
+\]</span></p>
+<p>La suma de los naturales, cuya construcción por uniones disjuntas estudiamos anteriormente, tiene la propiedad de cancelación: de <span class="math inline">\(u+t=v+t\)</span> se deduce <span class="math inline">\(u=v\)</span>. Aplicándola con <span class="math inline">\(t=c+d\)</span> llegamos a <span class="math inline">\(a+f=b+e\)</span>, que es justamente <span class="math inline">\((a,b)\sim(e,f)\)</span>. Hemos demostrado la transitividad valiéndonos únicamente de propiedades que los naturales ya poseen. Esto importa: la construcción de un nuevo conjunto numérico no debe apoyarse en operaciones que todavía intenta justificar.</p>
+<p>Podemos formar, por consiguiente, las clases de equivalencia de los pares. Éste es el <strong>segundo momento de construcción numérica</strong>:</p>
+<p><span class="math display">\[
+\boxed{\mathbb Z=(\mathbb N\times\mathbb N)/{\sim}.}
+\]</span></p>
+<p>En esta construcción, un <strong>entero</strong> es una clase de pares de naturales. A diferencia de las clases por restos, que agrupaban naturales ya existentes, estas clases proporcionan objetos nuevos con los que podremos efectuar restas antes imposibles. Llamamos <span class="math inline">\(-3\)</span> a la clase que contiene <span class="math inline">\((0,3)\)</span>; también contiene <span class="math inline">\((4,7)\)</span>, <span class="math inline">\((2,5)\)</span> y los demás pares equivalentes. La clase de <span class="math inline">\((3,0)\)</span> recibe el nombre de <span class="math inline">\(3\)</span>, y contiene, entre otros, <span class="math inline">\((4,1)\)</span> y <span class="math inline">\((5,2)\)</span>. El cero es la clase de <span class="math inline">\((0,0)\)</span>, que incluye todos los pares <span class="math inline">\((n,n)\)</span>. Los nombres familiares adquieren así un significado preciso dentro del conjunto recién definido.</p>
+<p>Los naturales reaparecen en el nuevo sistema mediante la función</p>
+<p><span class="math display">\[
+\iota:\mathbb N\longrightarrow\mathbb Z,
+\qquad \iota(n)=[(n,0)].
+\]</span></p>
+<p>Esta función es inyectiva. Si <span class="math inline">\([(n,0)]=[(m,0)]\)</span>, los representantes son equivalentes, y la igualdad que los relaciona es <span class="math inline">\(n+0=0+m\)</span>, de donde <span class="math inline">\(n=m\)</span>. Podemos entonces identificar el natural <span class="math inline">\(n\)</span> con el entero <span class="math inline">\([(n,0)]\)</span> sin confundir los dos objetos en la construcción estricta. Todo entero, además, puede nombrarse mediante un par de la forma <span class="math inline">\((n,0)\)</span> o <span class="math inline">\((0,n)\)</span>. En efecto, dados <span class="math inline">\(a,b\in\mathbb N\)</span>, o bien <span class="math inline">\(a=b+n\)</span> para algún natural <span class="math inline">\(n\)</span>, en cuyo caso <span class="math inline">\((a,b)\sim(n,0)\)</span>, o bien <span class="math inline">\(b=a+n\)</span> para algún natural <span class="math inline">\(n\)</span>, y entonces <span class="math inline">\((a,b)\sim(0,n)\)</span>. Si ambas cantidades son iguales, las dos formas representan el cero. La costumbre de escribir <span class="math inline">\(\mathbb N\subseteq\mathbb Z\)</span> se justifica por esta identificación, aun cuando los naturales originales y las clases sean formalmente objetos de distinta naturaleza.</p>
+<section id="la-suma-de-enteros" class="level3">
+<h3 class="anchored" data-anchor-id="la-suma-de-enteros">La suma de enteros</h3>
+<p>La imagen de las cuentas nos ofrece una regla para sumar dos saldos: reunimos las cantidades a favor y, por separado, las cantidades en contra. Si las clases están representadas por <span class="math inline">\((a,b)\)</span> y <span class="math inline">\((c,d)\)</span>, la operación propuesta es</p>
+<p><span class="math display">\[
+\boxed{[(a,b)]+[(c,d)]=[(a+c,b+d)].}
+\]</span></p>
+<p>Con las clases por restos aprendimos que una fórmula puede depender indebidamente del representante; con los pares que definen enteros debemos verificar de nuevo esa independencia. Supongamos que <span class="math inline">\((a,b)\sim(a',b')\)</span> y <span class="math inline">\((c,d)\sim(c',d')\)</span>. Tenemos, pues, <span class="math inline">\(a+b'=b+a'\)</span> y <span class="math inline">\(c+d'=d+c'\)</span>. Sumando las dos igualdades y ordenando sus términos obtenemos</p>
+<p><span class="math display">\[
+(a+c)+(b'+d')=(b+d)+(a'+c').
+\]</span></p>
+<p>Ésta es la condición de equivalencia entre <span class="math inline">\((a+c,b+d)\)</span> y <span class="math inline">\((a'+c',b'+d')\)</span>. Hemos probado que la clase de la suma sólo depende de las clases sumadas. Podemos, por ejemplo, calcular</p>
+<p><span class="math display">\[
+[(4,7)]+[(6,2)]=[(10,9)]=[(1,0)],
+\]</span></p>
+<p>que, con los nombres habituales, se lee <span class="math inline">\((-3)+4=1\)</span>. La clase <span class="math inline">\([(0,0)]\)</span> actúa como cero de la suma. Y si intercambiamos las coordenadas de <span class="math inline">\((a,b)\)</span> obtenemos <span class="math inline">\((b,a)\)</span>, cuya clase es el opuesto aditivo, porque</p>
+<p><span class="math display">\[
+[(a,b)]+[(b,a)]=[(a+b,a+b)]=[(0,0)].
+\]</span></p>
+<p>Tenemos así una razón interna para la existencia de los negativos: cada entero posee otro que, sumado al primero, da cero. Una resta que carecía de respuesta en <span class="math inline">\(\mathbb N\)</span> puede realizarse en <span class="math inline">\(\mathbb Z\)</span> sumando el opuesto correspondiente.</p>
+</section>
+<section id="la-multiplicación-y-el-orden" class="level3">
+<h3 class="anchored" data-anchor-id="la-multiplicación-y-el-orden">La multiplicación y el orden</h3>
+<p>La multiplicación requiere una regla algo menos evidente. Ya hemos construido la suma y los opuestos; además, queremos que los naturales insertados mediante <span class="math inline">\(n\mapsto[(n,0)]\)</span> continúen multiplicándose como antes y que la distributividad no se pierda. Como orientación podemos efectuar un cálculo <strong>provisional</strong>, usando la familiar escritura de diferencias: <span class="math inline">\((a-b)(c-d)=ac+bd-ad-bc\)</span>. Esta igualdad sirve aquí para <em>descubrir</em> qué par debería representar el producto; su validez dentro de nuestro nuevo sistema todavía tendrá que demostrarse. Nos sugiere registrar <span class="math inline">\(ac+bd\)</span> como primera coordenada y <span class="math inline">\(ad+bc\)</span> como segunda. La fórmula que queremos definir emplea solamente operaciones ya disponibles en <span class="math inline">\(\mathbb N\)</span>:</p>
+<p><span class="math display">\[
+\boxed{[(a,b)]\cdot[(c,d)]=[(ac+bd,ad+bc)].}
+\]</span></p>
+<p>La interpretación ha servido para encontrar la fórmula, pero no basta para probar que ésta tiene sentido sobre clases. Fijemos, primero, el par <span class="math inline">\((c,d)\)</span> y supongamos <span class="math inline">\((a,b)\sim(a',b')\)</span>. Por definición <span class="math inline">\(a+b'=b+a'\)</span>. Multiplicando esta igualdad por <span class="math inline">\(c\)</span> y por <span class="math inline">\(d\)</span> obtenemos</p>
+<p><span class="math display">\[
+ac+b'c=bc+a'c,
+\qquad ad+b'd=bd+a'd.
+\]</span></p>
+<p>Sumemos la primera igualdad con la segunda leída en el sentido opuesto. Después de reordenar los sumandos aparece</p>
+<p><span class="math display">\[
+(ac+bd)+(a'd+b'c)=(ad+bc)+(a'c+b'd).
+\]</span></p>
+<p>Es exactamente la condición que afirma que <span class="math inline">\((ac+bd,ad+bc)\)</span> y <span class="math inline">\((a'c+b'd,a'd+b'c)\)</span> pertenecen a la misma clase. Por tanto, cambiar el primer representante no altera el producto. La expresión <span class="math inline">\(ac+bd\)</span> es simétrica respecto de los dos pares y lo mismo sucede con el par de términos <span class="math inline">\(ad+bc\)</span> tras intercambiarlos; por esa conmutatividad de la fórmula, el argumento vale también cuando cambiamos únicamente el segundo representante. Si cambian los dos, podemos sustituirlos uno después del otro. El producto está bien definido.</p>
+<p>También queremos comparar enteros. La clase <span class="math inline">\([(a,b)]\)</span> debe quedar por debajo de <span class="math inline">\([(c,d)]\)</span> cuando el primer saldo sea menor o igual que el segundo. La comparación se puede formular de nuevo sin restar:</p>
+<p><span class="math display">\[
+\boxed{[(a,b)]\le[(c,d)]\quad\Longleftrightarrow\quad a+d\le b+c.}
+\]</span></p>
+<p>Podemos probar primero un caso: <span class="math inline">\([(4,7)]\le[(6,2)]\)</span> porque <span class="math inline">\(4+2\le7+6\)</span>. Si reemplazamos el primer representante por <span class="math inline">\((0,3)\)</span>, la desigualdad correspondiente sigue siendo verdadera, <span class="math inline">\(0+2\le3+6\)</span>. No basta ese ejemplo: debe mantenerse para cualquier cambio legítimo de representantes.</p>
+<p>Comprobemos que los representantes no afectan a esta desigualdad. Si <span class="math inline">\((a,b)\sim(a',b')\)</span> y <span class="math inline">\((c,d)\sim(c',d')\)</span>, las igualdades <span class="math inline">\(a+b'=b+a'\)</span> y <span class="math inline">\(c+d'=d+c'\)</span> permiten deducir</p>
+<p><span class="math display">\[
+(a+d)+(b'+c')=(a'+d')+(b+c).
+\]</span></p>
+<p>Supongamos <span class="math inline">\(a+d\le b+c\)</span>. Al sumar <span class="math inline">\(b'+c'\)</span> obtenemos <span class="math inline">\((a+d)+(b'+c')\le(b+c)+(b'+c')\)</span>; sustituimos el primer miembro por la expresión igual que acabamos de obtener y cancelamos el sumando común <span class="math inline">\(b+c\)</span>. Resulta <span class="math inline">\(a'+d'\le b'+c'\)</span>. Intercambiar los pares primados con los no primados demuestra la implicación contraria. Esta comparación, igual que las dos operaciones, es independiente de los representantes.</p>
+<p>Las fórmulas construidas permiten trabajar con las clases como enteros. El examen de la asociatividad, la distributividad, la compatibilidad del orden y las demás leyes llegará inmediatamente después: probar que las expresiones están bien definidas era una obligación previa, y por sí sola no demuestra todas esas propiedades.</p>
+<p><strong>Comprobación 5.</strong> Decide si <span class="math inline">\((8,11)\)</span> y <span class="math inline">\((5,8)\)</span> representan el mismo entero. Explica por qué el entero no es ninguno de esos dos pares tomado aisladamente y encuentra el opuesto aditivo de su clase.</p>
+<p><strong>Solución razonada.</strong> Las sumas cruzadas coinciden: <span class="math inline">\(8+8=11+5\)</span>. Los pares son distintos, pero pertenecen a una única clase, que llamamos <span class="math inline">\(-3\)</span>. Su opuesto es la clase de <span class="math inline">\((11,8)\)</span>, obtenida al intercambiar las coordenadas, y coincide con <span class="math inline">\([(3,0)]\)</span>, que llamamos <span class="math inline">\(3\)</span>. El entero es la clase completa, no el par elegido para representarla.</p>
+</section>
+</section>
+<section id="fnd-section-13-2" class="level2">
+<h2 class="anchored" data-anchor-id="fnd-section-13-2">13.2. Los enteros heredan unas leyes y adquieren otras</h2>
+<p>Al construir <span class="math inline">\(\mathbb Z\)</span>, una clase <span class="math inline">\([(a,b)]\)</span> representa un saldo; la relación <span class="math inline">\((a,b)\sim(c,d)\)</span> equivale a <span class="math inline">\(a+d=b+c\)</span>. Acabamos de demostrar que la suma y el producto de estas clases están bien definidos. Es legítimo utilizar ese resultado, pero no podemos declarar concluidas las leyes de las operaciones sin estudiar qué sucede al sumar o multiplicar <strong>tres</strong> clases, o al combinar ambas operaciones.</p>
+<section id="el-grupo-aditivo-y-la-multiplicación" class="level3">
+<h3 class="anchored" data-anchor-id="el-grupo-aditivo-y-la-multiplicación">El grupo aditivo y la multiplicación</h3>
+<p>Para la suma usamos</p>
+<p><span class="math display">\[
+[(a,b)]+[(c,d)]=[(a+c,b+d)].
+\]</span></p>
+<p>Cambiar el orden de los pares no altera el resultado, porque la suma de naturales es conmutativa; reagrupar tres pares tampoco lo altera, porque esa suma es asociativa. La clase <span class="math inline">\([(0,0)]\)</span> es neutra y cada clase <span class="math inline">\([(a,b)]\)</span> tiene por opuesta la clase <span class="math inline">\([(b,a)]\)</span>:</p>
+<p><span class="math display">\[
+[(a,b)]+[(b,a)]=[(a+b,a+b)]=[(0,0)].
+\]</span></p>
+<p>Esto sí representa una novedad frente a <span class="math inline">\(\mathbb N\)</span>: toda clase posee una opuesta aditiva. De aquí se deduce que <span class="math inline">\(\mathbb Z\)</span>, con la suma, es un <strong>grupo abeliano</strong>. La palabra «grupo» expresa conjuntamente los resultados que acabamos de establecer y, sobre todo, la posibilidad de resolver cualquier ecuación <span class="math inline">\(x+z=w\)</span> mediante <span class="math inline">\(x=w+(-z)\)</span>.</p>
+<p>Para multiplicar recordemos la definición</p>
+<p><span class="math display">\[
+[(a,b)]\,[(c,d)]=[(ac+bd,ad+bc)].
+\]</span></p>
+<p>La conmutatividad se obtiene intercambiando los dos pares y utilizando la conmutatividad del producto natural. La clase <span class="math inline">\([(1,0)]\)</span> es unidad, pues el producto con ella produce <span class="math inline">\([(a,b)]\)</span>. Para la asociatividad tomemos, además, <span class="math inline">\((e,f)\)</span>. Si multiplicamos primero los dos primeros pares, el representante final tiene por coordenadas</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;ace+bde+adf+bcf,\\
+&amp;acf+bdf+ade+bce.
+\end{aligned}
+\]</span></p>
+<p>Si multiplicamos primero el segundo y el tercero, obtenemos las mismas expresiones, quizá con los sumandos en otro orden. La igualdad es una consecuencia de la asociatividad, conmutatividad y distributividad de las operaciones naturales demostradas antes. Así, el producto de enteros es asociativo.</p>
+<p>Queda la distributividad. Al multiplicar <span class="math inline">\((a,b)\)</span> por la suma <span class="math inline">\((c,d)+(e,f)=(c+e,d+f)\)</span>, las dos coordenadas son</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;a(c+e)+b(d+f)=ac+ae+bd+bf,\\
+&amp;a(d+f)+b(c+e)=ad+af+bc+be.
+\end{aligned}
+\]</span></p>
+<p>Es exactamente el mismo par que obtenemos al sumar <span class="math inline">\((ac+bd,ad+bc)\)</span> y <span class="math inline">\((ae+bf,af+be)\)</span>, representantes de los productos parciales. La distributividad por el otro lado se sigue de la conmutatividad de la multiplicación. Con estas pruebas, <span class="math inline">\(\mathbb Z\)</span> es un <strong>anillo conmutativo con unidad</strong>. Hemos construido el sistema en el que las restas ya no tropiezan con la falta de un opuesto.</p>
+</section>
+<section id="ceros-signos-y-ausencia-de-divisores-de-cero" class="level3">
+<h3 class="anchored" data-anchor-id="ceros-signos-y-ausencia-de-divisores-de-cero">Ceros, signos y ausencia de divisores de cero</h3>
+<p>Un entero puede representarse como <span class="math inline">\([(n,0)]\)</span> o como <span class="math inline">\([(0,n)]\)</span>, con <span class="math inline">\(n\in\mathbb N\)</span>: en un par <span class="math inline">\((a,b)\)</span>, la totalidad del orden natural nos permite escribir <span class="math inline">\(a=b+n\)</span> o <span class="math inline">\(b=a+n\)</span>, y cancelar los términos comunes en la relación de equivalencia. El primer tipo de representante corresponde a los enteros no negativos y el segundo a los no positivos. Cuando <span class="math inline">\(n=0\)</span>, ambas formas designan el mismo cero; si <span class="math inline">\(n&gt;0\)</span>, designan dos enteros distintos y opuestos.</p>
+<p>Esta forma de escoger representantes revela la regla de los signos sin imponerla desde fuera. Para <span class="math inline">\(m,n&gt;0\)</span>,</p>
+<p><span class="math display">\[
+\begin{aligned}
+[(m,0)]\,[(n,0)]&amp;=[(mn,0)],\\
+[(0,m)]\,[(n,0)]&amp;=[(0,mn)],\\
+[(0,m)]\,[(0,n)]&amp;=[(mn,0)].
+\end{aligned}
+\]</span></p>
+<p>El producto <span class="math inline">\(mn\)</span> es distinto de cero: si <span class="math inline">\(M\)</span> y <span class="math inline">\(N\)</span> son colecciones no vacías que representan <span class="math inline">\(m\)</span> y <span class="math inline">\(n\)</span>, el producto cartesiano <span class="math inline">\(M\times N\)</span> contiene al menos un par. En consecuencia, un producto de dos enteros no nulos tampoco puede ser cero. La fórmula de los signos y el hecho de que <span class="math inline">\(\mathbb Z\)</span> <strong>no tiene divisores de cero</strong> se desprenden de la construcción, aunque los enteros no nulos no tengan siempre inversos multiplicativos dentro de <span class="math inline">\(\mathbb Z\)</span>.</p>
+</section>
+<section id="una-aritmética-de-fortunas-y-deudas-en-la-historia" class="level3">
+<h3 class="anchored" data-anchor-id="una-aritmética-de-fortunas-y-deudas-en-la-historia">Una aritmética de fortunas y deudas en la historia</h3>
+<p>La comparación de saldos que utilizamos para motivar los enteros tiene una historia matemática sugerente. En el <em>Brāhmasphuṭasiddhānta</em> (628), Brahmagupta enunció reglas para cantidades positivas, negativas y cero mediante el lenguaje de <strong>fortunas y deudas</strong>. Entre sus reglas figura la de que el producto de dos deudas es una fortuna; también distingue qué ocurre al sumar o sustraer cantidades de signos diferentes. No es difícil imaginar la utilidad de esas expresiones al hacer cuentas: una deuda de cinco unidades y una fortuna de tres dejan un saldo que debe poder tratarse coherentemente en operaciones posteriores.</p>
+<p>Esta observación histórica ilumina el <em>problema</em> que hemos estudiado, aunque hay que distinguirla de nuestra solución. La construcción de <span class="math inline">\(\mathbb Z\)</span> mediante clases de pares de naturales es una <strong>fundamentación moderna</strong> presentada aquí con el lenguaje de la teoría de conjuntos; no afirmamos que Brahmagupta empleara relaciones de equivalencia ni que su obra contuviera esta construcción. Sus reglas muestran, en cambio, que trabajar rigurosamente con cantidades negativas fue una necesidad matemática concreta muchos siglos antes de que se adoptaran las formalizaciones actuales.</p>
+<p><em>Fuentes de contraste histórico:</em> <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Brahmagupta/">MacTutor, «Brahmagupta»</a> y <a href="https://nrich.maths.org/articles/history-negative-numbers">NRICH, «The History of Negative Numbers»</a>. Las reglas se mencionan mediante paráfrasis; no se reproducen citas literales de una traducción del sánscrito.</p>
+<p><strong>Comprobación 6.</strong> Justifica, sin dar por supuesta una tabla de signos, que el producto del entero representado por <span class="math inline">\((0,4)\)</span> y el representado por <span class="math inline">\((0,3)\)</span> es el entero representado por <span class="math inline">\((12,0)\)</span>. Explica después por qué la prueba no depende de haber elegido esos pares particulares.</p>
+<p><strong>Solución razonada.</strong> La fórmula del producto da <span class="math inline">\((0,4)(0,3)=(12,0)\)</span>, porque <span class="math inline">\(0\cdot0+4\cdot3=12\)</span> y <span class="math inline">\(0\cdot3+4\cdot0=0\)</span>. El resultado se lee <span class="math inline">\((-4)(-3)=12\)</span>. La independencia de los representantes se demostró al definir el producto en la sección anterior: si sustituimos <span class="math inline">\((0,4)\)</span> y <span class="math inline">\((0,3)\)</span> por pares equivalentes, el producto pertenece a la misma clase que <span class="math inline">\([(12,0)]\)</span>.</p>
+</section>
+</section>
+<section id="fnd-section-13-3" class="level2">
+<h2 class="anchored" data-anchor-id="fnd-section-13-3">13.3. El orden de los enteros y el sentido de la ampliación</h2>
+<p>Que los enteros puedan restarse no impide compararlos. Para clases <span class="math inline">\(x=[(a,b)]\)</span> e <span class="math inline">\(y=[(c,d)]\)</span> propusimos la condición</p>
+<p><span class="math display">\[
+[(a,b)]\le[(c,d)]\quad\Longleftrightarrow\quad a+d\le b+c.
+\]</span></p>
+<p>Ya probamos que el resultado no depende de los representantes; debemos examinar si posee las propiedades de un orden y si respeta las operaciones. La reflexividad es la desigualdad <span class="math inline">\(a+b\le b+a\)</span>, que en realidad es una igualdad. Si <span class="math inline">\(x\le y\)</span> e <span class="math inline">\(y\le x\)</span>, obtenemos <span class="math inline">\(a+d\le b+c\)</span> y <span class="math inline">\(b+c\le a+d\)</span>. Por antisimetría del orden natural, <span class="math inline">\(a+d=b+c\)</span> y, por definición de nuestras clases, <span class="math inline">\(x=y\)</span>.</p>
+<p>Para la transitividad tomemos también <span class="math inline">\(z=[(e,f)]\)</span> y supongamos <span class="math inline">\(x\le y\)</span> e <span class="math inline">\(y\le z\)</span>, es decir,</p>
+<p><span class="math display">\[
+a+d\le b+c,\qquad c+f\le d+e.
+\]</span></p>
+<p>Al sumar las desigualdades resulta <span class="math inline">\(a+f+(c+d)\le b+e+(c+d)\)</span>. La cancelación del término común <span class="math inline">\(c+d\)</span> en el <strong>orden natural</strong> nos da <span class="math inline">\(a+f\le b+e\)</span>, de donde <span class="math inline">\(x\le z\)</span>. Esa cancelación de desigualdades se deduce de la caracterización <span class="math inline">\(p\le q\iff q=p+t\)</span> y de la cancelación aditiva ya demostrada. Finalmente, el orden es total: dados <span class="math inline">\(a+d\)</span> y <span class="math inline">\(b+c\)</span>, el orden natural decide cuál de las dos sumas es menor o igual, y con ello decide <span class="math inline">\(x\le y\)</span> o <span class="math inline">\(y\le x\)</span>.</p>
+<p>La suma conserva las comparaciones. Si añadimos <span class="math inline">\(w=[(e,f)]\)</span> a ambos miembros, la condición para <span class="math inline">\(x+w\le y+w\)</span> es</p>
+<p><span class="math display">\[
+(a+e)+(d+f)\le(b+f)+(c+e),
+\]</span></p>
+<p>que equivale a <span class="math inline">\(a+d+e+f\le b+c+e+f\)</span> y, tras cancelar, a la condición original <span class="math inline">\(x\le y\)</span>. También se conserva la desigualdad al multiplicar por un entero no negativo: si <span class="math inline">\(x\le y\)</span>, la traslación por <span class="math inline">\(-x\)</span> da <span class="math inline">\(0\le y-x\)</span>. Todo entero no negativo se representa como <span class="math inline">\([(n,0)]\)</span>, de modo que tanto <span class="math inline">\(y-x\)</span> como un multiplicador <span class="math inline">\(w\ge0\)</span> admiten representantes de ese tipo. Su producto es entonces de la forma <span class="math inline">\([(mn,0)]\)</span> y es no negativo. La distributividad proporciona <span class="math inline">\(yw-xw=(y-x)w\ge0\)</span>, es decir, <span class="math inline">\(xw\le yw\)</span>.</p>
+<p>Hemos obtenido así un <strong>anillo conmutativo totalmente ordenado</strong>, sin divisores de cero, en el que el orden es compatible con la suma y con la multiplicación por elementos no negativos. La inclusión usual de los naturales se entiende mediante la función <span class="math inline">\(\iota(n)=[(n,0)]\)</span>, que conserva suma, producto y orden y es inyectiva. Gracias a ella utilizamos el mismo nombre <span class="math inline">\(n\)</span> cuando consideramos un natural como entero. No afirmamos que las clases de colecciones finitas y las clases de pares sean literalmente el mismo conjunto: hemos demostrado por qué podemos tratarlas como representaciones compatibles de la misma aritmética natural dentro de una estructura más amplia.</p>
+<p>Hay una propiedad adicional que ilumina el sentido de esta ampliación. Supongamos que <span class="math inline">\(G\)</span> es un grupo abeliano y que <span class="math inline">\(h:\mathbb N\to G\)</span> conserva la suma y envía <span class="math inline">\(0\)</span> al elemento neutro de <span class="math inline">\(G\)</span>. Toda función aditiva <span class="math inline">\(\widetilde h:\mathbb Z\to G\)</span> que prolongue a <span class="math inline">\(h\)</span> <strong>tiene que</strong> satisfacer</p>
+<p><span class="math display">\[
+\widetilde h([(a,b)])=h(a)-h(b),
+\]</span></p>
+<p>porque <span class="math inline">\([(a,b)]=[(a,0)]-[(b,0)]\)</span>. Esta fórmula no sólo es obligatoria: también define efectivamente una función sobre las clases. Si <span class="math inline">\((a,b)\sim(c,d)\)</span>, entonces <span class="math inline">\(a+d=b+c\)</span> en <span class="math inline">\(\mathbb N\)</span>; al aplicar <span class="math inline">\(h\)</span> obtenemos <span class="math inline">\(h(a)+h(d)=h(b)+h(c)\)</span> y, utilizando los opuestos disponibles en <span class="math inline">\(G\)</span>, concluimos <span class="math inline">\(h(a)-h(b)=h(c)-h(d)\)</span>. La fórmula respeta la suma por la conmutatividad de <span class="math inline">\(G\)</span> y prolonga a <span class="math inline">\(h\)</span>, puesto que <span class="math inline">\(\widetilde h([(n,0)])=h(n)\)</span>. Por tanto, esa prolongación existe y es única.</p>
+<p>Esta <strong>propiedad universal</strong> da un alcance nuevo al procedimiento de los pares: cualquier interpretación aditiva de los naturales en un grupo abeliano se prolonga de una única manera a los enteros. La fórmula <span class="math inline">\(\widetilde h([(a,b)])=h(a)-h(b)\)</span> expresa esa compatibilidad; su independencia de los representantes muestra por qué la construcción funciona en cualquier grupo abeliano de llegada, y no sólo en nuestras cuentas de saldos.</p>
+<p><strong>Comprobación 7.</strong> Sea <span class="math inline">\(h:\mathbb N\to\mathbb Z\)</span> la aplicación <span class="math inline">\(h(n)=2n\)</span>. Utiliza la propiedad anterior para determinar el valor que debe tener su prolongación aditiva en la clase <span class="math inline">\([(3,8)]\)</span>. Explica por qué el cálculo no depende del representante.</p>
+<p><strong>Solución razonada.</strong> La fórmula obliga a asignar <span class="math inline">\(h(3)-h(8)=6-16=-10\)</span>. La clase <span class="math inline">\([(3,8)]\)</span> es la misma que <span class="math inline">\([(0,5)]\)</span>, y con este representante la fórmula da <span class="math inline">\(h(0)-h(5)=0-10=-10\)</span>. La coincidencia de este ejemplo está garantizada en general porque la equivalencia de pares <span class="math inline">\(a+d=b+c\)</span> se transforma, al aplicar <span class="math inline">\(h\)</span>, en una igualdad que permite cancelar en el grupo abeliano de llegada.</p>
+<p>La construcción conserva la suma, el producto y el orden natural, y permite resolver toda ecuación aditiva <span class="math inline">\(x+z=w\)</span>. Aún no garantiza resolver una ecuación como <span class="math inline">\(2x=1\)</span>: ésa será la dificultad que nos lleve a los racionales. Mientras tanto, los enteros recién construidos ofrecen otro uso de la equivalencia, que ya encontramos entre los naturales: agrupar números por el resto de una división, conservando sólo la información pertinente a ese cálculo.</p>
+</section>
+<section id="fnd-section-13-4" class="level2">
+<h2 class="anchored" data-anchor-id="fnd-section-13-4">13.4. Las congruencias en los enteros: construir un cociente no es ampliar el sistema</h2>
+<p>Una vez construidos los enteros, podemos plantear la misma pregunta que hicimos con los naturales: ¿cuándo dejan dos números un mismo resto al dividirlos por tres, cuatro o cualquier natural positivo? La división euclídea sigue funcionando. Ya la probamos para naturales y podemos extenderla a cualquier entero: si <span class="math inline">\(z=-n\)</span> con <span class="math inline">\(n&gt;0\)</span> y <span class="math inline">\(n=mq+r\)</span>, <span class="math inline">\(0\le r&lt;m\)</span>, entonces <span class="math inline">\(z=m(-q)\)</span> cuando <span class="math inline">\(r=0\)</span>, mientras que si <span class="math inline">\(r&gt;0\)</span> podemos escribir <span class="math inline">\(z=m(-q-1)+(m-r)\)</span> y el nuevo resto vuelve a estar entre <span class="math inline">\(0\)</span> y <span class="math inline">\(m-1\)</span>. La unicidad se prueba como antes: dos cocientes enteros diferentes, ordenados uno antes que otro, darían valores separados al menos por <span class="math inline">\(m\)</span>, imposibles de compensar con restos menores que <span class="math inline">\(m\)</span>. Por ejemplo, al dividir <span class="math inline">\(-2\)</span> por <span class="math inline">\(3\)</span>, escribimos</p>
+<p><span class="math display">\[
+-2=3(-1)+1.
+\]</span></p>
+<p>Su resto es <span class="math inline">\(1\)</span>, exactamente el mismo que el de <span class="math inline">\(1\)</span> y el de <span class="math inline">\(4\)</span>. El cociente de la división puede ser negativo, pero elegimos el resto entre <span class="math inline">\(0\)</span> y <span class="math inline">\(m-1\)</span> cuando el divisor <span class="math inline">\(m\)</span> es positivo. Para todo <span class="math inline">\(z\in\mathbb Z\)</span> existen un único cociente <span class="math inline">\(q\in\mathbb Z\)</span> y un único resto <span class="math inline">\(r\in\{0,1,\ldots,m-1\}\)</span> tales que <span class="math inline">\(z=mq+r\)</span>.</p>
+<p>Con los enteros podemos expresar la comparación de restos mediante una divisibilidad. Diremos que <span class="math inline">\(x\)</span> e <span class="math inline">\(y\)</span> son <strong>congruentes módulo <span class="math inline">\(m\)</span></strong>, y escribiremos</p>
+<p><span class="math display">\[
+\boxed{x\equiv y\pmod m\quad\Longleftrightarrow\quad m\mid(x-y),}
+\]</span></p>
+<p>siempre con <span class="math inline">\(m\in\mathbb N\)</span> y <span class="math inline">\(m&gt;0\)</span>. La condición de la derecha significa que <span class="math inline">\(x-y=mk\)</span> para algún entero <span class="math inline">\(k\)</span>. Para ver que coincide con la definición por restos, escribamos <span class="math inline">\(x=mq+r\)</span> e <span class="math inline">\(y=mp+s\)</span>, con <span class="math inline">\(0\le r,s&lt;m\)</span>. Si <span class="math inline">\(m\mid(x-y)\)</span>, también <span class="math inline">\(m\mid(r-s)\)</span>, pues <span class="math inline">\(r-s=(x-y)-m(q-p)\)</span>. Como <span class="math inline">\(r-s\)</span> está estrictamente entre <span class="math inline">\(-m\)</span> y <span class="math inline">\(m\)</span>, el único múltiplo de <span class="math inline">\(m\)</span> que puede ser es cero: <span class="math inline">\(r=s\)</span>. A la inversa, si <span class="math inline">\(r=s\)</span>, entonces <span class="math inline">\(x-y=m(q-p)\)</span>, y <span class="math inline">\(m\)</span> divide la diferencia. Las dos formulaciones expresan, pues, la misma relación.</p>
+<p>También aquí la relación es de equivalencia. Todo <span class="math inline">\(x\)</span> es congruente consigo mismo porque <span class="math inline">\(m\mid0\)</span>; de <span class="math inline">\(m\mid(x-y)\)</span> se sigue <span class="math inline">\(m\mid(y-x)\)</span> por cambio de signo; y de <span class="math inline">\(m\mid(x-y)\)</span> junto con <span class="math inline">\(m\mid(y-z)\)</span> se deduce <span class="math inline">\(m\mid(x-z)\)</span> sumando las dos diferencias. Por ejemplo,</p>
+<p><span class="math display">\[
+[-2]=[1]=[4]\qquad\text{en }\mathbb Z/{\equiv_3}.
+\]</span></p>
+<p>El cociente <span class="math inline">\(\mathbb Z/{\equiv_3}\)</span> tiene otra vez tres clases, pero sus elementos son conjuntos de enteros y, por ello, incluyen representantes negativos. La clase de <span class="math inline">\(1\)</span> en <span class="math inline">\(\mathbb N/{\sim_3}\)</span> y la de <span class="math inline">\(1\)</span> en <span class="math inline">\(\mathbb Z/{\equiv_3}\)</span> no son literalmente el mismo conjunto. Existe, sin embargo, una correspondencia natural entre ellas: a cada clase de naturales le asignamos la clase de enteros con ese mismo resto. La correspondencia es biyectiva, pues cada clase entera posee uno y sólo uno de los representantes <span class="math inline">\(0\)</span>, <span class="math inline">\(1\)</span> o <span class="math inline">\(2\)</span>. De este modo podemos comparar ambos cocientes sin confundir sus elementos como conjuntos.</p>
+<p>Esta última comparación permite advertir algo que la notación puede esconder. Para construir <span class="math inline">\(\mathbb Z\)</span> tomamos <strong>pares</strong> de naturales y los reunimos en clases para obtener números de un sistema nuevo; en <span class="math inline">\(\mathbb Z/{\equiv_m}\)</span> tomamos <strong>enteros ya construidos</strong> y los reunimos por una propiedad aritmética, el resto. La definición abstracta de equivalencia es idéntica en ambos casos, mientras que los representantes y el propósito matemático de la identificación cambian. En las clases de saldos buscamos hacer posible cualquier resta; en las de congruencia aprendemos a calcular conservando sólo una información de cada número. Una clase es un objeto matemático genuino en ambos casos, y una regla sobre ella exige la misma prueba de independencia del representante.</p>
+<p><strong>Comprobación 8.</strong> Determina el resto de <span class="math inline">\(-7\)</span> y el de <span class="math inline">\(5\)</span> al dividir por cuatro en <span class="math inline">\(\mathbb Z\)</span>, y decide si sus clases son iguales.</p>
+<p><strong>Solución razonada.</strong> Las divisiones euclídeas se escriben <span class="math inline">\(-7=4(-2)+1\)</span> y <span class="math inline">\(5=4(1)+1\)</span>. Ambos enteros dejan resto <span class="math inline">\(1\)</span>, por lo que <span class="math inline">\(-7\equiv5\pmod4\)</span> y <span class="math inline">\([-7]=[5]\)</span> en <span class="math inline">\(\mathbb Z/{\equiv_4}\)</span>. Esta igualdad entre clases no dice que los enteros <span class="math inline">\(-7\)</span> y <span class="math inline">\(5\)</span> sean iguales.</p>
+</section>
+<section id="fnd-section-13-5" class="level2">
+<h2 class="anchored" data-anchor-id="fnd-section-13-5">13.5. Ejercicios</h2>
+<p>En estos ejercicios una misma clase deberá reconocerse a partir de pares diferentes, y una regla sobre representantes tendrá que superar las pruebas de buena definición, compatibilidad y orden que acabamos de utilizar. Suponemos <span class="math inline">\(\mathbb N\)</span> con cero, <span class="math inline">\((a,b)\sim(c,d)\iff a+d=b+c\)</span> en <span class="math inline">\(\mathbb N\times\mathbb N\)</span>, y escribimos <span class="math inline">\([(a,b)]\)</span> para la clase correspondiente en <span class="math inline">\(\mathbb Z\)</span>. Cuando los corchetes designen una clase de congruencia, indicaremos expresamente el módulo.</p>
+<section id="comprender-las-clases-y-construir-el-nuevo-sistema" class="level3">
+<h3 class="anchored" data-anchor-id="comprender-las-clases-y-construir-el-nuevo-sistema">Comprender las clases y construir el nuevo sistema</h3>
+<p><strong>Ejercicio 13.1. Cinco representaciones de una misma deuda.</strong> Determina si los pares <span class="math inline">\((0,4)\)</span>, <span class="math inline">\((2,6)\)</span>, <span class="math inline">\((5,9)\)</span>, <span class="math inline">\((3,7)\)</span> y <span class="math inline">\((2,5)\)</span> pertenecen a una misma clase. Justifica la respuesta utilizando sólo sumas naturales y explica qué entero representa la clase mayoritaria.</p>
+<p><strong>Ejercicio 13.2. Un error de clasificación.</strong> Una persona define <span class="math inline">\((a,b)\,R\,(c,d)\)</span> si <span class="math inline">\(a=c\)</span>, porque considera que «la primera cantidad» debe determinar el saldo. ¿Es <span class="math inline">\(R\)</span> una relación de equivalencia sobre <span class="math inline">\(\mathbb N^2\)</span>? ¿Por qué, pese a ello, su conjunto cociente no construye el sistema de saldos buscado? Da pares concretos que <span class="math inline">\(R\)</span> identifique indebidamente y pares que <span class="math inline">\(R\)</span> separe aunque tengan el mismo saldo.</p>
+<p><strong>Ejercicio 13.3. Lo que exige la transitividad.</strong> Sean <span class="math inline">\((a,b),(c,d),(e,f)\in\mathbb N^2\)</span> tales que <span class="math inline">\((a,b)\sim(c,d)\)</span> y <span class="math inline">\((c,d)\sim(e,f)\)</span>. Reconstruye la prueba completa de <span class="math inline">\((a,b)\sim(e,f)\)</span> e indica el único paso que utiliza cancelación en <span class="math inline">\(\mathbb N\)</span>.</p>
+<p><strong>Ejercicio 13.4. Naturales que se conservan.</strong> Prueba que <span class="math inline">\(\iota(n)=[(n,0)]\)</span> es inyectiva y verifica directamente que <span class="math inline">\(\iota(n+m)=\iota(n)+\iota(m)\)</span> y <span class="math inline">\(\iota(nm)=\iota(n)\iota(m)\)</span>. Explica por qué estas identidades justifican tratar <span class="math inline">\(\mathbb N\)</span> como una parte de <span class="math inline">\(\mathbb Z\)</span> sin afirmar una igualdad literal entre las realizaciones conjuntistas.</p>
+<p><strong>Ejercicio 13.5. Representantes canónicos y cero.</strong> Demuestra que toda clase <span class="math inline">\([(a,b)]\)</span> contiene algún par <span class="math inline">\((n,0)\)</span> o algún par <span class="math inline">\((0,n)\)</span> y que ambas presentaciones sólo pueden ocurrir simultáneamente para la clase cero. ¿Cuál es el criterio para decidir si <span class="math inline">\([(a,b)]\)</span> es cero utilizando únicamente naturales?</p>
+</section>
+<section id="operaciones-y-orden-probar-antes-de-utilizar" class="level3">
+<h3 class="anchored" data-anchor-id="operaciones-y-orden-probar-antes-de-utilizar">Operaciones y orden: probar antes de utilizar</h3>
+<p><strong>Ejercicio 13.6. Sumar de dos maneras.</strong> Calcula <span class="math inline">\([(4,9)]+[(7,2)]\)</span> y después vuelve a calcular la suma utilizando los representantes <span class="math inline">\((1,6)\)</span> y <span class="math inline">\((10,5)\)</span>. ¿Qué igualdad garantiza que ambos cálculos representan el mismo entero? Explica por qué dos ejemplos no sustituyen la prueba general de buena definición.</p>
+<p><strong>Ejercicio 13.7. Encontrar el opuesto.</strong> Define <span class="math inline">\(-[(a,b)]=[(b,a)]\)</span>. Comprueba que la regla está bien definida: si <span class="math inline">\((a,b)\sim(c,d)\)</span>, demuestra que <span class="math inline">\((b,a)\sim(d,c)\)</span>. Luego prueba que <span class="math inline">\([(a,b)]+(-[(a,b)])=0\)</span>.</p>
+<p><strong>Ejercicio 13.8. El producto sin restas ocultas.</strong> Dados <span class="math inline">\(x=[(a,b)]\)</span> e <span class="math inline">\(y=[(c,d)]\)</span>, demuestra que el producto <span class="math inline">\([(ac+bd,ad+bc)]\)</span> es independiente de ambos representantes. Puedes probar primero la independencia en el primer factor, luego en el segundo y finalmente combinar los dos cambios. Indica por qué no basta escribir <span class="math inline">\((a-b)(c-d)\)</span>.</p>
+<p><strong>Ejercicio 13.9. Asociar tres productos.</strong> Sean <span class="math inline">\(x=[(a,b)]\)</span>, <span class="math inline">\(y=[(c,d)]\)</span> y <span class="math inline">\(z=[(e,f)]\)</span>. Calcula un representante de <span class="math inline">\((xy)z\)</span> y otro de <span class="math inline">\(x(yz)\)</span>, organiza por separado ambas coordenadas y comprueba que coinciden mediante las leyes ya demostradas en <span class="math inline">\(\mathbb N\)</span>.</p>
+<p><strong>Ejercicio 13.10. La regla de los signos no es un axioma nuevo.</strong> Para naturales positivos <span class="math inline">\(m,n\)</span>, utiliza la fórmula del producto de pares para demostrar <span class="math inline">\((-m)(-n)=mn\)</span> y <span class="math inline">\((-m)n=-(mn)\)</span>. Aclara por qué la positividad de <span class="math inline">\(mn\)</span> permite concluir que un producto de dos enteros no nulos no puede ser cero.</p>
+<p><strong>Ejercicio 13.11. Comparar representaciones.</strong> Decide si <span class="math inline">\([(4,9)]&lt;[(2,5)]\)</span>, si <span class="math inline">\([(4,9)]=[(2,5)]\)</span> y si <span class="math inline">\([(4,9)]&gt;[(2,5)]\)</span>. Repite la comparación reemplazando <span class="math inline">\((4,9)\)</span> por <span class="math inline">\((1,6)\)</span> y explica por qué el resultado no puede cambiar.</p>
+<p><strong>Ejercicio 13.12. Trasladar una desigualdad.</strong> Partiendo exclusivamente de la definición <span class="math inline">\([(a,b)]\le[(c,d)]\iff a+d\le b+c\)</span>, prueba que para todo <span class="math inline">\(w\in\mathbb Z\)</span> se cumple <span class="math inline">\(x\le y\iff x+w\le y+w\)</span>. Identifica la propiedad del orden natural que permite eliminar los sumandos comunes.</p>
+</section>
+<section id="generalizar-diagnosticar-y-regresar-a-los-restos" class="level3">
+<h3 class="anchored" data-anchor-id="generalizar-diagnosticar-y-regresar-a-los-restos">Generalizar, diagnosticar y regresar a los restos</h3>
+<p><strong>Ejercicio 13.13. Una prolongación obligatoria.</strong> Sea <span class="math inline">\(G\)</span> un grupo abeliano, y sea <span class="math inline">\(h:\mathbb N\to G\)</span> aditiva, con <span class="math inline">\(h(0)=0_G\)</span>. Demuestra que <span class="math inline">\(H([(a,b)])=h(a)-h(b)\)</span> está bien definida y es aditiva. Demuestra asimismo que es la única aplicación aditiva <span class="math inline">\(H:\mathbb Z\to G\)</span> cuya restricción a los naturales incorporados es <span class="math inline">\(h\)</span>.</p>
+<p><strong>Ejercicio 13.14. Congruencias y representantes.</strong> En <span class="math inline">\(\mathbb Z/{\equiv_5}\)</span> demuestra que <span class="math inline">\([-8]=[2]\)</span> y calcula <span class="math inline">\([-8]+[7]\)</span> mediante dos pares de representantes distintos. Prueba en general que <span class="math inline">\([x]+[y]=[x+y]\)</span> está bien definida para la congruencia módulo cinco.</p>
+<p><strong>Ejercicio 13.15. Identificar demasiado.</strong> Un lector afirma: «Como <span class="math inline">\(-1\)</span> y <span class="math inline">\(4\)</span> son congruentes módulo cinco, son el mismo entero, y por eso podemos reemplazar <span class="math inline">\(-1\)</span> por <span class="math inline">\(4\)</span> en cualquier ecuación sobre <span class="math inline">\(\mathbb Z\)</span>». Explica el error con un contraejemplo, distingue la igualdad en <span class="math inline">\(\mathbb Z\)</span> de la igualdad de clases en <span class="math inline">\(\mathbb Z/{\equiv_5}\)</span> y da un contexto en el que la sustitución sí sea legítima.</p>
+</section>
+</section>
+<section id="fnd-section-13-6" class="level2">
+<h2 class="anchored" data-anchor-id="fnd-section-13-6">13.6. Soluciones desarrolladas</h2>
+<section id="soluciones-13.113.5" class="level3">
+<h3 class="anchored" data-anchor-id="soluciones-13.113.5">Soluciones 13.1–13.5</h3>
+<p><strong>Solución 13.1.</strong> Para comparar los cuatro primeros pares con <span class="math inline">\((0,4)\)</span> debemos comprobar, respectivamente, las igualdades <span class="math inline">\(0+6=4+2\)</span>, <span class="math inline">\(0+9=4+5\)</span> y <span class="math inline">\(0+7=4+3\)</span>. Todas son verdaderas. En cambio, <span class="math inline">\((2,5)\)</span> no es equivalente a <span class="math inline">\((0,4)\)</span>, porque <span class="math inline">\(2+4=6\)</span> y <span class="math inline">\(5+0=5\)</span> son distintos. Los primeros cuatro pares pertenecen a la clase que llamamos <span class="math inline">\(-4\)</span>; el quinto representa <span class="math inline">\(-3\)</span>. El cálculo no ha necesitado efectuar ninguna resta fuera de los naturales para decidir la equivalencia, y muestra por qué la expresión «pares parecidos» no determina una clase.</p>
+<p><strong>Solución 13.2.</strong> <span class="math inline">\(R\)</span> es reflexiva, simétrica y transitiva porque corresponde a la igualdad de las primeras coordenadas. Sin embargo, identifica <span class="math inline">\((2,0)\)</span> con <span class="math inline">\((2,9)\)</span>, aunque las cuentas tienen saldos distintos: para la relación correcta, <span class="math inline">\(2+9\ne0+2\)</span>. También separa <span class="math inline">\((2,5)\)</span> de <span class="math inline">\((0,3)\)</span>, pese a que <span class="math inline">\(2+3=5+0\)</span>. El hecho de que una relación cumpla los axiomas de equivalencia garantiza la existencia de un cociente, pero <strong>no garantiza que el cociente resuelva el problema de representación que nos interesa</strong>. Es necesario escoger la equivalencia adecuada a la información que queremos conservar.</p>
+<p><strong>Solución 13.3.</strong> Las dos equivalencias nos proporcionan <span class="math inline">\(a+d=b+c\)</span> y <span class="math inline">\(c+f=d+e\)</span>. Sumando, <span class="math inline">\(a+d+c+f=b+c+d+e\)</span>, y por conmutatividad y asociatividad podemos reordenar los términos como <span class="math inline">\(a+f+(c+d)=b+e+(c+d)\)</span>. Aplicamos la cancelación natural, demostrada en el capítulo 12, y obtenemos <span class="math inline">\(a+f=b+e\)</span>. Esa igualdad es exactamente la definición de <span class="math inline">\((a,b)\sim(e,f)\)</span>. El paso de cancelación es el único en que eliminamos información común, y no supone que existan opuestos de naturales.</p>
+<p><strong>Solución 13.4.</strong> La igualdad <span class="math inline">\(\iota(n)=\iota(m)\)</span> significa <span class="math inline">\((n,0)\sim(m,0)\)</span>, esto es, <span class="math inline">\(n+0=0+m\)</span>; por tanto <span class="math inline">\(n=m\)</span>, y <span class="math inline">\(\iota\)</span> es inyectiva. Por definición de suma, <span class="math inline">\([(n,0)]+[(m,0)]=[(n+m,0)]=\iota(n+m)\)</span>. Por definición de producto, <span class="math inline">\([(n,0)][(m,0)]=[(nm+0,0+0)]=[(nm,0)]=\iota(nm)\)</span>. La inyección preserva las operaciones; esa estructura compartida justifica la identificación habitual. Formalmente, un natural del capítulo 12 era una clase de colecciones finitas y un entero es una clase de pares de naturales, de modo que no son literalmente el mismo objeto conjuntista.</p>
+<p><strong>Solución 13.5.</strong> Como el orden natural es total, o bien <span class="math inline">\(b\le a\)</span>, o bien <span class="math inline">\(a\le b\)</span>. En el primer caso existe <span class="math inline">\(n\)</span> con <span class="math inline">\(a=b+n\)</span>, y <span class="math inline">\(a+0=b+n\)</span> prueba <span class="math inline">\((a,b)\sim(n,0)\)</span>. En el segundo, existe <span class="math inline">\(n\)</span> con <span class="math inline">\(b=a+n\)</span>, y <span class="math inline">\(a+n=b+0\)</span> prueba <span class="math inline">\((a,b)\sim(0,n)\)</span>. Si una clase tuviera ambas presentaciones, <span class="math inline">\((n,0)\sim(0,m)\)</span> obligaría a <span class="math inline">\(n+m=0\)</span>; la suma de naturales sólo es cero cuando ambos son cero, así que representa <span class="math inline">\([(0,0)]\)</span>. Finalmente, <span class="math inline">\([(a,b)]=0\)</span> si y sólo si <span class="math inline">\((a,b)\sim(0,0)\)</span>, condición que se reduce a <span class="math inline">\(a=b\)</span>.</p>
+</section>
+<section id="soluciones-13.613.10" class="level3">
+<h3 class="anchored" data-anchor-id="soluciones-13.613.10">Soluciones 13.6–13.10</h3>
+<p><strong>Solución 13.6.</strong> Con los primeros representantes obtenemos <span class="math inline">\((4+7,9+2)=(11,11)\)</span>, por lo que el resultado es cero. Con los otros dos obtenemos <span class="math inline">\((1+10,6+5)=(11,11)\)</span>, el mismo representante. Los pares usados eran equivalentes: <span class="math inline">\((4,9)\sim(1,6)\)</span> porque <span class="math inline">\(4+6=9+1\)</span> y <span class="math inline">\((7,2)\sim(10,5)\)</span> porque <span class="math inline">\(7+5=2+10\)</span>. La igualdad que garantiza el resultado es <span class="math inline">\([(a+c,b+d)]=[(a'+c',b'+d')]\)</span> siempre que cada par sea sustituido por otro equivalente. Dos cálculos ilustran la definición; sólo el argumento general con las sumas cruzadas establece que la operación funciona para <strong>todos</strong> los representantes.</p>
+<p><strong>Solución 13.7.</strong> Si <span class="math inline">\((a,b)\sim(c,d)\)</span>, entonces <span class="math inline">\(a+d=b+c\)</span>. Al conmutar los términos y los miembros tenemos <span class="math inline">\(b+c=a+d\)</span>, que es la condición <span class="math inline">\((b,a)\sim(d,c)\)</span>: cambiar de representante no modifica el opuesto. La suma de una clase con su opuesta vale <span class="math inline">\([(a,b)]+[(b,a)]=[(a+b,a+b)]\)</span>. Como <span class="math inline">\((a+b,a+b)\sim(0,0)\)</span> por reflexividad de la igualdad, esa clase es cero. Hemos construido el opuesto antes de utilizarlo para definir la resta <span class="math inline">\(x-y=x+(-y)\)</span>.</p>
+<p><strong>Solución 13.8.</strong> Fijemos <span class="math inline">\((c,d)\)</span> y cambiemos <span class="math inline">\((a,b)\)</span> por <span class="math inline">\((a',b')\)</span>, con <span class="math inline">\(a+b'=b+a'\)</span>. Tras multiplicar por <span class="math inline">\(c\)</span> y <span class="math inline">\(d\)</span> y sumar las igualdades oportunamente orientadas resulta <span class="math inline">\((ac+bd)+(a'd+b'c)=(ad+bc)+(a'c+b'd)\)</span>, que prueba <span class="math inline">\((ac+bd,ad+bc)\sim(a'c+b'd,a'd+b'c)\)</span>. La fórmula del producto es conmutativa al intercambiar ambos pares, gracias a las leyes naturales; por tanto, el mismo argumento permite cambiar sólo <span class="math inline">\((c,d)\)</span>. Si cambiamos ambos representantes, primero sustituimos el de la izquierda y luego el de la derecha: por transitividad, el producto inicial y el final están en la misma clase. Escribir <span class="math inline">\((a-b)(c-d)\)</span> como si ya poseyéramos la aritmética entera supondría lo que estamos tratando de construir; sirve para adivinar una fórmula, pero la prueba debe hacerse mediante igualdades de naturales.</p>
+<p><strong>Solución 13.9.</strong> El producto de <span class="math inline">\((a,b)\)</span> y <span class="math inline">\((c,d)\)</span> se representa por <span class="math inline">\((ac+bd,ad+bc)\)</span>. Multiplicándolo por <span class="math inline">\((e,f)\)</span> obtenemos</p>
+<p><span class="math display">\[
+\bigl(ace+bde+adf+bcf,\;acf+bdf+ade+bce\bigr).
+\]</span></p>
+<p>Si multiplicamos antes <span class="math inline">\((c,d)\)</span> y <span class="math inline">\((e,f)\)</span>, el par es <span class="math inline">\((ce+df,cf+de)\)</span>, y al multiplicarlo por <span class="math inline">\((a,b)\)</span> obtenemos</p>
+<p><span class="math display">\[
+\bigl(ace+adf+bcf+bde,\;acf+ade+bce+bdf\bigr).
+\]</span></p>
+<p>Ambos pares son iguales después de reordenar los sumandos mediante conmutatividad y asociatividad de las operaciones naturales. La demostración de la asociatividad para las clases se obtiene, por tanto, sin presuponerla para los enteros.</p>
+<p><strong>Solución 13.10.</strong> El entero <span class="math inline">\(m\)</span> está representado por <span class="math inline">\((m,0)\)</span> y el negativo <span class="math inline">\(-m\)</span> por <span class="math inline">\((0,m)\)</span>. La fórmula del producto proporciona <span class="math inline">\((0,m)(0,n)=(mn,0)\)</span> y <span class="math inline">\((0,m)(n,0)=(0,mn)\)</span>. La primera clase es el entero positivo <span class="math inline">\(mn\)</span> y la segunda su opuesto, lo que demuestra ambas reglas. Si <span class="math inline">\(m,n&gt;0\)</span>, el producto cartesiano de dos colecciones finitas no vacías es no vacío, así que <span class="math inline">\(mn&gt;0\)</span>. Todo entero no nulo es positivo o negativo de uno positivo, y las fórmulas muestran que su producto con otro no nulo también lo es en módulo; por consiguiente no es cero. La prueba requiere que <span class="math inline">\(m,n\)</span> sean estrictamente positivos: si uno es cero, el producto sí es cero.</p>
+</section>
+<section id="soluciones-13.1113.15" class="level3">
+<h3 class="anchored" data-anchor-id="soluciones-13.1113.15">Soluciones 13.11–13.15</h3>
+<p><strong>Solución 13.11.</strong> Por la definición del orden, <span class="math inline">\([(4,9)]\le[(2,5)]\)</span> equivale a <span class="math inline">\(4+5\le9+2\)</span>, es decir, <span class="math inline">\(9\le11\)</span>, que es verdadera. La igualdad requeriría <span class="math inline">\(9=11\)</span>, falsa; en consecuencia, <span class="math inline">\([(4,9)]&lt;[(2,5)]\)</span>. Para el representante alternativo <span class="math inline">\((1,6)\)</span> obtenemos <span class="math inline">\(1+5\le6+2\)</span>, esto es <span class="math inline">\(6\le8\)</span>, también verdadera. Y <span class="math inline">\((4,9)\sim(1,6)\)</span> porque <span class="math inline">\(4+6=9+1\)</span>. La comparación depende de las clases, como exige la demostración de buena definición del orden, y por ello no puede variar al escoger otro representante.</p>
+<p><strong>Solución 13.12.</strong> Sean <span class="math inline">\(x=[(a,b)]\)</span>, <span class="math inline">\(y=[(c,d)]\)</span> y <span class="math inline">\(w=[(e,f)]\)</span>. La condición <span class="math inline">\(x+w\le y+w\)</span> es <span class="math inline">\((a+e)+(d+f)\le(b+f)+(c+e)\)</span>. Asociando y conmutando términos se convierte en <span class="math inline">\(a+d+(e+f)\le b+c+(e+f)\)</span>. En el orden natural, sumar una misma cantidad a ambos miembros preserva y refleja la desigualdad: si <span class="math inline">\(q=p+t\)</span>, entonces <span class="math inline">\(q+k=(p+k)+t\)</span>, y el recíproco se obtiene cancelando <span class="math inline">\(k\)</span> en la igualdad que expresa esa caracterización. Por tanto, la última desigualdad equivale a <span class="math inline">\(a+d\le b+c\)</span>, que define <span class="math inline">\(x\le y\)</span>. El paso delicado es cancelar <em>desigualdades</em> usando la caracterización natural y la cancelación aditiva, sin suponer una resta todavía no justificada.</p>
+<p><strong>Solución 13.13.</strong> Si <span class="math inline">\((a,b)\sim(c,d)\)</span>, sabemos que <span class="math inline">\(a+d=b+c\)</span>. Aplicamos <span class="math inline">\(h\)</span> y usamos su aditividad: <span class="math inline">\(h(a)+h(d)=h(b)+h(c)\)</span>. En el grupo abeliano <span class="math inline">\(G\)</span> podemos sumar los opuestos de <span class="math inline">\(h(b)\)</span> y <span class="math inline">\(h(d)\)</span> a ambos miembros y obtener <span class="math inline">\(h(a)-h(b)=h(c)-h(d)\)</span>. Por tanto <span class="math inline">\(H([(a,b)])\)</span> no depende del representante. Además,</p>
+<p><span class="math display">\[
+\begin{aligned}
+H([(a,b)]+[(c,d)])
+&amp;=H([(a+c,b+d)])\\
+&amp;=h(a+c)-h(b+d)\\
+&amp;=(h(a)-h(b))+(h(c)-h(d)),
+\end{aligned}
+\]</span></p>
+<p>pues <span class="math inline">\(G\)</span> es abeliano, y la función es aditiva. Para <span class="math inline">\(n\in\mathbb N\)</span>, <span class="math inline">\(H([(n,0)])=h(n)-h(0)=h(n)\)</span>, de modo que prolonga a <span class="math inline">\(h\)</span>. Si <span class="math inline">\(K\)</span> fuese otra prolongación aditiva, la identidad <span class="math inline">\([(a,b)]=[(a,0)]-[(b,0)]\)</span> obligaría a <span class="math inline">\(K([(a,b)])=h(a)-h(b)=H([(a,b)])\)</span>; la prolongación es única.</p>
+<p><strong>Solución 13.14.</strong> Como <span class="math inline">\(-8-2=-10\)</span> es múltiplo de cinco, tenemos <span class="math inline">\([-8]=[2]\)</span> en el cociente módulo cinco. Usando <span class="math inline">\(-8\)</span> y <span class="math inline">\(7\)</span> obtenemos <span class="math inline">\([-8]+[7]=[-1]=[4]\)</span>. Con los representantes equivalentes <span class="math inline">\(2\)</span> y <span class="math inline">\(12\)</span> obtenemos <span class="math inline">\([2]+[12]=[14]=[4]\)</span>. Para cualquier módulo cinco, si <span class="math inline">\(x\equiv x'\)</span> y <span class="math inline">\(y\equiv y'\)</span>, existen enteros <span class="math inline">\(k,\ell\)</span> tales que <span class="math inline">\(x-x'=5k\)</span> e <span class="math inline">\(y-y'=5\ell\)</span>; por tanto <span class="math inline">\((x+y)-(x'+y')=5(k+\ell)\)</span> y las sumas son congruentes. Así <span class="math inline">\([x+y]\)</span> depende únicamente de las clases de <span class="math inline">\(x\)</span> y <span class="math inline">\(y\)</span>.</p>
+<p><strong>Solución 13.15.</strong> La igualdad de clases <span class="math inline">\([-1]=[4]\)</span> en el cociente módulo cinco significa que <span class="math inline">\(5\mid(-1-4)\)</span>; no es la igualdad <span class="math inline">\(-1=4\)</span> en <span class="math inline">\(\mathbb Z\)</span>. Por ejemplo, en la ecuación <span class="math inline">\(x+1=0\)</span>, el entero <span class="math inline">\(x=-1\)</span> es solución y <span class="math inline">\(x=4\)</span> no lo es, pues <span class="math inline">\(4+1=5\ne0\)</span>. En cambio, si el objetivo es resolver una congruencia <span class="math inline">\(x+1\equiv0\pmod5\)</span>, ambos representantes son igualmente válidos, porque <span class="math inline">\(-1+1=0\)</span> y <span class="math inline">\(4+1=5\)</span> pertenecen a la misma clase módulo cinco. La sustitución es legítima en operaciones que respetan la congruencia, después de justificar que están bien definidas sobre el cociente; no lo es en cualquier ecuación entera.</p>
+<hr>
+<p><a href="../../libros/para-matematicos/fundamentos-para-matematicos.html">Índice del libro y bibliografía</a> · <a href="../../libros/capitulos/fundamentos-para-matematicos-capitulo-12-construccion-de-los-naturales.html">← Capítulo 12</a> · <a href="../../libros/capitulos/fundamentos-para-matematicos-capitulo-14-construccion-de-los-racionales.html">Capítulo 14 →</a></p>
+
+
+</section>
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-reuse"><h2 class="anchored quarto-appendix-heading">Reutilización</h2><div class="quarto-appendix-contents"><div>GFDL-1.3-or-later</div></div></section></div></main> <!-- /main -->
+<script>
+(() => {
+  'use strict';
+
+  const attach = () => {
+    const main = document.querySelector('main.content');
+    if (!main || main.querySelector('#ma-inicio, #biblioteca, :scope > .ma-reader-tools')) return;
+
+    const rootPx = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    const step = 0.08 * rootPx;
+    const min = 0.90 * rootPx;
+    const max = 1.50 * rootPx;
+    let size = parseFloat(getComputedStyle(main).fontSize) || (1.06 * rootPx);
+
+    const bar = document.createElement('div');
+    bar.className = 'ma-reader-tools';
+    bar.setAttribute('role', 'group');
+    bar.setAttribute('aria-label', 'Tamaño del texto');
+
+    const label = document.createElement('span');
+    label.textContent = 'Lectura';
+    bar.append(label);
+
+    const apply = next => {
+      size = Math.max(min, Math.min(max, next));
+      main.style.setProperty('--ma-reader-size', size + 'px');
+    };
+
+    const button = (text, name, handler) => {
+      const el = document.createElement('button');
+      el.type = 'button';
+      el.textContent = text;
+      el.setAttribute('aria-label', name);
+      el.addEventListener('click', handler);
+      bar.append(el);
+    };
+
+    button('A−', 'Reducir tamaño de letra', () => apply(size - step));
+    button('A+', 'Aumentar tamaño de letra', () => apply(size + step));
+    button('Restablecer', 'Restablecer tamaño de letra', () => {
+      main.style.removeProperty('--ma-reader-size');
+      size = parseFloat(getComputedStyle(main).fontSize) || (1.06 * rootPx);
+    });
+
+    const title = main.querySelector('#title-block-header');
+    if (title) title.after(bar);
+    else main.prepend(bar);
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', attach, { once: true });
+  } else {
+    attach();
+  }
+})();
+</script>
+
+<script>
+/* ANM C00: progressive-enhancement link to the original full-size SVG.
+   Only published C00 figures are targeted; no SVG or chapter sources change. */
+(() => {
+  'use strict';
+
+  const attachC00Links = () => {
+    const main = document.querySelector('main.content');
+    if (!main) return;
+
+    main.querySelectorAll('div[id^="fig-anm-c00-f"]').forEach(container => {
+      const match = /^fig-anm-c00-(f\d{2})$/.exec(container.id);
+      if (!match || container.querySelector('.ma-anm-c00-fullsize')) return;
+
+      const image = container.querySelector('figure img[src]');
+      if (!image) return;
+      const src = image.getAttribute('src');
+      const expected = '../../assets/books/anm/C00-' + match[1].toUpperCase() + '.svg';
+      if (src !== expected) return;
+
+      const access = document.createElement('p');
+      access.className = 'ma-anm-c00-fullsize';
+      const link = document.createElement('a');
+      link.href = src;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'Abrir figura a tamaño natural ↗';
+      link.setAttribute('aria-label', 'Abrir figura C00-' + match[1].toUpperCase() +
+        ' a tamaño natural en otra pestaña para ampliar');
+      link.title = 'Puedes ampliarla con el zoom del navegador';
+      access.append(link);
+      container.append(access);
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', attachC00Links, { once: true });
+  } else {
+    attachC00Links();
+  }
+})();
+</script>
+<script>
+(() => {
+  'use strict';
+
+  const CATALOGS = [
+    {
+      url: new URL('/teoria/resultados/index.html', window.location.origin),
+      defaultKind: 'result'
+    },
+    {
+      url: new URL('/teoria/metodos/index.html', window.location.origin),
+      defaultKind: 'method'
+    }
+  ];
+  const PREVIEW_HASH = /^#(?:res|met|def)-/i;
+  const CATALOG_PATH_HINT = /^\/(?:teoria\/(?:resultados|metodos)\/|conceptos\/|libros\/capitulos\/)/i;
+  const cache = new Map();
+  let catalog = null;
+  let catalogPromise = null;
+  let activeLink = null;
+  let requestToken = 0;
+
+  const panel = document.createElement('div');
+  panel.className = 'ma-result-preview';
+  panel.id = 'ma-result-preview';
+  panel.setAttribute('role', 'tooltip');
+  panel.hidden = true;
+  panel.innerHTML = [
+    '<div class="ma-result-preview-kicker"></div>',
+    '<div class="ma-result-preview-title"></div>',
+    '<div class="ma-result-preview-summary"></div>'
+  ].join('');
+  document.body.append(panel);
+
+  const kickerEl = panel.querySelector('.ma-result-preview-kicker');
+  const titleEl = panel.querySelector('.ma-result-preview-title');
+  const summaryEl = panel.querySelector('.ma-result-preview-summary');
+
+  const normalizePath = pathname => pathname
+    .replace(/\.(?:md|qmd)$/i, '.html')
+    .replace(/\/index\.html$/i, '/');
+
+  const keyFor = (href, base = document.baseURI) => {
+    try {
+      const url = new URL(href, base);
+      if (url.origin !== window.location.origin) return null;
+      return normalizePath(url.pathname) + url.hash;
+    } catch (_) {
+      return null;
+    }
+  };
+
+  const kindForHash = (hash, fallback = 'result') => {
+    if (/^#res-/i.test(hash)) return 'result';
+    if (/^#met-/i.test(hash)) return 'method';
+    if (/^#def-/i.test(hash)) return 'definition';
+    return fallback;
+  };
+
+  const labelForKind = kind => ({
+    result: 'Resultado',
+    method: 'Método',
+    definition: 'Definición'
+  }[kind] || 'Referencia');
+
+  const cleanText = text => (text || '')
+    .replace(/\(\s*MA-[^)]+\)/g, '')
+    .replace(/^\s*[—–-]\s*/, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  const truncate = (text, max = 430) => {
+    const clean = cleanText(text);
+    if (clean.length <= max) return clean;
+    let cut = clean.slice(0, max);
+    const lastSpace = cut.lastIndexOf(' ');
+    cut = cut.slice(0, lastSpace > 300 ? lastSpace : max);
+    const lastOpen = Math.max(cut.lastIndexOf('\\('), cut.lastIndexOf('\\['));
+    const lastClose = Math.max(cut.lastIndexOf('\\)'), cut.lastIndexOf('\\]'));
+    if (lastOpen > lastClose) cut = cut.slice(0, lastOpen);
+    return cut.trimEnd() + '…';
+  };
+
+  const extractCleanText = (node, extraSelector = '') => {
+    const clone = node.cloneNode(true);
+    const selector = extraSelector
+      ? `script, style, button, nav, mjx-assistive-mml, ${extraSelector}`
+      : 'script, style, button, nav, mjx-assistive-mml';
+    clone.querySelectorAll(selector).forEach(el => el.remove());
+    return cleanText(clone.textContent);
+  };
+
+  const readCatalog = async ({ url: catalogUrl, defaultKind }) => {
+    try {
+      const response = await fetch(catalogUrl, { credentials: 'same-origin' });
+      if (!response.ok) return [];
+      const html = await response.text();
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const entries = [];
+
+      doc.querySelectorAll('main.content li').forEach(li => {
+        const link = li.querySelector('a[href]');
+        if (!link) return;
+        const key = keyFor(link.getAttribute('href'), catalogUrl);
+        if (!key) return;
+
+        const url = new URL(link.getAttribute('href'), catalogUrl);
+        const summary = extractCleanText(li, 'a, code');
+
+        entries.push([key, {
+          title: cleanText(link.textContent),
+          summary,
+          kind: kindForHash(url.hash, defaultKind)
+        }]);
+      });
+
+      return entries;
+    } catch (_) {
+      return [];
+    }
+  };
+
+  const loadCatalog = async () => {
+    const groups = await Promise.all(CATALOGS.map(readCatalog));
+    const next = new Map();
+
+    groups.flat().forEach(([key, value]) => {
+      const existing = next.get(key);
+      if (!existing || (!existing.summary && value.summary)) next.set(key, value);
+    });
+
+    return next;
+  };
+
+  const ensureCatalog = () => {
+    if (catalog) return Promise.resolve(catalog);
+    if (!catalogPromise) {
+      catalogPromise = loadCatalog().then(loaded => {
+        catalog = loaded;
+        document.querySelectorAll('main.content a[href]').forEach(link => {
+          const key = keyFor(link.href);
+          if (key && catalog.has(key)) {
+            link.classList.add('ma-result-link');
+            link.dataset.maPreviewKind = catalog.get(key).kind;
+          }
+        });
+        return catalog;
+      });
+    }
+    return catalogPromise;
+  };
+
+  const fallbackFromTarget = async url => {
+    const cacheKey = normalizePath(url.pathname) + url.hash;
+    if (cache.has(cacheKey)) return cache.get(cacheKey);
+
+    const promise = (async () => {
+      try {
+        let doc;
+        if (normalizePath(url.pathname) === normalizePath(window.location.pathname)) {
+          doc = document;
+        } else {
+          const response = await fetch(url.pathname, { credentials: 'same-origin' });
+          if (!response.ok) return null;
+          doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+        }
+
+        const id = decodeURIComponent(url.hash.slice(1));
+        const target = doc.getElementById(id);
+        if (!target) return null;
+
+        let title = '';
+        let text = '';
+
+        if (/^H[1-6]$/.test(target.tagName)) {
+          title = extractCleanText(target);
+          const level = Number(target.tagName.slice(1));
+          const parts = [];
+          let node = target.nextElementSibling;
+          while (node && parts.length < 5) {
+            if (/^H[1-6]$/.test(node.tagName) && Number(node.tagName.slice(1)) <= level) break;
+            const value = extractCleanText(node);
+            if (value) parts.push(value);
+            node = node.nextElementSibling;
+          }
+          text = parts.join(' ');
+        } else {
+          const heading = target.querySelector('h1,h2,h3,h4,h5,h6');
+          const blockLabel = heading
+            ? null
+            : target.querySelector(':scope > p:first-child > strong');
+          title = heading
+            ? extractCleanText(heading)
+            : blockLabel
+              ? extractCleanText(blockLabel)
+              : '';
+
+          const clone = target.cloneNode(true);
+          clone.querySelectorAll('script, style, button, nav, mjx-assistive-mml').forEach(el => el.remove());
+
+          if (heading) {
+            const clonedHeading = clone.querySelector('h1,h2,h3,h4,h5,h6');
+            if (clonedHeading) clonedHeading.remove();
+          } else if (blockLabel) {
+            const clonedLabel = clone.querySelector(':scope > p:first-child > strong');
+            const labelParagraph = clonedLabel?.parentElement;
+            if (labelParagraph?.parentElement === clone) labelParagraph.remove();
+          }
+
+          text = cleanText(clone.textContent);
+        }
+
+        return {
+          title: title || labelForKind(kindForHash(url.hash)),
+          summary: truncate(text),
+          kind: kindForHash(url.hash)
+        };
+      } catch (_) {
+        return null;
+      }
+    })();
+
+    cache.set(cacheKey, promise);
+    return promise;
+  };
+
+  const position = link => {
+    if (panel.hidden || !link) return;
+    const margin = 12;
+    const gap = 10;
+    const rect = link.getBoundingClientRect();
+    const box = panel.getBoundingClientRect();
+
+    let left = rect.left + (rect.width / 2) - (box.width / 2);
+    left = Math.max(margin, Math.min(left, window.innerWidth - box.width - margin));
+
+    let top = rect.bottom + gap;
+    if (top + box.height > window.innerHeight - margin) {
+      const above = rect.top - box.height - gap;
+      if (above >= margin) top = above;
+    }
+
+    panel.style.left = Math.round(left) + 'px';
+    panel.style.top = Math.round(top) + 'px';
+  };
+
+  const hide = () => {
+    requestToken += 1;
+    if (activeLink) activeLink.removeAttribute('aria-describedby');
+    activeLink = null;
+    panel.hidden = true;
+  };
+
+  const show = async link => {
+    const url = new URL(link.href, document.baseURI);
+    const token = ++requestToken;
+    const key = keyFor(url.href);
+    const loadedCatalog = await ensureCatalog();
+    if (token !== requestToken) return;
+    let item = key ? loadedCatalog.get(key) : null;
+
+    if ((!item || !item.summary) && PREVIEW_HASH.test(url.hash)) {
+      item = await fallbackFromTarget(url);
+    }
+
+    if (token !== requestToken || !item || !item.summary) return;
+
+    const kind = item.kind || kindForHash(url.hash);
+    activeLink = link;
+    panel.dataset.kind = kind;
+    const mj = window.MathJax;
+    if (mj && typeof mj.typesetClear === 'function') mj.typesetClear([panel]);
+    kickerEl.textContent = labelForKind(kind);
+    titleEl.textContent = item.title || cleanText(link.textContent) || labelForKind(kind);
+    summaryEl.textContent = truncate(item.summary);
+    link.dataset.maPreviewKind = kind;
+    link.classList.add('ma-result-link');
+    link.setAttribute('aria-describedby', panel.id);
+    panel.hidden = false;
+    requestAnimationFrame(() => position(link));
+
+    if (mj && typeof mj.typesetPromise === 'function' && /\\\(|\\\[|\$/.test(panel.textContent || '')) {
+      try {
+        await mj.typesetPromise([panel]);
+      } catch (_) {
+        /* Conservar el texto plano si MathJax no puede procesar el tooltip. */
+      }
+      if (token !== requestToken || panel.hidden) return;
+      requestAnimationFrame(() => position(link));
+    }
+  };
+
+  const attachLink = link => {
+    if (link.dataset.maResultPreview === '1') return false;
+    const url = new URL(link.href, document.baseURI);
+    const key = keyFor(url.href);
+    if (!key) return false;
+
+    const hasPreviewHash = PREVIEW_HASH.test(url.hash);
+    const isCandidate = hasPreviewHash || CATALOG_PATH_HINT.test(normalizePath(url.pathname));
+    if (!isCandidate) return false;
+
+    link.dataset.maResultPreview = '1';
+    if (hasPreviewHash) {
+      link.dataset.maPreviewKind = kindForHash(url.hash);
+      link.classList.add('ma-result-link');
+    }
+
+    link.addEventListener('mouseenter', () => show(link));
+    link.addEventListener('mouseleave', () => {
+      if (document.activeElement !== link) hide();
+    });
+    link.addEventListener('focus', () => show(link));
+    link.addEventListener('blur', hide);
+    return true;
+  };
+
+  const attach = () => {
+    let candidates = 0;
+    document.querySelectorAll('main.content a[href]').forEach(link => {
+      if (attachLink(link)) candidates += 1;
+    });
+    if (!candidates) return;
+
+    window.addEventListener('scroll', () => position(activeLink), { passive: true });
+    window.addEventListener('resize', () => position(activeLink), { passive: true });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') hide();
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', attach, { once: true });
+  } else {
+    attach();
+  }
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/matematicaabierta\.cl\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="../../arithmonomicon/index.html">
+<p>Arithmonomicón</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../../blog/index.html">
+<p>Artículos</p>
+</a>
+  </li>  
+</ul>
+    </div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="../../proyecto/index.html">
+<p>Proyecto</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../../acerca-de.html">
+<p>Acerca de</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../../proyecto/como-citar.html">
+<p>Cómo citar</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../../proyecto/procedencia-y-derechos.html">
+<p>Procedencia y derechos</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../../licencia.html">
+<p>Licencia</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
