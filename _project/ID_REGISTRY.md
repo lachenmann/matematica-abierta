@@ -9,7 +9,7 @@
 | Artículo | MA-ART-0036 |
 | Aplicación interactiva | MA-APP-0006 |
 | Lección | MA-LES-0005 |
-| Capítulo | MA-BCH-0464 |
+| Capítulo | MA-BCH-0468 |
 | Curso | MA-CRS-0002 |
 | Libro | MA-BOK-0021 |
 
@@ -701,3 +701,12 @@ Se conservan `MA-BOK-0016` y `MA-BCH-0396`–`MA-BCH-0418` para el alta anterior
 | MA-BCH-0461 | book-chapter | Apéndice II. Nota sobre problemas de límites dobles | `libros/otros/curso-de-matematicas-puras/apendice-b.qmd` | published |
 | MA-BCH-0462 | book-chapter | Apéndice III. Las funciones circulares | `libros/otros/curso-de-matematicas-puras/apendice-c.qmd` | published |
 | MA-BCH-0463 | book-chapter | Apéndice IV. El infinito en el análisis y la geometría | `libros/otros/curso-de-matematicas-puras/apendice-d.qmd` | published |
+
+## FND — Fundamentos para matemáticos, Parte V y epílogo, 2026-12-21
+
+| ID | Tipo | Título | Ruta | Estado |
+|---|---|---|---|---|
+| MA-BCH-0464 | book-chapter | Capítulo 12 — ¿Cómo puede una colección convertirse en un número? | `libros/capitulos/fundamentos-para-matematicos-capitulo-12-construccion-de-los-naturales.qmd` | published |
+| MA-BCH-0465 | book-chapter | Capítulo 13 — ¿De dónde salen los enteros? | `libros/capitulos/fundamentos-para-matematicos-capitulo-13-construccion-de-los-enteros.qmd` | published |
+| MA-BCH-0466 | book-chapter | Capítulo 14 — ¿Por qué las fracciones forman un cuerpo ordenado? | `libros/capitulos/fundamentos-para-matematicos-capitulo-14-construccion-de-los-racionales.qmd` | published |
+| MA-BCH-0467 | book-chapter | Epílogo — Cuando la aproximación pide nuevos números | `libros/capitulos/fundamentos-para-matematicos-epilogo-reales.qmd` | published |
