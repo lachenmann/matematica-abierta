@@ -3,6 +3,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 import sys
 from urllib.parse import urljoin, urlsplit
+from xml.etree import ElementTree
 
 
 class Page(HTMLParser):
@@ -11,6 +12,8 @@ class Page(HTMLParser):
         self.filename = filename
         self.region = None
         self.links = {"nav": [], "main": [], "footer": []}
+        self.brand_links = []
+        self.logos = {}
         self.headings = []
         self.feed((site / filename).read_text(encoding="utf-8"))
         self.close()
@@ -25,9 +28,10 @@ class Page(HTMLParser):
             return
         if tag in ("h1", "h2", "h3") and self.region == "main":
             self.headings.append(tag)
+        classes = attrs.get("class", "").split()
+        if self.region == "nav" and tag == "img" and "navbar-logo" in classes:
+            self.logos[Path(attrs["src"]).name] = attrs.get("alt")
         if tag != "a" or "href" not in attrs:
-            return
-        if self.region == "nav" and "nav-link" not in attrs.get("class", "").split():
             return
         href = attrs["href"]
         if href.startswith("#") or urlsplit(href).scheme:
@@ -35,6 +39,10 @@ class Page(HTMLParser):
         path = urlsplit(urljoin("/" + self.filename, href)).path.lstrip("/")
         if not path or path.endswith("/"):
             path += "index.html"
+        if self.region == "nav" and "nav-link" not in classes:
+            if "navbar-brand" in classes:
+                self.brand_links.append(path)
+            return
         self.links[self.region].append(path)
 
     def handle_endtag(self, tag):
@@ -49,8 +57,15 @@ def check(site):
     footer = {"arithmonomicon/index.html", "blog/index.html", "proyecto/index.html",
               "acerca-de.html", "proyecto/como-citar.html",
               "proyecto/procedencia-y-derechos.html", "licencia.html"}
+    logos = {f"ma-navbar-{mode}.svg": "Matemática Abierta" for mode in ("light", "dark")}
+    for name in logos:
+        logo = ElementTree.parse(site / "assets" / "brand" / name)
+        assert [t.text for t in logo.findall(".//{*}text")] == ["Matemátic", "bierta"], name
+        assert len(logo.findall(".//{*}circle")) == 1, name
     for filename in nav + ["cursos/rutas/index.html", "arithmonomicon/1296.html"]:
         page = Page(site, filename)
+        assert page.brand_links == ["index.html"], (filename, page.brand_links)
+        assert page.logos == logos, (filename, page.logos)
         assert page.links["nav"] == nav, (filename, page.links["nav"])
         assert footer <= set(page.links["footer"]), (filename, page.links["footer"])
 
