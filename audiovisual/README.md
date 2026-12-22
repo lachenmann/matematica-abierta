@@ -10,6 +10,14 @@ Este directorio contiene la capa audiovisual canónica de Matemática Abierta.
 
 El vídeo no sustituye al texto canónico. Cada pieza audiovisual declara de qué capítulo, sección, definición, proposición, teorema o ejercicio depende.
 
+## Formatos audiovisuales
+
+**[Lectura animada de demostraciones](lectura-animada-de-demostraciones/README.md)** · Formato canónico de Matemática Abierta. La lectura íntegra del enunciado y de la demostración alterna con pausas en las que una animación hace visible la inferencia que acaba de leerse. El lector puede seguir el vídeo con el libro abierto.
+
+El formato describe cómo se presenta el argumento. Los tres niveles anteriores indican el alcance de la pieza. Una lectura puede constituir una explicación autónoma o formar parte de una clase.
+
+El caso de referencia es la proposición 4.2 de *Análisis in extenso*, volumen I, «Cortaduras racionales». Para preparar otra lectura, usa la [plantilla de guion y revisión](lectura-animada-de-demostraciones/PLANTILLA.md).
+
 ## Principio MA-M01
 
 **No animar información: animar relaciones.**
