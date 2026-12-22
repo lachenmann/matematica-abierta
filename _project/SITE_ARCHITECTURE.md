@@ -11,27 +11,15 @@ La estructura debe poder crecer sin exigir reorganizaciones frecuentes ni romper
 
 ## Navegación principal canónica
 
-- Inicio
-- Teoría
-- Problemas
-- Cursos
-- Biblioteca
-- Explorar
-- Proyecto
+Inicio · Biblioteca · Cursos · Problemas · Teoría · Explorar
+
+Las seis opciones abren sus portadas directamente. En pantallas pequeñas se reúnen en un único menú. El buscador y el selector de tema se mantienen en la cabecera.
+
+El pie enlaza Arithmonomicón, Artículos, Proyecto, Acerca de, Cómo citar, Procedencia y derechos y Licencia. La política editorial y la hoja de ruta siguen disponibles en Proyecto.
 
 ## 1. Inicio
 
-La portada general del proyecto.
-
-Debe ofrecer acceso rápido a:
-
-- contenidos recientes;
-- rutas de entrada recomendadas;
-- teoría;
-- problemas;
-- cursos;
-- libros;
-- exploración por áreas.
+La portada presenta la Biblioteca y una pregunta ilustrada sobre el 1296. «Por dónde empezar» ofrece tres recorridos de tres pasos. Inicio y Rutas de estudio comparten el contenido de `cursos/rutas/_itinerarios.qmd`. La historia del proyecto se encuentra en `acerca-de.qmd`.
 
 ## 2. Teoría
 
@@ -256,26 +244,12 @@ Toda la carpeta `_project/` es documentación editorial interna del repositorio 
 - La jerarquía del menú y la jerarquía del sistema de archivos no tienen que ser idénticas.
 - Toda migración futura de rutas debe contemplar redirecciones antes de retirar una URL pública.
 
-## Navegación principal objetivo
+## Destinos de las portadas
+
+Cada sección ofrece enlaces a sus propios índices. Los enlaces del pie están disponibles en todas las páginas.
 
 ```text
 Inicio
-Teoría
-  Portada de Teoría
-  Conceptos
-  Resultados y teoremas
-  Métodos y técnicas
-  Mapas y conexiones
-Problemas
-  Todos los problemas
-  Por área
-  Por técnica
-  Por dificultad
-  Colecciones
-Cursos
-  Cursos
-  Rutas de estudio
-  Lecciones
 Biblioteca
   Para matemáticos
   Preuniversitaria
@@ -284,10 +258,27 @@ Biblioteca
   Ediciones y traducciones
   Monografías
   Capítulos publicados
+Cursos
+  Cursos
+  Rutas de estudio
+  Lecciones
+Problemas
+  Todos los problemas
+  Por área
+  Por técnica
+  Por dificultad
+  Colecciones
+Teoría
+  Portada de Teoría
+  Conceptos
+  Resultados y teoremas
+  Métodos y técnicas
+  Mapas y conexiones
 Explorar
   Áreas
   Índice temático
   Artículos
+  Arithmonomicón
   Bibliografía
   Notación y convenciones
   Glosario
