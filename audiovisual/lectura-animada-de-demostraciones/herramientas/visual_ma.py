@@ -149,6 +149,6 @@ class Pieza(Scene):
         m=TM[(g,i)].get('mapa'); s.hasta(TM[(g,i)]['t0']+(float(np.interp(dt,*zip(*m))) if m and dt>0 else dt))
     def pal(s,g,i,w,dt=-.1):
         "Espera a que se diga la palabra w en la frase"
-        x=TM[(g,i)]; s.hasta(x['t0']+next(t for v,t in x['palabras'] if v.strip('.,:;')==w)+dt)
+        x=TM[(g,i)]; s.hasta(x['t0']+next(t for v,t in x['palabras'] if v.strip('.,:;¿?¡!')==w)+dt)
     def leer(s,p,k,*an,rt=.5): s.play(p[k].animate.set_opacity(1),*an,run_time=rt)
     def tear_down(s): s.hasta(s.final); super().tear_down()
