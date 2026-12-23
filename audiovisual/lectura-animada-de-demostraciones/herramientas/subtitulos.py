@@ -1,8 +1,8 @@
 """Desde la carpeta del video: tiempos.json -> subtitulos.srt, con las letras habladas (erre, pe) vueltas a símbolos (r, p). Ampliar R con las cifras y fórmulas de cada guion."""
 import json,re
-R=[("cuatro punto dos","4.2"),("cuatro punto uno","4.1"),("tres punto nueve","3.9"),("tres punto diecinueve","3.19"),("erre asterisco","r*"),("erre menos uno","r − 1"),("erre más uno","r + 1"),("igual a pe más erre, partido por dos","m = (p + r)/2"),("pe más erre, partido por dos","(p + r)/2"),("diecinueve veinteavos","19/20"),("treinta y nueve cuarentavos","39/40"),("nueve décimos","9/10")]
+R=[("se denota con una erre mayúscula de doble trazo","se denota ℝ"),("igual a la suma de pe y erre, dividida por dos","m = (p + r)/2"),("erre menos eme","r − m"),("cuatro punto dos","4.2"),("cuatro punto uno","4.1"),("tres punto nueve","3.9"),("tres punto diecinueve","3.19"),("erre asterisco","r*"),("erre menos uno","r − 1"),("erre más uno","r + 1"),("igual a pe más erre, partido por dos","m = (p + r)/2"),("pe más erre, partido por dos","(p + r)/2"),("diecinueve veinteavos","19/20"),("treinta y nueve cuarentavos","39/40"),("nueve décimos","9/10")]
 def conv(t):
-    t=t.replace("eme, igual a pe más erre, partido por dos","m = (p + r)/2").replace("erre igual a uno","r = 1").replace("pe igual a nueve décimos","p = 9/10")
+    t=t.replace("eme, igual a la suma de pe y erre, dividida por dos","m = (p + r)/2").replace("eme, igual a pe más erre, partido por dos","m = (p + r)/2").replace("erre igual a uno","r = 1").replace("pe igual a nueve décimos","p = 9/10")
     for a,b in R: t=t.replace(a,b)
     for a,b in (("erre","r"),("pe","p"),("cu","q"),("eme","m"),("alfa","α")): t=re.sub(rf"\b{a}\b",b,t)
     return t.replace("proposición 4.2","Proposición 4.2").replace("proposición 3.","Proposición 3.").replace("definición 4.1","Definición 4.1")

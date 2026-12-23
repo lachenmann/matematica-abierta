@@ -144,6 +144,11 @@ class Pieza(Scene):
         d=round((t-s.ya())*FPS)/FPS
         if d>=1/FPS: s.wait(d)
         elif d<-.25: print(f"ATRASO {type(s).__name__} {-d:.2f}s en t={t:.1f}")
-    def en(s,g,i,dt=0): s.hasta(TM[(g,i)]['t0']+dt)
+    def en(s,g,i,dt=0):
+        "Espera al segundo dt de la frase. Si tiempos.json trae 'mapa' (voz nueva), dt se traslada a la misma palabra."
+        m=TM[(g,i)].get('mapa'); s.hasta(TM[(g,i)]['t0']+(float(np.interp(dt,*zip(*m))) if m and dt>0 else dt))
+    def pal(s,g,i,w,dt=-.1):
+        "Espera a que se diga la palabra w en la frase"
+        x=TM[(g,i)]; s.hasta(x['t0']+next(t for v,t in x['palabras'] if v.strip('.,:;')==w)+dt)
     def leer(s,p,k,*an,rt=.5): s.play(p[k].animate.set_opacity(1),*an,run_time=rt)
     def tear_down(s): s.hasta(s.final); super().tear_down()

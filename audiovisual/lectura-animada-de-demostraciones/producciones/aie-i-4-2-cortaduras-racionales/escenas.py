@@ -6,6 +6,11 @@ RS=r"r^{\ast}"
 SETR=r"r^{\ast}=\{q\in\mathbb Q: q<r\}"
 def etq(R): return mt(SETR,c=AZ,fs=38).move_to([-3.6,YE,0])
 def etg(R): return mt(r"q\ge r",c=GRIS,fs=38).move_to([4.6,YE,0])
+def doble():
+    'La figura 4.1 del libro: arriba, r*; abajo, el conjunto que incluye a r'
+    kw=dict(H=.8,corte=1.5); A=Regla(y=-.72,**kw); B=Regla(y=-2.42,cerrado=True,**kw)
+    return [VGroup(A.marcas(),rot(A,1.5,"r",PAPEL),mt(SETR,c=AZ,fs=36).move_to([-3.6,.4,0]),A.aro(1.5)),
+            VGroup(B.marcas(),rot(B,1.5,"r",PAPEL),mt(r"\{q\in\mathbb Q: q\le r\}",c=AZ,fs=36).move_to([-3.6,-1.3,0]),B.aro(1.5,True))]
 class E1(Pieza):
     A="s01";Z="s06"
     def construct(s):
@@ -48,8 +53,14 @@ class E1(Pieza):
         fl=Arrow(Ra.p(1.0,-.95),Ra.p(-.4,-.95),color=AZ,buff=0,stroke_width=5); s.play(GrowArrow(fl),run_time=1)
         s.en("s03",3,-.35); s.play(FadeOut(fl,Q),run_time=.35); s.leer(d,4)
         s.en("s03",3,3.6); rr=Ra.pto(1.28,"r",AZ); s.play(FadeIn(rr,shift=RIGHT*.4),run_time=.8)
+        # el conjunto de todas las cortaduras: el corte recorre la regla
+        s.en("s03",4,-.4); rl=VGroup(tx(r"El conjunto de todas las cortaduras se denota $\mathbb R$,",fs=36),tx(r"y sus elementos se llaman \textit{números reales}.",fs=36)).arrange(DOWN,buff=.22,aligned_edge=LEFT).align_to([-6.05,0,0],LEFT).align_to([0,1.25,0],UP)
+        rl[1].set_opacity(.15); s.play(FadeOut(d[1:],rr,P),FadeIn(rl[0]),run_time=.6)
+        cv=ValueTracker(c); s.remove(*K2.submobjects,K2); KV=always_redraw(lambda:VGroup(*Regla(corte=cv.get_value()).marcas())); s.add(KV)
+        s.play(cv.animate.set_value(.35),run_time=1.5); s.play(cv.animate.set_value(2.6),run_time=1.7)
+        s.pal("s03",4,"y"); s.play(rl[1].animate.set_opacity(1),cv.animate.set_value(c),run_time=1.5); KV.clear_updaters(); K2=KV
         # proposición
-        s.en("s04",0,-.6); s.play(FadeOut(caja,d,al,rr,*[m for m in s.mobjects if m is P]),run_time=.6)
+        s.en("s04",0,-.6); s.play(FadeOut(caja,d[0],al,rl),run_time=.6)
         pr=VGroup(nota("PROPOSICIÓN 4.2 · CORTADURAS RACIONALES",21,ORO),tx(r"Para cada $r\in\mathbb Q$, el conjunto $r^{\ast}=\{q\in\mathbb Q : q<r\}$ es una cortadura.",fs=36)).arrange(DOWN,buff=.3,aligned_edge=LEFT)
         ba=Line(UP*.6,DOWN*.6,color=AZUL,stroke_width=5); pg=VGroup(ba,pr).arrange(RIGHT,buff=.27).align_to([-6.35,0,0],LEFT).set_y(1.2)
         R=Regla(corte=1.5); K=R.marcas(); G=Regla().marcas()
@@ -133,9 +144,11 @@ class E4(Pieza):
     A="s12";Z="s13";N=7
     def construct(s):
         R,K,ao,lr,eq,C=fondo(s,"sss-")
-        p=panel(r"\textit{No tiene máximo.}",r"Esta es la condición que separa a $r^{\ast}$ del conjunto $\{q\in\mathbb Q : q\le r\}$.",r"Sea $p\in r^{\ast}$.",r"Hay que encontrar un elemento de $r^{\ast}$ mayor que $p$.",r"El candidato es el punto medio $m=\frac{p+r}2$.")
-        s.play(FadeIn(p),run_time=.4); s.leer(p,0,rt=.3); s.en("s12",1); s.leer(p,1)
-        s.en("s12",1,3.2); ll=R.aro(1.5,True); s.play(FadeIn(ll),run_time=.5); s.wait(1.2); s.play(FadeOut(ll),run_time=.5)
+        p=panel(r"\textit{No tiene máximo.}",r"Esta es la condición que separa a $r^{\ast}$ del conjunto de la parte inferior de la figura.",r"Sea $p\in r^{\ast}$.",r"Hay que encontrar un elemento de $r^{\ast}$ mayor que $p$.",r"El candidato es el punto medio $m=\frac{p+r}2$.")
+        s.play(FadeIn(p),run_time=.4); s.leer(p,0,rt=.3); s.en("s12",1,-.3); ar,ab=doble(); una=VGroup(K,lr,eq,ao)
+        s.play(p[1].animate.set_opacity(1),p[2:].animate.set_opacity(0),FadeOut(una),FadeIn(ar),run_time=.7)
+        s.pal("s12",1,"conjunto"); s.play(FadeIn(ab),run_time=.7); s.play(ar[3].animate.scale(1.6),ab[3].animate.scale(1.6),run_time=.5); s.play(ar[3].animate.scale(1/1.6),ab[3].animate.scale(1/1.6),run_time=.5)
+        s.hasta(TM[("s12",1)]['t1']-.1); s.play(FadeOut(ar,ab),FadeIn(una),p[2:].animate.set_opacity(.15),run_time=.55)
         P=R.pto(-.3,"p",CP); s.en("s12",2); s.leer(p,2,FadeIn(P,scale=1.5)); s.en("s12",3); s.leer(p,3)
         qq=mt("?",c=CM,fs=60).move_to(R.p(0,R.H+.4)); s.play(FadeIn(qq),FadeOut(eq),run_time=.4); s.play(qq.animate.move_to(R.p(1.2,R.H+.4)),run_time=2)
         s.en("s12",4); M=R.pto(.6,"m",CM); s.leer(p,4,FadeOut(qq)); s.play(FadeIn(M,scale=1.6),run_time=.7)
@@ -212,8 +225,11 @@ class E6(Pieza):
         C0=lista(est="ssss"); s.add(C0)
         R=Regla(corte=1.5,cerrado=True); K=R.marcas(); ao=R.aro(1.5,True); lr=rot(R,1.5,"r",PAPEL); SL=r"\{q\in\mathbb Q: q\le r\}"
         eq=mt(SL,c=AZ,fs=38).move_to([-3.6,YE,0]); C=lista(nombre=r"q\le r")
-        p=panel(r"El conjunto $\{q\in\mathbb Q : q\le r\}$ cumple la primera y la segunda condición.",r"No es vacío, porque contiene a $r$.",r"No es todo $\mathbb Q$, porque no contiene a $r+1$.",r"Es cerrado hacia abajo, porque de $q<p$ y $p\le r$ se sigue $q\le r$.",r"Pero falla la tercera, porque $r$ es su máximo.",r"Es la opción que la tercera condición deja fuera para que cada racional tenga una sola cortadura. $\blacksquare$")
-        s.play(FadeIn(K,ao,lr,eq,p),FadeOut(C0),FadeIn(C),run_time=.45); s.leer(p,0)
+        p=panel(r"El conjunto $\{q\in\mathbb Q : q\le r\}$ de la parte inferior de la figura cumple la primera y la segunda condición.",r"No es vacío, porque contiene a $r$.",r"No es todo $\mathbb Q$, porque no contiene a $r+1$.",r"Es cerrado hacia abajo, porque de $q<p$ y $p\le r$ se sigue $q\le r$.",r"Pero falla la tercera, porque $r$ es su máximo.",r"Es la opción que, como vimos antes de la definición, la tercera condición deja fuera para que cada racional tenga una sola cortadura. $\blacksquare$")
+        ar,ab=doble(); p[1:].set_opacity(0); p[0].set_opacity(1)
+        s.play(FadeIn(ar,ab,p[0]),FadeOut(C0),FadeIn(C),run_time=.6); s.add(p)
+        s.en("s15",0,1.6); s.play(ar.animate.set_opacity(.22),run_time=.7)
+        s.hasta(TM[("s15",0)]['t1']-.35); s.play(FadeOut(ar,ab),FadeIn(K,ao,lr,eq),p[1:].animate.set_opacity(.15),run_time=.7)
         s.en("s15",1); s.leer(p,1,ao.animate.scale(1.5),rt=.4); s.play(ao.animate.scale(1/1.5),run_time=.5); s.en('s15',1,1.7); s.play(Create(marca(C,0)),run_time=.5)
         s.en("s15",2); x=R.pto(2.5,"r+1",TI); s.leer(p,2); s.en("s15",2,2.6); s.play(FadeIn(x),Create(marca(C,1)),run_time=.6)
         s.en("s15",3); P=R.pto(.9,"p",CP);Q=R.pto(.1,"q",CQ); s.leer(p,3,FadeOut(x)); s.en("s15",3,1.7); s.play(FadeIn(Q,P),run_time=.5)
@@ -239,5 +255,5 @@ class E6(Pieza):
         s.hasta(TM[("s16",4)]['t1']+.7)
         s.fin_=True
         t=Text("Análisis in extenso",font="Lora",font_size=46,color=PAPEL,weight=MEDIUM); L=emblema(1.15)
-        g=Group(L,t,nota("VOLUMEN I   ·   A. PEÑA",22,ORO),nota("Narración con voz sintética (Kokoro). Animación en Manim.",18),nota("Música de apertura: «Simple Piano Logo», de _MC5_ (CC BY 4.0), adaptada.",18)).arrange(DOWN,buff=.36)
+        g=Group(L,t,nota("VOLUMEN I   ·   A. PEÑA",22,ORO),nota("Narración con la voz sintética de Matemática Abierta. Animación en Manim.",18),nota("Música de apertura: «Simple Piano Logo», de _MC5_ (CC BY 4.0), adaptada.",18)).arrange(DOWN,buff=.36)
         s.play(*[FadeOut(m) for m in s.mobjects],run_time=.6); s.play(FadeIn(g),run_time=.8); s.hasta(s.final-.7); s.play(FadeOut(g),run_time=.62)

@@ -7,6 +7,8 @@ Código de producción del formato [Lectura animada de demostraciones](../README
 | `instalar.sh` | Instala Manim, el motor de voz y el reconocedor (Ubuntu o Debian) |
 | `preparar_recursos.sh` | Extrae apertura, música, emblema y tipografías del paquete de estilo y verifica sus huellas |
 | `voz.py` | De `guion.py` a `narracion_cruda.wav` y `tiempos.json`; imprime lo que entiende un reconocedor |
+| `alinear.py` | Localiza cada palabra del guion en una toma (faster-whisper) y la vocal tónica para los acentos |
+| `montar_voz.py` | Une las tomas de la voz de MA en `narracion_cruda.wav` y `tiempos.json`; si cambia la voz, traslada las animaciones a las mismas palabras |
 | `visual_ma.py` | Pizarra, regla de racionales, ampliación exacta, texto que se enciende, lista de condiciones |
 | `subtitulos.py` | De `tiempos.json` a `subtitulos.srt` |
 | `hacer.sh` | Dibuja las escenas que falten y monta el MP4 con la apertura |
