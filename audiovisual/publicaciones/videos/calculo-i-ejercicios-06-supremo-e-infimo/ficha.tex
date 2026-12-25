@@ -1,0 +1,175 @@
+% !TeX program = xelatex
+% Compilar con XeLaTeX. Las tipografías están en la carpeta fuentes/.
+\RequirePackage{fix-cm}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=19mm,right=19mm,top=25mm,bottom=24mm,
+  headheight=24pt,headsep=13pt,footskip=31pt]{geometry}
+\usepackage[no-math]{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{fancyhdr}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Supremo e ínfimo},
+  pdfsubject={Cálculo I. Ejercicios resueltos 06. Números reales},
+  pdfkeywords={Matemática Abierta, supremo, ínfimo, cotas, máximo, mínimo}}
+\setmainfont[Path=fuentes/,Extension=.ttf,UprightFont=Lora_400Regular,BoldFont=Lora_700Bold,ItalicFont=Lora_400Regular,ItalicFeatures={FakeSlant=0.2}]{Lora_400Regular}
+\setsansfont[Path=fuentes/,Extension=.ttf,UprightFont=DMSans_400Regular,BoldFont=DMSans_700Bold]{DMSans_400Regular}
+\definecolor{tinta}{HTML}{142831}
+\definecolor{petroleo}{HTML}{00635F}
+\definecolor{ocre}{HTML}{965819}
+\definecolor{gris}{HTML}{4B626C}
+\definecolor{linea}{HTML}{AFC2C3}
+\definecolor{cuadro}{HTML}{D4DFE1}
+\definecolor{eje}{HTML}{789399}
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1em}
+\raggedright
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{petroleo}\sffamily\bfseries\fontsize{12}{14}\selectfont Matemática Abierta}
+\fancyhead[R]{\color{gris}\sffamily\bfseries\fontsize{9}{11}\selectfont
+  CÁLCULO I\hspace{9pt}\textcolor{ocre}{/}\hspace{9pt}EJERCICIOS RESUELTOS\hspace{6pt}\textcolor{ocre}{06}}
+\fancyfoot[L]{\color{gris}\sffamily\fontsize{9.5}{11}\selectfont
+  Números reales\hspace{8pt}\textcolor{ocre}{·}\hspace{8pt}Supremo e ínfimo}
+\fancyfoot[R]{\color{petroleo}\sffamily\bfseries\fontsize{10}{11}\selectfont
+  \thepage\hspace{5pt}\textcolor{gris}{/}\hspace{5pt}5}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{petroleo}\leaders\hrule height .7pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{linea}\leaders\hrule height .5pt\hfill}}
+\renewcommand{\footruleskip}{7pt}
+
+\newcommand{\rotulo}[1]{{\sffamily\bfseries\fontsize{9.3}{11}\selectfont\color{ocre}#1\par}}
+\newcommand{\titulo}[1]{{\fontsize{22.8}{27}\selectfont\bfseries#1\par}}
+\newcommand{\paso}[1]{{\sffamily\bfseries\color{petroleo}\fontsize{12.5}{15}\selectfont#1\par}\nobreak\vspace{3pt}}
+\newcommand{\formula}[1]{{\centering\fontsize{14}{17}\selectfont\color{petroleo}$\displaystyle #1$\par}}
+\newcommand{\cabecera}[3]{%
+  \pdfbookmark[1]{#1. #2}{sol#1}\rotulo{SOLUCIÓN\enspace #1}\vspace{4pt}
+  \titulo{#2}\vspace{12pt}\formula{#3}\vspace{13pt}
+  {\color{linea}\hrule height .5pt}\vspace{12pt}}
+\newcommand{\respuesta}[1]{%
+  \vfill
+  {\color{linea}\hrule height .5pt}\vspace{10pt}
+  \rotulo{CONCLUSIÓN}\vspace{3pt}\formula{#1}\vspace{6pt}}
+\newcommand{\ejercicio}[2]{%
+  \begin{minipage}{\linewidth}
+    \begin{minipage}[c]{.12\linewidth}{\sffamily\bfseries\color{ocre}\fontsize{16}{18}\selectfont #1}\end{minipage}%
+    \begin{minipage}[c]{.88\linewidth}#2\end{minipage}\par\vspace{7pt}
+    \begin{tikzpicture}[x=\linewidth,y=1pt]
+      \foreach \k in {0,...,35} {\draw[cuadro,line width=.32pt] ({\k/35},0)--({\k/35},101.5);}
+      \foreach \k in {0,...,7} {\draw[cuadro,line width=.32pt] (0,{\k*14.5})--(1,{\k*14.5});}
+    \end{tikzpicture}
+  \end{minipage}\par}
+% Cada recta usa una escala lineal. Los segmentos verdes son los valores admitidos.
+\tikzset{
+  base/.style={eje,line width=.8pt,{Stealth[length=5pt]}-{Stealth[length=5pt]}},
+  tramo/.style={petroleo,line width=2.4pt},
+  punto/.style={circle,minimum size=6.4pt,inner sep=0pt,fill=petroleo},
+  hueco/.style={circle,minimum size=6.5pt,inner sep=0pt,draw=ocre,line width=1.4pt,fill=white},
+  cifra/.style={font=\normalsize,text=tinta,inner sep=2pt},
+  marca/.style={line width=.8pt,eje}}
+
+\begin{document}
+\color{tinta}
+\fontsize{11}{15.6}\selectfont
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}\setlength{\abovedisplayshortskip}{5pt}\setlength{\belowdisplayshortskip}{6pt}
+\pdfbookmark[1]{Ejercicios}{ej}\rotulo{ANTES DE VER EL VIDEO}\vspace{4pt}
+\titulo{Supremo e ínfimo}\vspace{7pt}
+En los ejercicios 02 y 03, $A$ y $B$ son conjuntos de números reales no vacíos y acotados superiormente. Justifica cada respuesta con las dos condiciones que definen al supremo: es una cota superior y es la menor de ellas.\par
+\vfill
+\ejercicio{01}{Sea $A=\bigl\{(-1)^n+\tfrac1n : n\in\mathbb N,\ n\ge1\bigr\}$. Halla $\sup A$ e $\inf A$, y decide si $A$ tiene máximo y mínimo.}
+\vfill
+\ejercicio{02}{Un estudiante afirma que $\sup(A\cup B)=\sup A+\sup B$. ¿Tiene razón? Si no la tiene, encuentra la fórmula correcta y demuéstrala.}
+\vfill
+\ejercicio{03}{Sea $A+B=\{a+b : a\in A,\ b\in B\}$. Demuestra que $\sup(A+B)=\sup A+\sup B$.}
+\vfill
+\rotulo{DESAFÍO}\vspace{2pt}
+Sea $AB=\{ab : a\in A,\ b\in B\}$. ¿Es cierto que $\sup(AB)=\sup A\cdot\sup B$? Prueba con $A=B=[-2,1]$.\par
+\newpage
+
+\cabecera{01}{El supremo se alcanza y el ínfimo no}{A=\bigl\{(-1)^n+\tfrac1n : n\in\mathbb N,\ n\ge1\bigr\}}
+\paso{Separar por paridad}
+Los primeros elementos son $0,\ \tfrac32,\ -\tfrac23,\ \tfrac54,\ -\tfrac45$. Si $n$ es par, el elemento es $1+\tfrac1n$. Si $n$ es impar, es $-1+\tfrac1n$.\par
+\vfill
+\paso{El supremo}
+Si $n$ es par, entonces $n\ge2$ y $1+\tfrac1n\le\tfrac32$. Si $n$ es impar, entonces $\tfrac1n\le1$ y $-1+\tfrac1n\le0$. Así, $\tfrac32$ es una cota superior de $A$. Como además es el elemento que corresponde a $n=2$, es el máximo de $A$, y todo máximo es también el supremo, porque ninguna cota superior puede ser menor que un elemento del conjunto.\par
+\vfill
+\paso{El ínfimo}
+Como $\tfrac1n>0$ y $(-1)^n\ge-1$, todos los elementos de $A$ son mayores que $-1$, de modo que $-1$ es una cota inferior. Para ver que es la mayor, sea $\varepsilon>0$. Por la propiedad arquimediana hay un natural mayor que $\tfrac1\varepsilon$, y siempre podemos tomar uno impar, porque si el primero es par sirve el siguiente. Para ese $n$ se tiene $\tfrac1n<\varepsilon$, y entonces
+\[ -1+\frac1n<-1+\varepsilon . \]
+Ningún número mayor que $-1$ es una cota inferior, y por lo tanto $\inf A=-1$. Como todos los elementos son estrictamente mayores que $-1$, el ínfimo no pertenece a $A$, y $A$ no tiene mínimo.\par
+\respuesta{\sup A=\max A=\tfrac32,\qquad \inf A=-1\notin A}
+\begin{center}\begin{tikzpicture}[x=3.4cm,y=1cm]
+  \draw[base] (-1.5,0)--(2,0);
+  \foreach \n in {1,...,30}{\fill[petroleo] ({(-1)^\n+1/\n},0) circle (1.7pt);}
+  \draw[marca] (0,-.09)--(0,.09);\node[cifra,below=4pt] at (0,0) {$0$};
+  \draw[marca] (1,-.09)--(1,.09);\node[cifra,below=4pt] at (1,0) {$1$};
+  \node[hueco] at (-1,0) {};\node[cifra,below=4pt,text=ocre] at (-1,0) {$-1$};
+  \node[punto] at (1.5,0) {};\node[cifra,below=4pt] at (1.5,0) {$\frac32$};
+\end{tikzpicture}\end{center}
+\newpage
+
+\cabecera{02}{Manda el que llega más lejos}{\sup(A\cup B)\overset{?}{=}\sup A+\sup B}
+\paso{Un contraejemplo}
+Sean $A=[0,2]$ y $B=[1,3]$. La unión es $[0,3]$, cuyo supremo es $3$, mientras que $\sup A+\sup B=2+3=5$. La fórmula es falsa.\par
+\vfill
+\paso{La fórmula correcta}
+Al reunir los dos conjuntos, el borde superior lo pone el que llega más lejos. Sea $m=\max\{\sup A,\sup B\}$. Vamos a demostrar que $\sup(A\cup B)=m$.\par
+\vfill
+\paso{Es una cota superior}
+Si $x\in A\cup B$, entonces $x\in A$ o $x\in B$. En el primer caso, $x\le\sup A\le m$. En el segundo, $x\le\sup B\le m$.\par
+\vfill
+\paso{Es la menor}
+Sea $u$ una cota superior de $A\cup B$. Como $A\subseteq A\cup B$, también es una cota superior de $A$, y por eso $\sup A\le u$. Del mismo modo, $\sup B\le u$. Como $m$ es uno de esos dos números, $m\le u$.\par
+\respuesta{\sup(A\cup B)=\max\{\sup A,\ \sup B\}}
+\begin{center}\begin{tikzpicture}[x=2.3cm,y=1cm]
+  \draw[base] (-.5,0)--(5.5,0);
+  \foreach \k in {0,...,5}{\draw[marca] (\k,-.09)--(\k,.09);\node[cifra,below=4pt] at (\k,0) {$\k$};}
+  \draw[tramo] (0,.95)--(2,.95);\node[punto] at (0,.95) {};\node[punto] at (2,.95) {};\node[cifra,left=5pt] at (0,.95) {$A$};
+  \draw[tramo] (1,.5)--(3,.5);\node[punto] at (1,.5) {};\node[punto] at (3,.5) {};\node[cifra,left=5pt] at (1,.5) {$B$};
+  \draw[ocre,dashed] (3,.5)--(3,0);\node[punto] at (3,0) {};
+\end{tikzpicture}\end{center}
+\newpage
+
+\cabecera{03}{Repartir el épsilon}{\sup(A+B)=\sup A+\sup B}
+\paso{Mirar las parejas}
+Pongamos los elementos de $A$ en el eje horizontal y los de $B$ en el vertical. Las parejas $(a,b)$ con una misma suma $a+b=c$ están en una recta inclinada, que sube cuando crece $c$. Lo último que esa recta puede tocar es la esquina $(\sup A,\sup B)$.\par
+\begin{center}\begin{tikzpicture}[x=1.85cm,y=1.85cm]
+  \draw[eje,line width=.8pt,-{Stealth[length=5pt]}] (0,0)--(3.7,0);\draw[eje,line width=.8pt,-{Stealth[length=5pt]}] (0,0)--(0,2.75);
+  \foreach \i in {1,...,9}{\foreach \j in {1,...,9}{\fill[tinta] ({3-2.6/\i},{2.2-1.9/\j}) circle (1pt);}}
+  \draw[petroleo,dashed] (3,0)--(3,2.2);\draw[petroleo,dashed] (0,2.2)--(3,2.2);
+  \fill[ocre,opacity=.18] (2.55,1.75) rectangle (3,2.2);
+  \draw[ocre,line width=1.3pt] (2.7,2.5)--(3.5,1.7);\draw[gris,line width=1.1pt] (1.8,2.5)--(3.5,.8);
+  \node[hueco] at (3,2.2) {};
+  \node[cifra,below=2pt] at (3,0) {$s$};\node[cifra,left=2pt] at (0,2.2) {$t$};
+  \node[cifra,right,text=ocre] at (3.5,1.7) {$a+b=s+t$};\node[cifra,right,text=gris] at (3.5,.8) {$a+b=s+t-\varepsilon$};
+\end{tikzpicture}\end{center}
+\vfill
+\paso{Es una cota superior}
+Sean $s=\sup A$ y $t=\sup B$. Si $a\in A$ y $b\in B$, entonces $a\le s$ y $b\le t$, de modo que $a+b\le s+t$.\par
+\vfill
+\paso{Es la menor}
+Sea $\varepsilon>0$. Como $s-\tfrac\varepsilon2$ es menor que $s$, no es una cota superior de $A$, y hay un $a\in A$ con $a>s-\tfrac\varepsilon2$. Por la misma razón hay un $b\in B$ con $b>t-\tfrac\varepsilon2$. Al sumar,
+\[ a+b>s+t-\varepsilon . \]
+Ningún número menor que $s+t$ es una cota superior de $A+B$, y $s+t$ es el supremo.\par
+\respuesta{\sup(A+B)=\sup A+\sup B}
+\newpage
+
+\pdfbookmark[1]{Desafío}{des}\rotulo{DESAFÍO}\vspace{4pt}
+\titulo{El supremo de los productos}\vspace{12pt}\formula{\sup(AB)\overset{?}{=}\sup A\cdot\sup B}\vspace{13pt}
+{\color{linea}\hrule height .5pt}\vspace{12pt}
+\paso{Un contraejemplo}
+Sea $A=B=[-2,1]$. Entonces $\sup A\cdot\sup B=1\cdot1=1$. Pero $(-2)(-2)=4$ es un elemento de $AB$, de modo que la fórmula es falsa.\par\vspace{12pt}
+De hecho, $\sup(AB)=4$. Si $a,b\in[-2,1]$, entonces $|a|\le2$ y $|b|\le2$, así que $ab\le|a||b|\le4$, y ese valor se alcanza. El producto de dos números negativos es positivo, y por eso los elementos más pequeños de cada conjunto pueden dar los productos más grandes.\par\vspace{16pt}
+\paso{Cuándo sí vale}
+La igualdad es cierta si todos los elementos de $A$ y de $B$ son mayores o iguales que cero. Sean $s=\sup A$ y $t=\sup B$. De $0\le a\le s$ y $0\le b\le t$ se sigue $ab\le st$, y $st$ es una cota superior.\par\vspace{8pt}
+Falta ver que es la menor. Si $s=0$ o $t=0$, uno de los conjuntos es $\{0\}$, todos los productos son $0$ y la igualdad se cumple. Si $s$ y $t$ son positivos, sea $0<\varepsilon<st$ y pongamos $\eta=\varepsilon/(s+t)$. Hay un $a\in A$ con $a>s-\eta$ y un $b\in B$ con $b>t-\eta$. Como $\varepsilon<st$, se tiene $\eta<st/(s+t)$, que es menor que $s$ y que $t$, y las dos cotas $s-\eta$ y $t-\eta$ son positivas. Por lo tanto,
+\[ ab>(s-\eta)(t-\eta)=st-\eta(s+t)+\eta^2>st-\varepsilon . \]
+\par\vspace{8pt}
+Aquí el $\varepsilon$ no se reparte por mitades, sino en proporción a $s+t$. La idea es la misma que en el ejercicio 03: decidir de antemano cuánto puede perder cada factor.\par
+\vfill
+{\color{linea}\hrule height .5pt}\vspace{10pt}
+\rotulo{LECTURA COMPLEMENTARIA}\vspace{3pt}
+\textit{Cálculo para matemáticos}, sección 1.3, «Cotas, máximos, mínimos, supremos e ínfimos».\par
+\href{https://matematicaabierta.cl/libros/capitulos/cpm-c01-03.html}{\color{petroleo}matematicaabierta.cl/libros/capitulos/cpm-c01-03.html}\par
+\end{document}
