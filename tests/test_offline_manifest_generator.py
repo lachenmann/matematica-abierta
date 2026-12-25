@@ -113,6 +113,26 @@ class OfflineManifestGeneratorTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'unreviewed canonical script'):
                 CanonicalAssets(site).chapter('/libros/capitulos/image.html', 'MA-BCH-0343')
 
+    def test_current_reader_controls_reach_the_offline_chapter(self):
+        # Use the published include so that editing it cannot silently drop the
+        # text-size controls from the offline reader.
+        controls = (Path(__file__).resolve().parents[1]
+                    / 'assets/includes/ma-reader-controls.html').read_text(encoding='utf-8')
+        with tempfile.TemporaryDirectory() as tmp:
+            site = Path(tmp).resolve()
+            chapter = site / 'libros/capitulos/controls.html'
+            chapter.parent.mkdir(parents=True)
+            chapter.write_text(
+                '<!DOCTYPE html><html lang="es"><head>'
+                '<script id="ma-math-font-ready">window.MathJax={startup:{}};</script>'
+                '</head><body><script id="quarto-html-before-body">window.theme=true;</script>'
+                '<div id="quarto-content"><main class="content" id="quarto-document-content">'
+                '<h1>Capítulo</h1><p>Texto</p></main></div>' + controls + '</body></html>',
+                encoding='utf-8')
+            html = CanonicalAssets(site).chapter('/libros/capitulos/controls.html', 'MA-BCH-0343').decode()
+        self.assertEqual(html.count("bar.className = 'ma-reader-tools'"), 1)
+        self.assertNotIn('attachC00Links', html)
+
     def test_hosted_pwa_manifest_is_excluded_from_file_reader(self):
         with tempfile.TemporaryDirectory() as tmp:
             site = Path(tmp)

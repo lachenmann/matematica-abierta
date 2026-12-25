@@ -22,6 +22,9 @@ from offline_resources import Resources, package_path
 # Google Fonts negotiates hinted/unhinted files by platform. The offline book
 # targets Android; browser parity QA must request the same font distribution.
 READER_USER_AGENT = "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36"
+# Text-size controls from assets/includes/ma-reader-controls.html. Identify the
+# script by the bar it creates, not by its page guard, which editors may extend.
+READER_CONTROLS = re.compile(r"""\.className\s*=\s*(['"])ma-reader-tools\1""")
 LOCK = Path(__file__).with_name("offline-runtime-lock.json")
 MEDIA = {".css": "text/css", ".js": "application/javascript", ".woff2": "font/woff2",
          ".woff": "font/woff", ".ttf": "font/ttf", ".svg": "image/svg+xml",
@@ -254,7 +257,7 @@ class CanonicalAssets:
         theme = next((m.group(0) for m in _SCRIPT_RE.finditer(text)
                       if _html_attr_value(m.group(0), "id") == "quarto-html-before-body"), "")
         reader_controls = "".join(m.group(0) for m in _SCRIPT_RE.finditer(text)
-                                  if "main.querySelector(':scope > .ma-reader-tools')" in m.group(2))
+                                  if READER_CONTROLS.search(m.group(2)))
         anchor_setup = re.search(r'const icon = [^;]+;\s*const anchorJS = new window\.AnchorJS\(\);[\s\S]*?anchorJS\.add\(\x27\.anchored\x27\);', text)
         if 'class="anchored"' in main or re.search(r'class="[^"]*\banchored\b', main):
             if not anchor_setup:
