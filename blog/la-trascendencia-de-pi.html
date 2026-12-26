@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="A. Peña">
+<meta name="description" content="Cómo una ecuación polinómica para π obligaría a un entero distinto de cero a tener valor absoluto menor que uno.">
+
+<title>La trascendencia de π – Matemática Abierta</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../assets/brand/ma-mark-light.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-9d33bab7ca35b7d6ccddbb7ad12bb3dc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-5b989089ec1cd4007c2a37a582055b3f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+<!-- Paleta de la interfaz nativa de Chrome/Android para la PWA instalada. -->
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark light">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>
+(() => {
+  'use strict';
+
+  const colors = { dark: '#000000', light: '#f7f2e8' };
+  const theme = document.querySelector('meta[name="theme-color"]');
+  const scheme = document.querySelector('meta[name="color-scheme"]');
+
+  const syncSystemUi = () => {
+    const body = document.body;
+    if (!body) return;
+    const dark = body.classList.contains('quarto-dark');
+    const light = body.classList.contains('quarto-light');
+    if (!dark && !light) return;
+
+    const mode = dark ? 'dark' : 'light';
+    theme.setAttribute('content', colors[mode]);
+    scheme.setAttribute('content', mode);
+    document.documentElement.style.colorScheme = mode;
+    document.documentElement.style.backgroundColor = colors[mode];
+  };
+
+  const initialize = () => {
+    syncSystemUi();
+    new MutationObserver(syncSystemUi).observe(document.body, {
+      attributes: true,
+      attributeFilter: ['class']
+    });
+    window.addEventListener('pageshow', syncSystemUi);
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initialize, { once: true });
+  } else {
+    initialize();
+  }
+})();
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="La trascendencia de π – Matemática Abierta">
+<meta property="og:description" content="Cómo una ecuación polinómica para π obligaría a un entero distinto de cero a tener valor absoluto menor que uno.">
+<meta property="og:site_name" content="Matemática Abierta">
+<meta name="twitter:title" content="La trascendencia de π – Matemática Abierta">
+<meta name="twitter:description" content="Cómo una ecuación polinómica para π obligaría a un entero distinto de cero a tener valor absoluto menor que uno.">
+<meta name="twitter:card" content="summary">
+</head>
+
+<body class="nav-fixed quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../assets/brand/ma-navbar-light.svg" alt="Matemática Abierta" class="navbar-logo light-content">
+    <img src="../assets/brand/ma-navbar-dark.svg" alt="Matemática Abierta" class="navbar-logo dark-content">
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Buscar"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Inicio</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../libros/index.html"> 
+<span class="menu-text">Biblioteca</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../cursos/index.html"> 
+<span class="menu-text">Cursos</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../problemas/index.html"> 
+<span class="menu-text">Problemas</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../teoria/index.html"> 
+<span class="menu-text">Teoría</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../explorar/index.html"> 
+<span class="menu-text">Explorar</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo oscuro"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">En esta página</h2>
+   
+  <ul class="collapse">
+  <li><a href="#una-integral-que-solo-mira-los-extremos" id="toc-una-integral-que-solo-mira-los-extremos" class="nav-link active" data-scroll-target="#una-integral-que-solo-mira-los-extremos">1. Una integral que solo mira los extremos</a></li>
+  <li><a href="#basta-que-se-anule-un-factor" id="toc-basta-que-se-anule-un-factor" class="nav-link" data-scroll-target="#basta-que-se-anule-un-factor">2. Basta que se anule un factor</a></li>
+  <li><a href="#lo-que-garantiza-la-simetría" id="toc-lo-que-garantiza-la-simetría" class="nav-link" data-scroll-target="#lo-que-garantiza-la-simetría">3. Lo que garantiza la simetría</a></li>
+  <li><a href="#cómo-eliminar-los-denominadores" id="toc-cómo-eliminar-los-denominadores" class="nav-link" data-scroll-target="#cómo-eliminar-los-denominadores">4. Cómo eliminar los denominadores</a></li>
+  <li><a href="#por-qué-falta-un-factor-en-el-origen" id="toc-por-qué-falta-un-factor-en-el-origen" class="nav-link" data-scroll-target="#por-qué-falta-un-factor-en-el-origen">5. Por qué falta un factor en el origen</a></li>
+  <li><a href="#el-entero-y-la-cota" id="toc-el-entero-y-la-cota" class="nav-link" data-scroll-target="#el-entero-y-la-cota">6. El entero y la cota</a></li>
+  <li><a href="#por-qué-no-se-puede-cuadrar-el-círculo" id="toc-por-qué-no-se-puede-cuadrar-el-círculo" class="nav-link" data-scroll-target="#por-qué-no-se-puede-cuadrar-el-círculo">7. Por qué no se puede cuadrar el círculo</a></li>
+  <li><a href="#apéndice-a.-una-media-vuelta" id="toc-apéndice-a.-una-media-vuelta" class="nav-link" data-scroll-target="#apéndice-a.-una-media-vuelta">Apéndice A. Una media vuelta</a></li>
+  <li><a href="#apéndice-b.-las-raíces-complejas" id="toc-apéndice-b.-las-raíces-complejas" class="nav-link" data-scroll-target="#apéndice-b.-las-raíces-complejas">Apéndice B. Las raíces complejas</a></li>
+  <li><a href="#tres-preguntas-para-reconstruir-la-prueba" id="toc-tres-preguntas-para-reconstruir-la-prueba" class="nav-link" data-scroll-target="#tres-preguntas-para-reconstruir-la-prueba">Tres preguntas para reconstruir la prueba</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">La trascendencia de π</h1>
+<p class="subtitle lead">Una demostración del teorema de Lindemann y la imposibilidad de cuadrar el círculo</p>
+</div>
+
+<div>
+  <div class="description">
+    Cómo una ecuación polinómica para π obligaría a un entero distinto de cero a tener valor absoluto menor que uno.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Autor/a</div>
+    <div class="quarto-title-meta-contents">
+             <p>A. Peña </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Fecha de publicación</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">26 de diciembre de 2026</p>
+    </div>
+  </div>
+  
+    <div>
+    <div class="quarto-title-meta-heading">Fecha de última modificación</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">26 de diciembre de 2026</p>
+    </div>
+  </div>
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>¿Puede ser entero el número <span class="math inline">\(\pi^5-\pi\)</span>?</p>
+<p>Es una de las preguntas que sugiere Hardy en el <a href="../libros/otros/curso-de-matematicas-puras/capitulo-01.html#s15">§ 15 de su Curso de matemáticas puras</a>. Para contestarla basta la cota <span class="math inline">\(3{,}1415&lt;\pi&lt;3{,}1416\)</span>, que justificaremos en el primer ejercicio. En efecto,</p>
+<p><span class="math display">\[
+302 &lt; (3{,}1415)^5-3{,}1416 &lt; \pi^5-\pi &lt; (3{,}1416)^5-3{,}1415 &lt;303.
+\]</span></p>
+<p>Podemos descartar así todas las ecuaciones de la forma <span class="math inline">\(X^5-X-n=0\)</span> con <span class="math inline">\(n\)</span> entero. ¿Qué precisión necesitaríamos si nos dejaran elegir también el grado y todos los coeficientes?</p>
+<p>Por estrecho que sea el intervalo delimitado por dos decimales distintos, en su interior hay una fracción <span class="math inline">\(u/v\)</span>. Esa fracción satisface <span class="math inline">\(vX-u=0\)</span>. La información que da el intervalo, por sí sola, deja siempre abierta la posibilidad de una ecuación, incluso de primer grado.</p>
+<p>Un número es <strong>algebraico</strong> si es raíz de algún polinomio no nulo con coeficientes enteros. Admitir coeficientes racionales da la misma clase de números, pues basta multiplicar por un denominador común. A los demás números los llamamos <strong>trascendentes</strong>. La irracionalidad excluye las ecuaciones de primer grado. La diagonal de un cuadrado de lado unidad muestra lo que aún queda por excluir, pues <span class="math inline">\(\sqrt 2\)</span> es irracional y satisface <span class="math inline">\(X^2-2=0\)</span>.</p>
+<p>En <a href="../blog/la-irracionalidad-de-pi.html">La irracionalidad de π</a> se demuestra que tampoco <span class="math inline">\(\pi^2\)</span> es racional. ¿Cómo excluir de una vez todos los grados?</p>
+<p><strong>Teorema de Lindemann (1882).</strong> El número <span class="math inline">\(\pi\)</span> es trascendente. Si <span class="math inline">\(\mathbb Z[X]\)</span> designa el conjunto de los polinomios con coeficientes enteros, entonces</p>
+<p><span class="math display">\[
+P\in\mathbb Z[X],\quad P\ne 0\quad\Longrightarrow\quad P(\pi)\ne 0.
+\]</span></p>
+<p>El punto de partida es la igualdad <span class="math inline">\(1+e^{i\pi}=0\)</span> que demostramos en el apéndice A. Si <span class="math inline">\(\pi\)</span> fuera algebraico, podríamos convertir esta igualdad en una suma de integrales cuyo valor sería un entero distinto de cero. Después haremos que la suma tenga valor absoluto menor que uno.</p>
+<p>Usaremos cálculo de una variable, aritmética de números complejos y operaciones con polinomios. En la aplicación geométrica usaremos también sistemas lineales. Los apéndices demuestran la identidad exponencial a partir de la longitud de la circunferencia y la factorización de los polinomios complejos.</p>
+<section id="una-integral-que-solo-mira-los-extremos" class="level2">
+<h2 class="anchored" data-anchor-id="una-integral-que-solo-mira-los-extremos">1. Una integral que solo mira los extremos</h2>
+<p>Consideremos primero la integral de <span class="math inline">\(x e^{-x}\)</span>. Al integrar por partes aparece la derivada de <span class="math inline">\(x\)</span> y, después de un paso más, la derivada se anula. Podemos comprobar el resultado al revés. En efecto,</p>
+<p><span class="math display">\[
+\frac{d}{dx}\bigl[e^{-x}(x+1)\bigr]=-xe^{-x}.
+\]</span></p>
+<p>¿Qué ocupa el lugar de <span class="math inline">\(x+1\)</span> cuando sustituimos <span class="math inline">\(x\)</span> por un polinomio <span class="math inline">\(f\)</span> de grado <span class="math inline">\(d\)</span>? Llamemos <span class="math inline">\(F\)</span> a la suma del polinomio y todas sus derivadas hasta la última que puede ser distinta de cero. Es decir,</p>
+<p><span class="math display">\[
+F=f+f'+f''+\cdots+f^{(d)}.
+\]</span></p>
+<p>La derivación desplaza los términos un lugar y <span class="math inline">\(f^{(d+1)}=0\)</span>, así que <span class="math inline">\(F-F'=f\)</span>. Podemos dejar la elección de <span class="math inline">\(f\)</span> para más adelante.</p>
+<p>Tomemos un número complejo <span class="math inline">\(b\)</span>. El punto <span class="math inline">\(tb\)</span> recorre el segmento de <span class="math inline">\(0\)</span> a <span class="math inline">\(b\)</span> cuando la variable real <span class="math inline">\(t\)</span> va de <span class="math inline">\(0\)</span> a <span class="math inline">\(1\)</span>. Por la regla del producto,</p>
+<p><span class="math display">\[
+\frac{d}{dt}\bigl[e^{(1-t)b}F(tb)\bigr]
+=b e^{(1-t)b}\bigl(F'(tb)-F(tb)\bigr)
+=-b e^{(1-t)b}f(tb).
+\]</span></p>
+<p>Integramos las partes real e imaginaria con el teorema fundamental del cálculo. Al evaluar en los extremos obtenemos</p>
+<p><span class="math display">\[
+I_f(b)=b\int_0^1 e^{(1-t)b}f(tb)\,dt=e^bF(0)-F(b).
+\]</span></p>
+<p>Con <span class="math inline">\(b=i\pi\)</span> ya podemos eliminar la exponencial. Queda <span class="math inline">\(I_f(i\pi)=-F(0)-F(i\pi)\)</span>. Aquí se ve la dificultad. Aunque <span class="math inline">\(F\)</span> tenga coeficientes enteros, ¿por qué habría de ser entero su valor en <span class="math inline">\(i\pi\)</span>?</p>
+<p>Una suma de valores puede tener una propiedad que falle en cada sumando. Por ejemplo, si <span class="math inline">\(V(X)=X^2+X\)</span>, entonces</p>
+<p><span class="math display">\[
+V(\sqrt 2)=2+\sqrt 2,\qquad V(-\sqrt 2)=2-\sqrt 2.
+\]</span></p>
+<p>Ambos valores son irracionales y su suma es <span class="math inline">\(4\)</span>. Para producir una cancelación parecida tendremos que dar cabida en la identidad exponencial a todas las raíces de una misma ecuación. ¿Cómo introducir las demás raíces si solo se nos garantiza el valor de una exponencial?</p>
+</section>
+<section id="basta-que-se-anule-un-factor" class="level2">
+<h2 class="anchored" data-anchor-id="basta-que-se-anule-un-factor">2. Basta que se anule un factor</h2>
+<p>Supongamos que <span class="math inline">\(P(\pi)=0\)</span> para cierto <span class="math inline">\(P\in\mathbb Z[X]\)</span> no nulo. Necesitamos una ecuación para <span class="math inline">\(i\pi\)</span>. Sirve el polinomio</p>
+<p><span class="math display">\[
+Q(X)=P(iX)P(-iX).
+\]</span></p>
+<p>Al conjugar los coeficientes se intercambian los factores, de modo que el producto tiene coeficientes reales. Como cada uno es de la forma <span class="math inline">\(u+iv\)</span> con <span class="math inline">\(u,v\)</span> enteros, pertenece a <span class="math inline">\(\mathbb Z\)</span>. Si el término principal de <span class="math inline">\(P\)</span> es <span class="math inline">\(cX^\ell\)</span>, el de <span class="math inline">\(Q\)</span> es <span class="math inline">\(c^2X^{2\ell}\)</span>. Además, <span class="math inline">\(Q(i\pi)=P(-\pi)P(\pi)=0\)</span>.</p>
+<p>Escribamos <span class="math inline">\(m=\deg Q\)</span> y <span class="math inline">\(a=c^2\)</span>. Por la factorización del apéndice B podemos enumerar las raíces con sus multiplicidades y poner</p>
+<p><span class="math display">\[
+Q(X)=a\prod_{j=1}^m(X-\alpha_j),\qquad \alpha_1=i\pi.
+\]</span></p>
+<p>El primer factor de la expresión siguiente es cero. Eso basta para escribir</p>
+<p><span class="math display">\[
+0=\prod_{j=1}^m(1+e^{\alpha_j})
+=\sum_{S\subseteq\{1,\ldots,m\}}e^{\beta_S},
+\qquad \beta_S=\sum_{j\in S}\alpha_j.
+\]</span></p>
+<p>Al desarrollar el producto elegimos la exponencial en los lugares de <span class="math inline">\(S\)</span> y el <span class="math inline">\(1\)</span> en los otros. La ley <span class="math inline">\(e^u e^v=e^{u+v}\)</span> explica la suma de los exponentes. En ningún momento hemos atribuido a las demás raíces la igualdad <span class="math inline">\(e^{\alpha_j}=-1\)</span>.</p>
+<p><strong>¿Cuántas veces aparece el exponente cero?</strong> Con dos raíces <span class="math inline">\(u\)</span> y <span class="math inline">\(-u\)</span>, donde <span class="math inline">\(u\ne 0\)</span>, hay cuatro elecciones. El conjunto vacío y el conjunto de ambas raíces dan cero. En efecto,</p>
+<p><span class="math display">\[
+(1+e^u)(1+e^{-u})=2+e^u+e^{-u}.
+\]</span></p>
+<p>Llamemos <span class="math inline">\(r\)</span> al número de subconjuntos con <span class="math inline">\(\beta_S=0\)</span> y enumeremos las demás sumas como <span class="math inline">\(\beta_1,\ldots,\beta_n\)</span>, conservando todas las repeticiones. El conjunto vacío asegura que <span class="math inline">\(r\ge 1\)</span>. El conjunto <span class="math inline">\(\{1\}\)</span> da <span class="math inline">\(i\pi\)</span>, de modo que <span class="math inline">\(n\ge 1\)</span>. Así,</p>
+<p><span class="math display">\[
+r+\sum_{j=1}^n e^{\beta_j}=0.
+\]</span></p>
+<p>Al sumar la identidad del apartado 1 para estos <span class="math inline">\(n\)</span> exponentes se obtiene</p>
+<p><span class="math display">\[
+\sum_{j=1}^n I_f(\beta_j)=-N_f,\qquad
+N_f=rF(0)+\sum_{j=1}^n F(\beta_j).
+\]</span></p>
+<p>Esta igualdad vale para cualquier <span class="math inline">\(f\)</span>. Ahora nos toca elegirlo.</p>
+</section>
+<section id="lo-que-garantiza-la-simetría" class="level2">
+<h2 class="anchored" data-anchor-id="lo-que-garantiza-la-simetría">3. Lo que garantiza la simetría</h2>
+<p>Antes de elegir <span class="math inline">\(f\)</span> averigüemos qué sabemos de los <span class="math inline">\(\beta_j\)</span>. Nos servirá una propiedad de las raíces de un polinomio <strong>mónico</strong>, es decir, con coeficiente principal igual a uno.</p>
+<p><strong>Lema.</strong> Sean <span class="math inline">\(y_1,\ldots,y_s\)</span> todas las raíces de un polinomio mónico de grado <span class="math inline">\(s\)</span> con coeficientes enteros, contadas con multiplicidad. Todo polinomio simétrico con coeficientes enteros en <span class="math inline">\(s\)</span> variables toma un valor entero al evaluarlo en esas raíces.</p>
+<p><strong>Demostración.</strong> La simetría significa que permutar las variables deja el polinomio sin cambio. Los ejemplos básicos son las sumas <span class="math inline">\(E_k\)</span> de todos los productos de <span class="math inline">\(k\)</span> variables distintas. Así, <span class="math inline">\(E_1=X_1+\cdots+X_s\)</span> y <span class="math inline">\(E_s=X_1\cdots X_s\)</span>. Al desarrollar</p>
+<p><span class="math display">\[
+\prod_{j=1}^s(T-y_j)=T^s-E_1(y)T^{s-1}+\cdots+(-1)^s E_s(y)
+\]</span></p>
+<p>vemos que todos los <span class="math inline">\(E_k(y)\)</span> son enteros. Probaremos que cualquier polinomio simétrico de coeficientes enteros se construye a partir de los <span class="math inline">\(E_k\)</span> sumando, restando y multiplicando con coeficientes enteros.</p>
+<p>Ordenemos los monomios comparando primero el exponente de <span class="math inline">\(X_1\)</span>, luego el de <span class="math inline">\(X_2\)</span> y así hasta la primera diferencia. En el monomio mayor <span class="math inline">\(X_1^{d_1}\cdots X_s^{d_s}\)</span> de un polinomio simétrico no nulo se cumple <span class="math inline">\(d_1\ge\cdots\ge d_s\)</span>. De lo contrario, al intercambiar una variable de exponente menor con otra posterior de exponente mayor aparecería un monomio mayor.</p>
+<p>El monomio mayor de <span class="math inline">\(E_k\)</span> es <span class="math inline">\(X_1\cdots X_k\)</span>, con coeficiente uno. Como sumar el mismo vector de exponentes conserva el orden, los monomios mayores se multiplican. Por tanto,</p>
+<p><span class="math display">\[
+\prod_{k=1}^{s}E_k^{d_k-d_{k+1}},\qquad d_{s+1}=0,
+\]</span></p>
+<p>tiene precisamente el monomio mayor que queremos eliminar, con coeficiente uno. En efecto, <span class="math inline">\(X_j\)</span> aparece en el término mayor de cada <span class="math inline">\(E_k\)</span> con <span class="math inline">\(k\ge j\)</span> y su exponente total se obtiene por cancelación,</p>
+<p><span class="math display">\[
+\sum_{k=j}^s(d_k-d_{k+1})=d_j.
+\]</span></p>
+<p>Multiplicamos ese producto por el coeficiente del monomio mayor y lo restamos. El resto sigue siendo simétrico, con coeficientes enteros y grado total a lo sumo el inicial, pues el producto restado es homogéneo de grado <span class="math inline">\(d_1+\cdots+d_s\)</span>. El monomio mayor disminuye estrictamente mientras quede algún término. Solo hay un número finito de monomios de grado acotado, de modo que llegaremos a cero. Al deshacer las restas obtenemos la expresión buscada. Esto prueba el lema.</p>
+<p><strong>El procedimiento en dos variables.</strong> Para <span class="math inline">\(X_1^2+X_2^2\)</span> el monomio mayor es <span class="math inline">\(X_1^2\)</span>. Al restar <span class="math inline">\(E_1^2\)</span> queda <span class="math inline">\(-2X_1X_2=-2E_2\)</span>. Acabamos de obtener <span class="math inline">\(X_1^2+X_2^2=E_1^2-2E_2\)</span> sin dividir por ningún entero.</p>
+</section>
+<section id="cómo-eliminar-los-denominadores" class="level2">
+<h2 class="anchored" data-anchor-id="cómo-eliminar-los-denominadores">4. Cómo eliminar los denominadores</h2>
+<p>El primer obstáculo para aplicar el lema es el coeficiente principal <span class="math inline">\(a\)</span> de <span class="math inline">\(Q\)</span>. Al dividir <span class="math inline">\(Q\)</span> por <span class="math inline">\(a\)</span> podríamos introducir fracciones. En lugar de dividir solo los coeficientes, cambiemos la escala de las raíces. Si <span class="math inline">\(Q(X)=aX^m+q_{m-1}X^{m-1}+\cdots+q_0\)</span>, entonces</p>
+<p><span class="math display">\[
+a^{m-1} Q(T/a)
+=T^m+q_{m-1}T^{m-1}+\cdots+a^{m-1}q_0
+=\prod_{j=1}^m(T-a\alpha_j).
+\]</span></p>
+<p>Ahora sí tenemos un polinomio mónico con coeficientes enteros. Escribamos <span class="math inline">\(y_j=a\alpha_j\)</span> y formemos el polinomio que tiene por raíces todas las sumas posibles. Obtenemos</p>
+<p><span class="math display">\[
+D(T)=\prod_{S\subseteq\{1,\ldots,m\}}
+\left(T-\sum_{j\in S}y_j\right).
+\]</span></p>
+<p>Cada coeficiente de <span class="math inline">\(D\)</span> es un polinomio de coeficientes enteros en los <span class="math inline">\(y_j\)</span>. Al permutar los índices se permutan los subconjuntos y el producto queda intacto. El lema muestra que <span class="math inline">\(D\)</span> tiene coeficientes enteros.</p>
+<p>Cada uno de los <span class="math inline">\(r\)</span> subconjuntos cuya suma es cero aporta un factor <span class="math inline">\(T\)</span>. Al retirarlos obtenemos</p>
+<p><span class="math display">\[
+D(T)=T^r H(T),\qquad H(T)=\prod_{j=1}^n(T-a\beta_j).
+\]</span></p>
+<p>Como dividir por <span class="math inline">\(T^r\)</span> solo suprime los coeficientes iniciales nulos, <span class="math inline">\(H\)</span> es mónico, sus coeficientes son enteros y <span class="math inline">\(H(0)\ne 0\)</span>. Una segunda aplicación del lema, esta vez a las raíces de <span class="math inline">\(H\)</span>, da para todo <span class="math inline">\(V\in\mathbb Z[T]\)</span></p>
+<p><span class="math display">\[
+\sum_{j=1}^n V(a\beta_j)\in\mathbb Z.
+\]</span></p>
+<p>En efecto, <span class="math inline">\(V(X_1)+\cdots+V(X_n)\)</span> es simétrico. Aquí importa haber conservado las multiplicidades de las raíces.</p>
+<p><strong>Un ejemplo del cambio de escala.</strong> Para <span class="math inline">\(Q(X)=2X^2+1\)</span> las raíces son <span class="math inline">\(\pm i/\sqrt{2}\)</span>. Multiplicadas por <span class="math inline">\(a=2\)</span> se convierten en <span class="math inline">\(\pm i\sqrt{2}\)</span>. Las cuatro sumas dan <span class="math inline">\(D(T)=T^2(T^2+2)\)</span>. Así, <span class="math inline">\(r=2\)</span> y <span class="math inline">\(H(T)=T^2+2\)</span>. El ejemplo ilustra solo la operación algebraica. Ninguna de estas dos raíces es <span class="math inline">\(i\pi\)</span>.</p>
+<p>El problema que teníamos al final del apartado 1 ya tiene una respuesta parcial. Sabemos sumar valores para obtener un entero. Falta impedir que ese entero sea cero.</p>
+</section>
+<section id="por-qué-falta-un-factor-en-el-origen" class="level2">
+<h2 class="anchored" data-anchor-id="por-qué-falta-un-factor-en-el-origen">5. Por qué falta un factor en el origen</h2>
+<p>La suma que queremos controlar es <span class="math inline">\(N_f=rF(0)+\sum_j F(\beta_j)\)</span>. Elijamos un primo <span class="math inline">\(p\)</span> que no divida al entero no nulo <span class="math inline">\(raH(0)\)</span>. Intentaremos que la suma de los términos correspondientes a los <span class="math inline">\(\beta_j\)</span> sea múltiplo de <span class="math inline">\(p\)</span> y que el término del origen deje un resto distinto de cero.</p>
+<p>Para que en <span class="math inline">\(\beta_j\)</span> desaparezcan las derivadas de órdenes <span class="math inline">\(0,\ldots,p-1\)</span> basta imponer un cero de orden al menos <span class="math inline">\(p\)</span>. Lo conseguimos con <span class="math inline">\(H(az)^p\)</span>, pues cada derivación puede reducir la multiplicidad de un cero a lo sumo en una unidad. Si hiciéramos lo mismo en el origen, desaparecería precisamente el término que necesitamos conservar. Dejemos allí un cero de orden <span class="math inline">\(p-1\)</span> y dividamos por el factorial que producirá esa derivada. Definimos</p>
+<p><span class="math display">\[
+g(T)=T^{p-1}H(T)^p,\qquad f_p(z)=\frac{g(az)}{(p-1)!}.
+\]</span></p>
+<p>Escribamos <span class="math inline">\(d=\deg g\)</span> y <span class="math inline">\(F_p=\sum_{k=0}^d f_p^{(k)}\)</span>, con <span class="math inline">\(f_p^{(0)}=f_p\)</span>. ¿Qué ocurre con las derivadas de orden <span class="math inline">\(k\ge p\)</span>? Para cada monomio <span class="math inline">\(T^h\)</span> con <span class="math inline">\(h\ge k\)</span> tenemos</p>
+<p><span class="math display">\[
+\frac{1}{k!}\frac{d^k}{dT^k}T^h=\binom hk T^{h-k}.
+\]</span></p>
+<p>Si <span class="math inline">\(h&lt;k\)</span> la derivada es cero. Por tanto <span class="math inline">\(B_k(T)=g^{(k)}(T)/k!\)</span> pertenece a <span class="math inline">\(\mathbb Z[T]\)</span>. La regla de la cadena da</p>
+<p><span class="math display">\[
+f_p^{(k)}(z)=a^k\frac{k!}{(p-1)!}B_k(az).
+\]</span></p>
+<p>Para <span class="math inline">\(k\ge p\)</span> el cociente de factoriales es <span class="math inline">\(p(p+1)\cdots k\)</span>. Podemos reunir <strong>todas</strong> estas derivadas en la forma <span class="math inline">\(pV_p(az)\)</span>, donde</p>
+<p><span class="math display">\[
+V_p(T)=\sum_{k=p}^{d}a^k\frac{k!}{p!}B_k(T)\in\mathbb Z[T].
+\]</span></p>
+<p>En cada <span class="math inline">\(\beta_j\)</span> solo quedan esas derivadas. En el origen sobrevive además la de orden <span class="math inline">\(p-1\)</span>, cuyo valor se lee en el coeficiente de <span class="math inline">\(z^{p-1}\)</span> de <span class="math inline">\(f_p\)</span>. En consecuencia,</p>
+<p><span class="math display">\[
+F_p(\beta_j)=pV_p(a\beta_j),\qquad
+F_p(0)=a^{p-1}H(0)^p+pV_p(0).
+\]</span></p>
+<p>Para comprobar el segundo valor basta observar que <span class="math inline">\(g(T)\)</span> comienza con <span class="math inline">\(H(0)^p T^{p-1}\)</span>. Al sustituir <span class="math inline">\(T=az\)</span> aparece <span class="math inline">\(a^{p-1}\)</span> y al derivar <span class="math inline">\(p-1\)</span> veces se cancela el factorial del denominador. Así queda exactamente un término fuera del múltiplo de <span class="math inline">\(p\)</span>.</p>
+</section>
+<section id="el-entero-y-la-cota" class="level2">
+<h2 class="anchored" data-anchor-id="el-entero-y-la-cota">6. El entero y la cota</h2>
+<p>Sustituyamos los valores anteriores en la expresión de <span class="math inline">\(N_f\)</span> y llamemos <span class="math inline">\(N_p\)</span> al resultado. Obtenemos</p>
+<p><span class="math display">\[
+N_p=ra^{p-1}H(0)^p+
+p\left(rV_p(0)+\sum_{j=1}^n V_p(a\beta_j)\right).
+\]</span></p>
+<p>El paréntesis es un entero por el apartado 4. Cada sumando <span class="math inline">\(V_p(a\beta_j)\)</span> podría ser complejo. Es la suma completa la que permite hablar de divisibilidad. El primer término es un entero que <span class="math inline">\(p\)</span> no divide, por la elección del primo. Hemos probado que <span class="math inline">\(N_p\)</span> es un entero distinto de cero y por tanto <span class="math inline">\(|N_p|\ge 1\)</span>.</p>
+<p>El apartado 2 nos da una segunda expresión para ese mismo número. En efecto,</p>
+<p><span class="math display">\[
+-N_p=\sum_{j=1}^n\beta_j\int_0^1 e^{(1-t)\beta_j}
+\frac{(at\beta_j)^{p-1}H(at\beta_j)^p}{(p-1)!}\,dt.
+\]</span></p>
+<p>Todo lo que proviene de la supuesta ecuación de <span class="math inline">\(\pi\)</span> quedó fijado antes de elegir <span class="math inline">\(p\)</span>. En particular, podemos fijar las constantes</p>
+<p><span class="math display">\[
+R=\max\{1,|\beta_1|,\ldots,|\beta_n|\},\qquad
+C=\max\left\{1,aR,\max_{1\le j\le n}\max_{0\le t\le 1}|H(at\beta_j)|\right\}.
+\]</span></p>
+<p>Cada función de <span class="math inline">\(t\)</span> es continua en <span class="math inline">\([0,1]\)</span>, así que esos máximos existen. Para <span class="math inline">\(0\le t\le 1\)</span> se tiene <span class="math inline">\(|at\beta_j|\le C\)</span>, <span class="math inline">\(|H(at\beta_j)|\le C\)</span> y <span class="math inline">\(|e^{(1-t)\beta_j}|\le e^R\)</span>. La desigualdad triangular aplicada a las sumas de Riemann da <span class="math inline">\(|\int h|\le\int |h|\)</span> al pasar al límite. Como el intervalo tiene longitud uno,</p>
+<p><span class="math display">\[
+1\le |N_p|\le nR e^R\frac{C^{2p-1}}{(p-1)!}.
+\]</span></p>
+<p>Si <span class="math inline">\(u_k=C^{2k-1}/(k-1)!\)</span> para todo entero <span class="math inline">\(k\ge1\)</span>, entonces <span class="math inline">\(u_{k+1}/u_k=C^2/k\)</span>. Desde cierto índice este cociente es menor que <span class="math inline">\(1/2\)</span>, de modo que <span class="math inline">\(u_k\)</span> tiende a cero. La misma conclusión vale al restringirnos a los primos elegidos.</p>
+<p>En efecto, hay primos arbitrariamente grandes, pues cualquier divisor primo de <span class="math inline">\(M!+1\)</span> es mayor que <span class="math inline">\(M\)</span> para <span class="math inline">\(M\ge 2\)</span>. Solo un número finito de ellos divide a <span class="math inline">\(raH(0)\)</span>. Al tomar uno admisible suficientemente grande, la cota superior resulta menor que uno.</p>
+<p>La contradicción descarta la existencia del polinomio <span class="math inline">\(P\)</span> supuesto en el apartado 2. <strong>El número <span class="math inline">\(\pi\)</span> es trascendente.</strong></p>
+</section>
+<section id="por-qué-no-se-puede-cuadrar-el-círculo" class="level2">
+<h2 class="anchored" data-anchor-id="por-qué-no-se-puede-cuadrar-el-círculo">7. Por qué no se puede cuadrar el círculo</h2>
+<p>Dado un círculo de radio unidad, queremos construir con regla sin marcas y compás, en un número finito de pasos, un cuadrado de igual área. Si el lado del cuadrado es <span class="math inline">\(s\)</span>, necesitamos <span class="math inline">\(s^2=\pi\)</span>. Que <span class="math inline">\(s\)</span> sea irracional no impediría la construcción. Ya sabemos construir la diagonal <span class="math inline">\(\sqrt 2\)</span>. La dificultad consiste en que <strong>toda longitud construible a partir de la unidad es algebraica</strong>.</p>
+<p>Para verlo, situemos el centro en <span class="math inline">\((0,0)\)</span> y un punto de la circunferencia en <span class="math inline">\((1,0)\)</span>. Al comienzo bastan los racionales. Supongamos que hasta cierto paso las coordenadas pertenecen a un cuerpo <span class="math inline">\(K\)</span> de números reales, es decir, un conjunto que contiene a los racionales y permite sumar, restar, multiplicar y dividir por elementos no nulos.</p>
+<p>Una recta por dos puntos conocidos tiene ecuación lineal con coeficientes en <span class="math inline">\(K\)</span>. Una circunferencia de centro conocido y radio igual a una distancia conocida tiene ecuación</p>
+<p><span class="math display">\[
+x^2+y^2+ux+vy+w=0,\qquad u,v,w\in K,
+\]</span></p>
+<p>pues el cuadrado de una distancia se calcula con sumas, restas y productos. Dos rectas con intersección única dan coordenadas en <span class="math inline">\(K\)</span>. Para cortar una recta y una circunferencia, despejamos una de las coordenadas de la recta y sustituimos en la circunferencia. Queda una ecuación de segundo grado. Al restar las ecuaciones de dos circunferencias con centros distintos obtenemos una recta y volvemos al caso anterior. Las figuras coincidentes o concéntricas no determinan puntos aislados nuevos.</p>
+<p>Por la fórmula cuadrática basta, en cada paso, incorporar a lo sumo una raíz <span class="math inline">\(\sqrt d\)</span>, con <span class="math inline">\(d\in K\)</span> y <span class="math inline">\(d\ge 0\)</span>. Si es nueva, los números <span class="math inline">\(u+v\sqrt d\)</span>, con <span class="math inline">\(u,v\in K\)</span>, forman un cuerpo. Los productos se reducen usando <span class="math inline">\((\sqrt d)^2=d\)</span> y la división se obtiene de</p>
+<p><span class="math display">\[
+\frac{1}{u+v\sqrt d}=\frac{u-v\sqrt d}{u^2-dv^2}.
+\]</span></p>
+<p>Para un elemento no nulo, el denominador de la derecha solo podría anularse si <span class="math inline">\(\sqrt d\)</span> ya perteneciera a <span class="math inline">\(K\)</span>.</p>
+<p>Al comienzo todo número disponible es múltiplo racional de <span class="math inline">\(1\)</span>. Si los elementos de <span class="math inline">\(K\)</span> son combinaciones racionales de <span class="math inline">\(D\)</span> números, en el cuerpo ampliado bastan esos mismos números y sus productos por <span class="math inline">\(\sqrt d\)</span>. Tras un número finito de pasos seguimos teniendo una lista finita de generadores, digamos <span class="math inline">\(h\)</span>. Para cualquier <span class="math inline">\(x\)</span> del cuerpo final expresemos <span class="math inline">\(1,x,\ldots,x^h\)</span> mediante esa lista. Anular una combinación de estas potencias se consigue resolviendo <span class="math inline">\(h\)</span> ecuaciones lineales homogéneas con <span class="math inline">\(h+1\)</span> incógnitas racionales. La eliminación deja al menos una incógnita libre. Una solución no nula da la ecuación polinómica buscada.</p>
+<p>La distancia entre dos puntos requiere a lo sumo otra raíz cuadrada. En particular, el cuadrado de la distancia entre dos vértices consecutivos sería algebraico. Como tendría que valer <span class="math inline">\(\pi\)</span>, la construcción es imposible.</p>
+</section>
+<section id="apéndice-a.-una-media-vuelta" class="level2">
+<h2 class="anchored" data-anchor-id="apéndice-a.-una-media-vuelta">Apéndice A. Una media vuelta</h2>
+<p>Para <span class="math inline">\(z\)</span> complejo definimos <span class="math inline">\(e^z=\sum_{k=0}^{\infty}z^k/k!\)</span>. La serie converge absolutamente por el criterio del cociente. La desigualdad triangular da <span class="math inline">\(|e^z|\le e^{|z|}\)</span>. Al multiplicar dos series absolutamente convergentes podemos agrupar los términos por grado total. El binomio da</p>
+<p><span class="math display">\[
+e^u e^v=\sum_{k=0}^{\infty}\frac{1}{k!}
+\sum_{j=0}^k\binom{k}{j}u^jv^{k-j}
+=\sum_{k=0}^{\infty}\frac{(u+v)^k}{k!}=e^{u+v}.
+\]</span></p>
+<p>En particular, <span class="math inline">\(e^z e^{-z}=1\)</span>. Para <span class="math inline">\(|h|\le 1\)</span> la cola de la serie satisface <span class="math inline">\(|e^h-1-h|\le e|h|^2\)</span>. Dividiendo por <span class="math inline">\(h\ne0\)</span> vemos que <span class="math inline">\((e^h-1)/h\)</span> tiende a <span class="math inline">\(1\)</span>. Por la ley del producto, si <span class="math inline">\(z(t)\)</span> es derivable para una variable real <span class="math inline">\(t\)</span>, se sigue que</p>
+<p><span class="math display">\[
+\frac{d}{dt}e^{z(t)}=z'(t)e^{z(t)}.
+\]</span></p>
+<p>En efecto, el incremento de la exponencial es <span class="math inline">\(e^{z(t)}(e^{\Delta z}-1)\)</span>, y el error al sustituir el último factor por <span class="math inline">\(\Delta z\)</span> está acotado por <span class="math inline">\(e|\Delta z|^2\)</span> para incrementos pequeños. Al dividir por el incremento de <span class="math inline">\(t\)</span>, ese error tiende a cero.</p>
+<p>Consideremos ahora la circunferencia de radio unidad, de longitud <span class="math inline">\(2\pi\)</span> por definición de <span class="math inline">\(\pi\)</span>. La curva</p>
+<p><span class="math display">\[
+u(t)=\frac{1+it}{1-it}=\frac{1-t^2}{1+t^2}+i\frac{2t}{1+t^2},
+\qquad 0\le t\le 1,
+\]</span></p>
+<p>tiene módulo uno y recorre el primer cuadrante desde <span class="math inline">\(1\)</span> hasta <span class="math inline">\(i\)</span> una sola vez. Su parte real decrece de <span class="math inline">\(1\)</span> a <span class="math inline">\(0\)</span> y su parte imaginaria es no negativa. Al derivar encontramos</p>
+<p><span class="math display">\[
+u'(t)=\frac{2i}{1+t^2}u(t),\qquad
+s(t)=\int_0^t|u'(v)|\,dv=\int_0^t\frac{2\,dv}{1+v^2}.
+\]</span></p>
+<p>La longitud recorrida es <span class="math inline">\(s(t)\)</span>. Como <span class="math inline">\(u'=is'u\)</span>, al derivar <span class="math inline">\(u(t)e^{-is(t)}\)</span> obtenemos cero. Su valor inicial es uno y por tanto <span class="math inline">\(u(t)=e^{is(t)}\)</span>. Al llegar a <span class="math inline">\(i\)</span> hemos recorrido un cuarto de la longitud total, de modo que <span class="math inline">\(s(1)=\pi/2\)</span>. Al elevar al cuadrado obtenemos</p>
+<p><span class="math display">\[
+e^{i\pi}=\left(e^{i\pi/2}\right)^2=i^2=-1.
+\]</span></p>
+<p><strong>El área que usamos en el apartado 7.</strong> Sea <span class="math inline">\(I=\int_0^1\sqrt{1-x^2}\,dx\)</span> el área de un cuarto de disco. Al integrar por partes hasta <span class="math inline">\(b&lt;1\)</span> y hacer <span class="math inline">\(b\)</span> tender a uno, el término <span class="math inline">\(b\sqrt{1-b^2}\)</span> tiende a cero. Resulta <span class="math inline">\(I=\int_0^1 x^2/\sqrt{1-x^2}\,dx\)</span>. Sumando ambas expresiones obtenemos</p>
+<p><span class="math display">\[
+2I=\int_0^1\frac{dx}{\sqrt{1-x^2}}=\frac{\pi}{2}.
+\]</span></p>
+<p>La última integral da la longitud del mismo cuarto de circunferencia por la fórmula de longitud de la gráfica <span class="math inline">\(y=\sqrt{1-x^2}\)</span>. El disco completo tiene, pues, área <span class="math inline">\(4I=\pi\)</span>.</p>
+</section>
+<section id="apéndice-b.-las-raíces-complejas" class="level2">
+<h2 class="anchored" data-anchor-id="apéndice-b.-las-raíces-complejas">Apéndice B. Las raíces complejas</h2>
+<p>Demostremos que todo polinomio complejo <span class="math inline">\(A\)</span> de grado positivo tiene una raíz. Para <span class="math inline">\(|z|\)</span> grande domina el término de mayor grado. En efecto, si el grado es <span class="math inline">\(m\)</span> y el coeficiente principal es <span class="math inline">\(c\)</span>, entonces <span class="math inline">\(A(z)/z^m\)</span> tiende a <span class="math inline">\(c\ne0\)</span> cuando <span class="math inline">\(|z|\)</span> tiende a infinito. En particular, <span class="math inline">\(|A(z)|\)</span> tiende a infinito.</p>
+<p>Fuera de un disco cerrado suficientemente grande, centrado en el origen, se cumple <span class="math inline">\(|A(z)|&gt;|A(0)|\)</span>. Dentro del disco, la función continua <span class="math inline">\(|A|\)</span> alcanza un mínimo en cierto <span class="math inline">\(z_0\)</span>, que es por tanto un mínimo global. Para justificar la existencia del mínimo, tomemos puntos del disco cuyos valores de <span class="math inline">\(|A|\)</span> tiendan al ínfimo. Extraigamos una subsucesión con partes reales convergentes y de ella otra con partes imaginarias convergentes. El límite pertenece al disco por ser cerrado y la continuidad da el valor buscado.</p>
+<p>Supongamos que <span class="math inline">\(A(z_0)\ne0\)</span>. Al desarrollar alrededor de <span class="math inline">\(z_0\)</span> y dividir por el valor en ese punto obtenemos</p>
+<p><span class="math display">\[
+\frac{A(z_0+w)}{A(z_0)}=1+bw^k+w^{k+1}B(w),
+\]</span></p>
+<p>donde <span class="math inline">\(k\ge 1\)</span> es el primer exponente con coeficiente <span class="math inline">\(b\ne0\)</span> después del término constante y <span class="math inline">\(B\)</span> es un polinomio, tal vez nulo.</p>
+<p>Queremos que el primer cambio disminuya el módulo. Elijamos un complejo <span class="math inline">\(\eta\)</span> de módulo uno con <span class="math inline">\(b\eta^k=-|b|\)</span>. Tal elección se ve en la circunferencia del apéndice A. El punto <span class="math inline">\(-|b|/b\)</span> tiene módulo uno, así que podemos escribirlo <span class="math inline">\(e^{i\theta}\)</span> y tomar <span class="math inline">\(\eta=e^{i\theta/k}\)</span>. En efecto, <span class="math inline">\(\eta^k=-|b|/b\)</span> y por ello <span class="math inline">\(|\eta|^k=1\)</span>. El primer cuadrante se recorre como allí y los demás se obtienen multiplicando por <span class="math inline">\(i\)</span>, <span class="math inline">\(-1\)</span> o <span class="math inline">\(-i\)</span>.</p>
+<p>Pongamos <span class="math inline">\(w=t\eta\)</span>, con <span class="math inline">\(0&lt;t&lt;1\)</span>, y sea <span class="math inline">\(L\)</span> una cota de <span class="math inline">\(|B|\)</span> en el disco unidad cerrado. Elijamos <span class="math inline">\(t\)</span> tan pequeño que <span class="math inline">\(|b|t^k&lt;1\)</span> y <span class="math inline">\(Lt&lt;|b|/2\)</span>. Entonces</p>
+<p><span class="math display">\[
+\left|\frac{A(z_0+t\eta)}{A(z_0)}\right|
+\le 1-|b|t^k+Lt^{k+1}
+\le 1-\frac{|b|}{2}t^k&lt;1.
+\]</span></p>
+<p>Hemos encontrado un valor de módulo menor que el mínimo. Se sigue que <span class="math inline">\(A(z_0)=0\)</span>. Al dividir por <span class="math inline">\(X-z_0\)</span> el resto es <span class="math inline">\(A(z_0)=0\)</span> y el grado disminuye en uno. La repetición del argumento produce la factorización completa, con cada raíz tantas veces como se pueda extraer su factor.</p>
+<p>En el apartado 2 pudimos usar todas las raíces de <span class="math inline">\(Q\)</span> sin calcular ninguna de las que acompañan a <span class="math inline">\(i\pi\)</span>.</p>
+</section>
+<section id="tres-preguntas-para-reconstruir-la-prueba" class="level2">
+<h2 class="anchored" data-anchor-id="tres-preguntas-para-reconstruir-la-prueba">Tres preguntas para reconstruir la prueba</h2>
+<p><strong>1. ¿De dónde salen los cuatro decimales del comienzo?</strong> Sea <span class="math inline">\(J(x)=\int_0^x dt/(1+t^2)\)</span>. Demuestre que <span class="math inline">\(\pi/4=J(1/2)+J(1/3)\)</span> y use una suma finita para verificar el intervalo inicial.</p>
+<p><strong>Solución.</strong> El apéndice A da <span class="math inline">\(\pi/4=J(1)\)</span>. En la parte de la integral entre <span class="math inline">\(1/2\)</span> y <span class="math inline">\(1\)</span> hagamos <span class="math inline">\(t=(1/2+v)/(1-v/2)\)</span>. Se comprueba que <span class="math inline">\(dt/(1+t^2)=dv/(1+v^2)\)</span> y los extremos pasan a ser <span class="math inline">\(0\)</span> y <span class="math inline">\(1/3\)</span>. La identidad geométrica finita da</p>
+<p><span class="math display">\[
+J(x)=S_m(x)+(-1)^{m+1}\int_0^x\frac{t^{2m+2}}{1+t^2}\,dt,
+\qquad S_m(x)=\sum_{j=0}^m\frac{(-1)^jx^{2j+1}}{2j+1}.
+\]</span></p>
+<p>Para <span class="math inline">\(x&gt;0\)</span> se tiene <span class="math inline">\(S_5(x)&lt;J(x)&lt;S_6(x)\)</span>. Al sumar las fracciones para ambos argumentos y multiplicar por cuatro obtenemos, con <span class="math inline">\(A_m=4(S_m(1/2)+S_m(1/3))\)</span>,</p>
+<p><span class="math display">\[
+3{,}1415&lt;A_5&lt;\pi&lt;A_6&lt;3{,}1416.
+\]</span></p>
+<p><strong>2. ¿Qué falla si usamos <span class="math inline">\(T^p\)</span> en vez de <span class="math inline">\(T^{p-1}\)</span> en el apartado 5?</strong> Mantenga el denominador <span class="math inline">\((p-1)!\)</span>.</p>
+<p><strong>Solución.</strong> Ahora también en cero se anulan todos los términos de orden menor que <span class="math inline">\(p\)</span>. La fórmula solo garantiza que <span class="math inline">\(N_p\)</span> es múltiplo de <span class="math inline">\(p\)</span>. El cero satisface esta condición, de modo que ya no tenemos la cota inferior <span class="math inline">\(|N_p|\ge1\)</span>.</p>
+<p><strong>3. ¿Qué otra conclusión permite el mismo razonamiento?</strong> Suponga que <span class="math inline">\(e^w=-1\)</span> para algún complejo <span class="math inline">\(w\)</span>. ¿Puede ser algebraico?</p>
+<p><strong>Solución.</strong> Si lo fuera, tomaríamos directamente un polinomio entero <span class="math inline">\(Q\)</span> con raíz <span class="math inline">\(w\)</span> y coeficiente principal positivo. Como <span class="math inline">\(e^0=1\)</span>, sabemos que <span class="math inline">\(w\ne0\)</span>. Con <span class="math inline">\(\alpha_1=w\)</span> se anula el producto del apartado 2 y al menos una suma de exponentes es distinta de cero. Los apartados 3 a 6 se aplican sin cambios. Por tanto, toda solución de <span class="math inline">\(e^w=-1\)</span> es trascendente.</p>
+<section id="fuentes-y-lecturas" class="level3">
+<h3 class="anchored" data-anchor-id="fuentes-y-lecturas">Fuentes y lecturas</h3>
+<p>Ferdinand Lindemann publicó <a href="https://doi.org/10.1007/BF01446522">«Ueber die Zahl π»</a> en <em>Mathematische Annalen</em> <strong>20</strong> (1882), pp.&nbsp;213–225. Aquí se ha presentado una versión moderna del argumento para <span class="math inline">\(\pi\)</span>, con el cambio de escala del apartado 4. La prueba no presupone el teorema general de Lindemann–Weierstrass.</p>
+<p>Para comparar otras exposiciones véanse <a href="https://pages.uoregon.edu/koch/Galois.pdf">Galois Theory</a>, § 12.4, teorema 43, de Richard Koch (2021), y la formalización de Manuel Eberl, <a href="https://isa-afp.org/entries/Pi_Transcendental.html">The Transcendence of π</a>, <em>Archive of Formal Proofs</em> (2018). En Matemática Abierta, <a href="../blog/formula-de-euler-historia-derivacion-geometria.html">La fórmula de Euler</a> desarrolla la interpretación geométrica y <a href="../blog/cuanto-podemos-aproximar-pi-con-fracciones.html">¿Qué tan bien podemos aproximar π con fracciones?</a> estudia la cuestión de la aproximación racional.</p>
+
+
+</section>
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-reuse"><h2 class="anchored quarto-appendix-heading">Reutilización</h2><div class="quarto-appendix-contents"><div>GFDL-1.3-or-later</div></div></section></div></main> <!-- /main -->
+<script>
+(() => {
+  'use strict';
+
+  const attach = () => {
+    const main = document.querySelector('main.content');
+    if (!main || main.querySelector('#ma-inicio, #biblioteca, :scope > .ma-reader-tools')) return;
+
+    const rootPx = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    const step = 0.08 * rootPx;
+    const min = 0.90 * rootPx;
+    const max = 1.50 * rootPx;
+    let size = parseFloat(getComputedStyle(main).fontSize) || (1.06 * rootPx);
+
+    const bar = document.createElement('div');
+    bar.className = 'ma-reader-tools';
+    bar.setAttribute('role', 'group');
+    bar.setAttribute('aria-label', 'Tamaño del texto');
+
+    const label = document.createElement('span');
+    label.textContent = 'Lectura';
+    bar.append(label);
+
+    const apply = next => {
+      size = Math.max(min, Math.min(max, next));
+      main.style.setProperty('--ma-reader-size', size + 'px');
+    };
+
+    const button = (text, name, handler) => {
+      const el = document.createElement('button');
+      el.type = 'button';
+      el.textContent = text;
+      el.setAttribute('aria-label', name);
+      el.addEventListener('click', handler);
+      bar.append(el);
+    };
+
+    button('A−', 'Reducir tamaño de letra', () => apply(size - step));
+    button('A+', 'Aumentar tamaño de letra', () => apply(size + step));
+    button('Restablecer', 'Restablecer tamaño de letra', () => {
+      main.style.removeProperty('--ma-reader-size');
+      size = parseFloat(getComputedStyle(main).fontSize) || (1.06 * rootPx);
+    });
+
+    const title = main.querySelector('#title-block-header');
+    if (title) title.after(bar);
+    else main.prepend(bar);
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', attach, { once: true });
+  } else {
+    attach();
+  }
+})();
+</script>
+
+<script>
+/* ANM C00: progressive-enhancement link to the original full-size SVG.
+   Only published C00 figures are targeted; no SVG or chapter sources change. */
+(() => {
+  'use strict';
+
+  const attachC00Links = () => {
+    const main = document.querySelector('main.content');
+    if (!main) return;
+
+    main.querySelectorAll('div[id^="fig-anm-c00-f"]').forEach(container => {
+      const match = /^fig-anm-c00-(f\d{2})$/.exec(container.id);
+      if (!match || container.querySelector('.ma-anm-c00-fullsize')) return;
+
+      const image = container.querySelector('figure img[src]');
+      if (!image) return;
+      const src = image.getAttribute('src');
+      const expected = '../../assets/books/anm/C00-' + match[1].toUpperCase() + '.svg';
+      if (src !== expected) return;
+
+      const access = document.createElement('p');
+      access.className = 'ma-anm-c00-fullsize';
+      const link = document.createElement('a');
+      link.href = src;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'Abrir figura a tamaño natural ↗';
+      link.setAttribute('aria-label', 'Abrir figura C00-' + match[1].toUpperCase() +
+        ' a tamaño natural en otra pestaña para ampliar');
+      link.title = 'Puedes ampliarla con el zoom del navegador';
+      access.append(link);
+      container.append(access);
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', attachC00Links, { once: true });
+  } else {
+    attachC00Links();
+  }
+})();
+</script>
+<script>
+(() => {
+  'use strict';
+
+  const CATALOGS = [
+    {
+      url: new URL('/teoria/resultados/index.html', window.location.origin),
+      defaultKind: 'result'
+    },
+    {
+      url: new URL('/teoria/metodos/index.html', window.location.origin),
+      defaultKind: 'method'
+    }
+  ];
+  const PREVIEW_HASH = /^#(?:res|met|def)-/i;
+  const CATALOG_PATH_HINT = /^\/(?:teoria\/(?:resultados|metodos)\/|conceptos\/|libros\/capitulos\/)/i;
+  const cache = new Map();
+  let catalog = null;
+  let catalogPromise = null;
+  let activeLink = null;
+  let requestToken = 0;
+
+  const panel = document.createElement('div');
+  panel.className = 'ma-result-preview';
+  panel.id = 'ma-result-preview';
+  panel.setAttribute('role', 'tooltip');
+  panel.hidden = true;
+  panel.innerHTML = [
+    '<div class="ma-result-preview-kicker"></div>',
+    '<div class="ma-result-preview-title"></div>',
+    '<div class="ma-result-preview-summary"></div>'
+  ].join('');
+  document.body.append(panel);
+
+  const kickerEl = panel.querySelector('.ma-result-preview-kicker');
+  const titleEl = panel.querySelector('.ma-result-preview-title');
+  const summaryEl = panel.querySelector('.ma-result-preview-summary');
+
+  const normalizePath = pathname => pathname
+    .replace(/\.(?:md|qmd)$/i, '.html')
+    .replace(/\/index\.html$/i, '/');
+
+  const keyFor = (href, base = document.baseURI) => {
+    try {
+      const url = new URL(href, base);
+      if (url.origin !== window.location.origin) return null;
+      return normalizePath(url.pathname) + url.hash;
+    } catch (_) {
+      return null;
+    }
+  };
+
+  const kindForHash = (hash, fallback = 'result') => {
+    if (/^#res-/i.test(hash)) return 'result';
+    if (/^#met-/i.test(hash)) return 'method';
+    if (/^#def-/i.test(hash)) return 'definition';
+    return fallback;
+  };
+
+  const labelForKind = kind => ({
+    result: 'Resultado',
+    method: 'Método',
+    definition: 'Definición'
+  }[kind] || 'Referencia');
+
+  const cleanText = text => (text || '')
+    .replace(/\(\s*MA-[^)]+\)/g, '')
+    .replace(/^\s*[—–-]\s*/, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  const truncate = (text, max = 430) => {
+    const clean = cleanText(text);
+    if (clean.length <= max) return clean;
+    let cut = clean.slice(0, max);
+    const lastSpace = cut.lastIndexOf(' ');
+    cut = cut.slice(0, lastSpace > 300 ? lastSpace : max);
+    const lastOpen = Math.max(cut.lastIndexOf('\\('), cut.lastIndexOf('\\['));
+    const lastClose = Math.max(cut.lastIndexOf('\\)'), cut.lastIndexOf('\\]'));
+    if (lastOpen > lastClose) cut = cut.slice(0, lastOpen);
+    return cut.trimEnd() + '…';
+  };
+
+  const extractCleanText = (node, extraSelector = '') => {
+    const clone = node.cloneNode(true);
+    const selector = extraSelector
+      ? `script, style, button, nav, mjx-assistive-mml, ${extraSelector}`
+      : 'script, style, button, nav, mjx-assistive-mml';
+    clone.querySelectorAll(selector).forEach(el => el.remove());
+    return cleanText(clone.textContent);
+  };
+
+  const readCatalog = async ({ url: catalogUrl, defaultKind }) => {
+    try {
+      const response = await fetch(catalogUrl, { credentials: 'same-origin' });
+      if (!response.ok) return [];
+      const html = await response.text();
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const entries = [];
+
+      doc.querySelectorAll('main.content li').forEach(li => {
+        const link = li.querySelector('a[href]');
+        if (!link) return;
+        const key = keyFor(link.getAttribute('href'), catalogUrl);
+        if (!key) return;
+
+        const url = new URL(link.getAttribute('href'), catalogUrl);
+        const summary = extractCleanText(li, 'a, code');
+
+        entries.push([key, {
+          title: cleanText(link.textContent),
+          summary,
+          kind: kindForHash(url.hash, defaultKind)
+        }]);
+      });
+
+      return entries;
+    } catch (_) {
+      return [];
+    }
+  };
+
+  const loadCatalog = async () => {
+    const groups = await Promise.all(CATALOGS.map(readCatalog));
+    const next = new Map();
+
+    groups.flat().forEach(([key, value]) => {
+      const existing = next.get(key);
+      if (!existing || (!existing.summary && value.summary)) next.set(key, value);
+    });
+
+    return next;
+  };
+
+  const ensureCatalog = () => {
+    if (catalog) return Promise.resolve(catalog);
+    if (!catalogPromise) {
+      catalogPromise = loadCatalog().then(loaded => {
+        catalog = loaded;
+        document.querySelectorAll('main.content a[href]').forEach(link => {
+          const key = keyFor(link.href);
+          if (key && catalog.has(key)) {
+            link.classList.add('ma-result-link');
+            link.dataset.maPreviewKind = catalog.get(key).kind;
+          }
+        });
+        return catalog;
+      });
+    }
+    return catalogPromise;
+  };
+
+  const fallbackFromTarget = async url => {
+    const cacheKey = normalizePath(url.pathname) + url.hash;
+    if (cache.has(cacheKey)) return cache.get(cacheKey);
+
+    const promise = (async () => {
+      try {
+        let doc;
+        if (normalizePath(url.pathname) === normalizePath(window.location.pathname)) {
+          doc = document;
+        } else {
+          const response = await fetch(url.pathname, { credentials: 'same-origin' });
+          if (!response.ok) return null;
+          doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+        }
+
+        const id = decodeURIComponent(url.hash.slice(1));
+        const target = doc.getElementById(id);
+        if (!target) return null;
+
+        let title = '';
+        let text = '';
+
+        if (/^H[1-6]$/.test(target.tagName)) {
+          title = extractCleanText(target);
+          const level = Number(target.tagName.slice(1));
+          const parts = [];
+          let node = target.nextElementSibling;
+          while (node && parts.length < 5) {
+            if (/^H[1-6]$/.test(node.tagName) && Number(node.tagName.slice(1)) <= level) break;
+            const value = extractCleanText(node);
+            if (value) parts.push(value);
+            node = node.nextElementSibling;
+          }
+          text = parts.join(' ');
+        } else {
+          const heading = target.querySelector('h1,h2,h3,h4,h5,h6');
+          const blockLabel = heading
+            ? null
+            : target.querySelector(':scope > p:first-child > strong');
+          title = heading
+            ? extractCleanText(heading)
+            : blockLabel
+              ? extractCleanText(blockLabel)
+              : '';
+
+          const clone = target.cloneNode(true);
+          clone.querySelectorAll('script, style, button, nav, mjx-assistive-mml').forEach(el => el.remove());
+
+          if (heading) {
+            const clonedHeading = clone.querySelector('h1,h2,h3,h4,h5,h6');
+            if (clonedHeading) clonedHeading.remove();
+          } else if (blockLabel) {
+            const clonedLabel = clone.querySelector(':scope > p:first-child > strong');
+            const labelParagraph = clonedLabel?.parentElement;
+            if (labelParagraph?.parentElement === clone) labelParagraph.remove();
+          }
+
+          text = cleanText(clone.textContent);
+        }
+
+        return {
+          title: title || labelForKind(kindForHash(url.hash)),
+          summary: truncate(text),
+          kind: kindForHash(url.hash)
+        };
+      } catch (_) {
+        return null;
+      }
+    })();
+
+    cache.set(cacheKey, promise);
+    return promise;
+  };
+
+  const position = link => {
+    if (panel.hidden || !link) return;
+    const margin = 12;
+    const gap = 10;
+    const rect = link.getBoundingClientRect();
+    const box = panel.getBoundingClientRect();
+
+    let left = rect.left + (rect.width / 2) - (box.width / 2);
+    left = Math.max(margin, Math.min(left, window.innerWidth - box.width - margin));
+
+    let top = rect.bottom + gap;
+    if (top + box.height > window.innerHeight - margin) {
+      const above = rect.top - box.height - gap;
+      if (above >= margin) top = above;
+    }
+
+    panel.style.left = Math.round(left) + 'px';
+    panel.style.top = Math.round(top) + 'px';
+  };
+
+  const hide = () => {
+    requestToken += 1;
+    if (activeLink) activeLink.removeAttribute('aria-describedby');
+    activeLink = null;
+    panel.hidden = true;
+  };
+
+  const show = async link => {
+    const url = new URL(link.href, document.baseURI);
+    const token = ++requestToken;
+    const key = keyFor(url.href);
+    const loadedCatalog = await ensureCatalog();
+    if (token !== requestToken) return;
+    let item = key ? loadedCatalog.get(key) : null;
+
+    if ((!item || !item.summary) && PREVIEW_HASH.test(url.hash)) {
+      item = await fallbackFromTarget(url);
+    }
+
+    if (token !== requestToken || !item || !item.summary) return;
+
+    const kind = item.kind || kindForHash(url.hash);
+    activeLink = link;
+    panel.dataset.kind = kind;
+    const mj = window.MathJax;
+    if (mj && typeof mj.typesetClear === 'function') mj.typesetClear([panel]);
+    kickerEl.textContent = labelForKind(kind);
+    titleEl.textContent = item.title || cleanText(link.textContent) || labelForKind(kind);
+    summaryEl.textContent = truncate(item.summary);
+    link.dataset.maPreviewKind = kind;
+    link.classList.add('ma-result-link');
+    link.setAttribute('aria-describedby', panel.id);
+    panel.hidden = false;
+    requestAnimationFrame(() => position(link));
+
+    if (mj && typeof mj.typesetPromise === 'function' && /\\\(|\\\[|\$/.test(panel.textContent || '')) {
+      try {
+        await mj.typesetPromise([panel]);
+      } catch (_) {
+        /* Conservar el texto plano si MathJax no puede procesar el tooltip. */
+      }
+      if (token !== requestToken || panel.hidden) return;
+      requestAnimationFrame(() => position(link));
+    }
+  };
+
+  const attachLink = link => {
+    if (link.dataset.maResultPreview === '1') return false;
+    const url = new URL(link.href, document.baseURI);
+    const key = keyFor(url.href);
+    if (!key) return false;
+
+    const hasPreviewHash = PREVIEW_HASH.test(url.hash);
+    const isCandidate = hasPreviewHash || CATALOG_PATH_HINT.test(normalizePath(url.pathname));
+    if (!isCandidate) return false;
+
+    link.dataset.maResultPreview = '1';
+    if (hasPreviewHash) {
+      link.dataset.maPreviewKind = kindForHash(url.hash);
+      link.classList.add('ma-result-link');
+    }
+
+    link.addEventListener('mouseenter', () => show(link));
+    link.addEventListener('mouseleave', () => {
+      if (document.activeElement !== link) hide();
+    });
+    link.addEventListener('focus', () => show(link));
+    link.addEventListener('blur', hide);
+    return true;
+  };
+
+  const attach = () => {
+    let candidates = 0;
+    document.querySelectorAll('main.content a[href]').forEach(link => {
+      if (attachLink(link)) candidates += 1;
+    });
+    if (!candidates) return;
+
+    window.addEventListener('scroll', () => position(activeLink), { passive: true });
+    window.addEventListener('resize', () => position(activeLink), { passive: true });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') hide();
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', attach, { once: true });
+  } else {
+    attach();
+  }
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/matematicaabierta\.cl\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="../arithmonomicon/index.html">
+<p>Arithmonomicón</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../blog/index.html">
+<p>Artículos</p>
+</a>
+  </li>  
+</ul>
+    </div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="../proyecto/index.html">
+<p>Proyecto</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../acerca-de.html">
+<p>Acerca de</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../proyecto/como-citar.html">
+<p>Cómo citar</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../proyecto/procedencia-y-derechos.html">
+<p>Procedencia y derechos</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../licencia.html">
+<p>Licencia</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
