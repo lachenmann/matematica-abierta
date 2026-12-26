@@ -2,7 +2,7 @@
 
 **Matemática Abierta · Formato audiovisual canónico · Versión 1.0 · Vigente desde el 22 de diciembre de 2026**
 
-[Índice audiovisual](../README.md) · [Plantilla de guion y revisión](PLANTILLA.md) · [Protocolo de producción en Manim](../manim/AUDIOVISUAL_PRODUCTION_PROTOCOL.md)
+[Índice audiovisual](../README.md) · [Plantilla de guion y revisión](PLANTILLA.md) · [Protocolo de producción en Manim](../manim/AUDIOVISUAL_PRODUCTION_PROTOCOL.md) · [Herramientas](herramientas/README.md) · [Proposición 4.2](producciones/aie-i-4-2-cortaduras-racionales/README.md)
 
 El lector debe poder abrir el libro, seguir la demostración frase a frase y reconocer el lugar exacto en que la voz se detiene a explicar un paso. Al volver al texto, debe poder decir **qué se acaba de probar, por qué y qué falta por probar**.
 
