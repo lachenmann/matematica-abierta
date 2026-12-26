@@ -1,50 +1,35 @@
 ## 4.3. Intervalos {#sec-ta-4-3}
 
-La notación de intervalos fue reservada desde la construcción de los enteros precisamente para este momento.
+Una doble desigualdad delimita un conjunto de puntos de $F$. La notación de intervalos indica en cada extremo si se admite la igualdad.
 
 ### Definición 4.3.1 — Intervalos acotados {#ta-intervalos-acotados}
 
 *Glosario: [intervalos acotados](../otros/tratado-de-analisis-glosario.md#gl-intervalos-acotados)*
 
-Sean $a,b\in F$. Definimos
+Sean $a,b\in F$. Por separación en $F$ definimos
 
 $$
-[a,b]
-:=
-\{x\in F:a\leq x\leq b\},
+\begin{aligned}
+[a,b]&:=\{x\in F:a\leq x\leq b\},\\
+(a,b)&:=\{x\in F:a<x<b\},\\
+{}[a,b)&:=\{x\in F:a\leq x<b\},\\
+(a,b]&:=\{x\in F:a<x\leq b\}.
+\end{aligned}
 $$
 
-$$
-(a,b)
-:=
-\{x\in F:a<x<b\},
-$$
+Un corchete indica que la desigualdad correspondiente es débil y un paréntesis que es estricta. Llamamos **cerrado** al primer intervalo, **abierto** al segundo y **semiabiertos** a los dos últimos.
 
-$$
-[a,b)
-:=
-\{x\in F:a\leq x<b\},
-$$
-
-y
-
-$$
-(a,b]
-:=
-\{x\in F:a<x\leq b\}.
-$$
-
-No se impone $a\leq b$ en la definición. Si los extremos están invertidos, las condiciones de pertenencia determinan automáticamente el conjunto correspondiente.
+Las cuatro definiciones tienen sentido para cualesquiera extremos. Si $b<a$, los cuatro intervalos son vacíos, pues la existencia de un punto en cualquiera de ellos implicaría $a\leq b$ por transitividad. Si $a=b$, la antisimetría da $[a,a]=\{a\}$ y una desigualdad estricta en cualquiera de los extremos excluye ese único punto.
 
 ### Proposición 4.3.2 — Habitabilidad y no vaciedad de intervalos {#ta-habitabilidad-intervalos}
 
-Para $a,b\in F$ se tienen las equivalencias positivas
+Decimos que un intervalo está **habitado** si existe un punto que le pertenece. Para $a,b\in F$ se cumplen las equivalencias
 
 $$
 \boxed{
 a\leq b
 \iff
-\exists x\in F\;(x\in[a,b]),
+\exists x\in F\;(x\in[a,b])
 }
 $$
 
@@ -58,31 +43,35 @@ a<b
 }
 $$
 
-En la lógica clásica del tratado esto equivale a escribir, respectivamente,
+En la lógica clásica del tratado podemos expresarlas también en términos de no vaciedad,
 
 $$
-[a,b]\neq\varnothing
-\iff a\leq b,
+[a,b]\neq\varnothing\iff a\leq b,
 $$
 
 $$
-(a,b)\neq\varnothing
-\iff a<b.
+(a,b)\neq\varnothing\iff a<b.
 $$
 
 **Demostración.**
 
-Si $a\leq b$, el testigo explícito $a$ pertenece a $[a,b]$. Recíprocamente, dado un testigo $x\in[a,b]$, tenemos $a\leq x\leq b$, y la transitividad da $a\leq b$.
+Si $a\leq b$, el propio extremo $a$ satisface $a\leq a\leq b$, luego $a\in[a,b]$. Recíprocamente, todo $x\in[a,b]$ satisface $a\leq x\leq b$, de donde $a\leq b$.
 
-Si $a<b$, el [Teorema 4.1.11](#ta-cuerpo-ordenado-denso) proporciona explícitamente un $m$ con $a<m<b$, luego $m\in(a,b)$. Recíprocamente, dado $x\in(a,b)$, la transitividad da $a<b$. ∎
+En el intervalo abierto ninguno de los dos extremos sirve como testigo. Si $a<b$, por el teorema [4.1.11](#ta-cuerpo-ordenado-denso) el punto medio
 
-> **Nota fundacional.** La prueba trabaja con testigos de habitabilidad. La formulación por mera desigualdad $S\neq\varnothing$ es su envolvente clásica y no debe confundirse con la disponibilidad efectiva de un elemento de $S$.
+$$
+m=(a+b)(1_F+1_F)^{-1}
+$$
+
+satisface $a<m<b$. Así, $m\in(a,b)$. Recíprocamente, dado $x\in(a,b)$, de $a<x<b$ se sigue $a<b$ por transitividad del orden estricto. ∎
+
+> **Nota fundacional.** Si $S$ es un conjunto, un punto de $S$ basta para concluir que $S\neq\varnothing$. En sentido inverso, si no existiera ningún punto de $S$, la extensionalidad daría $S=\varnothing$. De $S\neq\varnothing$ obtenemos así la doble negación de la existencia de un punto. El paso de esa doble negación a la existencia usa la lógica clásica. Las dos pruebas de habitabilidad anteriores exhiben directamente los puntos a partir de las desigualdades entre los extremos.
 
 ### Proposición 4.3.3 — Intervalos centrados y valor absoluto {#ta-intervalos-centrados-valor-absoluto}
 
 *Glosario: [intervalos centrados](../otros/tratado-de-analisis-glosario.md#gl-intervalos-centrados)*
 
-Si $a\in F$ y $r\geq0$, entonces
+Para $a,x,r\in F$ con $r\geq0$ se cumple
 
 $$
 \boxed{
@@ -94,24 +83,18 @@ $$
 
 **Demostración.**
 
-Por definición,
-
-$$
-x\in[a-r,a+r]
-$$
-
-si y sólo si
+Por definición, $x\in[a-r,a+r]$ equivale a
 
 $$
 a-r\leq x\leq a+r.
 $$
 
-Sumando $-a$ en ambas desigualdades obtenemos
+Al sumar $-a$ en los tres miembros resulta
 
 $$
 -r\leq x-a\leq r.
 $$
 
-Como $r\geq0$, la [Proposición 4.2.2(6)](#ta-propiedades-elementales-valor-absoluto) equivale esta condición a $|x-a|\leq r$. ∎
+La traslación se deshace sumando $a$, de modo que ambas condiciones son equivalentes. Como $r\geq0$, por el apartado 6 de la proposición [4.2.2](#ta-propiedades-elementales-valor-absoluto) la última equivale a $|x-a|\leq r$. ∎
 
----
+Si $r=0$, el intervalo se reduce a $\{a\}$. En efecto, la condición $|x-a|\leq0$ exige $|x-a|=0$, es decir, $x=a$.

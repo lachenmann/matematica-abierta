@@ -1,6 +1,8 @@
 ## 4.5. Densidad de un subcuerpo {#sec-ta-4-5}
 
-Todo cuerpo ordenado es denso en sí mismo, pero eso no dice que un subcuerpo dado sea denso en el cuerpo mayor. La arquimedianidad es justamente lo que permite demostrar que el subcuerpo generado por $1$ penetra arbitrariamente entre dos elementos.
+Entre dos elementos $x<y$ de un cuerpo ordenado $F$ siempre se encuentra su punto medio. Si pedimos que el elemento intermedio pertenezca a un subcuerpo $K$, la fórmula del punto medio ya no resuelve el problema. ¿Por qué habría de pertenecer a $K$ la mitad de $x+y$ si ni siquiera sabemos que $x$ e $y$ pertenezcan a $K$?
+
+En un cuerpo arquimediano podemos construir el punto buscado a partir de numerales naturales mediante las operaciones del cuerpo. De este modo obtendremos un elemento que pertenece a todos los subcuerpos de $F$ a la vez.
 
 ### Teorema 4.5.1 — Densidad del subcuerpo primo en un cuerpo arquimediano {#ta-densidad-subcuerpo-primo-arquimediano}
 
@@ -12,138 +14,82 @@ $$
 
 **Demostración.**
 
-Sea
+Trasladaremos el intervalo para que su extremo izquierdo sea positivo. Buscaremos entonces el primer múltiplo natural de un paso fijo que alcance o sobrepase ese extremo. Puede haber coincidencia, por lo que daremos un paso más. Esto explica por qué conviene tomar el paso menor que la mitad de la longitud del intervalo.
 
-$$
-\delta:=y-x>0.
-$$
-
-Como $0<1_F+1_F$, el [Lema 4.1.3](#ta-calculo-signos-cuerpo-ordenado) da $(1_F+1_F)^{-1}>0$. Definimos
+**Tamaño del paso.** Escribamos $\delta=y-x$. Al sumar $-x$ a $x<y$ obtenemos $0<\delta$. Como $0<1_F+1_F$, por el apartado 6 del lema [4.1.3](#ta-calculo-signos-cuerpo-ordenado), el inverso de esta suma es positivo. Por tanto,
 
 $$
 \varepsilon:=\delta(1_F+1_F)^{-1}>0.
 $$
 
-Por la [Proposición 4.4.2](#ta-arquimedianidad-reciprocos), existe $n\in\mathbb N$, $n\neq0$, tal que
+Por la proposición [4.4.2](#ta-arquimedianidad-reciprocos) existe $n\in\mathbb N$, $n\ne0$, tal que
 
 $$
 0<\nu_F(n)^{-1}<\varepsilon.
 $$
 
-Escribiremos $N:=\nu_F(n)>0$. La desigualdad elegida implica
+Pongamos $N=\nu_F(n)$ y $h=N^{-1}$. La igualdad $n=0+n$ da $0\leq n$ en los naturales. Puesto que $n\ne0$, se sigue que $0<n$. La preservación del orden estricto por los numerales da $0_F<N$. Multiplicando $h<\varepsilon$ por $1_F+1_F$ obtenemos
 
 $$
-(1_F+1_F)N^{-1}<\delta.
+h+h<\delta.
 $$
 
-Por arquimedianidad aplicada a $-x$, existe $p\in\mathbb N$ con
+**Traslación del intervalo.** El extremo $x$ puede ser negativo. Por arquimedianidad existe $p\in\mathbb N$ tal que $-x<\nu_F(p)$. Si sumamos $\nu_F(p)$ a ambos extremos del intervalo, los nuevos extremos son
 
 $$
--x<\nu_F(p).
+u:=x+\nu_F(p)>0,
+\qquad y+\nu_F(p)=u+\delta.
 $$
 
-Por invariancia estricta bajo traslación,
+Buscaremos un múltiplo de $h$ entre $u$ y $u+\delta$. Al final desharemos la traslación.
+
+**El primer múltiplo mayor o igual que $u$.** Como $N>0$ y $u>0$, por el apartado 5 del lema [4.1.3](#ta-calculo-signos-cuerpo-ordenado), se cumple $Nu>0$. Formemos por separación
 
 $$
-u:=x+\nu_F(p)>0.
+A:=\{m\in\mathbb N:Nu\leq\nu_F(m)\}.
 $$
 
-Como $N>0$ y $u>0$, el [Lema 4.1.3](#ta-calculo-signos-cuerpo-ordenado) da $Nu>0$. Aplicando arquimedianidad a $Nu$, existe $k\in\mathbb N$ con
+La condición que define a $A$ equivale a $u\leq\nu_F(m)h$. En efecto, una desigualdad se obtiene de la otra multiplicando por $h$ o por $N$. Ambos factores son positivos. Para la desigualdad débil basta observar que, si $a\leq b$ y $r\geq0$, entonces $0\leq(b-a)r=br-ar$ y por tanto $ar\leq br$.
 
-$$
-Nu<\nu_F(k),
-$$
+Por arquimedianidad existe $m\in\mathbb N$ con $Nu<\nu_F(m)$. Este $m$ pertenece a $A$, de modo que podemos aplicar el teorema [1.6.13](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-principio-buen-orden-naturales). Sea $k$ el mínimo de $A$.
 
-y en particular $Nu\leq\nu_F(k)$. Por tanto el conjunto
-
-$$
-A:=\{k\in\mathbb N:Nu\leq\nu_F(k)\}
-$$
-
-está habitado. Aplicamos ahora el [Teorema 1.6.13 — Principio de buen orden](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-principio-buen-orden-naturales): éste es el único paso esencialmente clásico de la prueba, pues la membresía de $A$ no se ha demostrado decidible para un cuerpo ordenado abstracto. Sea $k$ el mínimo de $A$.
-
-Como $Nu>0=\nu_F(0)$, no puede ser $k=0$. Por el [Teorema 1.2.7 — Predecesor de todo natural no nulo](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-predecesor-natural), existe $j\in\mathbb N$ con $k=S(j)$. Entonces $j<k$, de modo que la minimalidad de $k$ implica $j\notin A$, es decir,
+El cero queda fuera de $A$ porque $\nu_F(0)=0_F<Nu$. Por el teorema [1.2.7](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-predecesor-natural) existe $j\in\mathbb N$ tal que $k=S(j)$. Tenemos $j\in S(j)$ y, por tanto, $j<k$. La minimalidad de $k$ excluye que $j\in A$. Así,
 
 $$
 \neg\bigl(Nu\leq\nu_F(j)\bigr).
 $$
 
-La totalidad positiva del orden da
+De las dos desigualdades que ofrece la totalidad del orden solo queda $\nu_F(j)\leq Nu$. Como $\nu_F(k)=\nu_F(j)+1_F$ y $k\in A$, resulta
 
 $$
-\nu_F(j)\leq Nu
-\qquad\text{o}\qquad
-Nu\leq\nu_F(j).
+Nu\leq\nu_F(k)\leq Nu+1_F.
 $$
 
-La segunda alternativa contradice $j\notin A$, por lo que
+Multiplicando por $h$ obtenemos
 
 $$
-\nu_F(j)\leq Nu.
+u\leq\nu_F(k)h\leq u+h.
 $$
 
-Como $k=S(j)$,
-
-$$
-\nu_F(k)=\nu_F(j)+1_F,
-$$
-
-y por tanto, multiplicando por $N^{-1}>0$,
-
-$$
-\nu_F(k)N^{-1}
-\leq
-u+N^{-1}.
-$$
-
-Además $k\in A$ da
-
-$$
-u\leq\nu_F(k)N^{-1}.
-$$
-
-Tomamos un sucesor adicional y definimos
-
-$$
-q:=\nu_F(S(k))N^{-1}-\nu_F(p).
-$$
-
-Como $N^{-1}>0$,
-
-$$
-u
-\leq
-\nu_F(k)N^{-1}
-<
-\nu_F(S(k))N^{-1},
-$$
-
-de modo que, restando $\nu_F(p)$,
-
-$$
-x<q.
-$$
-
-Por otra parte,
+**Un paso más.** La primera desigualdad admite la igualdad. Avanzando un paso obtenemos
 
 $$
 \begin{aligned}
-\nu_F(S(k))N^{-1}
-&=\nu_F(k)N^{-1}+N^{-1}\\
-&\leq u+(1_F+1_F)N^{-1}\\
-&<u+\delta.
+u&<\nu_F(k)h+h=\nu_F(S(k))h,\\
+\nu_F(S(k))h&\leq u+h+h<u+\delta.
 \end{aligned}
 $$
 
-Restando $\nu_F(p)$ obtenemos
+Al restar $\nu_F(p)$ en los dos extremos y en el término intermedio, concluimos que
 
 $$
-q<x+\delta=y.
+x<q<y,\qquad
+q:=\nu_F(S(k))h-\nu_F(p).
 $$
 
-Finalmente, el [Corolario 4.1.10](#ta-numerales-subcuerpo-primo) da $\nu_F(S(k)),N,\nu_F(p)\in P_F$; como $P_F$ es subcuerpo y $N\neq0$, también $N^{-1}\in P_F$, y por clausura bajo las operaciones $q\in P_F$. Así $x<q<y$. ∎
+Por el corolario [4.1.10](#ta-numerales-subcuerpo-primo) los tres numerales $\nu_F(S(k))$, $N$ y $\nu_F(p)$ pertenecen a $P_F$. Como $P_F$ es un subcuerpo y $N\neq0_F$, contiene también $h=N^{-1}$. La clausura bajo el producto, el opuesto y la suma da $q\in P_F$. ∎
 
-> **Nota fundacional.** El mínimo de $A$ es único y, por tanto, canónico una vez demostrada su existencia; esto no utiliza Choice. Sin embargo, como no disponemos de un procedimiento de decisión para $Nu\leq\nu_F(k)$ en un cuerpo ordenado abstracto, el buen orden aplicado a $A$ no proporciona aquí un algoritmo uniforme para localizar $k$.
+> **Nota fundacional.** El argumento recurre a la lógica clásica al aplicar el principio de buen orden a $A$. Conocemos un elemento de $A$, pero en un cuerpo ordenado abstracto no disponemos en general de un procedimiento para decidir, dado $m$, si $Nu\leq\nu_F(m)$. Por eso el argumento no da un algoritmo uniforme para localizar el primer índice. La unicidad del mínimo se sigue de la antisimetría. En ningún paso se utiliza el axioma de elección.
 
 ### Corolario 4.5.2 — Todo subcuerpo de un cuerpo arquimediano es denso {#ta-todo-subcuerpo-denso-arquimediano}
 
@@ -155,8 +101,6 @@ $$
 
 **Demostración.**
 
-Por la [Proposición 4.1.9](#ta-minimalidad-subcuerpo-primo), $P_F\subseteq K$. El elemento $q\in P_F$ proporcionado por el Teorema 4.5.1 pertenece entonces a $K$. ∎
+Por la proposición [4.1.9](#ta-minimalidad-subcuerpo-primo) se tiene $P_F\subseteq K$. Dados $x<y$, el elemento $q\in P_F$ que proporciona el teorema [4.5.1](#ta-densidad-subcuerpo-primo-arquimediano) pertenece, pues, a $K$ y satisface $x<q<y$. ∎
 
-La conclusión explica una característica decisiva de los cuerpos arquimedianos: el subcuerpo primo ya es suficientemente fino para aproximar por orden a cualquier elemento del cuerpo. Esto anticipa la futura densidad de la copia de $\mathbb Q$ en $\mathbb R$.
-
----
+Una vez que se haya construido una copia de $\mathbb Q$ como subcuerpo de un cuerpo ordenado arquimediano, su densidad será una consecuencia de este corolario.

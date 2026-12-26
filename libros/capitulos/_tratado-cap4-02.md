@@ -1,12 +1,12 @@
 ## 4.2. Valor absoluto {#sec-ta-4-2}
 
-El orden permite medir algebraicamente la magnitud de un elemento sin distinguir de manera permanente entre los dos signos.
+Sea $F$ un cuerpo ordenado. Para acotar un elemento $x$ por ambos lados con una misma magnitud $r$, pedimos que $-r\leq x\leq r$. La primera desigualdad equivale a $-x\leq r$. Nos interesa, pues, hallar la menor cota superior de $x$ y $-x$. En este caso la encontramos en el propio par.
 
 ### Definición 4.2.1 — Valor absoluto {#ta-valor-absoluto}
 
 *Glosario: [valor absoluto](../otros/tratado-de-analisis-glosario.md#gl-valor-absoluto)*
 
-Sea $F$ un cuerpo ordenado y $x\in F$. Por totalidad,
+Dado $x\in F$, la totalidad del orden da
 
 $$
 x\leq -x
@@ -14,36 +14,32 @@ x\leq -x
 -x\leq x.
 $$
 
-Por tanto el conjunto finito $\{x,-x\}$ posee un máximo; por la unicidad del máximo ese elemento es único. Definimos
+En el primer caso $-x$ es el máximo de $\{x,-x\}$ y en el segundo lo es $x$. Por la proposición [0.7.6](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-unicidad-maximo-minimo) el máximo es único. Lo llamamos **valor absoluto** de $x$ y escribimos
 
 $$
-\boxed{
-|x|:=\max\{x,-x\}.
-}
+\boxed{|x|:=\max\{x,-x\}.}
 $$
 
-Así, por definición de máximo,
+Así, $|x|$ pertenece al par y satisface
 
 $$
-\boxed{
 x\leq |x|
 \qquad\text{y}\qquad
 -x\leq |x|.
-}
 $$
 
-> **Nota fundacional.** Esta definición usa únicamente la comparabilidad positiva del orden total. No requiere decidir entre $x=0$, $x>0$ y $x<0$. Si además $0\leq x$, entonces $|x|=x$; si $x\leq0$, entonces $|x|=-x$. Las dos conclusiones coinciden cuando $x=0$.
+> **Nota fundacional.** Si $0\leq x$, al tomar opuestos obtenemos $-x\leq0$, de modo que $-x\leq x$ y $|x|=x$. Si $x\leq0$, se cumple $x\leq0\leq -x$ y por tanto $|x|=-x$. La totalidad nos da al menos una de las dos desigualdades débiles. Cuando se cumplen ambas, $x=0$ y las fórmulas coinciden. Podemos, pues, razonar por estos dos casos sin decidir de antemano si $x$ es cero.
 
 ### Proposición 4.2.2 — Propiedades elementales del valor absoluto {#ta-propiedades-elementales-valor-absoluto}
 
-Para $x,y\in F$:
+Para cualesquiera $x,y\in F$ se cumplen las siguientes propiedades.
 
-1. $|x|\geq0$;
-2. $|x|=0$ si y sólo si $x=0$;
-3. $|-x|=|x|$;
-4. $-|x|\leq x\leq|x|$;
-5. $|xy|=|x||y|$;
-6. para $r\geq0$,
+1. $|x|\geq0$.
+2. $|x|=0$ si y solo si $x=0$.
+3. $|-x|=|x|$.
+4. $-|x|\leq x\leq|x|$.
+5. $|xy|=|x||y|$.
+6. Para todo $r\in F$ con $r\geq0$ se tiene
    $$
    |x|\leq r
    \iff
@@ -52,62 +48,40 @@ Para $x,y\in F$:
 
 **Demostración.**
 
-Por la Definición 4.2.1, $|x|$ es el máximo de $\{x,-x\}$.
+Por la definición [4.2.1](#ta-valor-absoluto), tanto $x$ como $-x$ son menores o iguales que $|x|$. De estas dos desigualdades deduciremos primero (1) y (4).
 
-Para (1), la totalidad da $0\leq x$ o $x\leq0$. En el primer caso $0\leq x\leq|x|$. En el segundo, el [Lema 4.1.3](#ta-calculo-signos-cuerpo-ordenado) da $0\leq -x\leq|x|$. Luego siempre $0\leq|x|$.
-
-Para (4), la propiedad de máximo da directamente $x\leq|x|$ y $-x\leq|x|$. Invirtiendo la segunda desigualdad mediante el Lema 4.1.3 obtenemos $-|x|\leq x$. Por tanto
+**Cotas.** Si $0\leq x$, entonces $0\leq x\leq |x|$. Si $x\leq0$, por el apartado 2 del lema [4.1.3](#ta-calculo-signos-cuerpo-ordenado) tenemos $0\leq -x\leq |x|$. Esto prueba (1). A su vez, al tomar opuestos en $-x\leq |x|$ mediante el apartado 2 del lema [4.1.3](#ta-calculo-signos-cuerpo-ordenado), obtenemos $-|x|\leq x$. Junto con la otra desigualdad obtenemos la doble desigualdad de (4),
 
 $$
 -|x|\leq x\leq|x|.
 $$
 
-Para (2), si $x=0$, entonces $\{x,-x\}=\{0\}$ y $|x|=0$. Recíprocamente, si $|x|=0$, (4) da
-
-$$
-0=-|x|\leq x\leq|x|=0,
-$$
-
-y la antisimetría implica $x=0$.
-
-Para (3), los conjuntos cuyos máximos se toman son idénticos:
+**Cero y opuesto.** Si $x=0$, el par se reduce a $\{0\}$ y su máximo es $0$. Si $|x|=0$, la doble desigualdad anterior da $0\leq x\leq0$, luego $x=0$ por antisimetría. Así queda probado (2). Para (3) basta observar que al cambiar $x$ por su opuesto se conserva el conjunto cuyo máximo tomamos,
 
 $$
 \{-x,-(-x)\}=\{-x,x\}=\{x,-x\}.
 $$
 
-Por unicidad del máximo, $|-x|=|x|$.
+**Producto.** Para probar (5) comparamos cada factor con cero.
 
-Para (5), usamos sólo la comparabilidad positiva $0\leq x\lor x\leq0$ y $0\leq y\lor y\leq0$. Si $0\leq x$, entonces $|x|=x$; si $x\leq0$, entonces $|x|=-x$, y análogamente para $y$.
-
-- Si $0\leq x$ y $0\leq y$, entonces $0\leq xy$ y
+- Si $0\leq x$ y $0\leq y$, el producto es no negativo y $|xy|=xy=|x||y|$.
+- Si ambos factores son no positivos, sus opuestos son no negativos. Luego $xy=(-x)(-y)\geq0$ y
   $$
-  |xy|=xy=|x||y|.
+  |xy|=xy=(-x)(-y)=|x||y|.
   $$
-- Si $x\leq0$ y $y\leq0$, entonces $0\leq -x$ y $0\leq -y$, y
-  $$
-  xy=(-x)(-y)\geq0,
-  $$
-  de modo que $|xy|=xy=(-x)(-y)=|x||y|$.
-- Si $x\leq0\leq y$, entonces $(-x)y\geq0$ y $xy=-((-x)y)\leq0$, de modo que
+- Si $x\leq0\leq y$, tenemos $-xy=(-x)y\geq0$. Así, $xy\leq0$ y
   $$
   |xy|=-xy=(-x)y=|x||y|.
   $$
-- El caso $y\leq0\leq x$ es simétrico.
+- Si $y\leq0\leq x$, intercambiamos los factores y aplicamos el caso anterior.
 
-Para (6), supongamos primero $|x|\leq r$. Por (4),
-
-$$
--|x|\leq x\leq|x|.
-$$
-
-De $|x|\leq r$ y la inversión del orden al tomar opuestos obtenemos $-r\leq-|x|$, luego
+**Cota común.** Para (6), supongamos $|x|\leq r$. Al tomar opuestos por el apartado 2 del lema [4.1.3](#ta-calculo-signos-cuerpo-ordenado) y usar (4), obtenemos
 
 $$
--r\leq x\leq r.
+-r\leq -|x|\leq x\leq |x|\leq r.
 $$
 
-Recíprocamente, si $-r\leq x\leq r$, entonces $x\leq r$ y, al invertir $-r\leq x$, también $-x\leq r$. Como $|x|$ es el máximo de $x$ y $-x$, se sigue $|x|\leq r$. ∎
+Recíprocamente, si $-r\leq x\leq r$, entonces $x\leq r$ y, al tomar opuestos en la desigualdad de la izquierda, también $-x\leq r$. Por tanto $r$ acota superiormente los dos elementos del par y su máximo satisface $|x|\leq r$. ∎
 
 ### Teorema 4.2.3 — Desigualdad triangular {#ta-desigualdad-triangular}
 
@@ -125,7 +99,7 @@ $$
 
 **Demostración.**
 
-Por la Proposición 4.2.2,
+Por la proposición [4.2.2](#ta-propiedades-elementales-valor-absoluto) disponemos de las cotas
 
 $$
 -|x|\leq x\leq|x|,
@@ -133,17 +107,13 @@ $$
 -|y|\leq y\leq|y|.
 $$
 
-Sumando las desigualdades correspondientes,
+La compatibilidad del orden con la suma permite sumar miembro a miembro. Puesto que $(-|x|)+(-|y|)$ es el opuesto de $|x|+|y|$, resulta
 
 $$
--(|x|+|y|)
-\leq
-x+y
-\leq
-|x|+|y|.
+-(|x|+|y|)\leq x+y\leq |x|+|y|.
 $$
 
-Como $|x|+|y|\geq0$, el criterio de la Proposición 4.2.2(6) da
+La suma $|x|+|y|$ es no negativa. Aplicando el apartado 6 de la proposición [4.2.2](#ta-propiedades-elementales-valor-absoluto) a $x+y$ con esa suma como cota, obtenemos
 
 $$
 |x+y|\leq|x|+|y|.
@@ -169,24 +139,22 @@ $$
 
 **Demostración.**
 
-Por la desigualdad triangular,
+Para estimar la diferencia de los valores absolutos escribimos $x=(x-y)+y$. Por la desigualdad triangular,
 
 $$
-|x|
-=|(x-y)+y|
-\leq|x-y|+|y|,
+|x|=|(x-y)+y|\leq|x-y|+|y|.
 $$
 
-luego
+Restando $|y|$ en ambos miembros obtenemos
 
 $$
 |x|-|y|\leq|x-y|.
 $$
 
-Intercambiando $x$ e $y$ y usando $|y-x|=|x-y|$,
+Si intercambiamos $x$ e $y$, la cota de la derecha se conserva, pues $y-x=-(x-y)$ y el valor absoluto de un elemento coincide con el de su opuesto. Así,
 
 $$
 |y|-|x|\leq|x-y|.
 $$
 
-Por la caracterización del valor absoluto mediante dos desigualdades, se sigue el resultado. ∎
+Los miembros izquierdos son opuestos entre sí. Su máximo es $\bigl||x|-|y|\bigr|$ y ambos están acotados por $|x-y|$. Esto prueba la desigualdad. ∎
