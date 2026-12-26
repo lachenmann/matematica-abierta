@@ -32,31 +32,41 @@ Reserva para el artículo completo el aparato crítico, las variantes textuales 
 
 ## Ejemplo de aplicación · Hipaso
 
-En el [minuto 4:03 del video publicado](https://youtu.be/NeFX4Xj6--I?t=243) se oye «los de dentro». El [artículo de MA](../../blog/que-dice-realmente-jamblico-sobre-hipaso.qmd) conserva también el griego. Las dos escenas siguientes ilustran cómo aplicar el criterio en un nuevo guion.
+En la edición ampliada de *¿Qué dice realmente Jámblico sobre Hipaso?*, dos escenas permiten oír en griego palabras que seguimos usando en español. La primera recupera un detalle del [artículo de MA](../../blog/que-dice-realmente-jamblico-sobre-hipaso.qmd). La segunda prepara una demostración.
 
 ### ¿Dentro de qué?
 
-> Cuenta Jámblico que, después de cinco años de silencio, los admitidos pasaban a ser *esōterikoí*. Los de dentro.
+[Los de dentro y la cortina de lino (03:58)](https://youtu.be/pAeKs_VLCjA?t=238)
+
+> Cuenta que, después de cinco años de silencio, los admitidos pasaban a ser *esōterikoí*.
+>
+> Los de dentro.
 >
 > ¿Dentro de qué?
 >
-> Imaginen una cortina de lino. Hasta entonces, los discípulos escuchaban a Pitágoras sin verlo. Ahora podían pasar al otro lado y verlo mientras lo escuchaban.
+> Imaginen una cortina de lino. Hasta entonces, los discípulos habían oído a Pitágoras, pero no lo habían visto. Ahora podían pasar al otro lado de la cortina. Y verlo mientras lo escuchaban.
 >
-> Ahí tienen nuestro «esotérico». Y ahora imaginen a un alumno que entiende la demostración a la primera. Todavía podría estar del lado de afuera.
+> *Esōterikoí*. ¿Reconocen ahí nuestra palabra «esotérico»?
 
-Al oír la palabra, aparece **ἐσωτερικοί**. La acuarela muestra primero la silueta tras el lino y luego la escena desde el interior. La pregunta que queda abierta es quién podía recibir aquella enseñanza.
+La voz presenta **ἐσωτερικοί** dos veces. Entre ambas, la acuarela nos lleva al otro lado de la cortina. Cuando vuelve a sonar la palabra, ya sabemos qué cambiaba para el discípulo al pasar adentro.
 
 ### ¿Qué se aprende?
 
-Más adelante cabe ampliar el artículo con otra distinción de Jámblico, al introducir el pasaje sobre Hipaso y los doce pentágonos.
+[Acusmáticos y matemáticos (06:10)](https://youtu.be/pAeKs_VLCjA?t=370)
 
-> En otro pasaje, Jámblico habla de los *akousmatikoí*, que conservaban los dichos que habían oído. Y de los *mathēmatikoí*, que, según su propio relato, aprendían también por medio de demostraciones.
+> *Akousmatikoí*. Y *mathēmatikoí*.
 >
-> Escuchen otra vez. *Mathēmatikoí*. ¿Les suena familiar?
+> Los primeros conservaban los *akoúsmata*. Los dichos que habían oído.
 >
-> En griego, *máthēma* puede significar «lo que se aprende». Y esa palabra sigue viva en el nombre de nuestra disciplina. Matemática.
+> Los segundos decían que, en su tradición, se enseñaba también el porqué. Y para eso se daban demostraciones.
+>
+> Escuchen otra vez. *Mathēmatikoí*.
+>
+> En griego, *máthēma* quiere decir, entre otras cosas, «lo que se aprende». Y ahí tienen el nombre de nuestra disciplina. Matemática.
 
-Los rótulos **ἀκουσματικοί**, **μαθηματικοί** y **μάθημα** entran uno a uno con la voz. El testimonio acredita un uso de estas palabras en la tradición pitagórica. Para atribuir su acuñación a la escuela haría falta otra prueba.
+El espectador ya ha oído que el lado de un cuadrado y su diagonal carecen de medida común. La pregunta «¿Podrían demostrarlo?» le permite experimentar la diferencia entre oír un enunciado y entender por qué es cierto.
+
+El testimonio acredita un uso de estas palabras en la tradición pitagórica. Para atribuir su acuñación a la escuela haría falta otra prueba.
 
 ### Guía interna de locución para este ejemplo
 
@@ -65,6 +75,7 @@ Los rótulos **ἀκουσματικοί**, **μαθηματικοί** y **μά�
 | ἐσωτερικοί | *esōterikoí* | e-so-te-ri-**kói** |
 | ἀκουσματικοί | *akousmatikoí* | a-kus-ma-ti-**kói** |
 | μαθηματικοί | *mathēmatikoí* | ma-te-ma-ti-**kói** |
+| ἀκούσματα | *akoúsmata* | a-**kús**-ma-ta |
 | μάθημα | *máthēma* | **má**-te-ma |
 
 Se adopta aquí una lectura aproximada de base clásica para hispanohablantes. La terminación «kói» se dice en una sola sílaba, con el diptongo de «hoy». La ayuda simplifica la cantidad vocálica, la aspiración y el acento tonal. Otras lenguas y épocas requieren su propia decisión de lectura.
