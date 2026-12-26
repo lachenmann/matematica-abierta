@@ -4,6 +4,8 @@
 
 [Ver el episodio](https://youtu.be/pAeKs_VLCjA) · [Leer el guion definitivo](GUION.md) · [Leer el artículo](https://matematicaabierta.cl/blog/que-dice-realmente-jamblico-sobre-hipaso.html) · [Índice audiovisual](../../README.md)
 
+**Revisión posterior para visionado · 28 min 58 s.** El [nuevo montaje](revision-narrativa/README.md) desarrolla la escena de la tumba y la conclusión, y corrige la firma. Los enlaces y tiempos de esta página documentan la edición ampliada publicada.
+
 > «Fue el primero que nos lo explicó».
 
 Al quitar «nos», el primero en explicar algo a una clase puede convertirse en el primero en explicarlo en el mundo. Basta cambiar «explicó» por «descubrió» para atribuirle el hallazgo. La película permite que el espectador haga esas dos operaciones y luego las reconozca al leer a Jámblico. Al final devolvemos «nos» a la frase.
@@ -14,6 +16,7 @@ Al quitar «nos», el primero en explicar algo a una clase puede convertirse en 
 | --- | --- |
 | [Papel y sombra](../../cinematicas-de-divulgacion/README.md) | La luz y la paleta vienen de *La tablilla del umbral*. Para la pincelada y los rostros, manda el último ajuste de los planos de cubierta. |
 | [Las palabras y su historia](../README.md) | Al abreviar, se conservan las palabras que cambian la comprensión de una idea o una práctica. La voz las pronuncia, la pantalla muestra la grafía original y el relato les devuelve su contexto. |
+| [Narración y demostración](../narracion.md) | Contar qué unía a los compañeros y qué significó la expulsión. Conservar los pasos de cada prueba y el tiempo para pensarlos. |
 | [Archivo del trabajo audiovisual](../../README.md) | Las decisiones y las fuentes editables se documentan en GitHub. Las tomas, pruebas y materiales de producción externos van a **Taller**, fuera de la bóveda. En Obsidian solo se guardan manuscritos para leer. |
 
 El límite de duración, las tres pruebas, la elección de la toma B y la apertura en el barco pertenecen a este episodio. La próxima película puede tener otra estructura.

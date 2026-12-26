@@ -14,6 +14,8 @@ approved: 2026-12-26
 
 **En todos los videos de divulgación de MA, las palabras que ayudan a entender una idea, una práctica o una época se conservan en la lengua original, se pronuncian y se explican dentro del relato.** La pauta se aplica a cualquier lengua y a cualquier duración, también al adaptar un artículo o abreviar un guion.
 
+[Cómo contar una historia y explicar una demostración](narracion.md)
+
 ## Qué conservar al abreviar
 
 Antes de cortar un pasaje, pregúntate qué perdería el espectador si oyera únicamente la traducción. ¿Reconocería una palabra que usa hoy? ¿Entendería por qué una comunidad distinguía dos cosas que hoy confundimos? ¿Cambiaría su lectura de un testimonio o de una demostración?
