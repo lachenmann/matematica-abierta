@@ -1,21 +1,11 @@
 ## 6.10. Notas de cierre y control fundacional {#sec-ta-6-10}
 
-Toda la aritmética del capítulo se construyó dentro de ZF. Los usos conjuntistas nuevos se reducen a productos cartesianos y Separación para formar los grafos y subconjuntos definidos. Las elecciones de testigos en las demostraciones son siempre finitas o locales; no se ha utilizado el axioma de elección.
+**El papel de los racionales.** En una cortadura no hay último elemento. Esta condición permite pasar de un racional interior a otro mayor, pero no precisa cuánto nos acercamos al exterior. El lema de frontera [6.3.1](#sec-ta-6-3) asegura que para todo paso racional $h>0$ existe un $a\in\alpha$ tal que $a+h\notin\alpha$. Aquí se invoca directamente la propiedad arquimediana de $\mathbb Q$. El lema interviene después en las pruebas de las leyes del opuesto y del inverso positivo. La densidad racional, por su parte, permite intercalar los testigos que exigen las desigualdades estrictas. En ningún punto de la construcción hemos supuesto la existencia de supremos en $\mathbb R_D$.
 
-Las propiedades fuertes de $\mathbb Q$ utilizadas en puntos específicos fueron:
+**Existencia y elección.** Por separación formamos los conjuntos de racionales que definen las operaciones y, dentro de los productos cartesianos correspondientes, sus grafos. La demostración de que la suma es una cortadura ya ilustra dónde interviene la lógica clásica. Si sabemos solo que una cortadura difiere del vacío y de $\mathbb Q$, el paso a un racional interior y a otro exterior requiere justificación. Una vez obtenidos, los usamos en la demostración para esa cortadura particular. No hace falta una función que elija simultáneamente tales racionales para todas las cortaduras. El argumento se desarrolla en ZF sin el axioma de elección.
 
-- densidad del orden racional;
-- propiedad arquimediana, exclusivamente en el lema de aproximación de frontera;
-- estructura de cuerpo ordenado ya construida.
+**Alcance del cálculo.** Para probar la conmutatividad del producto basta permutar las cláusulas que definen el conjunto candidato y usar la simetría del conjunto generado por los productos de racionales positivos. Para afirmar que el producto está definido como cortadura para todo par de factores usamos, en cambio, la tricotomía de signos. Algo análogo ocurre con el inverso de una cortadura no nula. Saber que una de las cláusulas se cumple deja abierta la cuestión de cómo reconocerla a partir de los datos con que se presenta una cortadura. Un procedimiento de cálculo exigiría precisar esos datos y mostrar cómo obtener de ellos una presentación del resultado.
 
-No se ha utilizado la propiedad del supremo ni ninguna forma de completitud. Por tanto, el próximo capítulo podrá demostrar la completitud de $\mathbb R_D$ sin circularidad.
+**Nota de verificación.** El [cotejo de las declaraciones de Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/CIERRE-C06.md) identifica los enunciados formales y señala las diferencias entre las demostraciones.
 
-La auditoría fundacional distingue además dos capas. Las operaciones anteriores existen extensionalmente sobre todas las cortaduras clásicas, pero varias construcciones —opuesto, producto signado e inverso— heredan pasos clásicos de obtención de testigos o tricotomía de signo. En particular,
-$$
-\boxed{
-\text{aritmética bien definida en }\mathbb R_D
-\not\Rightarrow
-\text{aritmética computable sobre una presentación arbitraria de cortaduras}.
-}
-$$
-No se ha introducido en este capítulo una noción de “cortadura computable”; esa cuestión requerirá una representación intensional estable bajo las operaciones.
+[Continuar con el capítulo 7 · Completitud de los reales de Dedekind](tratado-de-analisis-capitulo-7-completitud-de-los-reales-de-dedekind.md)
