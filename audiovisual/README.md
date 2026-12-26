@@ -24,6 +24,8 @@ El caso de referencia es la proposición 4.2 de *Análisis in extenso*, volumen 
 
 **[Papel y sombra · Cinemáticas de divulgación](cinematicas-de-divulgacion/README.md)** · Dirección visual de las escenas narrativas en acuarela. *La tablilla del umbral* fija la luz y la paleta. El montaje final de *Hipaso* fija la pincelada y el grado de detalle de los rostros.
 
+**[Hipaso · Decisiones y fuentes de producción](divulgacion/hipaso/README.md)** · Guion de la edición ampliada, muestras de acuarela, locución, demostraciones en Manim, montaje y comprobación de los archivos publicados. El registro distingue las decisiones del piloto de los criterios para la serie.
+
 ## Dónde guardar el desarrollo de vídeo
 
 Documenta el desarrollo audiovisual en este directorio del repositorio. Si un material no corresponde al repositorio, guárdalo en la carpeta **Taller**, fuera de la bóveda. La bóveda de Obsidian se reserva exclusivamente para los manuscritos de lectura humana. Mantén fuera de ella las guías de producción, las plantillas, el código, las pruebas, los recursos y los archivos de montaje.

@@ -12,6 +12,8 @@ approved: 2026-12-26
 
 ## Dos referencias para pintar
 
+[La tablilla del umbral](../divulgacion/hipaso/referencias/la-tablilla-del-umbral.jpg) · [Hoja de aprobación de rostros](../divulgacion/hipaso/referencias/nueve-planos.jpg) · [Las dos escenas de la ampliación](../divulgacion/hipaso/README.md#qué-aspecto-se-aprobó)
+
 **Luz y color.** En [*La tablilla del umbral* (26:00)](https://youtu.be/pAeKs_VLCjA?t=1560), el muro iluminado ocupa casi todo el plano. La sombra del árbol conduce la mirada hasta dos pequeñas figuras en el vano de una puerta. Conserva esa relación entre el espacio y el gesto. Cada episodio elige su época, su paisaje y sus objetos.
 
 **Pincelada y rostros.** Toma como modelo el [primer plano de Hipaso (00:30)](https://youtu.be/pAeKs_VLCjA?t=30). La pincelada es un poco más suelta que en la escena del umbral. Una sombra bajo la ceja, la inclinación de la cabeza y la mano abierta bastan para que entendamos la pregunta. Mantén ese grado de síntesis incluso en el mayor acercamiento de cámara.

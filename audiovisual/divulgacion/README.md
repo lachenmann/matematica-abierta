@@ -32,6 +32,8 @@ Reserva para el artículo completo el aparato crítico, las variantes textuales 
 
 ## Ejemplo de aplicación · Hipaso
 
+[Guion y decisiones de montaje](hipaso/README.md) · [Pronunciación y pausas](hipaso/locucion/README.md)
+
 En la edición ampliada de *¿Qué dice realmente Jámblico sobre Hipaso?*, dos escenas permiten oír en griego palabras que seguimos usando en español. La primera recupera un detalle del [artículo de MA](../../blog/que-dice-realmente-jamblico-sobre-hipaso.qmd). La segunda prepara una demostración.
 
 ### ¿Dentro de qué?
