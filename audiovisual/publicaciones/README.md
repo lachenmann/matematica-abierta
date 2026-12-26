@@ -9,7 +9,7 @@ Cada video del canal tiene aquí una carpeta con sus metadatos, y su ficha en PD
 | `video.json` | Título, enlace, fecha, duración, listas, etiquetas, ficha y declaraciones de YouTube | Sí |
 | `descripcion.txt` | La descripción tal como está en YouTube, con los capítulos | Sí |
 | `subtitulos.srt` | Los subtítulos subidos | En los videos nuevos |
-| `miniatura.png` | La miniatura publicada | En los videos nuevos |
+| `miniatura.png` o `miniatura.jpg` | La miniatura publicada | En los videos nuevos |
 | `comentario-fijado.txt` | El comentario fijado | Si lo hay |
 | `ficha.tex` | La fuente de la ficha en PDF. Se compila con XeLaTeX y necesita las familias Lora, DM Sans y DM Mono en una carpeta `fuentes/` | En los videos nuevos con ficha |
 
@@ -35,6 +35,7 @@ La ficha se publica antes que el video. Así la descripción sale con un enlace 
 <!-- indice:inicio -->
 | Publicado | Video | Duración | Ficha | Subtítulos |
 |---|---|---|---|---|
+| 2026-12-26 | [¿Qué dice realmente Jámblico sobre Hipaso?](videos/divulgacion-hipaso/video.json) | 25:43 | — | propios |
 | 2026-12-25 | [Supremo e ínfimo – Cálculo I · Ejercicios resueltos 06](videos/calculo-i-ejercicios-06-supremo-e-infimo/video.json) | 5:53 | [PDF](../../cursos/calculo-i/fichas/supremo-e-infimo.pdf) | propios |
 | 2026-12-19 | [Desigualdad de Bernoulli – Demostración y 4 ejercicios resueltos](videos/calculo-i-desigualdad-de-bernoulli/video.json) | 7:17 | [PDF](../../cursos/calculo-i/fichas/bernoulli.pdf) | propios |
 | 2026-12-19 | [Desigualdad triangular: demostración y ejercicios – Cálculo I](videos/calculo-i-desigualdad-triangular/video.json) | 7:44 | [PDF](../../cursos/calculo-i/fichas/desigualdad-triangular.pdf) | propios |

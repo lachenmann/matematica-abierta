@@ -18,6 +18,12 @@ El formato describe cómo se presenta el argumento. Los tres niveles anteriores 
 
 El caso de referencia es la proposición 4.2 de *Análisis in extenso*, volumen I, «Cortaduras racionales». Para preparar otra lectura, usa la [plantilla de guion y revisión](lectura-animada-de-demostraciones/PLANTILLA.md).
 
+**[Papel y sombra · Cinemáticas de divulgación](cinematicas-de-divulgacion/README.md)** · Dirección visual de las escenas narrativas en acuarela. *La tablilla del umbral* fija la luz y la paleta. El montaje final de *Hipaso* fija la pincelada y el grado de detalle de los rostros.
+
+## Dónde guardar el desarrollo de vídeo
+
+Documenta el desarrollo audiovisual en este directorio del repositorio. Si un material no corresponde al repositorio, guárdalo en la carpeta **Taller**, fuera de la bóveda. La bóveda de Obsidian se reserva exclusivamente para los manuscritos de lectura humana. Mantén fuera de ella las guías de producción, las plantillas, el código, las pruebas, los recursos y los archivos de montaje.
+
 ## Publicación
 
 El [registro de videos](publicaciones/README.md) guarda los metadatos de cada video publicado y describe el procedimiento, desde la ficha en PDF hasta el comentario fijado. Los MP4 no se guardan en el repositorio.
