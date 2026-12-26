@@ -1,59 +1,40 @@
 ## 5.3. Una cortadura que no proviene de ningún racional {#sec-ta-5-3}
 
-Las secciones $\delta_q$ muestran que todo racional determina una cortadura. Pero eso no demuestra todavía que $\mathbb R_D$ sea una ampliación genuina de $\mathbb Q$. Podría ocurrir, en principio, que toda cortadura fuera de la forma
+Cada racional $a$ determina una cortadura $\delta_a$. ¿Podemos recorrer así todas las cortaduras? Para encontrar una que quede fuera de esta familia, volvamos al conjunto del capítulo 3,
 
 $$
-\delta_q=\{r\in\mathbb Q:r<q\}.
+S_2=\{q\in\mathbb Q:0\leq q\ \text{y}\ q^2<2\}.
 $$
 
-El conjunto $S_2$ construido en el Capítulo 3 proporciona precisamente el contraejemplo que necesitamos:
-
-$$
-S_2
-=
-\{q\in\mathbb Q:0_{\mathbb Q}\leq q\ \text{y}\ q^2<2_{\mathbb Q}\}.
-$$
-
-Sabemos que $S_2$ es no vacío y está acotado superiormente, pero no posee supremo en $\mathbb Q$. Sin embargo, $S_2$ por sí solo no es la forma adecuada de una cortadura: sólo contiene racionales no negativos. Una sección inferior asociada a una frontera positiva debe contener también todos los racionales negativos.
-
-Esto sugiere completar $S_2$ hacia abajo.
+Sabemos que $S_2$ tiene elementos y cotas superiores racionales, pero carece de supremo en $\mathbb Q$. Como vimos al final del capítulo 4, $S_2$ contiene a $0$ y deja fuera a $-1$. Para obtener un conjunto cerrado hacia abajo debemos incluir todos los racionales negativos.
 
 ### Definición 5.3.1 — Cortadura cuadrática asociada a $2$
 
-Definimos
+Definimos por separación en $\mathbb Q$ el conjunto
 
 $$
-\boxed{
-\alpha_2
-:=
-\{q\in\mathbb Q:q<0_{\mathbb Q}\ \text{o}\ q\in S_2\}.
-}
+\boxed{\alpha_2:=\{q\in\mathbb Q:q<0\ \text{o}\ q\in S_2\}.}
 $$
 
-El conjunto existe por Separación sobre $\mathbb Q$.
-
-Utilizando la definición de $S_2$, podemos escribir equivalentemente
+Para decidir si un racional $q$ pertenece a $\alpha_2$, basta comprobar si se cumple alguna de las dos desigualdades
 
 $$
-\alpha_2
-=
-\left\{
-q\in\mathbb Q:
-q<0_{\mathbb Q}
-\ \text{o}\\
-\bigl(0_{\mathbb Q}\leq q\ \text{y}\ q^2<2_{\mathbb Q}\bigr)
-\right\}.
+q<0\qquad\text{o}\qquad q^2<2.
 $$
 
-No hemos introducido ningún número llamado $\sqrt2$. El objeto $\alpha_2$ está definido enteramente mediante racionales y relaciones ya construidas.
+En efecto, si $q<0$, pertenece a $\alpha_2$ cualquiera que sea su cuadrado. Si $0\leq q$, la pertenencia equivale a $q\in S_2$, es decir, a $q^2<2$. La tricotomía racional (proposición [3.7.6](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-tricotomia-decidible-racionales)) permite distinguir ambos casos.
 
-Además, la pertenencia a $\alpha_2$ es decidible sobre nombres racionales. En efecto, Proposición 3.7.6 — Tricotomía decidible de los racionales permite decidir el signo de $q$, y la aritmética y el orden de $\mathbb Q$ permiten decidir $q^2<2$. Por tanto
+Así, $-2$ pertenece a $\alpha_2$ aunque $(-2)^2>2$. También $0$ pertenece a $\alpha_2$, pues $0^2<2$. Para comparar dos fracciones positivas cercanas a la frontera, observemos que
+
 $$
-\boxed{
-q\in\alpha_2
-}
+\left(\frac75\right)^2=\frac{49}{25}<2,
+\qquad
+\left(\frac{10}{7}\right)^2=\frac{100}{49}>2.
 $$
-es un predicado decidible para cada $q\in\mathbb Q$. La futura dificultad efectiva de la construcción de Dedekind no reside en esta cortadura concreta, sino en la totalidad de todas las cortaduras.
+
+Por tanto, $7/5$ queda dentro de $\alpha_2$ y $10/7$ queda fuera. Solo hemos efectuado cálculos en $\mathbb Q$. La definición no presupone la existencia de una raíz cuadrada de $2$.
+
+> **Sobre el cálculo.** Dado un nombre fraccionario de $q$, podemos comparar el racional con cero y su cuadrado con dos. En Lean se ha verificado que el procedimiento acepta exactamente los nombres de los elementos de $\alpha_2$ y que conserva la respuesta al cambiar de representante. Por ejemplo, $7/5$ y $(-14)/(-10)$ dan la misma respuesta. El nombre se suministra como dato. Esta verificación no ofrece un método para extraerlo de una clase racional arbitraria ni para decidir la pertenencia a cualquier cortadura.
 
 ### Proposición 5.3.2 — $\alpha_2$ es una cortadura de Dedekind
 
@@ -67,104 +48,53 @@ $$
 
 **Demostración.**
 
-Verificaremos directamente las cuatro condiciones de Definición 5.1.1 — Cortadura de Dedekind.
+Comprobaremos las cuatro condiciones de la definición [5.1.1](#sec-ta-5-1).
 
-**Habitabilidad.** Se tiene $0_{\mathbb Q}\in\alpha_2$, pues
-
-$$
-0_{\mathbb Q}\leq0_{\mathbb Q},
-\qquad
-0_{\mathbb Q}^2=0_{\mathbb Q}<2_{\mathbb Q}.
-$$
-
-En particular, $\alpha_2\neq\varnothing$.
-
-**Propiedad.** El racional $2_{\mathbb Q}$ no pertenece a $\alpha_2$: es positivo y
+**Un elemento interior y otro exterior.** Ya vimos que $0\in\alpha_2$. En cambio, $2>0$ y $2^2=4>2$, luego $2\notin\alpha_2$. De aquí se siguen las dos primeras condiciones,
 
 $$
-2_{\mathbb Q}^2=4_{\mathbb Q}\not<2_{\mathbb Q}.
+\alpha_2\ne\varnothing,\qquad \alpha_2\ne\mathbb Q.
 $$
 
-Por tanto $\alpha_2\neq\mathbb Q$.
-
-**Clausura inferior.** Sean $q\in\alpha_2$ y $r<q$. Si $q<0_{\mathbb Q}$, entonces $r<0_{\mathbb Q}$ y $r\in\alpha_2$. Supongamos ahora
-
-$$
-0_{\mathbb Q}\leq q,
-\qquad
-q^2<2_{\mathbb Q}.
-$$
-
-La comparación racional decidible Proposición 3.7.6 — Tricotomía decidible de los racionales permite separar $r<0$ de $0\leq r$. En el primer caso $r\in\alpha_2$. En el segundo,
-
-$$
-0\leq r<q,
-$$
-
-y la estricta monotonía del cuadrado sobre los racionales no negativos (Lema 3.9.6 — Estricta monotonía del cuadrado en los racionales no negativos) da
+**Clausura inferior.** Sean $q\in\alpha_2$ y $r\in\mathbb Q$ con $r<q$. Por la proposición [3.7.6](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-tricotomia-decidible-racionales) podemos distinguir si $r<0$ o $0\leq r$. En el primer caso $r\in\alpha_2$ por definición. En el segundo, $0\leq r<q$, de modo que $q>0$ y, por pertenecer a $\alpha_2$, cumple $q^2<2$. La monotonía estricta del cuadrado sobre los racionales no negativos (lema [3.9.6](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-monotonia-cuadrado-no-negativos)) da
 
 $$
 r^2<q^2<2.
 $$
 
-Luego $r\in\alpha_2$.
+Por tanto, $r\in S_2\subseteq\alpha_2$.
 
-**Ausencia de máximo.** Sea $q\in\alpha_2$. Si $q<0$, la densidad racional proporciona $r$ con
+**Ausencia de máximo.** Fijemos $q\in\alpha_2$. Si $q<0$, por la densidad de $\mathbb Q$ existe un racional $r$ con $q<r<0$. Este $r$ pertenece a $\alpha_2$.
 
-$$
-q<r<0,
-$$
-
-y entonces $r\in\alpha_2$.
-
-Supongamos ahora $0\leq q$ y $q^2<2$. Definimos
+Supongamos ahora que $0\leq q$. Buscamos un incremento racional $h>0$ que mantenga el cuadrado de $q+h$ por debajo de $2$. La diferencia disponible es $d:=2-q^2>0$. Como
 
 $$
-d:=2-q^2>0,
-\qquad
-h:=\frac{d}{2(2q+1)}>0,
-\qquad
-r:=q+h.
+(q+h)^2-q^2=2qh+h^2,
 $$
 
-Como $q\geq0$, tenemos $2(2q+1)\geq2$ y, puesto que $0<d\leq2$, resulta $0<h\leq1$. En particular,
+si conseguimos que $h\leq1$, tendremos $h^2\leq h$ y bastará exigir que $(2q+1)h<d$. Para que este último producto sea exactamente la mitad de $d$, tomemos
 
 $$
-h^2\leq h.
+h:=\frac{d}{2(2q+1)}.
 $$
 
-Por tanto
+El denominador es al menos $2$, pues $q\geq0$. Además $0<d\leq2$, de donde $0<h\leq1$. Se cumple, en efecto,
 
 $$
-2qh+h^2
-\leq
-(2q+1)h
-=
-\frac d2
-<d.
+2qh+h^2\leq (2q+1)h=\frac d2<d.
 $$
 
-Así,
+Así, el racional $r:=q+h$ es mayor que $q$, es positivo y satisface
 
 $$
-r^2
-=(q+h)^2
-=q^2+2qh+h^2
-<q^2+d
-=2.
+r^2<q^2+d=2.
 $$
 
-Además $q<r$ y $0<r$, de modo que $r\in\alpha_2$. Por consiguiente $\alpha_2$ no posee máximo.
+Por tanto, $r\in S_2\subseteq\alpha_2$. El cálculo incluye el caso $q=0$, en el que $d=2$ y $h=1$.
 
-Se cumplen las cuatro condiciones de Definición 5.1.1 — Cortadura de Dedekind; por Definición 5.1.3 — Conjunto subyacente del modelo de Dedekind,
+Se cumplen las cuatro condiciones de la definición [5.1.1](#sec-ta-5-1). Por la definición [5.1.3](#sec-ta-5-1), concluimos que $\alpha_2\in\mathbb R_D$. ∎
 
-$$
-\boxed{\alpha_2\in\mathbb R_D.}
-$$
-
-∎
-
-La demostración es completamente local: ya no depende de la inexistencia de un supremo racional para $S_2$.
+Hemos demostrado directamente que $\alpha_2$ es una cortadura. Para distinguirla de las secciones racionales también nos bastará trabajar con racionales concretos.
 
 ### Proposición 5.3.3 — $\alpha_2$ no es una cortadura racional
 
@@ -178,72 +108,44 @@ $$
 
 **Demostración.**
 
-Sea $a\in\mathbb Q$. Demostraremos directamente que $\alpha_2\neq\delta_a$.
+Fijemos $a\in\mathbb Q$. Encontraremos un racional que pertenece a uno solo de los conjuntos $\alpha_2$ y $\delta_a$.
 
-Si $a\leq0$, entonces $0\in\alpha_2$, mientras que
+**Si $a\leq0$**, el propio $0$ los distingue. Tenemos $0\in\alpha_2$ y $0\notin\delta_a$, pues para pertenecer a $\delta_a$ tendría que cumplir $0<a$.
 
-$$
-0\notin\delta_a,
-$$
+Supongamos de aquí en adelante que $a>0$. Comparemos $a^2$ con $2$. Por el teorema [3.9.5](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-no-raiz-racional-dos) queda excluida la igualdad, de modo que la tricotomía racional deja dos casos.
 
-pues $0<a$ es falso.
+**Si $a^2<2$**, tenemos $a\in S_2\subseteq\alpha_2$. En cambio, $a\notin\delta_a$ porque $a<a$ es imposible.
 
-Supongamos ahora $0<a$. Por la decidibilidad del orden racional aplicada a $a^2$ y $2$, y por Teorema 3.9.5 — No existe una raíz cuadrada racional de $2$, que excluye $a^2=2$, quedan exactamente dos posibilidades.
+**Si $2<a^2$**, el racional $a$ queda fuera de ambos conjuntos. Para distinguirlos buscaremos un racional positivo algo menor que $a$ cuyo cuadrado siga siendo mayor que $2$.
 
-**Caso 1: $a^2<2$.** Entonces $a\in\alpha_2$, pero por irreflexividad
+Escribamos $d:=a^2-2$ y tomemos
 
 $$
-a\notin\delta_a.
+h:=\frac{d}{2(2a+1)},\qquad b:=a-h.
 $$
 
-**Caso 2: $2<a^2$.** Pongamos
+Veamos primero que $b$ es positivo. Como $0<a<2a+1$, tenemos
 
 $$
-d:=a^2-2>0,
-\qquad
-h:=\frac{d}{2(2a+1)}>0,
-\qquad
-b:=a-h.
+0<d<a^2<a(2a+1).
 $$
 
-Como
+Al dividir por $2(2a+1)>0$ obtenemos $0<h<a/2<a$. Por tanto, $0<b<a$ y $b\in\delta_a$.
+
+Queda por comprobar que al pasar de $a$ a $b$ el cuadrado disminuye en menos de $d$. De $a<2a+1$ y $h>0$ se sigue que
 
 $$
-d=a^2-2<a^2<a(2a+1),
+2ah<2(2a+1)h=d.
 $$
 
-obtenemos $h<a/2<a$, de modo que
+Por consiguiente,
 
 $$
-0<b<a.
+b^2=a^2-2ah+h^2>a^2-d=2.
 $$
 
-Además
+Como $b>0$, resulta $b\notin\alpha_2$.
 
-$$
-2ah=\frac{ad}{2a+1}<d.
-$$
+En cada caso hemos exhibido un racional que distingue las dos cortaduras. Así, $\alpha_2\ne\delta_a$ para todo $a\in\mathbb Q$. ∎
 
-Por tanto
-
-$$
-b^2
-=(a-h)^2
-=a^2-2ah+h^2
->a^2-d
-=2.
-$$
-
-Así $b<a$, luego $b\in\delta_a$, pero $b>0$ y $b^2>2$, por lo que $b\notin\alpha_2$.
-
-En todos los casos existe un racional que distingue $\alpha_2$ de $\delta_a$. Como $a$ era arbitrario,
-
-$$
-\boxed{
-\forall a\in\mathbb Q,\qquad \alpha_2\neq\delta_a.
-}
-$$
-
-∎
-
-La no racionalidad de $\alpha_2$ queda así reducida a la irracionalidad racional de $\sqrt2$ y a perturbaciones racionales explícitas; no utiliza teoría de supremos.
+La prueba usa la inexistencia de un racional de cuadrado $2$ (teorema [3.9.5](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-no-raiz-racional-dos)). La ausencia de supremo racional de $S_2$ motivó la construcción, pero pudimos verificar las propiedades de $\alpha_2$ y distinguirla de cada sección racional sin recurrir a ese hecho.

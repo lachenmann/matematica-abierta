@@ -1,145 +1,81 @@
 ## 5.2. Cortaduras determinadas por racionales {#sec-ta-5-2}
 
-Hemos construido $\mathbb R_D$ como un conjunto de ciertos subconjuntos de $\mathbb Q$, pero todavía no hemos establecido ninguna relación formal entre los racionales y los elementos de este nuevo conjunto.
-
-Si $q\in\mathbb Q$, el candidato natural es el conjunto formado por todos los racionales estrictamente menores que $q$. Ese conjunto representa, dentro del orden racional, todo el lado situado por debajo de la posición de $q$.
-
-Es importante mantener separados los dos objetos. El racional $q$ y el conjunto de racionales menores que $q$ no son el mismo objeto. El segundo será una cortadura que representará posteriormente a $q$ dentro del modelo de Dedekind.
+Volvamos al ejemplo inicial, ahora con un racional cualquiera $q$. Nos proponemos reunir todos los racionales situados estrictamente por debajo de $q$. La desigualdad estricta es esencial. Si admitiéramos también a $q$, obtendríamos un conjunto con máximo.
 
 ### Definición 5.2.1 — Sección inferior determinada por un racional
 
-Sea $q\in\mathbb Q$. Definimos la sección inferior determinada por $q$ mediante
+Sea $q\in\mathbb Q$. La **sección inferior determinada por $q$** es el conjunto
 
 $$
-\boxed{
-\delta_q
-:=
-\{r\in\mathbb Q:r<q\}.
-}
+\boxed{\delta_q:=\{r\in\mathbb Q:r<q\}.}
 $$
 
-Este conjunto existe por Separación aplicada a $\mathbb Q$, pues la condición $r<q$ se expresa mediante el orden racional ya construido.
+La condición $r<q$ se expresa mediante el orden racional. La sección existe por separación en $\mathbb Q$.
 
-La definición no afirma todavía que $\delta_q\in\mathbb R_D$. Para ello debemos verificar las cuatro condiciones de Definición 5.1.1 — Cortadura de Dedekind.
+En particular, $q\notin\delta_q$, pues $q<q$ es falso. Para concluir que $\delta_q$ es una cortadura debemos verificar las cuatro condiciones de la definición [5.1.1](#sec-ta-5-1).
 
-Obsérvese además que
-
-$$
-q\notin\delta_q,
-$$
-
-pues $q<q$ es falso por irreflexividad del orden estricto.
-
-Como la comparación racional es decidible (Proposición 3.7.6 — Tricotomía decidible de los racionales), para $q$ fijo también lo es la membresía:
-$$
-\boxed{
-r\in\delta_q\iff r<q.
-}
-$$
-Así, las cortaduras racionales poseen una presentación efectiva particularmente simple; esto no se extiende automáticamente a una cortadura arbitraria de $\mathbb R_D$.
+> **Comparación efectiva.** Dados nombres fraccionarios de $r$ y de $q$, la tricotomía racional de la proposición [3.7.6](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-tricotomia-decidible-racionales) permite decidir si $r\in\delta_q$. Se comparan los racionales en ese orden y se acepta exactamente cuando el primero es menor que el segundo. Sustituir cualquiera de los dos nombres por otro equivalente deja intacta la respuesta. La verificación en Lean cubre esta prueba de pertenencia sobre nombres suministrados. El dato de $q$ es lo que permite aplicar aquí el comparador racional.
 
 ### Proposición 5.2.2 — Toda sección racional es una cortadura
 
-Para todo $q\in\mathbb Q$,
+Para todo $q\in\mathbb Q$ se cumple
 
 $$
-\boxed{
-\delta_q\in\mathbb R_D.
-}
+\boxed{\delta_q\in\mathbb R_D.}
 $$
 
 **Demostración.**
 
-Sea $q\in\mathbb Q$. Verificamos las cuatro condiciones de Definición 5.1.1 — Cortadura de Dedekind.
+Fijemos $q\in\mathbb Q$ y verifiquemos las condiciones de la definición [5.1.1](#sec-ta-5-1).
 
-**No vaciedad.** Como $\mathbb Q$ es un cuerpo ordenado por Proposición 4.1.4 — $\mathbb Q$ es un cuerpo ordenado, Lema 4.1.3 — Cálculo elemental de signos en un cuerpo ordenado proporciona
-
-$$
-0_{\mathbb Q}<1_{\mathbb Q}.
-$$
-
-Invirtiendo el signo obtenemos
+**No vaciedad.** Como $\mathbb Q$ es un cuerpo ordenado por la proposición [4.1.4](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-q-cuerpo-ordenado), podemos aplicar el lema [4.1.3](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-calculo-signos-cuerpo-ordenado). Tenemos $0_{\mathbb Q}<1_{\mathbb Q}$. Al tomar opuestos y trasladar por $q$ obtenemos sucesivamente
 
 $$
 -1_{\mathbb Q}<0_{\mathbb Q},
-$$
-
-y trasladando por $q$,
-
-$$
+\qquad
 q-1_{\mathbb Q}<q.
 $$
 
-Por tanto
+Así, $q-1_{\mathbb Q}$ pertenece a $\delta_q$.
 
-$$
-q-1_{\mathbb Q}\in\delta_q,
-$$
+**Subconjunto propio.** El propio $q$ es un racional que queda fuera de $\delta_q$. Por tanto, $\delta_q\neq\mathbb Q$.
 
-y $\delta_q\neq\varnothing$.
+**Clausura inferior.** Si $r\in\delta_q$ y $s\in\mathbb Q$ cumple $s<r$, entonces $s<r<q$. Por transitividad, $s<q$, luego $s\in\delta_q$.
 
-**Propiedad.** Por irreflexividad,
-
-$$
-q\not<q.
-$$
-
-Así
-
-$$
-q\notin\delta_q.
-$$
-
-Como $q\in\mathbb Q$, se sigue que
-
-$$
-\delta_q\neq\mathbb Q.
-$$
-
-**Clausura inferior.** Si $r\in\delta_q$ y $s<r$, entonces $r<q$, de modo que
-
-$$
-s<r<q.
-$$
-
-Por transitividad,
-
-$$
-s<q,
-$$
-
-y por tanto $s\in\delta_q$.
-
-**Ausencia de máximo.** Sea $r\in\delta_q$. Entonces $r<q$. Como todo cuerpo ordenado es densamente ordenado, Teorema 4.1.11 — Todo cuerpo ordenado es densamente ordenado proporciona $s\in\mathbb Q$ tal que
+**Ausencia de máximo.** Sea $r\in\delta_q$. De $r<q$ y la densidad de todo cuerpo ordenado, demostrada en el teorema [4.1.11](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-cuerpo-ordenado-denso), obtenemos un racional $s$ tal que
 
 $$
 r<s<q.
 $$
 
-Entonces $s\in\delta_q$ y $r<s$. Por tanto $\delta_q$ no posee máximo.
+La segunda desigualdad asegura que $s\in\delta_q$ y la primera que $s$ supera a $r$.
 
-Se cumplen las cuatro condiciones de Definición 5.1.1 — Cortadura de Dedekind. Por Definición 5.1.3 — Conjunto subyacente del modelo de Dedekind,
+Se cumplen las cuatro condiciones de la definición [5.1.1](#sec-ta-5-1). Por la definición [5.1.3](#sec-ta-5-1), concluimos que $\delta_q\in\mathbb R_D$. ∎
 
-$$
-\boxed{
-\delta_q\in\mathbb R_D.
-}
-$$
+La demostración proporciona los dos testigos. El interior es $q-1_{\mathbb Q}$ y el exterior es $q$. No hizo falta extraerlos de las dos desigualdades de conjuntos.
 
-∎
-
-La proposición anterior proporciona para cada racional $q$ un elemento bien determinado de $\mathbb R_D$. Pero todavía debemos resistir una abreviatura tentadora:
-
-$$
-q\neq\delta_q
-$$
-
-como objetos de nuestra construcción. El miembro izquierdo es un racional construido como clase de equivalencia; el miembro derecho es un subconjunto de $\mathbb Q$.
-
-Lo que hemos establecido es la asignación
+**El racional y su sección.** La relación entre ambos se expresa por la asignación
 
 $$
 q\longmapsto\delta_q.
 $$
 
-Más adelante demostraremos que esta asignación es una función inyectiva que preserva y refleja el orden. Antes conviene responder una cuestión aún más fundamental: ¿toda cortadura es alguna $\delta_q$?
+Que $q$ no pertenezca a su sección se deduce de la irreflexividad del orden. Que $q$ sea distinto de su sección requiere otro argumento. Para probarlo, recordemos cómo se construyeron los racionales.
+
+Cada racional es una clase de pares de enteros. Si uno de sus representantes es $(a,b)$, con $b\neq0$, la misma clase contiene los tres pares
+
+$$
+(a,b),\qquad(2a,2b),\qquad(3a,3b).
+$$
+
+En efecto, multiplicar las dos coordenadas por un entero no nulo conserva la clase, como vimos en [3.2.6](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-criterio-igualdad-racionales). Los enteros $1,2,3$ son distintos y no nulos por la inyectividad de la incrustación de los naturales. Como $b\neq0$, la cancelación en los enteros muestra que $b,2b,3b$ son distintos. También lo son los tres pares, por la igualdad de pares ordenados de 0.3.4.
+
+En cambio, el par de Kuratowski
+
+$$
+(a,b)=\{\{a\},\{a,b\}\}
+$$
+
+tiene a lo sumo dos elementos. Por consiguiente, ningún par ordenado es un racional de los que hemos construido. Tomemos ahora un representante $(a,b)$ de $q$. Este par pertenece a $q$, pero no puede pertenecer a $\delta_q$, cuyos elementos son todos racionales. Queda así probado que $q\neq\delta_q$.
+
+En §5.5 veremos que la asignación $q\mapsto\delta_q$ preserva y refleja el orden. Antes examinaremos si las secciones racionales agotan las cortaduras.
