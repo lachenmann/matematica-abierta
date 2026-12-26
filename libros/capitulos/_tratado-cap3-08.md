@@ -1,237 +1,140 @@
 ## 3.8. Incrustación natural, densidad y propiedad arquimediana {#sec-ta-3-8}
 
-Una vez construido el orden racional y comprobada su compatibilidad con las operaciones, podemos identificar cómo se sitúan canónicamente los naturales dentro de $\mathbb Q$ y demostrar dos propiedades decisivas del orden racional: entre dos racionales distintos siempre hay otro racional, y todo racional queda finalmente por debajo de algún natural canónicamente incorporado.
+Entre dos racionales distintos siempre podemos intercalar otro. También podemos superar cualquier racional dado mediante la imagen de un natural. La primera propiedad se llama *densidad* y la segunda, *propiedad arquimediana*. Para formular esta última precisamos cómo se incorporan los naturales a $\mathbb Q$.
 
 ### Definición 3.8.1 — Incrustación canónica de $\mathbb N$ en $\mathbb Q$ {#ta-incrustacion-natural-nq}
 
-Definimos
+La incrustación de los naturales en los enteros tiene por codominio $\mathbb Z$, que es exactamente el dominio de la incrustación de los enteros en los racionales. Definimos, según [0.6.4](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-identidad-composicion-funciones),
 
 $$
-\boxed{
 \nu_{\mathbb N}^{\mathbb Q}
-:=
-\jmath_{\mathbb Z}^{\mathbb Q}
-\circ
-\iota_{\mathbb N}^{\mathbb Z}.
-}
+:=\jmath_{\mathbb Z}^{\mathbb Q}\circ\iota_{\mathbb N}^{\mathbb Z}.
 $$
 
-Así, para $n\in\mathbb N$,
+Abreviando las tres incrustaciones por $\nu$, $\jmath$ e $\iota$, el triple resultante es
 
 $$
-\boxed{
-\nu(n)=\frac{\iota(n)}{1_{\mathbb Z}}.
-}
+\nu=\langle\mathbb N,\mathbb Q,G_{\jmath}\circ G_{\iota}\rangle.
+$$
+
+Para $n\in\mathbb N$ y $q\in\mathbb Q$, el par $\langle n,q\rangle$ pertenece a su grafo si y solo si existe $a\in\mathbb Z$ con $\langle n,a\rangle\in G_{\iota}$ y $\langle a,q\rangle\in G_{\jmath}$. El único valor intermedio posible es $a=\iota(n)$. Por tanto,
+
+$$
+\boxed{\nu(n)=\jmath(\iota(n))=\frac{\iota(n)}{1_{\mathbb Z}}.}
 $$
 
 ### Corolario 3.8.2 — Propiedades de la incrustación natural {#ta-propiedades-incrustacion-natural-nq}
 
-La función
+La función $\nu:\mathbb N\to\mathbb Q$ es inyectiva, preserva $0$, $1$, la suma y el producto, y preserva y refleja el orden.
+
+**Demostración.**
+
+Si $\nu(m)=\nu(n)$, la inyectividad de $\jmath$ da $\iota(m)=\iota(n)$ y la de $\iota$ da $m=n$. Como ambas funciones preservan el cero y la unidad, tenemos $\nu(0)=0_{\mathbb Q}$ y $\nu(1)=1_{\mathbb Q}$. Aplicando las leyes aritméticas de [2.7.2](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-incrustacion-preserva-aritmetica) y [3.5.2](#ta-incrustacion-entera-preserva-aritmetica) obtenemos
 
 $$
-\nu:\mathbb N\to\mathbb Q
+\begin{aligned}
+\nu(m+n)&=\jmath(\iota(m)+\iota(n))=\nu(m)+\nu(n),\\
+\nu(mn)&=\jmath(\iota(m)\iota(n))=\nu(m)\nu(n).
+\end{aligned}
 $$
 
-es inyectiva y preserva $0$, $1$, suma, producto y orden; además refleja el orden.
-
-**Demostración.**  
-Es la composición de las incrustaciones
+Por la proposición [2.9.5](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-incrustacion-preserva-orden) y la proposición [3.7.9](#ta-incrustacion-zq-preserva-refleja-orden) se cumple
 
 $$
-\iota:\mathbb N\to\mathbb Z
-\qquad\text{y}\qquad
-\jmath:\mathbb Z\to\mathbb Q.
+m\leq n
+\iff\iota(m)\leq_{\mathbb Z}\iota(n)
+\iff\nu(m)\leq_{\mathbb Q}\nu(n).
 $$
 
-La primera es inyectiva y preserva $0$, $1$, suma, producto y orden por los resultados del Capítulo 2. La segunda es inyectiva y preserva $0$, $1$, suma, producto y opuestos por la [Proposición 3.5.2](#ta-incrustacion-entera-preserva-aritmetica), y preserva y refleja el orden por la [Proposición 3.7.9](#ta-incrustacion-zq-preserva-refleja-orden). Por composición, $\nu$ posee las propiedades indicadas. ∎
+∎
 
 ### Teorema 3.8.3 — Densidad del orden racional {#ta-densidad-orden-racional}
 
 *Glosario: [densidad del orden racional](../otros/tratado-de-analisis-glosario.md#gl-densidad-orden-racional)*
 
-Si $x,y\in\mathbb Q$ y
+Si $x,y\in\mathbb Q$ y $x<_{\mathbb Q}y$, existe $z\in\mathbb Q$ tal que
 
 $$
-x<_{\mathbb Q}y,
-$$
-
-existe $z\in\mathbb Q$ tal que
-
-$$
-\boxed{
 x<_{\mathbb Q}z<_{\mathbb Q}y.
-}
 $$
 
-**Demostración.**  
-Por el [Lema 3.7.1](#ta-representante-denominador-positivo), tomemos representaciones con denominador positivo
+**Demostración.**
 
-$$
-x=\frac ab,
-\qquad
-y=\frac cd,
-\qquad
-b,d>0.
-$$
-
-Como $x<y$, el [criterio estricto de comparación cruzada](#ta-criterio-estricto-orden-racional) da
-
-$$
-ad<bc.
-$$
-
-Definimos el mediante
+Por el lema [3.7.1](#ta-representante-denominador-positivo) podemos escribir $x=a/b$ e $y=c/d$ con $b,d>0$. Por el corolario [3.7.7](#ta-criterio-estricto-orden-racional) la hipótesis equivale a $ad<bc$. Sumemos los numeradores entre sí y los denominadores entre sí para formar la fracción *mediante*
 
 $$
 z:=\frac{a+c}{b+d}.
 $$
 
-El denominador $b+d$ es positivo. En efecto, de $0<d$ obtenemos $0\leq d$, y por compatibilidad con la suma,
+El denominador es positivo, pues de $0\leq d$ se sigue que $0<b=b+0\leq b+d$. Si $b+d=0$, tendríamos $b\leq0$, lo que contradice $0<b$.
+
+Por el corolario [3.7.7](#ta-criterio-estricto-orden-racional) basta probar $a(b+d)<b(a+c)$ y $(a+c)d<(b+d)c$. Ambas desigualdades se obtienen trasladando $ad<bc$. En efecto, el lema [3.1.2](#ta-invariancia-orden-traslacion-enteros) conserva la desigualdad no estricta al sumar un mismo entero, y la cancelación aditiva excluye que los resultados sean iguales. Sumando $ab$ en el primer caso y $cd$ en el segundo, obtenemos
 
 $$
-b=b+0\leq b+d.
+\begin{aligned}
+a(b+d)&=ab+ad<ab+bc=b(a+c),\\
+(a+c)d&=ad+cd<bc+cd=(b+d)c.
+\end{aligned}
 $$
 
-Si hubiera igualdad $b=b+d$, la cancelación aditiva daría $d=0$, contradicción. Así $b<b+d$; como $0<b$, por transitividad
+Los tres denominadores son positivos, de modo que el corolario [3.7.7](#ta-criterio-estricto-orden-racional) da $x<z<y$. ∎
 
-$$
-0<b+d.
-$$
-
-Para comparar $x$ con $z$, por el criterio estricto de comparación cruzada basta demostrar
-
-$$
-a(b+d)<b(a+c).
-$$
-
-Tras expandir, esta desigualdad es
-
-$$
-ab+ad<ab+bc,
-$$
-
-que se sigue de $ad<bc$ por invariancia estricta bajo traslación: la invariancia del orden entero por traslación preserva la desigualdad no estricta, y la cancelación aditiva impide que aparezca una igualdad después de sumar $ab$ a ambos miembros.
-
-Análogamente,
-
-$$
-(a+c)d<(b+d)c
-$$
-
-equivale a
-
-$$
-ad+cd<bc+cd,
-$$
-
-y nuevamente se sigue de $ad<bc$ por el mismo argumento de traslación estricta. Los denominadores $b$, $d$ y $b+d$ son positivos, de modo que el criterio estricto convierte estas dos desigualdades cruzadas en
-
-$$
-x<z<y.
-$$
-
-∎
+El valor intermedio puede depender de las fracciones elegidas. Por ejemplo, con $1/3$ y $1/2$ obtenemos $2/5$. Si escribimos el primer racional como $2/6$, obtenemos $3/8$. Ambos valores están entre los extremos. La densidad solo exige la existencia de uno.
 
 ### Definición 3.8.4 — Propiedad arquimediana de $\mathbb Q$ {#ta-propiedad-arquimediana-q}
 
 *Glosario: [propiedad arquimediana](../otros/tratado-de-analisis-glosario.md#gl-propiedad-arquimediana)*
 
-Diremos que $\mathbb Q$ satisface la propiedad arquimediana respecto de su copia canónica de $\mathbb N$ si
+Decimos que $\mathbb Q$ satisface la *propiedad arquimediana* respecto de su copia canónica de $\mathbb N$ cuando
 
 $$
-\boxed{
-\forall q\in\mathbb Q\;
-\exists n\in\mathbb N
-\quad
-q<_{\mathbb Q}\nu(n).
-}
+\forall q\in\mathbb Q\;\exists n\in\mathbb N\quad q<_{\mathbb Q}\nu(n).
 $$
 
 ### Teorema 3.8.5 — $\mathbb Q$ es arquimediano {#ta-q-arquimediano}
 
-$\mathbb Q$ satisface la propiedad arquimediana de la Definición 3.8.4.
+$\mathbb Q$ satisface la propiedad arquimediana de la definición [3.8.4](#ta-propiedad-arquimediana-q).
 
-**Demostración.**  
-Sea $q\in\mathbb Q$. Por el [Lema 3.7.1](#ta-representante-denominador-positivo) podemos escribir
+**Demostración.**
 
-$$
-q=\frac a{\iota(k)}
-$$
-
-con $k\in\mathbb N$, $k\neq0$, y $\iota(k)>0$.
-
-Si $a\leq0_{\mathbb Z}$, entonces
+Sea $q\in\mathbb Q$. Por el lema [3.7.1](#ta-representante-denominador-positivo) podemos escribir
 
 $$
-a<\iota(k)=\iota(k)\iota(1),
+q=\frac a{\iota(k)},\qquad k\in\mathbb N,\qquad k\neq0,\qquad \iota(k)>0.
 $$
 
-porque $\iota(k)>0$ y $\iota(k)=\iota(k)\iota(1)$. Como ambos denominadores son positivos, el criterio estricto de comparación cruzada convierte esta desigualdad en
+Buscamos un natural $n$ tal que $a<\iota(k)\iota(n)$. Esta es la desigualdad cruzada que corresponde a $q<\nu(n)$, pues $\nu(n)$ tiene denominador uno.
+
+**Si $a\leq0_{\mathbb Z}$**, basta tomar $n=1$. En efecto,
 
 $$
-q<\nu(1).
+a\leq0_{\mathbb Z}<\iota(k)=\iota(k)\iota(1)
 $$
 
-Supongamos ahora $a>0$. La forma normal con signo en $\mathbb Z$ obliga a que exista $m\in\mathbb N$, $m\neq0$, con
+y el corolario [3.7.7](#ta-criterio-estricto-orden-racional) da $q<\nu(1)$.
+
+**Si $a>0_{\mathbb Z}$**, la forma normal con signo de [2.8.1](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-forma-normal-signo) da $a=\iota(m)$ para algún natural $m\neq0$. En efecto, la otra forma no nula sería $a=-\iota(m)$. Como $0\leq\iota(m)$, al sumar $-\iota(m)$ obtendríamos $a\leq0$, lo que contradice la hipótesis.
+
+Tomemos $n=S(m)$. Tenemos $m<n$ porque $m\in S(m)$ por definición del sucesor y el orden estricto entre naturales coincide con la pertenencia por [1.6.12](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-orden-estricto-pertenencia). Veamos por qué al multiplicar $n$ por $k$ se conserva la cota estricta sobre $m$.
+
+Como $k\neq0$, por el teorema [1.2.7](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-predecesor-natural) existe $r\in\mathbb N$ tal que $k=S(r)=1+r$. Por distributividad y por la ley de la unidad,
 
 $$
-a=\iota(m).
+kn=(1+r)n=n+rn.
 $$
 
-Tomemos
+El sumando $rn$ muestra que $n\leq kn$. En consecuencia, $m<kn$. En efecto, por transitividad $m\leq kn$, y si $m=kn$ tendríamos $n\leq m$, en contradicción con $m<n$.
+
+Por la proposición [2.9.5](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-incrustacion-preserva-orden) se sigue que $\iota(m)\leq\iota(kn)$, y la inyectividad de $\iota$ (proposición [2.7.2](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-incrustacion-preserva-aritmetica)) excluye la igualdad. Como $\iota$ preserva productos (proposición [2.7.2](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-incrustacion-preserva-aritmetica)), concluimos que
 
 $$
-n:=S(m).
+a=\iota(m)<\iota(kn)=\iota(k)\iota(n).
 $$
 
-Como $k\neq0$, el teorema de predecesor da $r\in\mathbb N$ con $k=S(r)$. Por las leyes de la suma natural,
+Por el corolario [3.7.7](#ta-criterio-estricto-orden-racional) obtenemos
 
 $$
-k=1+r.
+q=\frac{\iota(m)}{\iota(k)}<\frac{\iota(n)}{1_{\mathbb Z}}=\nu(n).
 $$
 
-Entonces
-
-$$
-kn=(1+r)n=n+rn,
-$$
-
-de modo que
-
-$$
-n\leq kn.
-$$
-
-Además $m<S(m)=n$. Por transitividad,
-
-$$
-m<kn.
-$$
-
-La relación $m<kn$ significa $m\leq kn$ y $m\neq kn$. La incrustación $\iota:\mathbb N\to\mathbb Z$ preserva la desigualdad no estricta y, por su inyectividad, preserva también esta desigualdad estricta; por tanto
-
-$$
-a=\iota(m)<\iota(kn).
-$$
-
-Como $\iota$ preserva productos,
-
-$$
-\iota(kn)=\iota(k)\iota(n).
-$$
-
-El denominador $\iota(k)$ es positivo, así que el criterio estricto de comparación cruzada da
-
-$$
-q
-=
-\frac{\iota(m)}{\iota(k)}
-<
-\frac{\iota(n)}{1}
-=
-\nu(n).
-$$
-
-En ambos casos se encuentra el natural requerido. ∎
-
----
+En ambos casos hemos encontrado un natural cuya imagen es estrictamente mayor que $q$. ∎

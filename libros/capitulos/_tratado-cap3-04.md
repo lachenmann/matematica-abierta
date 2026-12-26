@@ -1,14 +1,6 @@
 ## 3.4. Producto y estructura de cuerpo {#sec-ta-3-4}
 
-La multiplicación racional debe construirse con la misma cautela que la suma: primero sobre representantes y sólo después sobre clases. La fórmula esperada
-
-$$
-\frac ab\cdot\frac cd
-=
-\frac{ac}{bd}
-$$
-
-sólo será una operación sobre $\mathbb Q$ una vez comprobado que el denominador resultante sigue siendo no nulo y que el valor no depende de los representantes elegidos.
+La regla para el producto es más sencilla que la de la suma. Multiplicaremos los numeradores entre sí y los denominadores entre sí. Verificaremos primero la independencia de los representantes y luego la distributividad respecto de la suma ya construida.
 
 ### Definición 3.4.1 — Producto de representantes racionales {#ta-producto-representantes-racionales}
 
@@ -18,19 +10,17 @@ $$
 \mu_{\mathbb Q}:D_{\mathbb Q}\times D_{\mathbb Q}\to D_{\mathbb Q}
 $$
 
-por
+mediante la regla
 
 $$
-\boxed{
-\mu_{\mathbb Q}\bigl((a,b),(c,d)\bigr):=(ac,bd).
-}
+\boxed{\mu_{\mathbb Q}\bigl((a,b),(c,d)\bigr):=(ac,bd).}
 $$
 
-El denominador $bd$ es no nulo porque $b$ y $d$ son no nulos y $\mathbb Z$ carece de divisores de cero.
+Ambas coordenadas están determinadas por la multiplicación entera. Como $b$ y $d$ son no nulos, también lo es $bd$ por la proposición [2.8.3](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-ausencia-divisores-cero-enteros). La regla asigna así a cada entrada un único elemento de $D_{\mathbb Q}$.
 
 ### Proposición 3.4.2 — Compatibilidad del producto con $\sim_{\mathbb Q}$ {#ta-compatibilidad-producto-racional}
 
-Si
+Sean $(a,b),(a',b'),(c,d),(c',d')\in D_{\mathbb Q}$. Si
 
 $$
 (a,b)\sim_{\mathbb Q}(a',b')
@@ -44,170 +34,109 @@ $$
 (ac,bd)\sim_{\mathbb Q}(a'c',b'd').
 $$
 
-**Demostración.**  
-De
+**Demostración.**
+
+Multipliquemos miembro a miembro las igualdades $ab'=ba'$ y $cd'=dc'$. Reordenando los factores enteros obtenemos
 
 $$
-ab'=ba',
-\qquad
-cd'=dc'
+(ac)(b'd')=(ab')(cd')=(ba')(dc')=(bd)(a'c').
 $$
 
-se obtiene
-
-$$
-(ac)(b'd')
-=
-(ab')(cd')
-=
-(ba')(dc')
-=
-(bd)(a'c').
-$$
-
-Por definición de $\sim_{\mathbb Q}$, los productos son equivalentes. ∎
+Esta es la igualdad de productos cruzados que afirma la equivalencia. ∎
 
 ### Definición 3.4.3 — Multiplicación en $\mathbb Q$ {#ta-multiplicacion-racional}
 
 *Glosario: [multiplicación racional](../otros/tratado-de-analisis-glosario.md#gl-multiplicacion-racional)*
 
-La composición de $\mu_{\mathbb Q}$ con la proyección canónica $D_{\mathbb Q}\to\mathbb Q$ es invariante en ambos representantes por la Proposición 3.4.2. Aplicando sucesivamente a cada variable el [Teorema 0.6.15 — Principio de definición sobre clases](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-definicion-sobre-clases), obtenemos una única función
+Por la proposición anterior, la composición $\pi_{\mathbb Q}\circ\mu_{\mathbb Q}$ toma el mismo valor al sustituir cada factor por un representante equivalente. Por el teorema [2.3.1](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-principio-definicion-binaria-clases) existe una única función
 
 $$
 \cdot_{\mathbb Q}:\mathbb Q\times\mathbb Q\to\mathbb Q
 $$
 
-satisfaciendo
+tal que, para cualesquiera $(a,b),(c,d)\in D_{\mathbb Q}$,
 
 $$
-\boxed{
-\frac ab\cdot\frac cd
-=
-\frac{ac}{bd}.
-}
+\boxed{\frac ab\cdot_{\mathbb Q}\frac cd=\frac{ac}{bd}.}
 $$
 
-Cuando el tipo sea inequívoco escribiremos simplemente $xy$ o $x\cdot y$.
+Escribiremos $xy$ o $x\cdot y$ cuando el contexto determine la multiplicación.
 
 ### Notación 3.4.4 — Unidad racional {#ta-unidad-racional}
 
 *Glosario: [unidad racional](../otros/tratado-de-analisis-glosario.md#gl-unidad-racional)*
 
-Definimos
+El par $(1_{\mathbb Z},1_{\mathbb Z})$ pertenece a $D_{\mathbb Q}$ porque $1_{\mathbb Z}\ne 0_{\mathbb Z}$. Denotamos su clase por
 
 $$
-\boxed{
-1_{\mathbb Q}:=\frac{1_{\mathbb Z}}{1_{\mathbb Z}}.
-}
+\boxed{1_{\mathbb Q}:=\frac{1_{\mathbb Z}}{1_{\mathbb Z}}.}
 $$
 
 ### Proposición 3.4.5 — Leyes multiplicativas y distributivas {#ta-leyes-multiplicativas-distributivas-racionales}
 
-Para $x,y,z\in\mathbb Q$:
+Para cualesquiera $x,y,z\in\mathbb Q$ se cumplen las siguientes leyes.
 
-1. $(xy)z=x(yz)$;
-2. $xy=yx$;
-3. $1_{\mathbb Q}x=x=x1_{\mathbb Q}$;
-4. $x(y+z)=xy+xz$;
+1. $(xy)z=x(yz)$.
+2. $xy=yx$.
+3. $1_{\mathbb Q}x=x=x1_{\mathbb Q}$.
+4. $x(y+z)=xy+xz$.
 5. $(x+y)z=xz+yz$.
 
-**Demostración.**  
-Sean $x=a/b$, $y=c/d$ y $z=e/f$. Asociatividad, conmutatividad y unidad se siguen directamente de las correspondientes leyes enteras:
+**Demostración.**
+
+Escribamos $x=a/b$, $y=c/d$ y $z=e/f$, con $b,d,f$ enteros no nulos. Las leyes del producto entero se aplican por separado a cada coordenada.
 
 $$
-\left(\frac ab\frac cd\right)\frac ef
-=
-\frac{ace}{bdf}
-=
-\frac ab\left(\frac cd\frac ef\right),
+\begin{aligned}
+(xy)z&=\frac{(ac)e}{(bd)f}=\frac{a(ce)}{b(df)}=x(yz),\\
+xy&=\frac{ac}{bd}=\frac{ca}{db}=yx,\\
+1_{\mathbb Q}x&=\frac{1_{\mathbb Z}a}{1_{\mathbb Z}b}=\frac ab=x.
+\end{aligned}
 $$
 
-$$
-\frac ab\frac cd
-=
-\frac{ac}{bd}
-=
-\frac{ca}{db}
-=
-\frac cd\frac ab,
-$$
+Por conmutatividad, $x1_{\mathbb Q}=x$.
 
-y
+En la distributividad, los denominadores de los dos miembros pueden ser distintos. En efecto,
 
 $$
-1_{\mathbb Q}\frac ab
-=
-\frac ab.
+\begin{aligned}
+x(y+z)&=\frac ab\cdot\frac{cf+de}{df}
+        =\frac{acf+ade}{bdf},\\
+xy+xz&=\frac{ac}{bd}+\frac{ae}{bf}
+        =\frac{acbf+aebd}{b^2df}
+        =\frac{b(acf+ade)}{b(bdf)}.
+\end{aligned}
 $$
 
-Para la distributividad,
+El último representante de $xy+xz$ se obtiene del de $x(y+z)$ multiplicando ambas coordenadas por $b$. Para justificar que este cambio conserva la clase, pongamos $u=acf+ade$ y $v=bdf$. Tanto $v$ como $bv$ son no nulos. Como $u(bv)=v(bu)$, por la proposición [3.2.6](#ta-criterio-igualdad-racionales) se tiene
 
 $$
-\frac ab\left(\frac cd+\frac ef\right)
-=
-\frac ab\frac{cf+de}{df}
-=
-\frac{acf+ade}{bdf}.
+\frac uv=\frac{bu}{bv}.
 $$
 
-Por otra parte,
+Esto demuestra $x(y+z)=xy+xz$. Por conmutatividad del producto,
 
 $$
-\frac{ac}{bd}+
-\frac{ae}{bf}
-=
-\frac{acbf+aebd}{b^2df}.
+(x+y)z=z(x+y)=zx+zy=xz+yz.
 $$
 
-Para justificar formalmente el cambio de representante, el [criterio de igualdad de racionales](#ta-criterio-igualdad-racionales) da
-
-$$
-\frac{acf+ade}{bdf}
-=
-\frac{b(acf+ade)}{b(bdf)},
-$$
-
-porque
-
-$$
-(acf+ade)\,b(bdf)
-=
-b(acf+ade)\,(bdf)
-$$
-
-por asociatividad y conmutatividad en $\mathbb Z$. Con la notación $b^2=bb$ y distribuyendo el numerador,
-
-$$
-\frac{b(acf+ade)}{b^2df}
-=
-\frac{abcf+abde}{b^2df},
-$$
-
-que coincide con la segunda fracción por conmutatividad de los factores enteros. La distributividad del otro lado se deduce de la conmutatividad del producto. ∎
+∎
 
 ### Proposición 3.4.6 — Distinción entre cero y uno {#ta-cero-uno-racionales-distintos}
 
-Se tiene
+Los dos elementos distinguidos de $\mathbb Q$ satisfacen
 
 $$
-\boxed{0_{\mathbb Q}\neq1_{\mathbb Q}.}
+0_{\mathbb Q}\ne 1_{\mathbb Q}.
 $$
 
-**Demostración.**  
-Si $0_{\mathbb Q}=1_{\mathbb Q}$, el [criterio de igualdad de racionales](#ta-criterio-igualdad-racionales) daría
+**Demostración.**
+
+Si las clases de $(0_{\mathbb Z},1_{\mathbb Z})$ y $(1_{\mathbb Z},1_{\mathbb Z})$ coincidieran, sus productos cruzados serían iguales. Tendríamos
 
 $$
-0_{\mathbb Z}\cdot1_{\mathbb Z}
-=
-1_{\mathbb Z}\cdot1_{\mathbb Z}.
+0_{\mathbb Z}\cdot 1_{\mathbb Z}
+=1_{\mathbb Z}\cdot 1_{\mathbb Z}.
 $$
 
-Por las [leyes multiplicativas de $\mathbb Z$](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-leyes-multiplicativas-distributivas-enteros), el miembro izquierdo es $0_{\mathbb Z}$ y el derecho es $1_{\mathbb Z}$. Obtendríamos, pues,
-
-$$
-0_{\mathbb Z}=1_{\mathbb Z},
-$$
-
-contradiciendo la [Proposición 2.8.2 — $0_{\mathbb Z}\neq1_{\mathbb Z}$](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-cero-uno-enteros-distintos). ∎
-
----
+Por la proposición [2.6.1](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-leyes-multiplicativas-distributivas-enteros), la unidad multiplicativa se puede suprimir en ambos miembros. Resultaría $0_{\mathbb Z}=1_{\mathbb Z}$, en contradicción con la proposición [2.8.2](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-cero-uno-enteros-distintos). ∎
