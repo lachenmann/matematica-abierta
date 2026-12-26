@@ -21,7 +21,7 @@ El guion, las escenas y los tiempos de producción no van aquí: tienen su propi
 
 La ficha se publica antes que el video. Así la descripción sale con un enlace que ya funciona.
 
-1. **Preparar.** Terminar el video, los subtítulos, la miniatura, la ficha y los textos. La descripción sigue el orden ficha, pregunta inicial, resumen, capítulos, recursos y créditos.
+1. **Preparar.** En divulgación, aplicar el [criterio sobre las palabras y su historia](../divulgacion/README.md) al preparar el guion y [revisar el montaje final](../divulgacion/README.md#revisión-antes-de-publicar) con esa pauta. Terminar el video, los subtítulos, la miniatura, la ficha y los textos. La descripción sigue el orden ficha, pregunta inicial, resumen, capítulos, recursos y créditos.
 2. **Registrar.** Crear `videos/<curso>-<tipo>-<número>-<tema>/` con `"estado": "preparado"` y con `youtube`, `url` y `publicado` en `null`. Copiar el PDF a la carpeta de fichas y añadir su tarjeta en la página del curso.
 3. **Comprobar.** Ejecutar `python3 audiovisual/publicaciones/comprobar.py --indice`, que revisa los datos y actualiza el índice.
 4. **Publicar la ficha.** Abrir una PR. Alevi decide cuándo fusionarla. Después, abrir el PDF en matematicaabierta.cl.

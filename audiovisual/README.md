@@ -18,6 +18,10 @@ El formato describe cómo se presenta el argumento. Los tres niveles anteriores 
 
 El caso de referencia es la proposición 4.2 de *Análisis in extenso*, volumen I, «Cortaduras racionales». Para preparar otra lectura, usa la [plantilla de guion y revisión](lectura-animada-de-demostraciones/PLANTILLA.md).
 
+## Divulgación
+
+**[Las palabras y su historia](divulgacion/README.md)** · Criterio editorial canónico para todos los videos de divulgación de MA. Al abreviar el guion, conserva los términos de valor cultural. Pronúncialos, muestra su escritura original y explica qué aportan al relato y qué relación guardan con el vocabulario actual.
+
 **[Papel y sombra · Cinemáticas de divulgación](cinematicas-de-divulgacion/README.md)** · Dirección visual de las escenas narrativas en acuarela. *La tablilla del umbral* fija la luz y la paleta. El montaje final de *Hipaso* fija la pincelada y el grado de detalle de los rostros.
 
 ## Dónde guardar el desarrollo de vídeo
