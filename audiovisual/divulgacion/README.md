@@ -36,11 +36,11 @@ Reserva para el artículo completo el aparato crítico, las variantes textuales 
 
 [Guion y decisiones de montaje](hipaso/README.md) · [Pronunciación y pausas](hipaso/locucion/README.md)
 
-En la edición ampliada de *¿Qué dice realmente Jámblico sobre Hipaso?*, dos escenas permiten oír en griego palabras que seguimos usando en español. La primera recupera un detalle del [artículo de MA](../../blog/que-dice-realmente-jamblico-sobre-hipaso.qmd). La segunda prepara una demostración.
+En la edición definitiva de *¿Qué dice realmente Jámblico sobre Hipaso?*, dos escenas permiten oír en griego palabras que seguimos usando en español. La primera recupera un detalle del [artículo de MA](../../blog/que-dice-realmente-jamblico-sobre-hipaso.qmd). La segunda prepara una demostración.
 
 ### ¿Dentro de qué?
 
-[Los de dentro y la cortina de lino (03:58)](https://youtu.be/pAeKs_VLCjA?t=238)
+[Los de dentro y la cortina de lino (03:58)](https://youtu.be/tzcoYt4w4wM?t=238)
 
 > Cuenta que, después de cinco años de silencio, los admitidos pasaban a ser *esōterikoí*.
 >
@@ -56,7 +56,7 @@ La voz presenta **ἐσωτερικοί** dos veces. Entre ambas, la acuarela no
 
 ### ¿Qué se aprende?
 
-[Acusmáticos y matemáticos (06:10)](https://youtu.be/pAeKs_VLCjA?t=370)
+[Acusmáticos y matemáticos (06:42)](https://youtu.be/tzcoYt4w4wM?t=402)
 
 > *Akousmatikoí*. Y *mathēmatikoí*.
 >

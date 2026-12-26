@@ -1,10 +1,10 @@
 # Hipaso · ¿Por qué levantarle una tumba a un hombre vivo?
 
-**Revisión narrativa del 26 de diciembre de 2026 · 28 min 58 s · Para visionado**
+**Revisión narrativa del 26 de diciembre de 2026 · 28 min 58 s · Publicada**
 
-[Edición ampliada publicada](../README.md) · [Narración y demostración](../../narracion.md) · [Subtítulos](insertos/final.srt) · [Descripción y capítulos](insertos/descripcion.txt) · [Montaje](MONTAJE.md)
+[Ver el episodio](https://youtu.be/tzcoYt4w4wM) · [Guion completo](../GUION.md) · [Narración y demostración](../../narracion.md) · [Subtítulos](insertos/final.srt) · [Descripción y capítulos](insertos/descripcion.txt) · [Montaje](MONTAJE.md)
 
-Los tiempos siguientes corresponden a esta revisión. El registro de la publicación anterior se conserva por separado. Se mantienen el comienzo, la cabecera de MA, las tres demostraciones y la coda del alumno. La explicación de la tumba gana 32 segundos y la conclusión añade 64.
+Los tiempos siguientes corresponden a esta revisión. El [registro anterior](../montaje/edicion-ampliada/GUION.md) corresponde a la edición que quedó privada. Se mantienen el comienzo, la cabecera de MA, las tres demostraciones y la coda del alumno. La explicación de la tumba gana 32 segundos y la conclusión añade 64.
 
 ## 05:47,833 · ¿Qué significaba aquella tumba?
 

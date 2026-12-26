@@ -8,15 +8,15 @@ approved: 2026-12-26
 
 # Papel y sombra · Cinemáticas de divulgación
 
-**Dirección visual de Matemática Abierta, aprobada el 26 de diciembre de 2026.** Esta hoja de estilo rige las escenas narrativas en acuarela de los vídeos de divulgación. La lista [Divulgación](https://www.youtube.com/playlist?list=PLUMQm77ggdjU) se abre con [¿Qué dice realmente Jámblico sobre Hipaso?](https://youtu.be/pAeKs_VLCjA), basado en el [artículo de Matemática Abierta](https://matematicaabierta.cl/blog/que-dice-realmente-jamblico-sobre-hipaso.html).
+**Dirección visual de Matemática Abierta, aprobada el 26 de diciembre de 2026.** Esta hoja de estilo rige las escenas narrativas en acuarela de los vídeos de divulgación. La lista [Divulgación](https://www.youtube.com/playlist?list=PLUMQm77ggdjU) se abre con [¿Qué dice realmente Jámblico sobre Hipaso?](https://youtu.be/tzcoYt4w4wM), basado en el [artículo de Matemática Abierta](https://matematicaabierta.cl/blog/que-dice-realmente-jamblico-sobre-hipaso.html).
 
 ## Dos referencias para pintar
 
 [La tablilla del umbral](../divulgacion/hipaso/referencias/la-tablilla-del-umbral.jpg) · [Hoja de aprobación de rostros](../divulgacion/hipaso/referencias/nueve-planos.jpg) · [Las dos escenas de la ampliación](../divulgacion/hipaso/README.md#qué-aspecto-se-aprobó)
 
-**Luz y color.** En [*La tablilla del umbral* (26:00)](https://youtu.be/pAeKs_VLCjA?t=1560), el muro iluminado ocupa casi todo el plano. La sombra del árbol conduce la mirada hasta dos pequeñas figuras en el vano de una puerta. Conserva esa relación entre el espacio y el gesto. Cada episodio elige su época, su paisaje y sus objetos.
+**Luz y color.** En [*La tablilla del umbral* (26:32)](https://youtu.be/tzcoYt4w4wM?t=1592), el muro iluminado ocupa casi todo el plano. La sombra del árbol conduce la mirada hasta dos pequeñas figuras en el vano de una puerta. Conserva esa relación entre el espacio y el gesto. Cada episodio elige su época, su paisaje y sus objetos.
 
-**Pincelada y rostros.** Toma como modelo el [primer plano de Hipaso (00:30)](https://youtu.be/pAeKs_VLCjA?t=30). La pincelada es un poco más suelta que en la escena del umbral. Una sombra bajo la ceja, la inclinación de la cabeza y la mano abierta bastan para que entendamos la pregunta. Mantén ese grado de síntesis incluso en el mayor acercamiento de cámara.
+**Pincelada y rostros.** Toma como modelo el [primer plano de Hipaso (00:30)](https://youtu.be/tzcoYt4w4wM?t=30). La pincelada es un poco más suelta que en la escena del umbral. Una sombra bajo la ceja, la inclinación de la cabeza y la mano abierta bastan para que entendamos la pregunta. Mantén ese grado de síntesis incluso en el mayor acercamiento de cámara.
 
 ## Hoja de estilo
 
@@ -41,9 +41,9 @@ Adapta los valores a la hora y al lugar. En una escena nocturna conserva las tra
 
 | Escena | Referencias en el vídeo | Qué observar |
 | --- | --- | --- |
-| La cubierta | [00:11](https://youtu.be/pAeKs_VLCjA?t=11) · [00:30](https://youtu.be/pAeKs_VLCjA?t=30) · [00:35](https://youtu.be/pAeKs_VLCjA?t=35) | La pregunta, la mirada alzada y el empujón se entienden por las posturas. |
-| Los testimonios | [02:12](https://youtu.be/pAeKs_VLCjA?t=132) · [04:28](https://youtu.be/pAeKs_VLCjA?t=268) · [12:20](https://youtu.be/pAeKs_VLCjA?t=740) | La pluma y las manos de quienes hablan guían la atención. |
-| La enseñanza | [26:14](https://youtu.be/pAeKs_VLCjA?t=1574) · [26:23](https://youtu.be/pAeKs_VLCjA?t=1583) · [27:03](https://youtu.be/pAeKs_VLCjA?t=1623) | El gesto de enseñar se reconoce al pasar de la tablilla al plano general. |
+| La cubierta | [00:11](https://youtu.be/tzcoYt4w4wM?t=11) · [00:30](https://youtu.be/tzcoYt4w4wM?t=30) · [00:35](https://youtu.be/tzcoYt4w4wM?t=35) | La pregunta, la mirada alzada y el empujón se entienden por las posturas. |
+| Los testimonios | [02:12](https://youtu.be/tzcoYt4w4wM?t=132) · [04:28](https://youtu.be/tzcoYt4w4wM?t=268) · [12:52](https://youtu.be/tzcoYt4w4wM?t=772) | La pluma y las manos de quienes hablan guían la atención. |
+| La enseñanza | [27:50](https://youtu.be/tzcoYt4w4wM?t=1670) · [27:59](https://youtu.be/tzcoYt4w4wM?t=1679) · [28:39](https://youtu.be/tzcoYt4w4wM?t=1719) | El gesto de enseñar se reconoce al pasar de la tablilla al plano general. |
 
 ## Cómo preparar la secuencia
 

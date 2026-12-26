@@ -1,12 +1,12 @@
 # ¿Qué dice realmente Jámblico sobre Hipaso?
 
-**Guion de la edición ampliada · 26 de diciembre de 2026**
+**Guion de la edición definitiva · 26 de diciembre de 2026**
 
 La transcripción respeta las palabras y la puntuación de los [subtítulos publicados](../../publicaciones/videos/divulgacion-hipaso/subtitulos.srt). Los párrafos facilitan la lectura. Cada título abre el pasaje correspondiente en YouTube. Las dos acotaciones en cursiva indican tramos sin locución.
 
 [Decisiones del episodio](README.md) · [Pronunciación y pausas](locucion/README.md) · [Artículo completo](https://matematicaabierta.cl/blog/que-dice-realmente-jamblico-sobre-hipaso.html)
 
-## [00:00 · La leyenda de Hipaso de Metaponto](https://youtu.be/pAeKs_VLCjA?t=0)
+## [00:00 · La leyenda de Hipaso de Metaponto](https://youtu.be/tzcoYt4w4wM?t=0)
 
 Cuenta la leyenda que a Hipaso de Metaponto lo mataron por una demostración. Y para hacerla le bastó dibujar un cuadrado. Para sus compañeros, los pitagóricos, el orden del mundo podía expresarse mediante razones entre números enteros.
 
@@ -16,11 +16,11 @@ Los pitagóricos lo llevaron hasta la borda del barco. Y lo arrojaron al mar.
 
 ¿Quién nos contó que lo empujaron?
 
-## [00:43 · Matemática Abierta](https://youtu.be/pAeKs_VLCjA?t=43)
+## [00:43 · Matemática Abierta](https://youtu.be/tzcoYt4w4wM?t=43)
 
 *Cabecera oficial de Matemática Abierta y título del episodio.*
 
-## [00:55 · ¿Quién lo empujó?](https://youtu.be/pAeKs_VLCjA?t=55)
+## [00:55 · ¿Quién lo empujó?](https://youtu.be/tzcoYt4w4wM?t=55)
 
 En los libros encontré el mar. Encontré la noticia de la muerte de Hipaso. Encontré incluso a un hombre aborrecido por divulgar lo que sabía acerca de las magnitudes inconmensurables. Ahora bien, para que nos salga la escena que acaban de ver hay que hacerles a esos relatos una pequeña operación.
 
@@ -32,7 +32,7 @@ Quítenlo un momento. «Fue el primero que lo explicó». Ya pasé de ser el pri
 
 Busquemos los pedazos de la historia del barco. Al cuadrado vamos a volver. Les debo la demostración.
 
-## [02:07 · Jámblico y el primero que dio a conocer](https://youtu.be/pAeKs_VLCjA?t=127)
+## [02:07 · Jámblico y el primero que dio a conocer](https://youtu.be/tzcoYt4w4wM?t=127)
 
 Abramos el libro de Jámblico Sobre la vida pitagórica. Jámblico escribe siglos después de los primeros pitagóricos. ¿Qué falta había cometido aquel hombre en la historia que le contaron?
 
@@ -46,11 +46,11 @@ El verbo que ven destacado significa aquí «dar a conocer». Todavía nos falta
 
 Aquí tenemos toda una expresión que identifica a los oyentes. Quítenla. Y tendrán que inventar una razón para explicar por qué, en una comunidad donde se enseñaban matemáticas, podían aborrecer a un hombre por enseñarlas.
 
-## [03:41 · Una tumba para un hombre vivo](https://youtu.be/pAeKs_VLCjA?t=221)
+## [03:41 · Una tumba para un hombre vivo](https://youtu.be/tzcoYt4w4wM?t=221)
 
 Retrocedamos unas líneas. Jámblico viene explicando que una de las primeras cosas que aprendían quienes se acercaban a Pitágoras era a guardar discreción acerca de lo que oyeran. A uno se le ocurre que quizás a esos oyentes les faltaba saber un poco de geometría.
 
-## [03:58 · Los de dentro y la cortina de lino](https://youtu.be/pAeKs_VLCjA?t=238)
+## [03:58 · Los de dentro y la cortina de lino](https://youtu.be/tzcoYt4w4wM?t=238)
 
 Detengámonos un momento en la palabra que usa Jámblico. Cuenta que, después de cinco años de silencio, los admitidos pasaban a ser esōterikoí. Los de dentro. ¿Dentro de qué?
 
@@ -70,9 +70,17 @@ Sus compañeros podían estar enteramente de acuerdo con él en la cuestión geo
 
 Plutarco deja impreciso el asunto. Precisa, eso sí, que el escrito llegó a quien no debía recibirlo. Volvamos a nuestro hombre. Hasta aquí nadie lo ha llamado Hipaso. Lo expulsan. Y le levantan una tumba. ¿Para qué se le levanta una tumba a un hombre al que acaban de expulsar?
 
-Volvamos al final de la frase. «Como si». Como si aquel que había sido su compañero hubiese abandonado la vida entre los hombres. Jámblico describe algo semejante al hablar de los candidatos rechazados. Imaginen que en el lugar donde hasta hace poco uno vivía y estudiaba con sus compañeros hay ahora una tumba que es la de uno.
+## [05:47 · ¿Qué significaba aquella tumba?](https://youtu.be/tzcoYt4w4wM?t=347)
 
-## [06:10 · Acusmáticos y matemáticos](https://youtu.be/pAeKs_VLCjA?t=370)
+Pero fíjense en que, cuando lo expulsaron, este hombre seguía vivo. De manera que, si sus compañeros le levantaron una tumba, tendría que tratarse de una tumba simbólica.
+
+Y creo que las dos palabras que mejor nos ayudan a entender qué significaba esa tumba son las que acabamos de leer en Jámblico. «Como si». Le levantaron una tumba «como si aquel que había sido su compañero hubiese abandonado la vida entre los hombres».
+
+Piensen que hasta hacía muy poco habían vivido juntos, habían estudiado juntos. Pero al revelar a los de fuera una enseñanza que el círculo de los iniciados guardaba en secreto, había perdido su lugar en la comunidad. Y para sus compañeros, desde ese momento, era como si hubiese muerto.
+
+Jámblico nos cuenta algo parecido de los candidatos que no eran admitidos en la escuela.
+
+## [06:42 · Acusmáticos y matemáticos](https://youtu.be/tzcoYt4w4wM?t=402)
 
 Si avanzamos unas páginas, vamos a encontrar otra distinción que vale la pena escuchar en griego. Akousmatikoí. Y mathēmatikoí. Los primeros conservaban los akoúsmata. Los dichos que habían oído. Los segundos decían que, en su tradición, se enseñaba también el porqué.
 
@@ -84,7 +92,7 @@ Guarden esa pregunta. En un momento vamos a hacerlo juntos.
 
 Por ahora tenemos una tumba. Y seguimos sin saber a quién se la levantaron.
 
-## [07:14 · Hipaso y los doce pentágonos](https://youtu.be/pAeKs_VLCjA?t=434)
+## [07:46 · Hipaso y los doce pentágonos](https://youtu.be/tzcoYt4w4wM?t=466)
 
 Pero entonces, ¿de dónde salió el nombre de Hipaso?
 
@@ -98,7 +106,7 @@ Son doce. Es el dodecaedro regular. De manera que, en la misma línea del manusc
 
 Vamos a dejar el nombre de Hipaso exactamente donde lo encontramos. Al lado de los doce pentágonos.
 
-## [08:40 · Los veinte vértices del dodecaedro](https://youtu.be/pAeKs_VLCjA?t=520)
+## [09:12 · Los veinte vértices del dodecaedro](https://youtu.be/tzcoYt4w4wM?t=552)
 
 Si hacemos aparecer una esfera alrededor del dodecaedro, todos los vértices tocan su superficie. ¿Cuántos son?
 
@@ -112,7 +120,7 @@ Según unos, hasta la divinidad se indignó con los que hacían públicas las en
 
 Jámblico precisa que se trata del dodecaedro. Tenemos excelentes razones para acordarnos de Hipaso. Y ahora, tres palabras.
 
-## [10:00 · «Otros, en cambio…»](https://youtu.be/pAeKs_VLCjA?t=600)
+## [10:32 · «Otros, en cambio…»](https://youtu.be/tzcoYt4w4wM?t=632)
 
 «Otros, en cambio…». Según esos otros, la misma suerte le habría tocado a quien dio a conocer lo relativo a la irracionalidad y la inconmensurabilidad. Miren lo fácil que resulta armar la historia del comienzo. Me llevo el nombre de Hipaso desde el pasaje de los doce pentágonos hasta aquí.
 
@@ -120,7 +128,7 @@ Lo dejo puesto cuando paso a la versión de los otros. Elijo, entre todas las pa
 
 Y todavía, con todo ese trabajo hecho, me falta el empujón. Ninguna de las dos versiones nombra al divulgador. La indignación se atribuye a la divinidad. Nadie nos dice que los compañeros le hayan puesto una mano encima.
 
-## [10:51 · Papo de Alejandría y una nota al margen](https://youtu.be/pAeKs_VLCjA?t=651)
+## [11:23 · Papo de Alejandría y una nota al margen](https://youtu.be/tzcoYt4w4wM?t=683)
 
 ¿Y la muerte misma?
 
@@ -140,7 +148,7 @@ En la explicación matemática. También yo empecé con la diagonal. Queda por a
 
 Nos ha llegado dos veces la misma anotación. Y entre sus fuentes, según Bernard Vitrac, figura el comentario de Papo.
 
-## [13:03 · ¿Hubo una crisis entre los pitagóricos?](https://youtu.be/pAeKs_VLCjA?t=783)
+## [13:35 · ¿Hubo una crisis entre los pitagóricos?](https://youtu.be/tzcoYt4w4wM?t=815)
 
 ¿Por qué habría de destruir una demostración la visión del mundo de los pitagóricos?
 
@@ -156,7 +164,7 @@ Aristóteles, para explicar en qué consiste una reducción al absurdo, alude a 
 
 Allí pueden consultar también los manuscritos. Y ahora sí. Borremos el barco, el mar y hasta el nombre de Hipaso. ¿Qué podemos averiguar con el cuadrado que nos queda?
 
-## [14:40 · Una regla en el bolsillo y el problema de la medida común](https://youtu.be/pAeKs_VLCjA?t=880)
+## [15:12 · Una regla en el bolsillo y el problema de la medida común](https://youtu.be/tzcoYt4w4wM?t=912)
 
 Queremos cortar una tira que quepa un número entero de veces en el lado y otro número entero de veces en la diagonal. Una medida común. Cuando esa medida común es imposible, decimos que las dos longitudes son inconmensurables.
 
@@ -172,7 +180,7 @@ Quito doce de diecisiete. Quedan cinco. En doce caben dos veces cinco. Quedan do
 
 Se acabó. Vamos a tener que demostrar algo particular acerca del cuadrado.
 
-## [16:25 · Primera demostración · Un cuadrado más pequeño](https://youtu.be/pAeKs_VLCjA?t=985)
+## [16:57 · Primera demostración · Un cuadrado más pequeño](https://youtu.be/tzcoYt4w4wM?t=1017)
 
 Con lo que nos sobró al quitar el lado de la diagonal, construyamos otro cuadrado. Ese primer sobrante será su lado. La diagonal es más larga que el lado. Pero recorrerla es más corto que recorrer dos lados. Nuestro sobrante es, entonces, positivo y menor que el lado original.
 
@@ -196,7 +204,7 @@ Una de esas partes cabría en la diagonal tantas veces como indicara el numerado
 
 El cuadrado construido sobre la diagonal tiene exactamente el doble de superficie que el construido sobre el lado. La misma relación que nos permitió demostrar que las longitudes carecían de medida común nos da una relación exactísima entre las áreas.
 
-## [19:17 · Segunda demostración · Lo par y lo impar](https://youtu.be/pAeKs_VLCjA?t=1157)
+## [19:49 · Segunda demostración · Lo par y lo impar](https://youtu.be/tzcoYt4w4wM?t=1189)
 
 Hay una cosa que nuestra demostración deja sin explicar. Aristóteles dice que, si la diagonal fuese conmensurable con el lado, lo impar vendría a ser igual a lo par. ¿En qué paso de la demostración que acabamos de hacer nos importó que un número fuese par o impar?
 
@@ -214,7 +222,7 @@ Por la misma razón de antes, el denominador también es par. ¿Y qué habíamos
 
 La fracción que supusimos simplificada todavía se puede simplificar. Ahí está el absurdo. Ahora entendemos por qué, para recordar una demostración acerca de dos segmentos, Aristóteles podía hablar de pares e impares.
 
-## [21:18 · Tercera demostración · El pentágono regular](https://youtu.be/pAeKs_VLCjA?t=1278)
+## [21:50 · Tercera demostración · El pentágono regular](https://youtu.be/tzcoYt4w4wM?t=1310)
 
 Y ahora desconfíen un poco de mí. ¿Por qué dibujé un cuadrado?
 
@@ -242,7 +250,7 @@ La regla se queda sobre la mesa. Lo único que reducimos es el dibujo. Al restar
 
 Podemos volver a empezar. Cada vez, el mayor de los dos segmentos se hace más corto. Y cada vez tendría que contener un número entero y positivo de las mismas unidades. Eso es imposible. También en el pentágono regular el lado y la diagonal son inconmensurables.
 
-## [25:01 · Volvamos al barco](https://youtu.be/pAeKs_VLCjA?t=1501)
+## [25:33 · Volvamos al barco](https://youtu.be/tzcoYt4w4wM?t=1533)
 
 En mil novecientos cuarenta y cinco, Kurt von Fritz propuso que Hipaso pudo haber llegado a la inconmensurabilidad estudiando el pentágono regular. De una cara del sólido que Jámblico asocia a Hipaso hemos llegado, sin salir de la figura, a la inconmensurabilidad.
 
@@ -254,6 +262,20 @@ Con los testimonios que hemos leído, no lo sabemos.
 
 Pero sí sabemos qué cambia al juntar los relatos. Al principio les conté que los pitagóricos se negaban a admitir una verdad. En la historia de la tumba podían admitirla perfectamente. Lo que se reservaban era el derecho a decidir quién más podía conocerla.
 
+## [26:35 · ¿Cuál habría sido el crimen de Hipaso?](https://youtu.be/tzcoYt4w4wM?t=1595)
+
+Si volvemos ahora a la historia del barco, ¿cuál habría sido, a fin de cuentas, el crimen de Hipaso? En el pasaje en que Jámblico nos da su nombre, lo que Hipaso había hecho era dar a conocer cómo se construye el dodecaedro regular.
+
+En cambio, cuando nos cuenta que a un hombre le levantaron una tumba por haber divulgado la inconmensurabilidad, nos dice a quiénes se la enseñó, pero no nos dice cómo se llamaba.
+
+Ahora bien, ¿cómo iban a exigirle que guardara el secreto si ellos mismos lo desconocían? Los pitagóricos de ese relato ya conocían las magnitudes inconmensurables.
+
+De modo que, por lo que podemos leer en Jámblico, a este hombre no le reprochaban haber destruido la visión pitagórica del mundo. Lo que le reprochaban era que se lo hubiese explicado a quienes, en palabras de Jámblico, «no eran dignos de participar de las enseñanzas».
+
+Es decir, a los no iniciados, a los que quedaban fuera del círculo de los esōterikoí, los de dentro.
+
+## [27:39 · La segunda clase](https://youtu.be/tzcoYt4w4wM?t=1659)
+
 Acuérdense de la frase de mi alumno. «Fue el primero que nos lo explicó». Para un profesor es una satisfacción muy particular que alguien que antes de entrar a la clase no entendía una demostración ahora pueda cerrarle el libro a uno y explicársela a un compañero.
 
 A lo mejor, al escucharlo, uno descubre cómo debería haberla explicado desde un principio. Imaginen que el hombre al que levantaron la tumba explicó tan bien la cuestión que quienes lo escucharon pudieron enseñársela a otros.
@@ -264,6 +286,6 @@ Elijan una de las tres demostraciones que vimos hoy. La que más les haya gustad
 
 A ese propósito le hemos dado el nombre de Matemática Abierta.
 
-## [27:12 · Créditos](https://youtu.be/pAeKs_VLCjA?t=1632)
+## [28:48 · Créditos](https://youtu.be/tzcoYt4w4wM?t=1728)
 
 *Créditos finales con sonido del mar.*

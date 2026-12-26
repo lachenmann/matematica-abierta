@@ -9,7 +9,8 @@ from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 EPISODIO = AQUI.parent
-PUBLICACION = EPISODIO.parents[1] / "publicaciones/videos/divulgacion-hipaso"
+PUBLICACION = AQUI / "edicion-ampliada"
+MINIATURA = EPISODIO.parents[1] / "publicaciones/videos/divulgacion-hipaso"
 
 
 def leer(p):
@@ -50,8 +51,8 @@ def marca(frame):
     return f"{minutos:02d}:{segundos:02d}"
 
 
-def cabecera(frame, nombre, url):
-    return f"## [{marca(frame)} · {nombre}]({url}?t={frame // 24})"
+def cabecera(frame, nombre):
+    return f"## {marca(frame)} · {nombre}"
 
 
 def comprobar_archivo(p, dato):
@@ -85,12 +86,12 @@ def comprobar(archivos):
     exigir(indice == descripcion.splitlines() and len(indice) == 17, "Capítulos de YouTube")
     srt = list(subtitulos())
     exigir(len(srt) == 513 and srt[-1][1] * 24 <= duracion * 1000, "Pista SRT")
-    secciones = re.split(r"(?m)^## ", leer(EPISODIO / "GUION.md"))[1:]
+    secciones = re.split(r"(?m)^## ", leer(PUBLICACION / "GUION.md"))[1:]
     exigir(len(secciones) == len(caps), "Número de apartados del guion")
     contador = 0
     for (a, b, titulo), texto in zip(caps, secciones):
         encabezado, cuerpo = texto.split("\n", 1)
-        exigir("## " + encabezado == cabecera(a, titulo, registro["url"]), titulo)
+        exigir("## " + encabezado == cabecera(a, titulo), titulo)
         frases = [t for inicio, _, t in srt if a <= round(inicio * 24 / 1000) < b]
         contador += len(frases)
         if frases:
@@ -101,7 +102,8 @@ def comprobar(archivos):
     fichas = {r["archivo"]: r for r in entrega["archivos"]}
     for dato in fichas.values():
         if dato["uso"] == "publicacion":
-            comprobar_archivo(PUBLICACION / dato["archivo"], dato)
+            origen = MINIATURA if dato["archivo"] == "miniatura.jpg" else PUBLICACION
+            comprobar_archivo(origen / dato["archivo"], dato)
     for p in archivos:
         exigir(p.name in fichas, f"Nombre fuera del inventario de entrega: {p.name}")
         comprobar_archivo(p, fichas[p.name])
