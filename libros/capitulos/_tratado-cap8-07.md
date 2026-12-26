@@ -1,20 +1,12 @@
 ## 8.7. Incompletitud secuencial de $\mathbb Q$ {#sec-ta-8-7}
 
-La condición de Cauchy fue diseñada precisamente para describir procesos racionales que se estabilizan internamente sin mencionar de antemano un límite. Hasta ahora hemos probado una sola dirección:
+*Glosario: [propiedad arquimediana](../otros/tratado-de-analisis-glosario.md#gl-propiedad-arquimediana)*
 
-$$
-q_n\to_{\mathbb Q}\ell
-\Longrightarrow
-q\in\mathcal C_{\mathbb Q}.
-$$
-
-La pregunta decisiva es si la recíproca vale en $\mathbb Q$.
-
-Si toda sucesión racional de Cauchy poseyera un límite racional, el sistema racional sería suficiente para absorber todos sus procesos de aproximación coherentes. Si, por el contrario, podemos construir una sucesión de Cauchy sin límite en $\mathbb Q$, aparecerá una nueva forma de incompletitud: no un hueco descrito directamente por un conjunto ordenado, sino un proceso racional que exige un punto que $\mathbb Q$ no contiene.
+¿Tiene límite racional toda sucesión racional de Cauchy? Volvamos a la ecuación $x^2=2$. Partiremos de dos racionales positivos cuyos cuadrados estén a lados opuestos de $2$. En cada paso reduciremos a la mitad la distancia entre los extremos, conservando esa propiedad.
 
 ### Definición 8.7.1 — Completitud secuencial de $\mathbb Q$
 
-Diremos que $\mathbb Q$ es secuencialmente completo si toda sucesión racional de Cauchy converge racionalmente a algún elemento de $\mathbb Q$; es decir, si
+Diremos que $\mathbb Q$ es *secuencialmente completo* si se cumple
 
 $$
 \boxed{
@@ -25,27 +17,7 @@ q_n\to_{\mathbb Q}\ell.
 }
 $$
 
-La completitud secuencial es aquí una afirmación existencial sobre límites:
-$$
-\boxed{\text{completitud secuencial}\neq\text{algoritmo que calcule el límite}.}
-$$
-Para una lectura efectiva habrá que exigir nombres computables y módulos adecuados.
-
-Negar esta propiedad significa exhibir una sucesión concreta
-
-$$
-q\in\mathcal C_{\mathbb Q}
-$$
-
-tal que
-
-$$
-\forall \ell\in\mathbb Q,
-\qquad
-q_n\not\to_{\mathbb Q}\ell.
-$$
-
-Construiremos una de ellas mediante una bisección enteramente racional asociada a la ecuación $x^2=2_{\mathbb Q}$.
+La fórmula afirma la existencia de un límite para cada sucesión de Cauchy. Por sí sola no especifica un algoritmo que lo calcule. Para refutarla basta exhibir una sucesión de Cauchy que carezca de límite racional.
 
 ### Definición 8.7.2 — Operador racional de bisección para $x^2=2$
 
@@ -86,28 +58,33 @@ $$
 }
 $$
 
-La definición es total y efectiva sobre entradas racionales. La comparación
+El operador es total y puede evaluarse sobre representantes racionales. La comparación
 
 $$
 \mu(x,y)^2<2_{\mathbb Q}
 $$
 
-es decidible por Proposición 3.7.6 — Tricotomía decidible de los racionales; por tanto podemos determinar cuál de las dos cláusulas corresponde
-sin apelar a una instancia no efectiva del tercero excluido. Su grafo se obtiene por separación dentro de
+es decidible por 3.7.6 y determina qué cláusula se aplica. Su grafo se obtiene por separación dentro de
 
 $$
 (\mathbb Q\times\mathbb Q)\times(\mathbb Q\times\mathbb Q),
 $$
 
-y cada entrada determina un único valor.
+y cada entrada determina un único valor (0.6.3 bis).
 
-> **Nota fundacional.** La definición no efectúa una elección entre múltiples testigos: el nuevo par queda determinado por una condición decidida sobre un único punto medio racional. No interviene Choice.
+El dominio incluye también pares de extremos iguales o invertidos. La condición de que los cuadrados de los extremos queden a lados opuestos de $2$ se estudiará para los pares que se obtienen a partir de $(1,2)$.
 
-> `classical-use: none`; `constructive-status: constructive-compatible`; `effective-status: effective`.
+Partamos de $(1,2)$. El primer punto medio es $3/2$ y su cuadrado es $9/4>2$. En el segundo paso, el punto medio es $5/4$ y su cuadrado es $25/16<2$. Obtenemos así
+
+$$
+(1,2)\longmapsto(1,3/2)\longmapsto(5/4,3/2).
+$$
+
+Solo uno de los dos extremos cambia en cada paso de esta bisección.
 
 ### Proposición 8.7.3 — Existencia y unicidad de las sucesiones de bisección
 
-Existen únicas sucesiones racionales
+Existe un único par de sucesiones racionales
 
 $$
 a=(a_n)_{n\in\mathbb N},
@@ -161,7 +138,7 @@ $$
 p_0:=(1_{\mathbb Q},2_{\mathbb Q})\in X.
 $$
 
-El operador $\Phi_2$ de Definición 8.7.2 — Operador racional de bisección para $x^2=2$ es una función $X\to X$. El teorema de recursión sobre $\mathbb N$, Teorema 1.3.7 — Teorema de recursión sobre $\mathbb N$, produce una única función
+El operador $\Phi_2$ de 8.7.2 es una función $X\to X$. El teorema de recursión sobre $\mathbb N$, 1.3.7, produce una única función
 
 $$
 p:\mathbb N\longrightarrow X
@@ -187,7 +164,7 @@ $$
 p(n)=\langle a_n,b_n\rangle.
 $$
 
-La unicidad de las coordenadas se sigue del teorema característico del par ordenado Teorema 0.3.4 — Teorema característico del par ordenado. Los grafos
+La unicidad de las coordenadas se sigue del teorema característico del par ordenado 0.3.4. Los grafos
 
 $$
 G_a
@@ -211,28 +188,30 @@ $$
 a,b:\mathbb N\to\mathbb Q.
 $$
 
-La ecuación recursiva de $p$ se traduce exactamente en las fórmulas afirmadas para $a$ y $b$. La unicidad de $p$ implica la unicidad del par $(a,b)$. ∎
+La ecuación recursiva de $p$ se traduce exactamente en las fórmulas afirmadas para $a$ y $b$. Si $a',b'$ satisfacen esas mismas ecuaciones, la regla $n\mapsto\langle a'_n,b'_n\rangle$ define una función de $\mathbb N$ en $X$ por 0.6.3 bis. Tiene el mismo valor inicial y cumple la misma recurrencia que $p$. Por unicidad coincide con $p$. La igualdad de coordenadas y 8.1.2 dan $a'=a$ y $b'=b$. ∎
+
+> **Auditoría de elección.** La función de estados $p$ viene dada por el teorema de recursión y cada coordenada está determinada de manera única. No se elige una sucesión de ramas ni una familia de representantes.
 
 > **Contenido efectivo.** Como la rama de $\Phi_2$ se decide racionalmente en cada etapa, la recursión
 > produce sucesiones computables $n\mapsto a_n$ y $n\mapsto b_n$.
 
 ### Lema 8.7.4 — Invariantes de la bisección racional
 
-Para todo $n\in\mathbb N$ se cumplen:
+Para las sucesiones $a,b$ de 8.7.3 y todo $n\in\mathbb N$ se cumplen las cuatro afirmaciones siguientes.
 
-1.
+1. 
    $$
    0_{\mathbb Q}<a_n<b_n;
    $$
-2.
+2. 
    $$
    a_n^2<2_{\mathbb Q}<b_n^2;
    $$
-3.
+3. 
    $$
    a_n\leq a_{S(n)}<b_{S(n)}\leq b_n;
    $$
-4.
+4. 
    $$
    b_{S(n)}-a_{S(n)}
    =
@@ -259,7 +238,7 @@ a_0=1_{\mathbb Q},
 b_0=2_{\mathbb Q}.
 $$
 
-Las propiedades de la incrustación natural Corolario 3.8.2 — Propiedades de la incrustación natural dan
+Las propiedades de la incrustación natural 3.8.2 dan
 
 $$
 0_{\mathbb Q}<1_{\mathbb Q}<2_{\mathbb Q}.
@@ -342,13 +321,13 @@ $$
 a_n<m_n<b_n.
 $$
 
-Por Teorema 3.9.5 — No existe una raíz cuadrada racional de $2$, ningún racional tiene cuadrado igual a $2_{\mathbb Q}$; en particular,
+Por 3.9.5, ningún racional tiene cuadrado igual a $2_{\mathbb Q}$; en particular,
 
 $$
 m_n^2\neq2_{\mathbb Q}.
 $$
 
-La totalidad del orden racional deja entonces exactamente dos posibilidades:
+La tricotomía racional de 3.7.6 deja entonces dos posibilidades.
 
 $$
 m_n^2<2_{\mathbb Q}
@@ -396,7 +375,7 @@ $$
 a_{S(n)}^2<2_{\mathbb Q}<b_{S(n)}^2.
 $$
 
-En ambos casos se preservan las propiedades $1$, $2$ y $3$.
+Las dos ramas establecen las desigualdades del punto 3 en el paso actual y conservan los puntos 1 y 2 en el índice siguiente.
 
 Para la anchura, en la primera rama,
 
@@ -420,7 +399,7 @@ $$
 
 Así vale $4$ en todos los casos.
 
-El principio de inducción Teorema 1.1.10 — Principio de inducción prueba las cuatro afirmaciones para todo $n$.
+Por inducción (1.1.10), los puntos 1 y 2 valen para todo índice. El cálculo de cada paso prueba entonces 3 y 4 para ese mismo índice.
 
 Queda la propiedad de anidamiento para índices arbitrarios. Si $n\leq r$, por la definición aritmética del orden natural existe $k\in\mathbb N$ tal que
 
@@ -448,8 +427,7 @@ $$
 
 Esto completa la demostración. ∎
 
-> **Nota fundacional.** La dicotomía usada en cada etapa no es una apelación a LEM sobre una
-> proposición arbitraria: $m_n^2<2_{\mathbb Q}$ es una comparación racional decidible por P0-B.
+La decisión de qué extremo sustituir usa la tricotomía racional de 3.7.6. El teorema 3.9.5 permite pasar de la negación de $m_n^2<2$ a la desigualdad estricta $2<m_n^2$ en la segunda rama.
 
 ### Lema 8.7.5 — Las anchuras se hacen arbitrariamente pequeñas
 
@@ -469,7 +447,7 @@ $$
 \delta_n:=b_n-a_n.
 $$
 
-Por Lema 8.7.4 — Invariantes de la bisección racional,
+Por 8.7.4,
 
 $$
 0<\delta_n
@@ -483,7 +461,7 @@ $$
 \frac{\delta_n}{2_{\mathbb Q}}.
 $$
 
-Como $\delta_0=1_{\mathbb Q}$, una inducción inmediata da además la fórmula exacta
+Para evitar presuponer una teoría de exponentes enteros, escribiremos $2_{\mathbb Q}^{-n}$ como abreviatura del producto de $n$ factores $2_{\mathbb Q}^{-1}$. Este producto se define por recursión (1.3.7), con valor inicial $1_{\mathbb Q}$ y paso $t\mapsto t\cdot 2_{\mathbb Q}^{-1}$. Como $\delta_0=1_{\mathbb Q}$, la recurrencia de las anchuras da
 
 $$
 \boxed{
@@ -495,7 +473,7 @@ $$
 }
 $$
 
-Primero estableceremos la estimación
+Estableceremos primero la estimación
 
 $$
 \boxed{
@@ -532,7 +510,7 @@ $$
 \frac{1_{\mathbb Q}}{2_{\mathbb Q}}.
 $$
 
-Como $\nu(1)=1_{\mathbb Q}$ y $1_{\mathbb Q}<2_{\mathbb Q}$, la inversión del orden para positivos (Lema 4.1.3 — Cálculo elemental de signos en un cuerpo ordenado (7)) da
+Como $\nu(1)=1_{\mathbb Q}$ y $1_{\mathbb Q}<2_{\mathbb Q}$, la inversión del orden para positivos (4.1.3(7)) da
 
 $$
 0_{\mathbb Q}
@@ -614,7 +592,7 @@ $$
 \leq1_{\mathbb Q}.
 $$
 
-La inducción queda cerrada. Como Teorema 1.2.7 — Predecesor de todo natural no nulo establece que todo natural no nulo es sucesor de algún natural, la estimación vale para todo $n\neq0$.
+Como 1.2.7 establece que todo natural no nulo es sucesor de algún natural, la estimación vale para todo $n\neq0$. Para $n=0$ la desigualdad también vale, pues el producto se anula.
 
 Sea ahora $\varepsilon\in\mathbb Q$ con $0<\varepsilon$. Por la positividad del inverso,
 
@@ -622,7 +600,7 @@ $$
 0<\varepsilon^{-1}.
 $$
 
-La propiedad arquimediana de $\mathbb Q$, Teorema 3.8.5 — $\mathbb Q$ es arquimediano, proporciona $N\in\mathbb N$ tal que
+La propiedad arquimediana de $\mathbb Q$ (3.8.5) proporciona $N\in\mathbb N$ tal que
 
 $$
 \varepsilon^{-1}<\nu(N).
@@ -666,7 +644,7 @@ $$
 \delta_N<\varepsilon.
 $$
 
-Finalmente, si $N\leq n$, el anidamiento de Lema 8.7.4 — Invariantes de la bisección racional da
+Finalmente, si $N\leq n$, el anidamiento de 8.7.4 da
 
 $$
 a_N\leq a_n<b_n\leq b_N,
@@ -680,15 +658,19 @@ $$
 
 Esto prueba la afirmación. ∎
 
-> **Módulo efectivo de anchura.** Puesto que $N\mapsto2_{\mathbb Q}^{-N}$ es computable y la
-> comparación racional es decidible, podemos buscar sucesivamente el primer $N$ con
-> $$ 2_{\mathbb Q}^{-N}<\varepsilon. $$
-> La prueba garantiza que la búsqueda termina. Así se obtiene un módulo computable de
-> estrechamiento y, usando el anidamiento, un módulo computable de Cauchy para la sucesión inferior.
+> **Auditoría de elección.** Para una precisión $\varepsilon$ se usa una sola instancia de la propiedad arquimediana. No se construye una elección simultánea de índices para todas las precisiones.
+
+**El primer índice de anchura.** Para cada $\varepsilon\in\mathbb Q_{>0}$, calculamos
+
+$$
+W(\varepsilon)=\min\{n\in\mathbb N:2_{\mathbb Q}^{-n}<\varepsilon\}.
+$$
+
+Empezamos con la anchura $1$ en el índice cero. Mientras la anchura sea mayor o igual que $\varepsilon$, la dividimos por dos y aumentamos el índice en una unidad. La comparación es decidible y el lema garantiza la terminación. La propiedad que define el conjunto de índices se decide para cada natural, de modo que aquí se aplica también el principio de buen orden de 1.6.14. En particular, $W(1)=1$, pues en el índice cero hay igualdad. Si $\varepsilon>1$, obtenemos $W(\varepsilon)=0$.
 
 ### Teorema 8.7.6 — Una sucesión de Cauchy racional sin límite racional
 
-Sea $a=(a_n)_{n\in\mathbb N}$ la sucesión inferior de la bisección de Proposición 8.7.3 — Existencia y unicidad de las sucesiones de bisección. Entonces
+Sea $a=(a_n)_{n\in\mathbb N}$ la sucesión inferior de la bisección de 8.7.3. Entonces
 
 $$
 \boxed{
@@ -710,17 +692,19 @@ $$
 
 #### 1. La sucesión $a$ es de Cauchy
 
-Sea $\varepsilon\in\mathbb Q$ con $0<\varepsilon$. Por Lema 8.7.5 — Las anchuras se hacen arbitrariamente pequeñas, existe $N\in\mathbb N$ tal que
+Sea $\varepsilon\in\mathbb Q$ con $0<\varepsilon$. Por 8.7.5, existe $N\in\mathbb N$ tal que
 
 $$
 b_N-a_N<\varepsilon.
 $$
 
-Si $m,n\geq N$, el anidamiento de Lema 8.7.4 — Invariantes de la bisección racional da
+Para cada $k\geq N$, por 8.7.4,
 
 $$
-a_N\leq a_m,a_n<b_m,b_n\leq b_N.
+a_N\leq a_k<b_k\leq b_N.
 $$
+
+En particular, si $m,n\geq N$, tanto $a_m$ como $a_n$ pertenecen al intervalo $[a_N,b_N]$.
 
 La tricotomía decidible de $\mathbb Q$ permite comparar $a_m$ y $a_n$. En cualquiera de las dos orientaciones,
 
@@ -735,6 +719,8 @@ Luego $a$ es de Cauchy y
 $$
 a\in\mathcal C_{\mathbb Q}.
 $$
+
+El argumento muestra que $W$ es un módulo efectivo de Cauchy para $a$. Su minimalidad se refiere a la anchura. Por ejemplo, para $\varepsilon=1/2$ obtenemos $W(1/2)=2$. Sin embargo, $a_0=a_1=1$ y $b_1=3/2$. Por anidamiento, $1\leq a_k<3/2$ para todo $k\geq1$, y lo mismo vale para $k=0$. Dos términos cualesquiera distan menos de $1/2$. El menor índice de Cauchy para esta tolerancia es, por tanto, $0$.
 
 #### 2. La sucesión $a$ no posee límite racional
 
@@ -770,9 +756,9 @@ $$
 
 y en particular $0_{\mathbb Q}<\ell$.
 
-Aplicamos ahora Proposición 3.7.6 — Tricotomía decidible de los racionales a $\ell^2$ y $2_{\mathbb Q}$.
+Aplicamos ahora 3.7.6 a $\ell^2$ y $2_{\mathbb Q}$.
 
-**Caso 1: $\ell^2=2_{\mathbb Q}$.** Esto contradice Teorema 3.9.5 — No existe una raíz cuadrada racional de $2$.
+**Caso 1: $\ell^2=2_{\mathbb Q}$.** Esto contradice 3.9.5.
 
 **Caso 2: $\ell^2<2_{\mathbb Q}$.** Pongamos
 
@@ -805,7 +791,7 @@ r^2=(\ell+h)^2<2_{\mathbb Q}.
 $$
 
 Aplicamos la convergencia con precisión $h/2_{\mathbb Q}$ y el estrechamiento de
-Lema 8.7.5 — Las anchuras se hacen arbitrariamente pequeñas con la misma precisión. Para algún $N$,
+8.7.5 con la misma precisión. Los dos criterios proporcionan índices que pueden ser distintos. Tomemos como $N$ el mayor de ellos (1.6.5). Se cumplen a la vez
 
 $$
 |a_N-\ell|<\frac h2,
@@ -822,8 +808,8 @@ b_N
 =r.
 $$
 
-Pero Lema 8.7.4 — Invariantes de la bisección racional da $0<b_N$ y $2_{\mathbb Q}<b_N^2$. Como $0<b_N<r$,
-Lema 3.9.6 — Estricta monotonía del cuadrado en los racionales no negativos implica
+Pero 8.7.4 da $0<b_N$ y $2_{\mathbb Q}<b_N^2$. Como $0<b_N<r$,
+3.9.6 implica
 
 $$
 b_N^2<r^2<2_{\mathbb Q},
@@ -877,13 +863,13 @@ $$
 |a_N-\ell|<h.
 $$
 
-La caracterización local de la distancia (Proposición 8.2.3 — Caracterización $\varepsilon$-local de la distancia racional) da
+La caracterización local de la distancia (8.2.3) da
 
 $$
 \ell-h<a_N.
 $$
 
-Como $0<\ell-h<a_N$, Lema 3.9.6 — Estricta monotonía del cuadrado en los racionales no negativos implica
+Como $0<\ell-h<a_N$, 3.9.6 implica
 
 $$
 2_{\mathbb Q}
@@ -891,12 +877,12 @@ $$
 <a_N^2,
 $$
 
-contradiciendo $a_N^2<2_{\mathbb Q}$ de Lema 8.7.4 — Invariantes de la bisección racional.
+contradiciendo $a_N^2<2_{\mathbb Q}$ de 8.7.4.
 
 Las tres posibilidades de la tricotomía racional son imposibles. Por tanto no existe
 $\ell\in\mathbb Q$ con $a_n\to_{\mathbb Q}\ell$. ∎
 
-> **Nota conceptual.** No hemos construido ni utilizado la raíz real de $2$. La contradicción final es completamente local: si existiera un límite racional $\ell$, los intervalos encajados forzarían $\ell^2=2_{\mathbb Q}$, contra Teorema 3.9.5 — No existe una raíz cuadrada racional de $2$. La prueba ya no depende de reconstruir un supremo racional de $S_2$.
+El teorema 3.9.5 excluye el caso de igualdad. Los otros dos casos de la tricotomía se excluyen mediante desigualdades entre racionales, sin recurrir a la completitud de un cuerpo mayor.
 
 ### Corolario 8.7.7 — $\mathbb Q$ no es secuencialmente completo
 
@@ -904,44 +890,29 @@ El cuerpo ordenado $\mathbb Q$ no es secuencialmente completo.
 
 **Demostración.**
 
-Por Teorema 8.7.6 — Una sucesión de Cauchy racional sin límite racional existe una sucesión
+Por 8.7.6 existe una sucesión
 
 $$
 a\in\mathcal C_{\mathbb Q}
 $$
 
-que no converge racionalmente a ningún elemento de $\mathbb Q$. Esto niega exactamente la condición de Definición 8.7.1 — Completitud secuencial de $\mathbb Q$. ∎
+que no converge racionalmente a ningún elemento de $\mathbb Q$. Esto niega exactamente la condición de 8.7.1. ∎
 
 ### Cierre del capítulo
 
-El capítulo comenzó con procesos racionales y terminó demostrando que algunos de esos procesos desbordan el propio sistema racional.
+La sucesión inferior de la bisección es de Cauchy y carece de límite racional. La superior también es de Cauchy, pues para $m,n\geq N$ sus términos pertenecen al mismo intervalo $[a_N,b_N]$ y, por tanto, $|b_m-b_n|\leq b_N-a_N$. El lema 8.7.5 permite hacer esta cota menor que cualquier tolerancia racional positiva.
 
-La cadena obtenida es ahora:
-
-$$
-\boxed{
-\text{convergencia racional}
-\Longrightarrow
-\text{Cauchy}
-\Longrightarrow
-\text{acotación},
-}
-$$
-
-pero la primera implicación no puede invertirse en $\mathbb Q$:
+Las sucesiones son distintas en cada índice. Sin embargo, para todo $\varepsilon>0$ racional existe $N$ tal que
 
 $$
-\boxed{
-\exists q\in\mathcal C_{\mathbb Q}
-\quad
-\forall\ell\in\mathbb Q,
-\quad
-q_n\not\to_{\mathbb Q}\ell.
-}
+n\geq N\quad\Longrightarrow\quad
+|(b_n-a_n)-0|=b_n-a_n<\varepsilon.
 $$
 
-La insuficiencia que en el capítulo 3 apareció como ausencia de un supremo racional reaparece ahora como ausencia de un límite racional. Hemos conectado, sin recurrir a $\mathbb R_D$, dos manifestaciones de un mismo defecto estructural de $\mathbb Q$.
+Por 8.3.3, la sucesión $b-a$ converge racionalmente a cero. Así, la bisección nos da dos sucesiones distintas cuya diferencia se hace arbitrariamente pequeña. Si tomáramos cada sucesión de Cauchy como un número, ¿qué razón tendríamos para distinguir estos dos números?
 
-El siguiente paso no será asignar arbitrariamente un nuevo número a cada sucesión de Cauchy. Distintas sucesiones pueden describir la misma posición asintótica. Antes de formar un nuevo sistema numérico debemos determinar cuándo dos procesos de Cauchy deben considerarse equivalentes y demostrar que las operaciones término a término respetan esa identificación.
+En el capítulo 9 identificaremos dos sucesiones de Cauchy cuando su diferencia converja a cero. Habrá que demostrar que esta relación es de equivalencia y que, al sumar y multiplicar, la clase del resultado es independiente de los representantes. En la demostración para el producto utilizaremos la acotación de 8.6.3.
 
-Ése será el problema del Capítulo 9 — El cuerpo de Cauchy.
+**Nota de verificación.** El [cotejo del capítulo 8](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/CIERRE-C08.md) distingue la demostración de 8.7.6 de la formalizada en Lean. Esta última deduce primero que, si el extremo inferior convergiera a un racional, el superior convergería al mismo racional. Los [procedimientos sobre módulos](https://github.com/lachenmann/tratado-analisis-lean/blob/main/TratadoAnalisis/Cauchy/Chapter08EffectiveModuli.lean) y la [búsqueda del primer índice de anchura](https://github.com/lachenmann/tratado-analisis-lean/blob/main/TratadoAnalisis/Cauchy/Chapter08Width.lean) especifican qué datos permiten efectuar los cálculos.
+
+[Continuar con el capítulo 9 · El cuerpo de Cauchy](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md)

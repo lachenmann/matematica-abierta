@@ -1,14 +1,8 @@
 ## 8.2. Distancia racional y valor absoluto {#sec-ta-8-2}
 
-La noción de aproximación exige poder expresar cuantitativamente que dos racionales están próximos. No necesitamos introducir una nueva teoría del tamaño: el valor absoluto ya fue construido en Definición 4.2.1 — Valor absoluto para todo cuerpo ordenado, y Proposición 4.1.4 — $\mathbb Q$ es un cuerpo ordenado demuestra que $\mathbb Q$ es un cuerpo ordenado. Por tanto, para todo $q\in\mathbb Q$, la expresión
+*Glosario: [valor absoluto](../otros/tratado-de-analisis-glosario.md#gl-valor-absoluto)*
 
-$$
-|q|
-$$
-
-está ya legitimada y conserva todas las propiedades demostradas en §4.2.
-
-Lo que necesitamos ahora es convertir ese tamaño de una diferencia en una medida de separación entre dos racionales.
+La diferencia $x-y$ cambia de signo si intercambiamos los dos racionales. Su valor absoluto conserva la misma magnitud en ambos órdenes. Como $\mathbb Q$ es un cuerpo ordenado (4.1.4), podemos aplicar la definición de valor absoluto de 4.2.1.
 
 ### Definición 8.2.1 — Distancia racional
 
@@ -28,7 +22,7 @@ d_{\mathbb Q}(x,y):=|x-y|.
 }
 $$
 
-La existencia de esta función no se presupone. Su grafo puede escribirse como
+Construyamos el grafo de la distancia mediante la regla de 0.6.3 bis.
 
 $$
 G_{d_{\mathbb Q}}
@@ -40,7 +34,7 @@ r=|x-y|
 \right\}.
 $$
 
-El conjunto ambiente existe por Proposición 0.3.7 — Existencia del producto cartesiano, y el subconjunto indicado existe por separación. Para cada $(x,y)\in\mathbb Q\times\mathbb Q$, la sustracción racional determina un único $x-y\in\mathbb Q$, y el valor absoluto determina un único $|x-y|\in\mathbb Q$. Por Definición 0.6.1 — Función como dominio, codominio y grafo, el grafo anterior determina una función con dominio $\mathbb Q\times\mathbb Q$ y codominio $\mathbb Q$.
+El conjunto ambiente existe por 0.3.7, y el subconjunto indicado existe por separación. Para cada $(x,y)\in\mathbb Q\times\mathbb Q$, la sustracción racional determina un único $x-y\in\mathbb Q$, y el valor absoluto determina un único $|x-y|\in\mathbb Q$. Por 0.6.1, el grafo anterior determina una función con dominio $\mathbb Q\times\mathbb Q$ y codominio $\mathbb Q$.
 
 Aunque el codominio declarado sea $\mathbb Q$, veremos inmediatamente que sus valores son siempre no negativos.
 
@@ -77,13 +71,13 @@ Para cualesquiera $x,y,z\in\mathbb Q$:
 
 **Demostración.**
 
-La no negatividad es Proposición 4.2.2 — Propiedades elementales del valor absoluto (1) aplicada a $x-y$:
+La no negatividad se obtiene al aplicar 4.2.2(1) a $x-y$:
 
 $$
 d_{\mathbb Q}(x,y)=|x-y|\geq0.
 $$
 
-Para la separación de puntos, Proposición 4.2.2 — Propiedades elementales del valor absoluto (2) da
+Para la separación de puntos, 4.2.2(2) da
 
 $$
 |x-y|=0
@@ -91,7 +85,7 @@ $$
 x-y=0.
 $$
 
-Por las leyes del grupo aditivo racional (Proposición 3.3.8 — Leyes del grupo aditivo racional),
+Por las leyes del grupo aditivo racional (3.3.8),
 
 $$
 x-y=0
@@ -113,7 +107,7 @@ $$
 x-y=-(y-x),
 $$
 
-y Proposición 4.2.2 — Propiedades elementales del valor absoluto (3) implica
+y 4.2.2(3) implica
 
 $$
 |x-y|
@@ -135,7 +129,7 @@ $$
 x-z=(x-y)+(y-z).
 $$
 
-Aplicando Teorema 4.2.3 — Desigualdad triangular,
+Aplicando 4.2.3,
 
 $$
 |x-z|
@@ -217,7 +211,7 @@ $$
 |t|<\varepsilon.
 $$
 
-Por Proposición 4.2.2 — Propiedades elementales del valor absoluto (4),
+Por 4.2.2(4),
 
 $$
 -|t|\leq t\leq|t|.
@@ -241,7 +235,7 @@ $$
 -\varepsilon<t<\varepsilon.
 $$
 
-Por totalidad del orden, $0\leq t$ o $t<0$.
+Por la tricotomía racional (3.7.6), $0\leq t$ o $t<0$.
 
 Si $0\leq t$, la definición de valor absoluto da $|t|=t$, y por hipótesis
 
@@ -255,7 +249,7 @@ $$
 -\varepsilon<t
 $$
 
-sumamos $\varepsilon-t$ a ambos lados, usando la invariancia estricta por traslación de Lema 4.1.3 — Cálculo elemental de signos en un cuerpo ordenado (8), y obtenemos
+sumamos $\varepsilon-t$ a ambos lados, usando la invariancia estricta por traslación de 4.1.3(8), y obtenemos
 
 $$
 -t<\varepsilon.
@@ -275,7 +269,7 @@ $$
 -\varepsilon<x-y<\varepsilon.
 $$
 
-Finalmente, por Lema 4.1.3 — Cálculo elemental de signos en un cuerpo ordenado (8), sumar $y$ en cada desigualdad produce
+Finalmente, por 4.1.3(8), sumar $y$ en cada desigualdad produce
 
 $$
 -\varepsilon<x-y
@@ -300,27 +294,3 @@ y-\varepsilon<x<y+\varepsilon.
 $$
 
 Las tres condiciones son equivalentes. ∎
-
-### Lo que hemos ganado
-
-La frase informal “$x$ está cerca de $y$” dispone ahora de una formulación enteramente racional:
-
-$$
-d_{\mathbb Q}(x,y)<\varepsilon.
-$$
-
-Además, esta condición puede leerse de dos maneras equivalentes:
-
-$$
-|x-y|<\varepsilon
-$$
-
-como control de una diferencia, o
-
-$$
-y-\varepsilon<x<y+\varepsilon
-$$
-
-como pertenencia a una ventana racional centrada en $y$.
-
-Con esto ya tenemos el lenguaje necesario para formular rigurosamente qué significa que los términos de una sucesión se acerquen a un racional.
