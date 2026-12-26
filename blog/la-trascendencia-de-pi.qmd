@@ -1,0 +1,426 @@
+---
+title: "La trascendencia de π"
+subtitle: "Una demostración del teorema de Lindemann y la imposibilidad de cuadrar el círculo"
+author: "A. Peña"
+description: "Cómo una ecuación polinómica para π obligaría a un entero distinto de cero a tener valor absoluto menor que uno."
+content-id: MA-ART-0037
+content-type: article
+status: published
+draft: false
+date: 2026-12-26
+date-created: 2026-12-26
+date-modified: 2026-12-26
+areas:
+  - teoria-de-numeros
+  - analisis
+  - algebra
+topics:
+  - pi
+  - trascendencia
+  - teorema-de-lindemann
+  - cuadratura-del-circulo
+level: avanzado
+related:
+  - MA-ART-0038
+  - MA-ART-0011
+  - MA-ART-0019
+license: GFDL-1.3-or-later
+source-document-id: MA-ART-0037
+source-version: "0.1.1"
+source-sha256: 290019dd34f1af30b4e6795589899cbbb926dad83c5922274bfd52ab0e5b0cfd
+publication-authorization: "Solicitud expresa del autor, 2026-12-26, America/Santiago."
+provenance:
+  type: synthesis
+  note: "Exposición de Matemática Abierta del argumento de Hermite y Lindemann para π, con apéndices y ejercicios resueltos."
+format:
+  html:
+    toc: true
+    toc-depth: 2
+---
+
+¿Puede ser entero el número $\pi^5-\pi$?
+
+Es una de las preguntas que sugiere Hardy en el [§ 15 de su Curso de matemáticas puras](../libros/otros/curso-de-matematicas-puras/capitulo-01.qmd#s15). Para contestarla basta la cota $3{,}1415<\pi<3{,}1416$, que justificaremos en el primer ejercicio. En efecto,
+
+$$
+302 < (3{,}1415)^5-3{,}1416 < \pi^5-\pi < (3{,}1416)^5-3{,}1415 <303.
+$$
+
+Podemos descartar así todas las ecuaciones de la forma $X^5-X-n=0$ con $n$ entero. ¿Qué precisión necesitaríamos si nos dejaran elegir también el grado y todos los coeficientes?
+
+Por estrecho que sea el intervalo delimitado por dos decimales distintos, en su interior hay una fracción $u/v$. Esa fracción satisface $vX-u=0$. La información que da el intervalo, por sí sola, deja siempre abierta la posibilidad de una ecuación, incluso de primer grado.
+
+Un número es **algebraico** si es raíz de algún polinomio no nulo con coeficientes enteros. Admitir coeficientes racionales da la misma clase de números, pues basta multiplicar por un denominador común. A los demás números los llamamos **trascendentes**. La irracionalidad excluye las ecuaciones de primer grado. La diagonal de un cuadrado de lado unidad muestra lo que aún queda por excluir, pues $\sqrt 2$ es irracional y satisface $X^2-2=0$.
+
+En [La irracionalidad de π](la-irracionalidad-de-pi.qmd) se demuestra que tampoco $\pi^2$ es racional. ¿Cómo excluir de una vez todos los grados?
+
+**Teorema de Lindemann (1882).** El número $\pi$ es trascendente. Si $\mathbb Z[X]$ designa el conjunto de los polinomios con coeficientes enteros, entonces
+
+$$
+P\in\mathbb Z[X],\quad P\ne 0\quad\Longrightarrow\quad P(\pi)\ne 0.
+$$
+
+El punto de partida es la igualdad $1+e^{i\pi}=0$ que demostramos en el apéndice A. Si $\pi$ fuera algebraico, podríamos convertir esta igualdad en una suma de integrales cuyo valor sería un entero distinto de cero. Después haremos que la suma tenga valor absoluto menor que uno.
+
+Usaremos cálculo de una variable, aritmética de números complejos y operaciones con polinomios. En la aplicación geométrica usaremos también sistemas lineales. Los apéndices demuestran la identidad exponencial a partir de la longitud de la circunferencia y la factorización de los polinomios complejos.
+
+## 1. Una integral que solo mira los extremos
+
+Consideremos primero la integral de $x e^{-x}$. Al integrar por partes aparece la derivada de $x$ y, después de un paso más, la derivada se anula. Podemos comprobar el resultado al revés. En efecto,
+
+$$
+\frac{d}{dx}\bigl[e^{-x}(x+1)\bigr]=-xe^{-x}.
+$$
+
+¿Qué ocupa el lugar de $x+1$ cuando sustituimos $x$ por un polinomio $f$ de grado $d$? Llamemos $F$ a la suma del polinomio y todas sus derivadas hasta la última que puede ser distinta de cero. Es decir,
+
+$$
+F=f+f'+f''+\cdots+f^{(d)}.
+$$
+
+La derivación desplaza los términos un lugar y $f^{(d+1)}=0$, así que $F-F'=f$. Podemos dejar la elección de $f$ para más adelante.
+
+Tomemos un número complejo $b$. El punto $tb$ recorre el segmento de $0$ a $b$ cuando la variable real $t$ va de $0$ a $1$. Por la regla del producto,
+
+$$
+\frac{d}{dt}\bigl[e^{(1-t)b}F(tb)\bigr]
+=b e^{(1-t)b}\bigl(F'(tb)-F(tb)\bigr)
+=-b e^{(1-t)b}f(tb).
+$$
+
+Integramos las partes real e imaginaria con el teorema fundamental del cálculo. Al evaluar en los extremos obtenemos
+
+$$
+I_f(b)=b\int_0^1 e^{(1-t)b}f(tb)\,dt=e^bF(0)-F(b).
+$$
+
+Con $b=i\pi$ ya podemos eliminar la exponencial. Queda $I_f(i\pi)=-F(0)-F(i\pi)$. Aquí se ve la dificultad. Aunque $F$ tenga coeficientes enteros, ¿por qué habría de ser entero su valor en $i\pi$?
+
+Una suma de valores puede tener una propiedad que falle en cada sumando. Por ejemplo, si $V(X)=X^2+X$, entonces
+
+$$
+V(\sqrt 2)=2+\sqrt 2,\qquad V(-\sqrt 2)=2-\sqrt 2.
+$$
+
+Ambos valores son irracionales y su suma es $4$. Para producir una cancelación parecida tendremos que dar cabida en la identidad exponencial a todas las raíces de una misma ecuación. ¿Cómo introducir las demás raíces si solo se nos garantiza el valor de una exponencial?
+
+## 2. Basta que se anule un factor
+
+Supongamos que $P(\pi)=0$ para cierto $P\in\mathbb Z[X]$ no nulo. Necesitamos una ecuación para $i\pi$. Sirve el polinomio
+
+$$
+Q(X)=P(iX)P(-iX).
+$$
+
+Al conjugar los coeficientes se intercambian los factores, de modo que el producto tiene coeficientes reales. Como cada uno es de la forma $u+iv$ con $u,v$ enteros, pertenece a $\mathbb Z$. Si el término principal de $P$ es $cX^\ell$, el de $Q$ es $c^2X^{2\ell}$. Además, $Q(i\pi)=P(-\pi)P(\pi)=0$.
+
+Escribamos $m=\deg Q$ y $a=c^2$. Por la factorización del apéndice B podemos enumerar las raíces con sus multiplicidades y poner
+
+$$
+Q(X)=a\prod_{j=1}^m(X-\alpha_j),\qquad \alpha_1=i\pi.
+$$
+
+El primer factor de la expresión siguiente es cero. Eso basta para escribir
+
+$$
+0=\prod_{j=1}^m(1+e^{\alpha_j})
+=\sum_{S\subseteq\{1,\ldots,m\}}e^{\beta_S},
+\qquad \beta_S=\sum_{j\in S}\alpha_j.
+$$
+
+Al desarrollar el producto elegimos la exponencial en los lugares de $S$ y el $1$ en los otros. La ley $e^u e^v=e^{u+v}$ explica la suma de los exponentes. En ningún momento hemos atribuido a las demás raíces la igualdad $e^{\alpha_j}=-1$.
+
+**¿Cuántas veces aparece el exponente cero?** Con dos raíces $u$ y $-u$, donde $u\ne 0$, hay cuatro elecciones. El conjunto vacío y el conjunto de ambas raíces dan cero. En efecto,
+
+$$
+(1+e^u)(1+e^{-u})=2+e^u+e^{-u}.
+$$
+
+Llamemos $r$ al número de subconjuntos con $\beta_S=0$ y enumeremos las demás sumas como $\beta_1,\ldots,\beta_n$, conservando todas las repeticiones. El conjunto vacío asegura que $r\ge 1$. El conjunto $\{1\}$ da $i\pi$, de modo que $n\ge 1$. Así,
+
+$$
+r+\sum_{j=1}^n e^{\beta_j}=0.
+$$
+
+Al sumar la identidad del apartado 1 para estos $n$ exponentes se obtiene
+
+$$
+\sum_{j=1}^n I_f(\beta_j)=-N_f,\qquad
+N_f=rF(0)+\sum_{j=1}^n F(\beta_j).
+$$
+
+Esta igualdad vale para cualquier $f$. Ahora nos toca elegirlo.
+
+## 3. Lo que garantiza la simetría
+
+Antes de elegir $f$ averigüemos qué sabemos de los $\beta_j$. Nos servirá una propiedad de las raíces de un polinomio **mónico**, es decir, con coeficiente principal igual a uno.
+
+**Lema.** Sean $y_1,\ldots,y_s$ todas las raíces de un polinomio mónico de grado $s$ con coeficientes enteros, contadas con multiplicidad. Todo polinomio simétrico con coeficientes enteros en $s$ variables toma un valor entero al evaluarlo en esas raíces.
+
+**Demostración.** La simetría significa que permutar las variables deja el polinomio sin cambio. Los ejemplos básicos son las sumas $E_k$ de todos los productos de $k$ variables distintas. Así, $E_1=X_1+\cdots+X_s$ y $E_s=X_1\cdots X_s$. Al desarrollar
+
+$$
+\prod_{j=1}^s(T-y_j)=T^s-E_1(y)T^{s-1}+\cdots+(-1)^s E_s(y)
+$$
+
+vemos que todos los $E_k(y)$ son enteros. Probaremos que cualquier polinomio simétrico de coeficientes enteros se construye a partir de los $E_k$ sumando, restando y multiplicando con coeficientes enteros.
+
+Ordenemos los monomios comparando primero el exponente de $X_1$, luego el de $X_2$ y así hasta la primera diferencia. En el monomio mayor $X_1^{d_1}\cdots X_s^{d_s}$ de un polinomio simétrico no nulo se cumple $d_1\ge\cdots\ge d_s$. De lo contrario, al intercambiar una variable de exponente menor con otra posterior de exponente mayor aparecería un monomio mayor.
+
+El monomio mayor de $E_k$ es $X_1\cdots X_k$, con coeficiente uno. Como sumar el mismo vector de exponentes conserva el orden, los monomios mayores se multiplican. Por tanto,
+
+$$
+\prod_{k=1}^{s}E_k^{d_k-d_{k+1}},\qquad d_{s+1}=0,
+$$
+
+tiene precisamente el monomio mayor que queremos eliminar, con coeficiente uno. En efecto, $X_j$ aparece en el término mayor de cada $E_k$ con $k\ge j$ y su exponente total se obtiene por cancelación,
+
+$$
+\sum_{k=j}^s(d_k-d_{k+1})=d_j.
+$$
+
+Multiplicamos ese producto por el coeficiente del monomio mayor y lo restamos. El resto sigue siendo simétrico, con coeficientes enteros y grado total a lo sumo el inicial, pues el producto restado es homogéneo de grado $d_1+\cdots+d_s$. El monomio mayor disminuye estrictamente mientras quede algún término. Solo hay un número finito de monomios de grado acotado, de modo que llegaremos a cero. Al deshacer las restas obtenemos la expresión buscada. Esto prueba el lema.
+
+**El procedimiento en dos variables.** Para $X_1^2+X_2^2$ el monomio mayor es $X_1^2$. Al restar $E_1^2$ queda $-2X_1X_2=-2E_2$. Acabamos de obtener $X_1^2+X_2^2=E_1^2-2E_2$ sin dividir por ningún entero.
+
+## 4. Cómo eliminar los denominadores
+
+El primer obstáculo para aplicar el lema es el coeficiente principal $a$ de $Q$. Al dividir $Q$ por $a$ podríamos introducir fracciones. En lugar de dividir solo los coeficientes, cambiemos la escala de las raíces. Si $Q(X)=aX^m+q_{m-1}X^{m-1}+\cdots+q_0$, entonces
+
+$$
+a^{m-1} Q(T/a)
+=T^m+q_{m-1}T^{m-1}+\cdots+a^{m-1}q_0
+=\prod_{j=1}^m(T-a\alpha_j).
+$$
+
+Ahora sí tenemos un polinomio mónico con coeficientes enteros. Escribamos $y_j=a\alpha_j$ y formemos el polinomio que tiene por raíces todas las sumas posibles. Obtenemos
+
+$$
+D(T)=\prod_{S\subseteq\{1,\ldots,m\}}
+\left(T-\sum_{j\in S}y_j\right).
+$$
+
+Cada coeficiente de $D$ es un polinomio de coeficientes enteros en los $y_j$. Al permutar los índices se permutan los subconjuntos y el producto queda intacto. El lema muestra que $D$ tiene coeficientes enteros.
+
+Cada uno de los $r$ subconjuntos cuya suma es cero aporta un factor $T$. Al retirarlos obtenemos
+
+$$
+D(T)=T^r H(T),\qquad H(T)=\prod_{j=1}^n(T-a\beta_j).
+$$
+
+Como dividir por $T^r$ solo suprime los coeficientes iniciales nulos, $H$ es mónico, sus coeficientes son enteros y $H(0)\ne 0$. Una segunda aplicación del lema, esta vez a las raíces de $H$, da para todo $V\in\mathbb Z[T]$
+
+$$
+\sum_{j=1}^n V(a\beta_j)\in\mathbb Z.
+$$
+
+En efecto, $V(X_1)+\cdots+V(X_n)$ es simétrico. Aquí importa haber conservado las multiplicidades de las raíces.
+
+**Un ejemplo del cambio de escala.** Para $Q(X)=2X^2+1$ las raíces son $\pm i/\sqrt{2}$. Multiplicadas por $a=2$ se convierten en $\pm i\sqrt{2}$. Las cuatro sumas dan $D(T)=T^2(T^2+2)$. Así, $r=2$ y $H(T)=T^2+2$. El ejemplo ilustra solo la operación algebraica. Ninguna de estas dos raíces es $i\pi$.
+
+El problema que teníamos al final del apartado 1 ya tiene una respuesta parcial. Sabemos sumar valores para obtener un entero. Falta impedir que ese entero sea cero.
+
+## 5. Por qué falta un factor en el origen
+
+La suma que queremos controlar es $N_f=rF(0)+\sum_j F(\beta_j)$. Elijamos un primo $p$ que no divida al entero no nulo $raH(0)$. Intentaremos que la suma de los términos correspondientes a los $\beta_j$ sea múltiplo de $p$ y que el término del origen deje un resto distinto de cero.
+
+Para que en $\beta_j$ desaparezcan las derivadas de órdenes $0,\ldots,p-1$ basta imponer un cero de orden al menos $p$. Lo conseguimos con $H(az)^p$, pues cada derivación puede reducir la multiplicidad de un cero a lo sumo en una unidad. Si hiciéramos lo mismo en el origen, desaparecería precisamente el término que necesitamos conservar. Dejemos allí un cero de orden $p-1$ y dividamos por el factorial que producirá esa derivada. Definimos
+
+$$
+g(T)=T^{p-1}H(T)^p,\qquad f_p(z)=\frac{g(az)}{(p-1)!}.
+$$
+
+Escribamos $d=\deg g$ y $F_p=\sum_{k=0}^d f_p^{(k)}$, con $f_p^{(0)}=f_p$. ¿Qué ocurre con las derivadas de orden $k\ge p$? Para cada monomio $T^h$ con $h\ge k$ tenemos
+
+$$
+\frac{1}{k!}\frac{d^k}{dT^k}T^h=\binom hk T^{h-k}.
+$$
+
+Si $h<k$ la derivada es cero. Por tanto $B_k(T)=g^{(k)}(T)/k!$ pertenece a $\mathbb Z[T]$. La regla de la cadena da
+
+$$
+f_p^{(k)}(z)=a^k\frac{k!}{(p-1)!}B_k(az).
+$$
+
+Para $k\ge p$ el cociente de factoriales es $p(p+1)\cdots k$. Podemos reunir **todas** estas derivadas en la forma $pV_p(az)$, donde
+
+$$
+V_p(T)=\sum_{k=p}^{d}a^k\frac{k!}{p!}B_k(T)\in\mathbb Z[T].
+$$
+
+En cada $\beta_j$ solo quedan esas derivadas. En el origen sobrevive además la de orden $p-1$, cuyo valor se lee en el coeficiente de $z^{p-1}$ de $f_p$. En consecuencia,
+
+$$
+F_p(\beta_j)=pV_p(a\beta_j),\qquad
+F_p(0)=a^{p-1}H(0)^p+pV_p(0).
+$$
+
+Para comprobar el segundo valor basta observar que $g(T)$ comienza con $H(0)^p T^{p-1}$. Al sustituir $T=az$ aparece $a^{p-1}$ y al derivar $p-1$ veces se cancela el factorial del denominador. Así queda exactamente un término fuera del múltiplo de $p$.
+
+## 6. El entero y la cota
+
+Sustituyamos los valores anteriores en la expresión de $N_f$ y llamemos $N_p$ al resultado. Obtenemos
+
+$$
+N_p=ra^{p-1}H(0)^p+
+p\left(rV_p(0)+\sum_{j=1}^n V_p(a\beta_j)\right).
+$$
+
+El paréntesis es un entero por el apartado 4. Cada sumando $V_p(a\beta_j)$ podría ser complejo. Es la suma completa la que permite hablar de divisibilidad. El primer término es un entero que $p$ no divide, por la elección del primo. Hemos probado que $N_p$ es un entero distinto de cero y por tanto $|N_p|\ge 1$.
+
+El apartado 2 nos da una segunda expresión para ese mismo número. En efecto,
+
+$$
+-N_p=\sum_{j=1}^n\beta_j\int_0^1 e^{(1-t)\beta_j}
+\frac{(at\beta_j)^{p-1}H(at\beta_j)^p}{(p-1)!}\,dt.
+$$
+
+Todo lo que proviene de la supuesta ecuación de $\pi$ quedó fijado antes de elegir $p$. En particular, podemos fijar las constantes
+
+$$
+R=\max\{1,|\beta_1|,\ldots,|\beta_n|\},\qquad
+C=\max\left\{1,aR,\max_{1\le j\le n}\max_{0\le t\le 1}|H(at\beta_j)|\right\}.
+$$
+
+Cada función de $t$ es continua en $[0,1]$, así que esos máximos existen. Para $0\le t\le 1$ se tiene $|at\beta_j|\le C$, $|H(at\beta_j)|\le C$ y $|e^{(1-t)\beta_j}|\le e^R$. La desigualdad triangular aplicada a las sumas de Riemann da $|\int h|\le\int |h|$ al pasar al límite. Como el intervalo tiene longitud uno,
+
+$$
+1\le |N_p|\le nR e^R\frac{C^{2p-1}}{(p-1)!}.
+$$
+
+Si $u_k=C^{2k-1}/(k-1)!$ para todo entero $k\ge1$, entonces $u_{k+1}/u_k=C^2/k$. Desde cierto índice este cociente es menor que $1/2$, de modo que $u_k$ tiende a cero. La misma conclusión vale al restringirnos a los primos elegidos.
+
+En efecto, hay primos arbitrariamente grandes, pues cualquier divisor primo de $M!+1$ es mayor que $M$ para $M\ge 2$. Solo un número finito de ellos divide a $raH(0)$. Al tomar uno admisible suficientemente grande, la cota superior resulta menor que uno.
+
+La contradicción descarta la existencia del polinomio $P$ supuesto en el apartado 2. **El número $\pi$ es trascendente.**
+
+## 7. Por qué no se puede cuadrar el círculo
+
+Dado un círculo de radio unidad, queremos construir con regla sin marcas y compás, en un número finito de pasos, un cuadrado de igual área. Si el lado del cuadrado es $s$, necesitamos $s^2=\pi$. Que $s$ sea irracional no impediría la construcción. Ya sabemos construir la diagonal $\sqrt 2$. La dificultad consiste en que **toda longitud construible a partir de la unidad es algebraica**.
+
+Para verlo, situemos el centro en $(0,0)$ y un punto de la circunferencia en $(1,0)$. Al comienzo bastan los racionales. Supongamos que hasta cierto paso las coordenadas pertenecen a un cuerpo $K$ de números reales, es decir, un conjunto que contiene a los racionales y permite sumar, restar, multiplicar y dividir por elementos no nulos.
+
+Una recta por dos puntos conocidos tiene ecuación lineal con coeficientes en $K$. Una circunferencia de centro conocido y radio igual a una distancia conocida tiene ecuación
+
+$$
+x^2+y^2+ux+vy+w=0,\qquad u,v,w\in K,
+$$
+
+pues el cuadrado de una distancia se calcula con sumas, restas y productos. Dos rectas con intersección única dan coordenadas en $K$. Para cortar una recta y una circunferencia, despejamos una de las coordenadas de la recta y sustituimos en la circunferencia. Queda una ecuación de segundo grado. Al restar las ecuaciones de dos circunferencias con centros distintos obtenemos una recta y volvemos al caso anterior. Las figuras coincidentes o concéntricas no determinan puntos aislados nuevos.
+
+Por la fórmula cuadrática basta, en cada paso, incorporar a lo sumo una raíz $\sqrt d$, con $d\in K$ y $d\ge 0$. Si es nueva, los números $u+v\sqrt d$, con $u,v\in K$, forman un cuerpo. Los productos se reducen usando $(\sqrt d)^2=d$ y la división se obtiene de
+
+$$
+\frac{1}{u+v\sqrt d}=\frac{u-v\sqrt d}{u^2-dv^2}.
+$$
+
+Para un elemento no nulo, el denominador de la derecha solo podría anularse si $\sqrt d$ ya perteneciera a $K$.
+
+Al comienzo todo número disponible es múltiplo racional de $1$. Si los elementos de $K$ son combinaciones racionales de $D$ números, en el cuerpo ampliado bastan esos mismos números y sus productos por $\sqrt d$. Tras un número finito de pasos seguimos teniendo una lista finita de generadores, digamos $h$. Para cualquier $x$ del cuerpo final expresemos $1,x,\ldots,x^h$ mediante esa lista. Anular una combinación de estas potencias se consigue resolviendo $h$ ecuaciones lineales homogéneas con $h+1$ incógnitas racionales. La eliminación deja al menos una incógnita libre. Una solución no nula da la ecuación polinómica buscada.
+
+La distancia entre dos puntos requiere a lo sumo otra raíz cuadrada. En particular, el cuadrado de la distancia entre dos vértices consecutivos sería algebraico. Como tendría que valer $\pi$, la construcción es imposible.
+
+## Apéndice A. Una media vuelta
+
+Para $z$ complejo definimos $e^z=\sum_{k=0}^{\infty}z^k/k!$. La serie converge absolutamente por el criterio del cociente. La desigualdad triangular da $|e^z|\le e^{|z|}$. Al multiplicar dos series absolutamente convergentes podemos agrupar los términos por grado total. El binomio da
+
+$$
+e^u e^v=\sum_{k=0}^{\infty}\frac{1}{k!}
+\sum_{j=0}^k\binom{k}{j}u^jv^{k-j}
+=\sum_{k=0}^{\infty}\frac{(u+v)^k}{k!}=e^{u+v}.
+$$
+
+En particular, $e^z e^{-z}=1$. Para $|h|\le 1$ la cola de la serie satisface $|e^h-1-h|\le e|h|^2$. Dividiendo por $h\ne0$ vemos que $(e^h-1)/h$ tiende a $1$. Por la ley del producto, si $z(t)$ es derivable para una variable real $t$, se sigue que
+
+$$
+\frac{d}{dt}e^{z(t)}=z'(t)e^{z(t)}.
+$$
+
+En efecto, el incremento de la exponencial es $e^{z(t)}(e^{\Delta z}-1)$, y el error al sustituir el último factor por $\Delta z$ está acotado por $e|\Delta z|^2$ para incrementos pequeños. Al dividir por el incremento de $t$, ese error tiende a cero.
+
+Consideremos ahora la circunferencia de radio unidad, de longitud $2\pi$ por definición de $\pi$. La curva
+
+$$
+u(t)=\frac{1+it}{1-it}=\frac{1-t^2}{1+t^2}+i\frac{2t}{1+t^2},
+\qquad 0\le t\le 1,
+$$
+
+tiene módulo uno y recorre el primer cuadrante desde $1$ hasta $i$ una sola vez. Su parte real decrece de $1$ a $0$ y su parte imaginaria es no negativa. Al derivar encontramos
+
+$$
+u'(t)=\frac{2i}{1+t^2}u(t),\qquad
+s(t)=\int_0^t|u'(v)|\,dv=\int_0^t\frac{2\,dv}{1+v^2}.
+$$
+
+La longitud recorrida es $s(t)$. Como $u'=is'u$, al derivar $u(t)e^{-is(t)}$ obtenemos cero. Su valor inicial es uno y por tanto $u(t)=e^{is(t)}$. Al llegar a $i$ hemos recorrido un cuarto de la longitud total, de modo que $s(1)=\pi/2$. Al elevar al cuadrado obtenemos
+
+$$
+e^{i\pi}=\left(e^{i\pi/2}\right)^2=i^2=-1.
+$$
+
+**El área que usamos en el apartado 7.** Sea $I=\int_0^1\sqrt{1-x^2}\,dx$ el área de un cuarto de disco. Al integrar por partes hasta $b<1$ y hacer $b$ tender a uno, el término $b\sqrt{1-b^2}$ tiende a cero. Resulta $I=\int_0^1 x^2/\sqrt{1-x^2}\,dx$. Sumando ambas expresiones obtenemos
+
+$$
+2I=\int_0^1\frac{dx}{\sqrt{1-x^2}}=\frac{\pi}{2}.
+$$
+
+La última integral da la longitud del mismo cuarto de circunferencia por la fórmula de longitud de la gráfica $y=\sqrt{1-x^2}$. El disco completo tiene, pues, área $4I=\pi$.
+
+## Apéndice B. Las raíces complejas
+
+Demostremos que todo polinomio complejo $A$ de grado positivo tiene una raíz. Para $|z|$ grande domina el término de mayor grado. En efecto, si el grado es $m$ y el coeficiente principal es $c$, entonces $A(z)/z^m$ tiende a $c\ne0$ cuando $|z|$ tiende a infinito. En particular, $|A(z)|$ tiende a infinito.
+
+Fuera de un disco cerrado suficientemente grande, centrado en el origen, se cumple $|A(z)|>|A(0)|$. Dentro del disco, la función continua $|A|$ alcanza un mínimo en cierto $z_0$, que es por tanto un mínimo global. Para justificar la existencia del mínimo, tomemos puntos del disco cuyos valores de $|A|$ tiendan al ínfimo. Extraigamos una subsucesión con partes reales convergentes y de ella otra con partes imaginarias convergentes. El límite pertenece al disco por ser cerrado y la continuidad da el valor buscado.
+
+Supongamos que $A(z_0)\ne0$. Al desarrollar alrededor de $z_0$ y dividir por el valor en ese punto obtenemos
+
+$$
+\frac{A(z_0+w)}{A(z_0)}=1+bw^k+w^{k+1}B(w),
+$$
+
+donde $k\ge 1$ es el primer exponente con coeficiente $b\ne0$ después del término constante y $B$ es un polinomio, tal vez nulo.
+
+Queremos que el primer cambio disminuya el módulo. Elijamos un complejo $\eta$ de módulo uno con $b\eta^k=-|b|$. Tal elección se ve en la circunferencia del apéndice A. El punto $-|b|/b$ tiene módulo uno, así que podemos escribirlo $e^{i\theta}$ y tomar $\eta=e^{i\theta/k}$. En efecto, $\eta^k=-|b|/b$ y por ello $|\eta|^k=1$. El primer cuadrante se recorre como allí y los demás se obtienen multiplicando por $i$, $-1$ o $-i$.
+
+Pongamos $w=t\eta$, con $0<t<1$, y sea $L$ una cota de $|B|$ en el disco unidad cerrado. Elijamos $t$ tan pequeño que $|b|t^k<1$ y $Lt<|b|/2$. Entonces
+
+$$
+\left|\frac{A(z_0+t\eta)}{A(z_0)}\right|
+\le 1-|b|t^k+Lt^{k+1}
+\le 1-\frac{|b|}{2}t^k<1.
+$$
+
+Hemos encontrado un valor de módulo menor que el mínimo. Se sigue que $A(z_0)=0$. Al dividir por $X-z_0$ el resto es $A(z_0)=0$ y el grado disminuye en uno. La repetición del argumento produce la factorización completa, con cada raíz tantas veces como se pueda extraer su factor.
+
+En el apartado 2 pudimos usar todas las raíces de $Q$ sin calcular ninguna de las que acompañan a $i\pi$.
+
+## Tres preguntas para reconstruir la prueba
+
+**1. ¿De dónde salen los cuatro decimales del comienzo?** Sea $J(x)=\int_0^x dt/(1+t^2)$. Demuestre que $\pi/4=J(1/2)+J(1/3)$ y use una suma finita para verificar el intervalo inicial.
+
+**Solución.** El apéndice A da $\pi/4=J(1)$. En la parte de la integral entre $1/2$ y $1$ hagamos $t=(1/2+v)/(1-v/2)$. Se comprueba que $dt/(1+t^2)=dv/(1+v^2)$ y los extremos pasan a ser $0$ y $1/3$. La identidad geométrica finita da
+
+$$
+J(x)=S_m(x)+(-1)^{m+1}\int_0^x\frac{t^{2m+2}}{1+t^2}\,dt,
+\qquad S_m(x)=\sum_{j=0}^m\frac{(-1)^jx^{2j+1}}{2j+1}.
+$$
+
+Para $x>0$ se tiene $S_5(x)<J(x)<S_6(x)$. Al sumar las fracciones para ambos argumentos y multiplicar por cuatro obtenemos, con $A_m=4(S_m(1/2)+S_m(1/3))$,
+
+$$
+3{,}1415<A_5<\pi<A_6<3{,}1416.
+$$
+
+**2. ¿Qué falla si usamos $T^p$ en vez de $T^{p-1}$ en el apartado 5?** Mantenga el denominador $(p-1)!$.
+
+**Solución.** Ahora también en cero se anulan todos los términos de orden menor que $p$. La fórmula solo garantiza que $N_p$ es múltiplo de $p$. El cero satisface esta condición, de modo que ya no tenemos la cota inferior $|N_p|\ge1$.
+
+**3. ¿Qué otra conclusión permite el mismo razonamiento?** Suponga que $e^w=-1$ para algún complejo $w$. ¿Puede ser algebraico?
+
+**Solución.** Si lo fuera, tomaríamos directamente un polinomio entero $Q$ con raíz $w$ y coeficiente principal positivo. Como $e^0=1$, sabemos que $w\ne0$. Con $\alpha_1=w$ se anula el producto del apartado 2 y al menos una suma de exponentes es distinta de cero. Los apartados 3 a 6 se aplican sin cambios. Por tanto, toda solución de $e^w=-1$ es trascendente.
+
+### Fuentes y lecturas
+
+Ferdinand Lindemann publicó [«Ueber die Zahl π»](https://doi.org/10.1007/BF01446522) en *Mathematische Annalen* **20** (1882), pp. 213–225. Aquí se ha presentado una versión moderna del argumento para $\pi$, con el cambio de escala del apartado 4. La prueba no presupone el teorema general de Lindemann–Weierstrass.
+
+Para comparar otras exposiciones véanse [Galois Theory](https://pages.uoregon.edu/koch/Galois.pdf), § 12.4, teorema 43, de Richard Koch (2021), y la formalización de Manuel Eberl, [The Transcendence of π](https://isa-afp.org/entries/Pi_Transcendental.html), *Archive of Formal Proofs* (2018). En Matemática Abierta, [La fórmula de Euler](formula-de-euler-historia-derivacion-geometria.qmd) desarrolla la interpretación geométrica y [¿Qué tan bien podemos aproximar π con fracciones?](cuanto-podemos-aproximar-pi-con-fracciones.qmd) estudia la cuestión de la aproximación racional.

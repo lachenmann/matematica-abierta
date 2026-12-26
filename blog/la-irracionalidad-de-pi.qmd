@@ -1,0 +1,220 @@
+---
+title: "La irracionalidad de π"
+subtitle: "Dos maneras de leer una misma integral"
+author: "A. Peña"
+description: "Por qué π y π² son irracionales. Las derivadas en los extremos y la recurrencia de Zhou y Markov explican de dos maneras la misma cancelación."
+content-id: MA-ART-0038
+content-type: article
+status: published
+draft: false
+date: 2026-12-26
+date-created: 2026-12-26
+date-modified: 2026-12-26
+areas:
+  - teoria-de-numeros
+  - calculo
+topics:
+  - pi
+  - irracionalidad
+  - integracion-por-partes
+  - recurrencias
+level: intermedio
+related:
+  - MA-ART-0037
+  - MA-ART-0019
+license: GFDL-1.3-or-later
+source-document-id: MA-ART-0038
+source-version: "0.1.0"
+source-sha256: a8e57eb6dfed287ceee6e53571cb94f566aeff316d1625ea0bea20b1cdb0e6a8
+publication-authorization: "Solicitud expresa del autor, 2026-12-26, America/Santiago."
+provenance:
+  type: synthesis
+  note: "Exposición de Matemática Abierta a partir de Spivak, Niven y la recurrencia de Zhou y Markov."
+format:
+  html:
+    toc: true
+    toc-depth: 2
+---
+
+¿En qué se parecen los números $4$ y $24-2\pi^2$?
+
+A primera vista, poco. Sin embargo, ambos resultan de integrar un polinomio multiplicado por el seno. En efecto,
+
+$$
+\int_0^\pi x(\pi-x)\sin x\,dx=4,
+$$
+
+$$
+\frac{1}{2}\int_0^\pi x^2(\pi-x)^2\sin x\,dx=24-2\pi^2.
+$$
+
+Hay algo que podemos afirmar de la segunda expresión sin haber hecho las cuentas. Es positiva, porque en el interior del intervalo todos los factores del integrando son positivos. De ahí obtenemos incluso la desigualdad $\pi^2<12$.
+
+Sigamos multiplicando por $x(\pi-x)$ y, en cada paso, dividamos por el nuevo exponente. Así llegamos a la familia
+
+$$
+I_n=\frac{1}{n!}\int_0^\pi x^n(\pi-x)^n\sin x\,dx,
+\qquad n=0,1,2,\ldots
+$$
+
+El factorial hace que estas integrales positivas se vuelvan muy pequeñas. Los dos primeros cálculos sugieren que las integraremos siempre en términos de $\pi^2$ con coeficientes enteros. Veremos que las dos observaciones juntas impiden que $\pi^2$ sea una fracción.
+
+**Teorema.** Tanto $\pi^2$ como $\pi$ son irracionales.
+
+Importa el orden. Si $\pi$ fuera racional, su cuadrado sería racional. En cambio, un número irracional puede tener cuadrado racional, como sucede con $\sqrt 2$.
+
+Para seguir la demostración bastan la integración por partes, el binomio y las propiedades del seno y del coseno en media vuelta. Quien esté leyendo *Cálculo para matemáticos* puede abordar el artículo después de los capítulos 17 y 18 del tomo I.
+
+## 1. Un entero entre cero y uno
+
+Supongamos que $\pi^2=a/b$, con $a,b$ enteros positivos. Si consiguiéramos probar que $b^nI_n$ es entero, ¿qué quedaría por hacer?
+
+En $[0,\pi]$ el factor que elevamos a la potencia $n$ se controla completando el cuadrado. Así,
+
+$$
+0\le x(\pi-x)=\frac{\pi^2}{4}-\left(x-\frac{\pi}{2}\right)^2
+\le\frac{\pi^2}{4}.
+$$
+
+Al integrar, aprovechamos que $\int_0^\pi\sin x\,dx=2$. Puesto que el integrando es positivo en el intervalo abierto, obtenemos
+
+$$
+0<b^n I_n\le 2\,\frac{(a/4)^n}{n!}.
+$$
+
+El cociente entre dos cotas superiores consecutivas es $a/[4(n+1)]$. Una vez que $n$ es suficientemente grande, cada cota es menor que la mitad de la anterior. En particular, acabará por ser menor que uno.
+
+**La tarea aritmética.** Basta demostrar que $I_n=Q_n(\pi^2)$, donde $Q_n$ es un polinomio de coeficientes enteros y grado a lo sumo $n$. Si $Q_n(X)=\sum_{j=0}^n q_j X^j$, entonces
+
+$$
+b^n Q_n(a/b)=\sum_{j=0}^n q_j a^j b^{n-j}\in\mathbb Z.
+$$
+
+La cota del grado explica por qué bastaría una potencia concreta del denominador. El hecho de que $I_n$ tienda a cero, por sí solo, permitiría sucesiones de racionales como $1/n$.
+
+Para entender cómo puede aparecer un polinomio en $\pi^2$, cambiemos la escala mediante $x=\pi t$. Si escribimos
+
+$$
+p_n(t)=\frac{t^n(1-t)^n}{n!},
+$$
+
+la integral se transforma en
+
+$$
+I_n=\pi^{2n+1}\int_0^1 p_n(t)\sin(\pi t)\,dt.
+$$
+
+Ahora los extremos son $0$ y $1$. Cada vez que integremos el seno o el coseno perderemos un factor $\pi$. Veremos que las potencias que sobreviven son todas pares.
+
+## 2. Primera vía. Las derivadas en los extremos
+
+Para un polinomio $p$ escribamos $J(p)=\int_0^1 p(t)\sin(\pi t)\,dt$. Una integración por partes evalúa el coseno en los extremos. En la segunda aparece el seno, que allí vale cero. En detalle,
+
+$$
+J(p)=\frac{p(0)+p(1)}{\pi}
++\frac{1}{\pi}\int_0^1 p'(t)\cos(\pi t)\,dt
+=\frac{p(0)+p(1)}{\pi}-\frac{J(p'')}{\pi^2}.
+$$
+
+Al repetir el cálculo para $p_n$, de grado $2n$, llegamos a la derivada constante de orden $2n$. La derivada siguiente se anula. Multiplicando por $\pi^{2n+1}$ resulta
+
+$$
+I_n=\sum_{k=0}^n(-1)^k(\pi^2)^{n-k}
+\left[p_n^{(2k)}(0)+p_n^{(2k)}(1)\right].
+$$
+
+¿Dónde fue a parar el denominador $n!$? En el desarrollo
+
+$$
+p_n(t)=\frac{1}{n!}\sum_{j=0}^{n}(-1)^j\binom nj t^{n+j}
+$$
+
+solo el término de grado $h$ puede contribuir al valor de la derivada de orden $h$ en cero. Si $h<n$ o $h>2n$, el valor es cero. Para $h=n+j$, con $0\le j\le n$, es
+
+$$
+p_n^{(h)}(0)=(-1)^j\binom nj\frac{(n+j)!}{n!}\in\mathbb Z.
+$$
+
+La identidad $p_n(1-t)=p_n(t)$ muestra que $p_n^{(h)}(1)=(-1)^h p_n^{(h)}(0)$. Las derivadas pares coinciden en ambos extremos. Tenemos, pues, la fórmula explícita
+
+$$
+Q_n(X)=2\sum_{k=0}^n(-1)^k p_n^{(2k)}(0)X^{n-k}.
+$$
+
+Sus coeficientes son enteros y $I_n=Q_n(\pi^2)$. El apartado 1 asegura ahora que, si $\pi^2$ fuera racional, habría un entero estrictamente entre cero y uno. Esto prueba el teorema.
+
+Hay una precisión útil. Los términos con $2k<n$ desaparecen. Por tanto $\deg Q_n\le\lfloor n/2\rfloor$. Bastaría multiplicar por $b^{\lfloor n/2\rfloor}$ para obtener un entero.
+
+## 3. Segunda vía. Una recurrencia
+
+Volvamos a la variable original y pongamos $u=x(\pi-x)$ y $f_n(x)=u^n/n!$. Los dos primeros valores se calculan directamente. Tenemos $I_0=2$. Para $I_1$, dos integraciones por partes dan
+
+$$
+I_1=[-u\cos x+u'\sin x]_0^\pi-\int_0^\pi u''\sin x\,dx=4,
+$$
+
+pues $u$ se anula en ambos extremos y $u''=-2$.
+
+Para $n\ge2$, la misma cuenta da $I_n=-\int_0^\pi f_n''(x)\sin x\,dx$. La razón para haber elegido precisamente esta parábola aparece al calcular
+
+$$
+(u')^2=(\pi-2x)^2=\pi^2-4u.
+$$
+
+Podemos así expresar la segunda derivada mediante los dos polinomios anteriores. En efecto,
+
+$$
+\begin{aligned}
+f_n''&=(u')^2 f_{n-2}+u''f_{n-1}\\
+&=\pi^2 f_{n-2}-(4n-2)f_{n-1},
+\end{aligned}
+$$
+
+donde usamos $u f_{n-2}=(n-1)f_{n-1}$. Al integrar obtenemos
+
+$$
+I_n=(4n-2)I_{n-1}-\pi^2 I_{n-2},\qquad n\ge2.
+$$
+
+De aquí salen $I_2=24-2\pi^2$ e $I_3=240-24\pi^2$. Como $I_3>0$, hemos mejorado la cota inicial a $\pi^2<10$.
+
+La recurrencia demuestra por sí sola la irracionalidad. Si $\pi^2=a/b$, los números $N_n=b^nI_n$ satisfacen
+
+$$
+N_0=2,\quad N_1=4b,\qquad
+N_n=(4n-2)b N_{n-1}-ab N_{n-2}.
+$$
+
+Todos serían enteros por inducción. La estimación del apartado 1 vuelve a dar la contradicción. En esta vía solo hemos tenido que derivar dos veces, cualquiera que sea $n$.
+
+**Para comprobar la recurrencia.** Definamos $R_0=2$, $R_1=4$ y $R_n(X)=(4n-2)R_{n-1}(X)-XR_{n-2}(X)$. ¿Qué grado puede tener $R_n$? El primer término conserva el grado anterior. El segundo lo aumenta en uno respecto de dos pasos atrás. La inducción vuelve a dar $\deg R_n\le\lfloor n/2\rfloor$.
+
+## 4. Qué une las dos demostraciones
+
+La primera cuenta reúne de una vez los valores de todas las derivadas pares. La segunda aprovecha una relación entre tres integrales consecutivas. Ambas calculan exactamente el mismo número.
+
+**La conexión con Niven.** Supongamos por un momento que es el propio $\pi$ el que vale $a/b$. Entonces
+
+$$
+b^n f_n(x)=\frac{x^n(a-bx)^n}{n!}.
+$$
+
+Este es el polinomio de Niven. Para un polinomio $f$ de grado $2n$, la suma $F=f-f''+f^{(4)}-\cdots+(-1)^n f^{(2n)}$ cumple $F+F''=f$. De ahí se obtiene
+
+$$
+\frac{d}{dx}\bigl(F'\sin x-F\cos x\bigr)=f\sin x.
+$$
+
+Esta sola derivada resume las integraciones por partes. Al llevar la integral a $[0,1]$, como en el capítulo 16 de Spivak, se hace visible que basta pedir la racionalidad de $\pi^2$.
+
+**El paso siguiente.** ¿Y si $\pi^2$ satisficiera una ecuación de segundo grado sin ser racional? Podríamos reducir las potencias altas a combinaciones racionales de $1$ y $\pi^2$. Al eliminar denominadores quedarían expresiones $A+B\pi^2$, con $A,B$ enteros. Ya no tendríamos derecho a decir que, al ser positivas, valen al menos uno.
+
+Por ejemplo, $(\sqrt2-1)^m$ es positivo, tiende a cero y tiene la forma $A_m+B_m\sqrt2$ con ambos coeficientes enteros. Ahí está la dificultad de pasar de una fracción a un número algebraico cualquiera.
+
+En [La trascendencia de π](la-trascendencia-de-pi.qmd) volvemos a buscar un entero pequeño. Para obtenerlo hay que incorporar otras raíces de la supuesta ecuación y demostrar que la suma resultante no puede anularse.
+
+### Para seguir leyendo
+
+Michael Spivak, *Calculus*, cap. 16, «The Irrationality of π». Ivan Niven, [A Simple Proof That π Is Irrational](https://doi.org/10.1090/S0002-9904-1947-08821-2), *Bulletin of the American Mathematical Society* **53** (1947), p. 509. Li Zhou y Lubomir Markov, [Recurrent Proofs of the Irrationality of Certain Trigonometric Values](https://arxiv.org/abs/0911.1933), §§ 1–2, especialmente la recurrencia (1) y el teorema 2.
+
+La pregunta de cuánto puede acercarse una fracción a $\pi$ se estudia en [¿Qué tan bien podemos aproximar π con fracciones?](cuanto-podemos-aproximar-pi-con-fracciones.qmd)
