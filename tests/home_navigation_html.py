@@ -60,7 +60,7 @@ def check(site):
     logos = {f"ma-navbar-{mode}.svg": "Matemática Abierta" for mode in ("light", "dark")}
     for name in logos:
         logo = ElementTree.parse(site / "assets" / "brand" / name)
-        assert [t.text for t in logo.findall(".//{*}text")] == ["Matemátic", "bierta"], name
+        assert [t.text for t in logo.findall(".//{*}text")] == ["Matemátic", "biertA"], name
         assert len(logo.findall(".//{*}circle")) == 1, name
     for filename in nav + ["cursos/rutas/index.html", "arithmonomicon/1296.html"]:
         page = Page(site, filename)
