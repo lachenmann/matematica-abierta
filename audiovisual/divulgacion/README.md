@@ -40,7 +40,7 @@ En la edición definitiva de *¿Qué dice realmente Jámblico sobre Hipaso?*, do
 
 ### ¿Dentro de qué?
 
-[Los de dentro y la cortina de lino (03:58)](https://youtu.be/tzcoYt4w4wM?t=238)
+[Los de dentro y la cortina de lino (03:58)](https://youtu.be/ywXC3WBS0UI?t=238)
 
 > Cuenta que, después de cinco años de silencio, los admitidos pasaban a ser *esōterikoí*.
 >
@@ -56,7 +56,7 @@ La voz presenta **ἐσωτερικοί** dos veces. Entre ambas, la acuarela no
 
 ### ¿Qué se aprende?
 
-[Acusmáticos y matemáticos (06:42)](https://youtu.be/tzcoYt4w4wM?t=402)
+[Acusmáticos y matemáticos (06:42)](https://youtu.be/ywXC3WBS0UI?t=402)
 
 > *Akousmatikoí*. Y *mathēmatikoí*.
 >

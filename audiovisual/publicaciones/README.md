@@ -17,6 +17,12 @@ La ficha en PDF va en `cursos/<curso>/fichas/` y se enlaza desde la sección «F
 
 El guion, las escenas y los tiempos de producción no van aquí: tienen su propia carpeta dentro de `audiovisual/`.
 
+## Cierre de los videos de divulgación
+
+**Los créditos y las atribuciones van exclusivamente en la descripción de YouTube.** Conservar allí los autores, las fuentes, los enlaces de licencia y las adaptaciones que corresponda indicar. El episodio termina con la última intervención y la firma de MA. Se excluyen las diapositivas de créditos y los capítulos de créditos.
+
+Antes de subir el video, reproducir el cierre con subtítulos y comprobar que la última frase se oye entera. Revisar el último fotograma, el índice del máster y los capítulos de la descripción.
+
 ## Procedimiento para cada video nuevo
 
 La ficha se publica antes que el video. Así la descripción sale con un enlace que ya funciona.
@@ -35,7 +41,7 @@ La ficha se publica antes que el video. Así la descripción sale con un enlace 
 <!-- indice:inicio -->
 | Publicado | Video | Duración | Ficha | Subtítulos |
 |---|---|---|---|---|
-| 2026-12-26 | [¿Qué dice realmente Jámblico sobre Hipaso?](videos/divulgacion-hipaso/video.json) | 28:58 | — | propios |
+| 2026-12-26 | [¿Qué dice realmente Jámblico sobre Hipaso?](videos/divulgacion-hipaso/video.json) | 28:48 | — | propios |
 | 2026-12-25 | [Supremo e ínfimo – Cálculo I · Ejercicios resueltos 06](videos/calculo-i-ejercicios-06-supremo-e-infimo/video.json) | 5:53 | [PDF](../../cursos/calculo-i/fichas/supremo-e-infimo.pdf) | propios |
 | 2026-12-19 | [Desigualdad de Bernoulli – Demostración y 4 ejercicios resueltos](videos/calculo-i-desigualdad-de-bernoulli/video.json) | 7:17 | [PDF](../../cursos/calculo-i/fichas/bernoulli.pdf) | propios |
 | 2026-12-19 | [Desigualdad triangular: demostración y ejercicios – Cálculo I](videos/calculo-i-desigualdad-triangular/video.json) | 7:44 | [PDF](../../cursos/calculo-i/fichas/desigualdad-triangular.pdf) | propios |

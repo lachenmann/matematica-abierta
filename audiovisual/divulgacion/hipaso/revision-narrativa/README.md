@@ -1,8 +1,8 @@
 # Hipaso · ¿Por qué levantarle una tumba a un hombre vivo?
 
-**Revisión narrativa del 26 de diciembre de 2026 · 28 min 58 s · Publicada**
+**Edición publicada el 26 de diciembre de 2026 · 28 min 48 s**
 
-[Ver el episodio](https://youtu.be/tzcoYt4w4wM) · [Guion completo](../GUION.md) · [Narración y demostración](../../narracion.md) · [Subtítulos](insertos/final.srt) · [Descripción y capítulos](insertos/descripcion.txt) · [Montaje](MONTAJE.md)
+[Ver el episodio](https://youtu.be/ywXC3WBS0UI) · [Guion completo](../GUION.md) · [Narración y demostración](../../narracion.md) · [Subtítulos](insertos/final.srt) · [Descripción y capítulos](../../../publicaciones/videos/divulgacion-hipaso/descripcion.txt) · [Montaje](MONTAJE.md)
 
 Los tiempos siguientes corresponden a esta revisión. El [registro anterior](../montaje/edicion-ampliada/GUION.md) corresponde a la edición que quedó privada. Se mantienen el comienzo, la cabecera de MA, las tres demostraciones y la coda del alumno. La explicación de la tumba gana 32 segundos y la conclusión añade 64.
 
@@ -45,3 +45,5 @@ Se recupera la voz original en «Acuérdense de la frase de mi alumno». El epis
 ## Firma
 
 La firma conserva la M inicial, la a² compartida y la A final mayúscula del canal y la cabecera. Solo se corrige la letra final del dibujo. [Original vectorial](identidad/ma-firma.svg) · [Variantes de navegación de la web](https://github.com/lachenmann/matematica-abierta/pull/393).
+
+El episodio concluye con la firma de MA y la frase «A ese propósito le hemos dado el nombre de Matemática Abierta». Los créditos y las atribuciones se conservan únicamente en la descripción.
