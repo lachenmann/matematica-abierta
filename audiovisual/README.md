@@ -22,6 +22,8 @@ El caso de referencia es la proposición 4.2 de *Análisis in extenso*, volumen 
 
 **[Las palabras y su historia](divulgacion/README.md)** · Criterio editorial canónico para todos los videos de divulgación de MA. Al abreviar el guion, conserva los términos de valor cultural. Pronúncialos, muestra su escritura original y explica qué aportan al relato y qué relación guardan con el vocabulario actual.
 
+**[Fórmulas en Manim](divulgacion/formulas-en-manim.md)** · En todos los videos de divulgación, cada fórmula se dibuja progresivamente con Manim al ritmo de la locución, también cuando aparece en medio de una historia.
+
 **[Papel y sombra · Cinemáticas de divulgación](cinematicas-de-divulgacion/README.md)** · Dirección visual de las escenas narrativas en acuarela. *La tablilla del umbral* fija la luz y la paleta. El montaje final de *Hipaso* fija la pincelada y el grado de detalle de los rostros.
 
 **[Hipaso · Decisiones y fuentes de producción](divulgacion/hipaso/README.md)** · Guion de la edición definitiva, muestras de acuarela, locución, demostraciones en Manim, montaje y comprobación de los archivos publicados. El registro distingue las decisiones del piloto de los criterios para la serie.

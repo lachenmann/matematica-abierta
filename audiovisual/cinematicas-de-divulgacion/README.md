@@ -50,7 +50,8 @@ Adapta los valores a la hora y al lugar. En una escena nocturna conserva las tra
 1. Elige la escena del umbral y el fotograma aprobado más cercano al encuadre buscado. Úsalos como referencias visuales al preparar la ilustración.
 2. Compón directamente en 16:9 para vídeo horizontal. Para una pieza en 9:16, reorganiza las figuras en profundidad y reserva espacio arriba o abajo. Añade los rótulos en edición.
 3. Anota la dirección de la luz, el vestuario, las siluetas y los objetos que deben mantenerse de un plano al siguiente. Deja margen para el movimiento de cámara. Cambia una variable compositiva por vez.
-4. Distingue la recreación de la fuente documental. Al representar una leyenda, indica su condición en el relato o en pantalla. La cabecera oficial de MA, las demostraciones de Manim y los facsímiles conservan su tratamiento propio.
+4. Distingue la recreación de la fuente documental. Al representar una leyenda, indica su condición en el relato o en pantalla. La cabecera oficial de MA y los facsímiles conservan su tratamiento propio.
+5. Reserva la acuarela para el relato. Cuando una escena incluya una expresión matemática, deja espacio para [dibujar la fórmula progresivamente con Manim](../divulgacion/formulas-en-manim.md) al ritmo de la voz.
 
 ### Plantilla de ilustración
 

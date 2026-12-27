@@ -14,7 +14,7 @@ approved: 2026-12-26
 
 **En todos los videos de divulgación de MA, las palabras que ayudan a entender una idea, una práctica o una época se conservan en la lengua original, se pronuncian y se explican dentro del relato.** La pauta se aplica a cualquier lengua y a cualquier duración, también al adaptar un artículo o abreviar un guion.
 
-[Cómo contar una historia y explicar una demostración](narracion.md)
+[Cómo contar una historia y explicar una demostración](narracion.md) · [Criterio canónico para dibujar las fórmulas con Manim](formulas-en-manim.md)
 
 ## Qué conservar al abreviar
 

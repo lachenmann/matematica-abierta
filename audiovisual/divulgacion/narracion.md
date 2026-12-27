@@ -20,6 +20,8 @@ Leer el pasaje en voz alta, una vez y sin mirar las imágenes. ¿Se sabe de qui�
 
 ## Cuando demostramos
 
+En toda la serie, [cada fórmula se dibuja progresivamente con Manim](formulas-en-manim.md) al ritmo de la locución. El momento de escribir el resultado forma parte de la explicación.
+
 Si partimos de una fracción irreducible y el cuadrado del numerador resulta par, vale la pena detenerse a preguntar si el numerador podría ser impar. Dar tiempo para ensayar una respuesta. Mostrar qué ocurre al multiplicar dos impares y volver a la fracción. Cuando sepamos que ambos términos son pares, recordar por qué los elegimos sin factores comunes.
 
 Cada pausa responde a una tarea concreta del espectador. Mantener visible la hipótesis, sincronizar las transformaciones con la voz y comprobar que se entiende qué autoriza cada paso. Al regresar a la historia, recuperar la pregunta que motivó la prueba y aclarar qué sigue abierto. Poder llegar a la inconmensurabilidad desde el pentágono deja en pie la pregunta de quién hizo ese recorrido y cuándo.
