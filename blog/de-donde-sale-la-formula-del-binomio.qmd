@@ -2,7 +2,7 @@
 title: "¿De dónde sale la fórmula del binomio?"
 subtitle: "Coeficientes, potencias y distribución binomial"
 author: "A. Peña"
-description: "Por qué aparecen tres factoriales en el coeficiente binomial. Dos demostraciones del teorema, su historia, la distribución binomial, la ley de los grandes números y la serie de Newton."
+description: "¿Qué cuenta un coeficiente binomial en una potencia, en una probabilidad o al derivar un producto? Dos demostraciones, la serie de Newton, seis problemas resueltos y dos laboratorios interactivos."
 content-type: article
 content-id: MA-ART-0035
 status: published
@@ -11,12 +11,12 @@ date: 2026-12-19
 license: GFDL-1.3-or-later
 source-document-id: MA-ART-0035
 canonical-source: "Obsidian/Vault/Matemática/Matemática Abierta/Artículos/MA-ART-0035 - De dónde sale la fórmula del binomio.md"
-publication-authorization: "Aprobación y solicitud expresa del autor, 2026-12-19, America/Santiago."
+publication-authorization: "Edición 1.2.0 aprobada para publicación por el autor el 27-12-2026, America/Santiago."
 provenance:
   type: historical-mathematical-synthesis
   note: "Derivación del manuscrito canónico de Matemática Abierta con dos laboratorios interactivos."
 date-created: 2026-12-19
-date-modified: 2026-12-19
+date-modified: 2026-12-27
 areas:
   - combinatoria
   - algebra
@@ -29,6 +29,7 @@ topics:
   - distribucion-binomial
   - ley-de-los-grandes-numeros
   - binomio-generalizado
+  - regla-de-leibniz
 level: introductorio
 prerequisites:
   - propiedad-distributiva
@@ -36,9 +37,9 @@ prerequisites:
 related-content:
   - "blog/newton-serie-seno-binomio.qmd"
 publication-target: "blog/de-donde-sale-la-formula-del-binomio.qmd"
-source-version: "1.1.0"
+source-version: "1.2.0"
 lang: es
-source-sha256: ca77c873499c40aed525cdf6e8428d2c5ac774e3b03b8d9af43decdb0930d9fe
+source-sha256: 67dc19cfa33592959e8a324fe57522739789aaab492e9b87fcbb0d70f00db0cd
 format:
   html:
     toc: true
@@ -77,17 +78,33 @@ main.content .math.display{max-width:100%;overflow-x:auto}
 </style>
 ```
 
-¿Cuál es el coeficiente de $a^3b^2$ en $(a+b)^5$? Podemos determinarlo sin calcular ninguno de los otros coeficientes.
+Me pasa con los coeficientes binomiales algo que supongo que le ocurrirá a más de un lector. Una vez que uno aprende a reconocerlos, empieza a verlos por todas partes. Que al desarrollar la quinta potencia de un binomio aparezca un «cinco sobre dos» me parece de lo más natural. Pero si lo que estoy haciendo es derivar cinco veces el producto de dos funciones y de pronto aparece ese mismo
 
-Escribamos los cinco factores por separado,
+$$
+\binom52,
+$$
+
+me pregunto qué hace ahí. ¿Qué significa en este caso? ¿Qué tiene que ver la combinatoria con la derivación?
+
+Puedo saber que esa expresión se lee «cinco sobre dos», calcular su valor y quedarme con la misma duda que tenía antes de hacer la cuenta. Diez, de acuerdo. ¿Diez qué?
+
+La expresión es una manera de contar. «Cinco sobre dos» nos dice cuántas parejas distintas podemos formar con cinco cosas, sin que importe en qué orden elijamos las dos que forman cada pareja. Lo que a veces cuesta bastante más que hacer la cuenta es descubrir, en la fórmula que tenemos delante, *cuáles son las cinco cosas y qué significa elegir dos de ellas*.
+
+Algo semejante me ocurre con ciertas derivadas parciales e integrales en los libros de física. Si quiero saber cómo varía con el tiempo la temperatura del agua de un río, ¿me quedo en el puente con el termómetro sumergido o me subo a un bote y me dejo llevar por la corriente? Bien podría ocurrir que el termómetro del puente marcase toda la tarde lo mismo y que el del bote fuese indicando temperaturas cada vez más altas a medida que nos alejamos río abajo. Si la temperatura está dada en función del lugar y del tiempo, la derivada parcial respecto del tiempo me pide que me quede en el puente. Y si he de integrar el caudal del río entre las dos y las tres de la tarde, me ayuda preguntarme de qué tamaño tendría que ser un depósito para recoger toda el agua que pase bajo el puente durante esa hora.
+
+Dejemos por ahora las derivadas y busquemos las cinco cosas en la potencia del binomio. Al desarrollar $(a+b)^5$, ¿cuántas veces obtendremos $a^3b^2$?
 
 $$
 (a+b)^5=(a+b)(a+b)(a+b)(a+b)(a+b).
 $$
 
-Para obtener $a^3b^2$ por la propiedad distributiva debemos elegir $b$ en dos factores y $a$ en los tres restantes. Si elegimos $b$ en el segundo y el cuarto, el producto es $ababa$. Si lo elegimos en el primero y el quinto, el producto es $baaab$. Como $a$ y $b$ conmutan, ambos productos son iguales a $a^3b^2$. Cada uno aporta una unidad al coeficiente buscado.
+Los cinco paréntesis son idénticos. Sus lugares, en cambio, son distintos. Para formar un sumando tomamos una letra de cada paréntesis y multiplicamos las cinco. Si queremos obtener $a^3b^2$, hay que decidir en cuáles de los cinco lugares tomaremos la $b$. Una vez elegidos esos dos, ya sabemos qué hacer en los otros tres.
 
-Numeremos los factores de izquierda a derecha. Basta determinar los pares de índices $i,j$ tales que $1\leq i<j\leq5$.
+Supongamos que al multiplicar hemos escrito $ababa$ y, unas líneas más abajo, $baaab$. Al ordenar las letras nos encontramos con que hemos escrito dos veces $a^3b^2$. ¿Habremos contado dos veces lo mismo?
+
+En $ababa$ tomamos la $b$ del segundo paréntesis y la del cuarto. En $baaab$, la del primero y la del último. Hicimos dos elecciones distintas. Como $a$ y $b$ conmutan, los dos productos son iguales y su suma es $2a^3b^2$. Si tacháramos uno por repetido, perderíamos una unidad del coeficiente que buscamos.
+
+Hay, con todo, una manera de contar dos veces lo mismo. Si anotamos «segundo y cuarto» y después «cuarto y segundo», en ambos casos escribiremos $ababa$. Para evitar la duplicación, leamos de izquierda a derecha y anotemos en qué lugar aparece la primera $b$ y en cuál la segunda. Llamemos $i$ y $j$ a esos lugares. Si $i=1$, la segunda $b$ puede ir en cualquiera de los cuatro lugares que siguen. Si $i=2$, ya solo quedan tres.
 
 | $i$ | Valores posibles de $j$ | Número de pares |
 |:---:|:---|---:|
@@ -96,19 +113,21 @@ Numeremos los factores de izquierda a derecha. Basta determinar los pares de ín
 | $3$ | $4,5$ | $2$ |
 | $4$ | $5$ | $1$ |
 
-Por consiguiente, el coeficiente de $a^3b^2$ es $4+3+2+1=10$.
+El quinto lugar ni siquiera figura en la primera columna. Si allí apareciese la primera $b$, ¿dónde pondríamos la segunda? Con la condición $1\leq i<j\leq5$ hemos obtenido una vez cada pareja y, por lo tanto, una vez cada sumando que se reduce a $a^3b^2$. El coeficiente es $\binom52=4+3+2+1=10$. Ahora podemos decir qué cuenta el diez e incluso señalar en la tabla dónde quedaron los dos sumandos que por poco confundimos. Uno está en la segunda fila y el otro en la primera.
 
-Consideremos ahora el mismo problema en $(a+b)^n$. Mientras busquemos el término con $b^2$, la cuenta anterior sigue siendo sencilla. Para $n\geq2$ obtenemos
+Con cien factores podemos ahorrarnos el trabajo de escribir la tabla. Habría $99$ lugares posibles para la segunda $b$ si la primera ocupase el primer lugar, $98$ si ocupase el segundo, y así sucesivamente hasta llegar a uno. Con $n\geq2$ paréntesis, el coeficiente de $a^{n-2}b^2$ es la suma
 
 $$
 (n-1)+(n-2)+\cdots+1=\frac{n(n-1)}{2}.
 $$
 
-¿Qué sustituye a esta suma cuando queremos hallar el coeficiente de $a^{n-k}b^k$ para un $k$ arbitrario? ¿Y por qué en la respuesta intervienen precisamente los factoriales de $n$, $k$ y $n-k$?
+Para ver de dónde sale el divisor $2$, escribamos la suma otra vez en orden inverso y sumemos las dos filas término a término. Cada pareja suma $n$ y hay $n-1$ parejas. Hemos obtenido el doble de lo que buscábamos.
+
+¿Y si de los cien factores quisiéramos tomar treinta y siete letras $b$ en lugar de dos? Convendría encontrar un método que nos ahorrase la tabla y nos sirviese para cualquier número $k$ de letras $b$ entre $n$ factores. Vamos a permitirnos lo que hace un momento evitábamos con tanto cuidado. Contaremos muchas veces una misma elección, a condición de averiguar cuántas.
 
 ## 1. La propiedad distributiva y los subconjuntos
 
-Conviene distinguir la formación de los productos de la reducción de términos semejantes. En el caso del cuadrado, por ejemplo,
+Antes conviene ver en qué momento de la multiplicación se pierde la pista de los paréntesis. Para ello basta un cuadrado.
 
 $$
 \begin{aligned}
@@ -118,7 +137,7 @@ $$
 \end{aligned}
 $$
 
-La distributividad justifica las dos primeras igualdades. Para reunir $ab$ y $ba$ en la tercera usamos la conmutatividad. Esta distinción importa. Si $A$ y $B$ son matrices cuadradas del mismo tamaño, siempre se cumple
+En la segunda línea todavía se puede señalar con el dedo la $a$ que vino del segundo paréntesis en el producto $ba$. En la tercera sería inútil buscarla. La propiedad distributiva nos dio los cuatro sumandos y la conmutatividad de la multiplicación nos permitió escribir $ab+ba=2ab$. Es posible disponer de una propiedad sin la otra. Con matrices cuadradas $A$ y $B$ de igual tamaño siempre se cumple
 
 $$
 (A+B)^2=A^2+AB+BA+B^2,
@@ -126,7 +145,7 @@ $$
 
 pero la sustitución de $AB+BA$ por $2AB$ es válida si y solo si $AB=BA$.
 
-Para precisar qué se cuenta en una potencia de grado $n$, introduzcamos primero $n$ indeterminadas distintas. Por ejemplo,
+Si nos interesa conservar la procedencia de cada letra, podemos indicarla en la letra misma. Escribamos $x_1,x_2,x_3$ en lugar de las tres $b$ de un cubo y pongamos $1$ en lugar de las $a$, que por el momento solo nos estorban. Al multiplicar resulta
 
 $$
 \begin{aligned}
@@ -137,16 +156,16 @@ $$
 \end{aligned}
 $$
 
-El monomio $x_1x_3$ determina por completo la elección efectuada en los tres factores. Se tomó $x_1$ en el primero, $1$ en el segundo y $x_3$ en el tercero. Al hacer $x_1=x_2=x_3=x$, los tres productos de grado dos se convierten en $x^2$. Su suma es $3x^2$.
+Leamos $x_1x_3$. Los subíndices nos dicen que tomamos $x_1$ del primer factor y $x_3$ del tercero. También nos dicen, por omisión, que tomamos $1$ del segundo. Ahora hagamos $x_1=x_2=x_3=x$. En la segunda línea de la derecha queda $x^2+x^2+x^2$. Allí donde antes leíamos los pares de índices $\{1,2\}$, $\{1,3\}$ y $\{2,3\}$, leemos ahora $3x^2$.
 
-Denotemos por $[n]$ el conjunto $\{1,\ldots,n\}$ y pongamos $[0]=\varnothing$. El desarrollo anterior se generaliza en la identidad
+Para escribir de una vez el desarrollo con cualquier número de factores, abreviemos $\{1,\ldots,n\}$ por $[n]$ y pongamos $[0]=\varnothing$. Cada sumando lleva los índices de un subconjunto $S$ de $[n]$. Si al multiplicar recorremos todos los subconjuntos, obtenemos
 
 $$
 \prod_{i=1}^{n}(1+x_i)
 =\sum_{S\subseteq[n]}\prod_{i\in S}x_i.
 $$
 
-En efecto, a cada elección completa le corresponde el conjunto $S$ de los índices en los que se tomó $x_i$. Recíprocamente, dado $S$, la elección queda determinada en todos los factores. El conjunto vacío corresponde al término constante $1$, por la convención del producto vacío.
+El signo $\prod$ indica que hemos de multiplicar. Así, para $S=\{1,3\}$, el producto de la derecha es $x_1x_3$. Dado $S$, tomamos $x_i$ cuando $i$ pertenece a $S$ y $1$ en los demás factores. A la inversa, basta leer los subíndices del producto para recuperar $S$. También el $1$ que encabeza el desarrollo tiene su lugar en la suma. Procede de elegir $1$ en todos los factores y corresponde a $S=\varnothing$. El producto de una familia vacía de factores vale, por convención, $1$.
 
 Si hacemos $x_1=\cdots=x_n=x$, el producto correspondiente a $S$ se reduce a $x^{|S|}$, donde $|S|$ denota el número de elementos de $S$. En consecuencia,
 
@@ -154,28 +173,28 @@ $$
 (1+x)^n=\sum_{S\subseteq[n]}x^{|S|}.
 $$
 
-Esta igualdad identifica el problema de los coeficientes con el de contar subconjuntos de cardinalidad dada.
+En esta suma podemos buscar el coeficiente de $x^{37}$ sin multiplicar nada. En el ejemplo de los cien factores basta saber cuántos subconjuntos de $37$ elementos tiene $[100]$. Cada uno aporta un $x^{37}$.
 
 ## 2. De dónde salen los tres factoriales
 
-Para enteros $0\leq k\leq n$, definimos el **coeficiente binomial** por
+Podemos ya pasar de «cinco sobre dos» a «$n$ sobre $k$». El **coeficiente binomial** $\binom nk$ cuenta los subconjuntos de $k$ elementos de un conjunto de $n$ elementos. Para enteros $0\leq k\leq n$, la definición se escribe
 
 $$
 \binom nk=\bigl|\{S\subseteq[n]\mid |S|=k\}\bigr|.
 $$
 
-La notación se lee «$n$ sobre $k$». La definición ya permite identificar el coeficiente de $x^k$ en $(1+x)^n$. Falta encontrar un procedimiento para calcularlo.
+Las barras interiores indican cuántos elementos debe tener cada conjunto $S$. Las exteriores cuentan cuántos conjuntos cumplen el requisito. De $\binom52$ ya sabemos que vale diez. Veamos qué ganamos al volver a calcularlo.
 
 ### Listas ordenadas y subconjuntos
 
-Volvamos al caso $n=5$, $k=2$. Si formamos pares ordenados de índices distintos, hay $5\cdot4=20$ posibilidades. Al olvidar el orden, cada subconjunto de dos elementos aparece dos veces. En particular,
+Tomemos un índice cualquiera entre los cinco y, a continuación, uno cualquiera de los cuatro restantes. Esta vez podemos empezar por el $5$. Hay $5\cdot4=20$ listas de dos índices distintos. Entre ellas figuran las dos que tanto nos preocupaban al comienzo,
 
 $$
 (2,4)\longmapsto\{2,4\},\qquad
 (4,2)\longmapsto\{2,4\}.
 $$
 
-Recuperamos así $20/2=10$. Para tres elementos, el conjunto $\{1,3,5\}$ procede de seis listas,
+Estas son las únicas que dan el conjunto $\{2,4\}$. Como lo mismo ocurre con cada pareja, tenemos $20/2=10$ parejas. Probemos con tres índices. Antes de dividir $5\cdot4\cdot3$ por algún número, escribamos todas las listas que dan, por ejemplo, $\{1,3,5\}$.
 
 $$
 \begin{array}{ccc}
@@ -184,32 +203,34 @@ $$
 \end{array}
 $$
 
-Hay tres posibilidades para el primer elemento, dos para el segundo y una para el último. El mismo razonamiento se aplica a todo conjunto de tres elementos. En general, $m$ elementos distintos admiten $m!=m(m-1)\cdots2\cdot1$ ordenaciones. Este número es el *factorial de $m$*.
+En cada columna hemos fijado el primer índice. Quedaban dos maneras de poner los otros dos, de modo que hay $3\cdot2\cdot1=6$ listas. Cambiando los nombres de los índices obtenemos las seis listas de cualquier otro conjunto de tres elementos. Por eso $\binom53=60/6=10$. Que hayamos vuelto a obtener diez tendrá una explicación muy sencilla.
+
+Para ordenar $m$ elementos distintos, con $m\geq1$, podemos elegir de $m$ maneras el que va en primer lugar, de $m-1$ el que va en segundo y así hasta que solo quede uno. El número de ordenaciones se llama *factorial de $m$* y se escribe $m!=m(m-1)\cdots 2\cdot1$.
 
 ### Doble recuento de las listas de longitud $k$
 
-Sea $1\leq k\leq n$. Para anotar una lista de $k$ posiciones distintas tenemos $n$ opciones en el primer paso, $n-1$ en el segundo y, cuando ya hemos elegido $k-1$ índices, quedan $n-(k-1)$ opciones. El número de listas es
+Volvamos a los cien paréntesis. Al escoger el índice número treinta y siete ya habremos usado treinta y seis y quedarán $64$ disponibles. Este pequeño detalle explica el $+1$ con que termina el producto siguiente. Si $1\leq k\leq n$, para el último puesto de la lista quedan $n-(k-1)$ posibilidades. En total hay tantas listas de $k$ índices distintos como indica el producto
 
 $$
 \underbrace{n(n-1)\cdots(n-k+1)}_{k\ \text{factores}}.
 $$
 
-Por otra parte, toda lista puede construirse eligiendo primero el conjunto de sus posiciones y ordenándolo después. Hay $\binom nk$ conjuntos y cada uno admite exactamente $k!$ órdenes. Hemos contado las mismas listas de dos maneras. Por eso
+Por otra parte, toda lista puede construirse eligiendo primero los $k$ índices que la componen y ordenándolos después. Hay $\binom nk$ conjuntos y cada uno admite exactamente $k!$ órdenes. Hemos contado las mismas listas de dos maneras. Por eso
 
 $$
 \binom nk\,k!=n(n-1)\cdots(n-k+1).
 $$
 
-Podemos dividir por $k!$ porque **cada subconjunto de cardinalidad $k$** aparece en exactamente $k!$ listas. Si unos aparecieran dos veces y otros seis, dividir el total por un único número exigiría otra justificación.
+Ya podríamos dar por terminada la cuenta. Para los cien paréntesis la respuesta es $\frac{100\cdot99\cdots64}{37!}$. La división es exacta porque a cada conjunto de índices le corresponden precisamente $37!$ listas. Si unos conjuntos diesen origen a más listas que otros, ¿por cuál de esos números dividiríamos? En el apéndice encontraremos un caso en que esta dificultad se presenta de veras.
 
-Ya tenemos una fórmula útil. Para ponerla en la forma habitual basta observar dónde se interrumpe el producto de la derecha.
+Hasta aquí ha aparecido un solo factorial. Los otros dos entran juntos cuando abreviamos el numerador. Para completar $100!$ nos faltan los factores que van desde $63$ hasta $1$, de modo que el producto que teníamos es $100!/63!$. En general,
 
 $$
 n!=\underbrace{n(n-1)\cdots(n-k+1)}_{\text{factores usados}}\,
 \underbrace{(n-k)!}_{\text{factores restantes}}.
 $$
 
-De ambas igualdades se obtiene
+De ambas igualdades se obtiene la expresión habitual
 
 $$
 \boxed{\displaystyle \binom nk=\frac{n!}{k!(n-k)!}}.
@@ -219,25 +240,25 @@ Cuando $k=0$ hay una única elección, el conjunto vacío. También hay un solo 
 
 ### Una segunda deducción por permutaciones
 
-Consideremos ahora todas las permutaciones $(i_1,\ldots,i_n)$ de $[n]$. A cada una le asociamos el conjunto de sus primeros $k$ elementos. Por ejemplo, si $n=5$ y $k=2$, las permutaciones
+En la cuenta anterior el $63!$ apareció porque convenía abreviar un producto. ¿Qué ordena ese factorial? Escribamos ahora los $n$ índices en fila, aun los que no vamos a elegir, y tracemos una raya vertical después del lugar $k$. Los índices a la izquierda de la raya indicarán dónde tomar $b$ y los de la derecha, dónde tomar $a$. Así, para $n=5$ y $k=2$, las dos filas
 
 $$
-(2,4,1,3,5),\qquad (4,2,5,1,3)
+(2,4\mid 1,3,5),\qquad (4,2\mid 5,1,3)
 $$
 
-determinan el mismo subconjunto $\{2,4\}$. Fijado un conjunto $S$ de $k$ elementos, para obtener todas las permutaciones que lo determinan basta ordenar sus elementos en los primeros $k$ lugares y los de su complemento en los restantes. La primera ordenación admite $k!$ posibilidades y la segunda $(n-k)!$. Cualquier elección de la primera se puede combinar con cualquiera de la segunda.
+dan la misma instrucción. En ambas tomaremos $b$ en los lugares $2$ y $4$. Podemos permutar de dos maneras los índices de la izquierda y de seis los de la derecha sin cambiar una sola letra de $ababa$. Cada orden de un lado admite todos los del otro, lo que da $2!\,3!=12$ permutaciones para esa elección.
 
-Las $n!$ permutaciones se reparten, por tanto, en clases de $k!(n-k)!$ elementos. Se sigue que
+En general, fijado el subconjunto de $k$ índices, quedan $k!$ maneras de ordenar los elegidos y $(n-k)!$ de ordenar los que dejamos fuera. Las $n!$ permutaciones se reparten, pues, en grupos de $k!(n-k)!$ permutaciones cada uno. Hemos probado de nuevo que
 
 $$
 n!=\binom nk k!(n-k)!.
 $$
 
-Esta prueba muestra directamente la función de los dos factoriales del denominador. Para $n=5$ y $k=2$, cada conjunto procede de $2!\,3!=12$ permutaciones, de modo que $5!/12=10$.
+En la fila de cien índices, el $63!$ cuenta las maneras de ordenar los lugares de las $a$. Tan innecesario era decidir en qué orden íbamos a escogerlos que, en la primera cuenta, ni siquiera nos tomamos el trabajo de anotarlos.
 
 ### Simetría
 
-La aplicación $S\mapsto[n]\setminus S$ establece una biyección entre los subconjuntos de $k$ elementos y los de $n-k$ elementos. En efecto, al tomar el complemento dos veces se recupera el conjunto inicial. Por consiguiente,
+Para indicar dónde tomar las dos $b$ de $ababa$ podemos entregar la lista de los tres lugares en que hay que tomar $a$. Al elegir $\{2,4\}$ dejamos fuera $\{1,3,5\}$ y, al indicar qué lugares dejamos fuera, ya hemos dicho cuáles elegimos. Esto explica la coincidencia que observamos entre $\binom52$ y $\binom53$. En general, a cada subconjunto $S$ le corresponde su complemento $[n]\setminus S$, y al tomar de nuevo el complemento recuperamos $S$. Tenemos así una correspondencia uno a uno, o biyección, entre los subconjuntos de $k$ elementos y los de $n-k$ elementos. Por consiguiente,
 
 $$
 \binom nk=\binom n{n-k}.
@@ -247,7 +268,9 @@ En la expansión de $(a+b)^5$, los monomios $a^3b^2$ y $a^2b^3$ tienen, pues, el
 
 ## 3. El teorema del binomio
 
-**Teorema.** Para todo entero $n\geq0$ y para indeterminadas conmutativas $a,b$ se tiene la identidad polinómica
+Al sustituir las $a$ por unos nos ahorramos escribirlas. Restituyámoslas. Allí donde un sumando tenía $k$ letras $b$, habrá que reponer $n-k$ letras $a$. Con esto podemos escribir de una vez la potencia entera.
+
+**Teorema.** Para todo entero $n\geq0$ y para indeterminadas $a$ y $b$ que conmutan, se tiene la identidad polinómica
 
 $$
 \boxed{\displaystyle
@@ -256,23 +279,23 @@ $$
 
 **Demostración.** Numeremos del 1 al $n$ los factores del producto. A cada subconjunto $S$ de $\{1,\ldots,n\}$ asignémosle la instrucción de elegir $b$ en los factores cuyos índices pertenecen a $S$ y $a$ en los demás.
 
-Cada subconjunto determina una elección completa y, recíprocamente, de cada elección se recupera un único subconjunto leyendo dónde se eligió $b$. Por la distributividad, al recorrer los subconjuntos aparecen todos los sumandos del desarrollo una sola vez, antes de agrupar.
+La distributividad da un sumando por cada elección. ¿Podría faltar alguno en nuestro recuento? De cualquier elección podemos recuperar $S$ leyendo, antes de ordenar las letras, en qué lugares aparece $b$. Así, toda elección figura en la suma y figura una sola vez.
 
 Si $S$ tiene $k$ elementos, su producto es $a^{n-k}b^k$. Hay $\binom nk$ subconjuntos de ese tamaño. Al reunirlos y recorrer $k=0,1,\ldots,n$ obtenemos la identidad. Para $n=0$ el producto vacío vale $1$ y el único subconjunto es el vacío. $\square$
 
-La fórmula factorial nos dice cómo **calcular** cada coeficiente. La demostración del teorema explica **por qué ese coeficiente ocupa ese lugar**. Habríamos podido demostrar el teorema antes de aprender a calcular factoriales.
+En ninguna línea de la demostración tuvimos que calcular un factorial. Aun si ignorásemos cuánto vale $\binom{100}{37}$, sabríamos ya que es el coeficiente de $a^{63}b^{37}$ y que coincide con el de $a^{37}b^{63}$.
 
 ### Dos identidades para las sumas de coeficientes
 
-Tomemos $a=b=1$. Todos los productos valen uno. Obtenemos
+Al desarrollar la quinta potencia elegimos entre dos letras en cada uno de cinco factores. Antes de agrupar debe haber $2^5=32$ sumandos. ¿Cómo podríamos comprobar que al agruparlos todavía están los treinta y dos? Si sustituimos ambas letras por $1$, cada producto valdrá $1$ y, una vez agrupados los términos, de cada uno quedará solamente el coeficiente. Para cualquier $n$ resulta
 
 $$
 \sum_{k=0}^{n}\binom nk=2^n.
 $$
 
-A la izquierda contamos los subconjuntos según su tamaño. A la derecha decidimos para cada elemento, por separado, si entra o queda fuera. Para $n=5$ la suma es $1+5+10+10+5+1=32$.
+A la izquierda contamos los subconjuntos según su tamaño. A la derecha decidimos para cada elemento si entra o queda fuera. En la quinta potencia, $1+5+10+10+5+1=32$. Si por descuido hubiésemos tachado uno de nuestros dos productos iniciales, la suma habría dado $31$. Desde luego, una omisión y una repetición podrían compensarse.
 
-Ahora tomemos $a=1$, $b=-1$ y $n\geq1$. Resulta
+Podemos hacer que unos coeficientes se sumen y otros se resten. Tomemos $a=1$ y $b=-1$. El signo de cada sumando dependerá de la paridad del número de $b$ elegidas. Para $n\geq1$, como $(1-1)^n=0$, obtenemos
 
 $$
 \sum_{k=0}^{n}(-1)^k\binom nk=0.
@@ -282,7 +305,9 @@ Los subconjuntos de cardinalidad par son tantos como los de cardinalidad impar. 
 
 ## 4. La identidad de Pascal y la prueba por inducción
 
-Dividamos los subconjuntos de $k$ elementos de $[n]$ en dos clases según contengan o no a $n$.
+De los diez sumandos que dan $a^3b^2$, ¿cuántos terminan en $b$ antes de ordenar las letras? Si reservamos para ella el último paréntesis, la otra $b$ puede ir en cualquiera de los cuatro primeros. Obtenemos cuatro sumandos. Si reservamos el último paréntesis para una $a$, debemos colocar las dos $b$ entre los cuatro primeros y obtenemos $\binom42=6$. Acabamos de escribir $10=6+4$ mirando únicamente la última letra.
+
+Para repetir el argumento con $n$ factores y $k$ letras $b$, dividamos los subconjuntos de $k$ elementos de $[n]$ según contengan o no al índice $n$.
 
 - Los que no contienen a $n$ son precisamente los subconjuntos de $k$ elementos de $[n-1]$.
 - Si un subconjunto contiene a $n$, al quitarle ese elemento obtenemos un subconjunto de $k-1$ elementos de $[n-1]$. La operación inversa consiste en añadir $n$.
@@ -309,11 +334,13 @@ n\backslash k&0&1&2&3&4&5&6\\ \hline
 \end{array}
 $$
 
-En esta disposición, el $10$ destacado recoge el $6$ que está encima y el $4$ que está en diagonal, arriba y a la izquierda. Al centrar las filas aparece la figura triangular habitual.
+En la tabla, el $6$ que está encima del $10$ destacado cuenta los sumandos que terminan en $a$. El $4$ de su izquierda cuenta los que terminan en $b$. Si centramos las filas, el $10$ quedará entre los dos números de los que procede y aparecerá el conocido triángulo de Pascal.
 
 ### Una segunda prueba del teorema
 
-También podemos avanzar de una potencia a la siguiente. El caso inicial es $(a+b)^0=1$. Supongamos probado el desarrollo para la potencia $n-1$ y multipliquémoslo por $a+b$. Para obtener $a^{n-k}b^k$ en un término interior hay exactamente dos contribuciones,
+Miremos ahora la misma cuenta del lado de la multiplicación. En $(a+b)^4$ solo hay dos términos que nos sirvan para formar $a^3b^2$ al multiplicar por $a+b$. Son $6a^2b^2$, que multiplicaremos por $a$, y $4a^3b$, que multiplicaremos por $b$. Ya se ve cómo pasar de una potencia a la siguiente.
+
+Procedamos por inducción. Para $n=0$ ambos miembros del teorema valen $1$. Supongamos conocido el desarrollo de $(a+b)^{n-1}$, con $n\geq1$, y multipliquémoslo por $a+b$. Si $1\leq k<n$, las únicas contribuciones a $a^{n-k}b^k$ son
 
 $$
 \begin{aligned}
@@ -324,14 +351,16 @@ $$
 
 Al sumar los coeficientes obtenemos $\binom nk$ por la regla de Pascal. Los extremos $a^n$ y $b^n$ proceden cada uno de una sola multiplicación y tienen coeficiente uno. Esto completa la inducción.
 
-La primera contribución procede de los subconjuntos que omiten el índice $n$ y la segunda de los que lo contienen. Esta correspondencia explica por qué la multiplicación por $a+b$ reproduce la recurrencia de Pascal.
+En la primera prueba recorrimos todas las elecciones de una vez. En esta última nos bastó distinguir lo que podía ocurrir en un solo paréntesis, pues la hipótesis de inducción ya daba cuenta de los anteriores.
 
 ### Cómo calcular una fila sin factoriales grandes
 
-También hay una regla para avanzar dentro de la misma fila. Al dividir dos coeficientes consecutivos se cancelan casi todos los factores y queda
+Para hallar $\binom{100}{37}$ por la regla de Pascal necesitaríamos parte de las filas anteriores. Podemos quedarnos en la fila cien si averiguamos por cuánto hay que multiplicar cada coeficiente para pasar al siguiente. Al dividir las expresiones factoriales se cancelan los dos $n!$ y queda
 
 $$
-\frac{\binom n{k+1}}{\binom nk}=\frac{n-k}{k+1},
+\frac{\binom n{k+1}}{\binom nk}
+=\frac{k!}{(k+1)!}\,\frac{(n-k)!}{(n-k-1)!}
+=\frac{n-k}{k+1},
 \qquad 0\leq k<n.
 $$
 
@@ -339,31 +368,33 @@ En la fila de $n=5$ empezamos con $1$. Multiplicamos sucesivamente por $5/1$, $4
 
 ## 5. La distribución binomial
 
-Sean $X_1,\ldots,X_n$ variables aleatorias independientes, cada una de las cuales toma el valor $1$ con probabilidad $p$ y el valor $0$ con probabilidad $q=1-p$. Cada variable representa un *ensayo de Bernoulli*. Llamaremos éxito al resultado $1$. La suma
+Lancemos cinco veces un dado equilibrado. Cada vez que salga un cinco o un seis anotaremos un $1$. En los demás casos anotaremos un $0$. Al terminar, un observador nos dice que en el papel hay exactamente dos unos. Otro, algo más locuaz, nos dice que los dos unos están en el segundo y el cuarto lugar. Si antes de lanzar el dado hubiésemos apostado a lo que dice cada uno, ¿qué probabilidad habríamos tenido de ganar en cada apuesta?
+
+Llamemos *éxito* al resultado que anotamos con un $1$. En el ejemplo su probabilidad es $p=2/6=1/3$. Para poder cambiar de experimento, admitamos cualquier $p$ entre $0$ y $1$ y escribamos $q=1-p$. Un experimento con estos dos resultados es un *ensayo de Bernoulli*. Supondremos que los ensayos son independientes y que la probabilidad de éxito es la misma en todos ellos. Si $X_i$ es el número, $0$ o $1$, que anotamos en el ensayo $i$, la suma
 
 $$
 X=X_1+\cdots+X_n
 $$
 
-cuenta los éxitos. Queremos determinar $P(X=k)$.
+cuenta los éxitos en $n$ ensayos. Con $P(X=k)$ denotamos la probabilidad de obtener exactamente $k$ éxitos.
 
 ### De un resultado particular al suceso $X=k$
 
-Para $n=5$, el resultado $(0,1,0,1,0)$ tiene dos éxitos, en las posiciones $2$ y $4$. Por independencia, su probabilidad es
+El segundo observador nos ha dado la anotación completa, $(0,1,0,1,0)$. La independencia de los lanzamientos nos permite multiplicar las probabilidades de los cinco resultados en el orden en que se produjeron.
 
 $$
 q\cdot p\cdot q\cdot p\cdot q=p^2q^3.
 $$
 
-Para calcular $P(X=2)$ hay que considerar todos los resultados con dos unos. Constituyen una familia de diez resultados incompatibles, uno por cada subconjunto de dos elementos de $[5]$. Cada uno aporta $p^2q^3$. De aquí se obtiene
+¿Cuáles son aquí las cinco cosas? Esta vez son los lanzamientos. Elegir dos de ellos equivale a indicar en cuáles anotamos un $1$. Para el primer observador habría servido igualmente la anotación $(1,0,0,0,1)$. Son las dos elecciones del comienzo, $ababa$ y $baaab$, escritas con ceros y unos. Hay diez anotaciones con dos unos y cada una tiene probabilidad $p^2q^3$. Como en una misma serie de cinco lanzamientos solo puede ocurrir una de ellas, sumamos sus probabilidades.
 
 $$
 P(X=2)=10p^2q^3.
 $$
 
-Por ejemplo, si $p=1/3$, la probabilidad del resultado $(0,1,0,1,0)$ es $8/243$, mientras que la del suceso $X=2$ es $80/243$, aproximadamente un $32{,}92\,\%$.
+Con el dado del ejemplo, la apuesta del primer observador se gana con probabilidad $80/243$, aproximadamente un $32{,}92\,\%$. La del segundo, que precisa además los lugares, se gana con probabilidad $8/243$.
 
-En general, los $2^5$ resultados elementales no son equiprobables. Para $p=1/3$, la sucesión de cinco ceros tiene probabilidad $32/243$ y la de cinco unos, $1/243$. Lo que permite multiplicar por diez es la igualdad de las probabilidades **dentro de la clase con dos éxitos**.
+Podría tentarnos dividir diez por treinta y dos. Después de todo, diez de las treinta y dos anotaciones posibles nos sirven. Pero la de cinco ceros tiene probabilidad $32/243$ y la de cinco unos, apenas $1/243$. La primera es treinta y dos veces más probable que la segunda. Lo que nos permitió multiplicar por diez fue la igualdad de las probabilidades *entre las anotaciones que tienen dos unos*.
 
 ### El caso general
 
@@ -390,13 +421,13 @@ $$
 \sum_{k=0}^{n}\binom nk q^{n-k}p^k=(q+p)^n=1.
 $$
 
-Esta comprobación por sí sola no explica el modelo. Hay muchas listas de números que suman uno. Lo que identifica aquí las probabilidades es la combinación de independencia, probabilidad constante y recuento de secuencias incompatibles.
+También si hubiésemos asignado a cada anotación de cinco resultados la probabilidad $1/32$, la suma habría dado uno. Volvamos a los dos pasos del cálculo. Primero multiplicamos las probabilidades dentro de cada anotación. Después, al sumar las de todas las anotaciones con $k$ éxitos, encontramos sumandos iguales. ¿En cuál de estos pasos interviene la independencia y en cuál la constancia de $p$?
 
 ```{=html}
 <div class="ma-bn" id="ma-bn-azar" hidden>
 <div class="bn-label">Laboratorio 1 · Probabilidad</div>
 <div class="bn-title">Exactamente o al menos</div>
-<div>Fija la probabilidad de éxito en 0,50 y compara las barras. Luego bájala a 0,25. ¿Hacia qué lado se desplaza la mayor parte de la probabilidad?</div>
+<div>Con cinco ensayos y una probabilidad de éxito de 0,50, elige tres éxitos. ¿Qué barras habría que sumar para calcular la probabilidad de obtener al menos tres? Comprueba tu respuesta y repite la cuenta con una probabilidad de 0,25.</div>
 <label>Ensayos (n)<input type="range" min="1" max="30" value="5"><output>5</output></label>
 <label>Probabilidad (p)<input type="range" min="0" max="100" value="50"><output>0,50</output></label>
 <label>Éxitos (k)<input type="range" min="0" max="5" value="2"><output>2</output></label>
@@ -437,7 +468,7 @@ r.hidden=false;draw();if(window.ResizeObserver)new ResizeObserver(draw).observe(
 
 ### El papel de las hipótesis
 
-**Dependencia.** Sea $Y$ una variable que toma los valores $0$ y $1$ con probabilidades iguales, y pongamos $X_1=\cdots=X_5=Y$. Cada variable tiene probabilidad de éxito $1/2$, pero $X=5Y$ solo toma los valores $0$ y $5$. En particular, $P(X=2)=0$, mientras que la fórmula binomial daría $10/32$.
+**Dependencia.** Lancemos una moneda equilibrada una sola vez y copiemos cinco veces el resultado. Si llamamos $Y$ a la primera anotación, tenemos $X_1=\cdots=X_5=Y$. Leída por separado, cada casilla tiene probabilidad $1/2$ de contener un uno. Leída la primera, conocemos las otras cuatro. La suma $X=5Y$ solo puede valer $0$ o $5$. En particular, $P(X=2)=0$, cuando la fórmula binomial daría $10/32$.
 
 **Probabilidades distintas.** Sean $X_1,X_2$ independientes, con probabilidades de éxito $1/4$ y $3/4$, respectivamente. En este caso,
 
@@ -448,7 +479,7 @@ P(X_1=0,X_2=1)&=\frac34\cdot\frac34=\frac9{16}.
 \end{aligned}
 $$
 
-Hay dos formas de obtener un éxito, pero sus probabilidades difieren. Al sumarlas obtenemos $10/16$. Reemplazar las dos probabilidades de éxito por su promedio $1/2$ habría dado $8/16$.
+Seguimos teniendo dos maneras de obtener un éxito y seguimos sumando sus probabilidades. Esta vez, sin embargo, uno de los sumandos vale nueve veces el otro. La suma da $10/16$. Si hubiésemos reemplazado las dos probabilidades de éxito por su promedio $1/2$, habríamos obtenido $8/16$.
 
 La forma del cálculo se conserva si los ensayos son independientes y sus probabilidades de éxito varían. Escribiendo $p_i=P(X_i=1)$ y $q_i=1-p_i$, se obtiene
 
@@ -459,45 +490,58 @@ P(X=k)=
 \left(\prod_{i\in[n]\setminus S}q_i\right).
 $$
 
-La suma sigue teniendo $\binom nk$ términos. Solo cuando los sumandos son iguales podemos sustituirla por ese número multiplicado por el valor común.
+La suma tiene los mismos $\binom nk$ términos de antes. Ahora importa saber cuáles son los índices de $S$, pues de ellos depende el valor de cada producto.
 
 ## 6. Función generadora, esperanza y varianza
 
-Introduzcamos una indeterminada $t$ y formemos el polinomio
+Volvamos a los dos ensayos con probabilidades de éxito $1/4$ y $3/4$. Si escribimos $(q_1+p_1)(q_2+p_2)$ y hacemos las sumas, obtenemos $1\cdot1=1$. ¿Qué parte de ese uno corresponde a los resultados con un solo éxito? Podemos conservar el dato añadiendo una letra $t$ cada vez que haya un éxito. Hagamos la multiplicación sin darle valor todavía a esa letra.
 
 $$
-G(t)=\prod_{i=1}^{n}(q_i+p_i t).
+\begin{aligned}
+(q_1+p_1t)(q_2+p_2t)
+&=q_1q_2+(p_1q_2+q_1p_2)t+p_1p_2t^2\\
+&=\frac3{16}+\frac{10}{16}t+\frac3{16}t^2.
+\end{aligned}
 $$
 
-En cada factor, elegir $p_i t$ corresponde a obtener un éxito en el ensayo $i$. Para formar el coeficiente de $t^k$ hay que hacer esa elección en un conjunto de $k$ índices y tomar $q_i$ en los restantes. Por la fórmula anterior, ese coeficiente vale exactamente $P(X=k)$. Si todos los $p_i$ son iguales a $p$, el producto se reduce a una potencia. Obtenemos así
+El $10/16$ que acabamos de calcular está junto a $t$. Las dos anotaciones con un solo éxito han quedado reunidas por el exponente de una letra, exactamente como en la primera sección. Para $n$ ensayos independientes, el mismo procedimiento da el polinomio
+
+$$
+G(t)=\prod_{i=1}^{n}(q_i+p_i t)
+=\sum_{k=0}^{n}P(X=k)t^k.
+$$
+
+En efecto, cada vez que elegimos $p_i t$ en $k$ factores y $q_i$ en los restantes, el exponente registra el número de éxitos y el producto de las probabilidades da la de esa anotación. Este polinomio se llama *función generadora de probabilidades* de $X$. Cuando todos los $p_i$ son iguales a $p$, los factores son iguales y obtenemos
 
 $$
 G(t)=(q+pt)^n=\sum_{k=0}^{n}P(X=k)t^k.
 $$
 
-El polinomio $G$ se llama *función generadora de probabilidades* de $X$. Para dos ensayos,
+Volvamos por un momento a dos ensayos, ahora con la misma probabilidad de éxito.
 
 $$
 G(t)=q^2+2pqt+p^2t^2.
 $$
 
-Los coeficientes de $1$, $t$ y $t^2$ son las probabilidades de obtener cero, uno y dos éxitos, respectivamente. Al sustituir $t=1$ recuperamos la suma de las probabilidades.
+Si ponemos $t=1$, los tres coeficientes se suman y recuperamos la probabilidad total. Supongamos, en cambio, que queremos calcular el número medio de éxitos. Debemos contar cero veces la probabilidad de obtener ninguno, una vez la de obtener uno y dos veces la de obtener dos. Lo que buscamos es $0\cdot q^2+1\cdot 2pq+2\cdot p^2$. Los multiplicadores que necesitamos están a la vista en el polinomio. Son los exponentes.
 
-¿Qué operación hace bajar el exponente $k$ y lo convierte en un factor? La derivación. Al derivar y evaluar en uno obtenemos la **esperanza** o media ponderada de los valores posibles,
+Quien conozca la derivada de una potencia reconocerá aquí una manera de hacer la cuenta de una sola vez. Al derivar $t^k$ obtenemos $kt^{k-1}$ para $k\geq1$, y al poner luego $t=1$ queda $k$. El término constante desaparece, como queríamos. Así se obtiene la **esperanza** de $X$, es decir, la media de sus valores ponderados por sus probabilidades,
 
 $$
 G'(1)=\sum_{k=1}^{n}kP(X=k)=\mathbb E[X].
 $$
 
-Como $G'(t)=np(q+pt)^{n-1}$ para $n\geq1$, se sigue que $\mathbb E[X]=np$.
+Por otra parte, podemos derivar $G$ tal como estaba antes de desarrollar la potencia. Para $n\geq1$ resulta $G'(t)=np(q+pt)^{n-1}$. Como $q+p=1$, obtenemos $\mathbb E[X]=np$. En los cinco lanzamientos del dado la media es $5/3$. Por muchas veces que repitamos el experimento, nunca anotaremos un éxito y dos tercios en una partida. La media puede quedar entre dos valores consecutivos de la variable.
 
-Una segunda derivación produce $k(k-1)$ en lugar de $k^2$. Para $n\geq2$,
+Dos experimentos con la misma media pueden dar resultados muy distintos. En cinco lanzamientos independientes de una moneda equilibrada y en las cinco copias de un solo lanzamiento, la media es $5/2$. En el segundo experimento todos los resultados quedan tan lejos de la media como es posible. Para medir la dispersión tomemos el promedio de los cuadrados de las distancias a la media. Es la **varianza**.
+
+Al desarrollar $(X-\mu)^2$, donde $\mu=\mathbb E[X]$, vamos a necesitar la media de $X^2$. Una segunda derivación casi nos da lo que buscamos. El exponente $k$ baja una vez y, la segunda, baja $k-1$. Para la binomial con $n\geq2$ resulta
 
 $$
 G''(1)=\mathbb E[X(X-1)]=n(n-1)p^2.
 $$
 
-Usamos $X^2=X(X-1)+X$ y obtenemos $\mathbb E[X^2]=n(n-1)p^2+np$. La **varianza** es la media del cuadrado de la distancia a la media. Si escribimos $\mu=\mathbb E[X]$ y desarrollamos el cuadrado, resulta
+Para completar $k^2$ a partir de $k(k-1)$ falta sumar $k$. De modo que $X^2=X(X-1)+X$ nos da $\mathbb E[X^2]=n(n-1)p^2+np$. Ya podemos calcular la varianza.
 
 $$
 \begin{aligned}
@@ -509,17 +553,22 @@ $$
 \end{aligned}
 $$
 
-Para $n=1$ se llega a lo mismo observando que $X^2=X$, y para $n=0$ la variable es constantemente cero.
+Para $n=1$ se llega a lo mismo observando que $X^2=X$, y para $n=0$ la variable vale siempre cero. En los cinco lanzamientos independientes de la moneda la varianza es $5/4$. Si copiamos cinco veces un solo resultado, la distancia a la media es siempre $5/2$ y la varianza es $25/4$. El segundo cálculo se hizo directamente, pues las cinco copias son dependientes.
 
 ## 7. La frecuencia relativa y la ley de los grandes números
 
-Para estudiar qué ocurre al aumentar el número de ensayos, denotemos ahora por $X_n$ el número de éxitos en los primeros $n$ ensayos de Bernoulli independientes con probabilidad común $p$. Para $n\geq1$, definamos la frecuencia relativa $F_n=X_n/n$. Su media es $p$. Al dividir la distancia a la media por $n$, el cuadrado de esa distancia queda dividido por $n^2$. Por tanto,
+Acabamos de obtener un resultado que a primera vista puede desconcertarnos. Cuantas más veces lancemos una moneda equilibrada, mayor será la varianza del número de caras. ¿Cómo se concilia esto con la afirmación de que, a la larga, sale cara aproximadamente la mitad de las veces?
+
+Supongamos que han salido $55$ caras en $100$ lanzamientos y, en otra serie, $5\,050$ caras en $10\,000$. En la segunda serie nos hemos apartado de la mitad en cincuenta caras y en la primera apenas en cinco. Las frecuencias, en cambio, han pasado de $0{,}55$ a $0{,}505$. El error, medido como fracción del total de lanzamientos, se ha reducido a la décima parte.
+
+Denotemos por $S_n=X_1+\cdots+X_n$ el número de éxitos en los primeros $n$ ensayos independientes con probabilidad común $p$, y por $F_n=S_n/n$ su frecuencia relativa, para $n\geq1$. La media de $F_n$ es $np/n=p$. Como $F_n-p=(S_n-np)/n$, al elevar al cuadrado dividimos por $n^2$ una cantidad cuya media crece a lo sumo como $n$. Más precisamente,
 
 $$
-\mathbb E[(F_n-p)^2]=\frac{p(1-p)}{n}.
+\mathbb E[(F_n-p)^2]=\frac{\operatorname{Var}(S_n)}{n^2}
+=\frac{np(1-p)}{n^2}=\frac{p(1-p)}{n}.
 $$
 
-Fijemos una tolerancia $\varepsilon>0$. En cada resultado para el cual $|F_n-p|\geq\varepsilon$, el cuadrado del error aporta por lo menos $\varepsilon^2$. En los demás aporta una cantidad no negativa. Así,
+De poco nos serviría conocer el promedio de los errores al cuadrado si no pudiéramos decir algo acerca de la probabilidad de cometer un error grande. Fijemos lo que entenderemos por grande, digamos un error de al menos $\varepsilon>0$. Al calcular la media de los cuadrados, conservemos solo los casos en que $|F_n-p|\geq\varepsilon$ y rebajemos cada cuadrado conservado a $\varepsilon^2$ si excede ese valor. Hemos omitido cantidades no negativas y disminuido otras. De aquí la desigualdad
 
 $$
 \mathbb E[(F_n-p)^2]\geq
@@ -536,29 +585,38 @@ $$
 
 Para cualquier tolerancia fija, el último miembro tiende a cero. Es la **ley débil de los grandes números para ensayos de Bernoulli**. Hemos usado el argumento de la desigualdad de Bienaymé y Chebyshev, posterior a Bernoulli.[^seneta]
 
-Por ejemplo, si $n=10\,000$ y toleramos un error de dos puntos porcentuales, la probabilidad de errar en al menos esa cantidad es a lo sumo $1/16$. La cota es válida aun sin conocer $p$ y puede ser bastante conservadora. Tampoco promete que el error disminuya en cada nueva observación.
+Por ejemplo, con $10\,000$ ensayos y $\varepsilon=0{,}02$, la probabilidad de que la frecuencia difiera de $p$ en dos puntos porcentuales o más es a lo sumo $1/16$. Podemos dar esta garantía sin conocer $p$. Conviene advertir lo que ocurriría si, después de cien lanzamientos, hubiésemos obtenido exactamente cincuenta caras. Cualquiera que sea el resultado del lanzamiento siguiente, nos alejaremos de la mitad. La ley que acabamos de probar lo permite sin dificultad.
 
 ### El teorema de De Moivre y Laplace
 
-Con $p=1/2$, al pasar de 100 a 10 000 ensayos, la desviación típica del **número** de éxitos, que es la raíz cuadrada de su varianza, crece de $5$ a $50$. La desviación típica de la **proporción** baja de $0{,}05$ a $0{,}005$. El recuento fluctúa más en términos absolutos y la frecuencia se vuelve más precisa.
+Los dos ejemplos con que abrimos esta sección se escogieron a propósito. La raíz cuadrada de la varianza se llama *desviación típica*. Cuando $p=1/2$, la del número de caras es $\sqrt n/2$, que vale $5$ para cien lanzamientos y $50$ para diez mil. En ambas series el resultado elegido quedó exactamente una desviación típica por encima de la media. Si dividimos esas desviaciones por el número de lanzamientos obtenemos $0{,}05$ y $0{,}005$, las desviaciones típicas de las respectivas frecuencias.
 
 ¿Qué forma tienen las fluctuaciones si las medimos en unidades de su propia desviación típica? En 1733 Abraham de Moivre abordó la aproximación normal de las probabilidades binomiales en el caso simétrico. Laplace extendió después el alcance de la aproximación.[^normal] En lenguaje actual, para $0<p<1$ fijo y $u<v$ reales, el teorema de De Moivre y Laplace afirma que
 
 $$
 \lim_{n\to\infty}
-P\left(u\leq\frac{X_n-np}{\sqrt{np(1-p)}}\leq v\right)
+P\left(u\leq\frac{S_n-np}{\sqrt{np(1-p)}}\leq v\right)
 =\frac1{\sqrt{2\pi}}\int_u^v e^{-x^2/2}\,dx.
 $$
 
-A la izquierda sumamos probabilidades de valores discretos. A la derecha calculamos el área de una franja bajo la campana normal. La ley débil que acabamos de demostrar explica la concentración de las frecuencias. Identificar la forma de la campana exige un teorema adicional, que aquí dejamos enunciado.
+La fracción de la izquierda indica a cuántas desviaciones típicas de la media se encuentra el resultado, con signo negativo si queda por debajo. Tomando, por ejemplo, $u=-1$ y $v=1$, sumamos las probabilidades de los recuentos que distan de la media a lo sumo una desviación típica. Al crecer $n$, esa suma se aproxima al área bajo la campana normal entre $-1$ y $1$. La ley débil nos permitió fijar un margen de error para la frecuencia. Aquí el margen en la frecuencia se va estrechando con $n$ y podemos averiguar qué proporción de la probabilidad queda dentro de él. Este segundo teorema lo dejamos sin demostración.
 
 ## 8. La serie binomial para exponentes reales
 
-Queda una dificultad. Hemos explicado $\binom52$ eligiendo dos lugares entre cinco. ¿Qué podría significar $\binom{1/2}2$? La definición por cardinalidades exige que el índice superior sea un entero no negativo.
+Regresemos a la cuenta de las dos $b$. Antes de introducir los factoriales ya sabíamos que el coeficiente de $x^2$ en $(1+x)^n$, para $n\geq2$, era $n(n-1)/2$. Si en esta última expresión ponemos $n=1/2$ obtenemos $-1/8$. No hay manera de elegir dos paréntesis entre medio paréntesis. Tampoco hay colección alguna que tenga menos un octavo de elemento. Y, sin embargo, ese cálculo nos da el coeficiente de $x^2$ en el desarrollo de $\sqrt{1+x}$.
 
-En un relato retrospectivo, Newton situó a comienzos de 1665 su hallazgo de una regla para desarrollar potencias de un binomio en serie.[^newton] Podemos reconstruir el paso matemático con herramientas actuales. La clave está en detenerse **un paso antes** de introducir los tres factoriales.
+Podemos comprobarlo sin conocer de antemano la serie de la raíz. En $x=0$ la raíz vale $1$, de modo que su desarrollo en potencias de $x$, si existe, ha de comenzar por $1+ux+vx^2+\cdots$. Al elevarlo al cuadrado debe quedar $1+x$.
 
-Para $k$ fijo, la expresión
+$$
+(1+ux+vx^2+\cdots)^2
+=1+2ux+(u^2+2v)x^2+\cdots.
+$$
+
+Se necesita $2u=1$ y, puesto que en $1+x$ no hay término de segundo grado, $u^2+2v=0$. Resulta $u=1/2$ y de nuevo $v=-1/8$. Hasta aquí solo hemos averiguado cómo tendría que empezar el desarrollo, en caso de existir.
+
+En un relato retrospectivo, Newton situó a comienzos de 1665 su hallazgo de una regla para desarrollar potencias de un binomio en serie.[^newton] Para estudiar hoy esa regla conviene volver al punto en que interrumpimos el producto de $k$ factores, justo antes de escribirlo como cociente de factoriales.
+
+Para cada entero fijo $k\geq1$, la expresión
 
 $$
 \frac{n(n-1)\cdots(n-k+1)}{k!}
@@ -579,13 +637,13 @@ $$
 \binom{1/2}2=\frac{(1/2)(-1/2)}2=-\frac18.
 $$
 
-El coeficiente $-1/8$ muestra que la extensión conserva la fórmula polinómica y pierde, en general, la interpretación como cardinalidad.
+La pregunta «¿qué está contando?» nos ha servido también aquí, aunque de un modo algo inesperado. El $-1/8$ no puede contar subconjuntos. Lo que se ha extendido a los exponentes reales es la expresión polinómica que obtuvimos al contarlos. Su valor coincide con el que nos exigía el cuadrado de la serie. Para $k=3,4,\ldots$ la regla sigue dando coeficientes, y ahora ya no hay un último término.
 
 ### ¿Por qué la serie da la potencia correcta?
 
-Escribir los coeficientes sugiere una serie. Justificar que converge y que su suma es la función deseada requiere un argumento. El siguiente utiliza derivación de series de potencias en el interior de su intervalo de convergencia.
+Hay dos asuntos pendientes. Una suma infinita puede no converger y, aunque converja, falta identificar su suma. Para resolver el primero compararemos términos consecutivos. La misma relación que nos permite compararlos nos servirá luego para reconocer la función. En este paso usaremos el criterio del cociente y la derivación de una serie de potencias en el interior de su intervalo de convergencia.
 
-Sea $c_k=\binom{\alpha}k$. Por la definición,
+Sea $c_k=\binom{\alpha}k$. Para pasar de $c_k$ a $c_{k+1}$ añadimos el factor $\alpha-k$ al numerador y el factor $k+1$ al denominador. Es la regla que nos permitía avanzar dentro de una fila del triángulo de Pascal, escrita ahora en la forma
 
 $$
 (k+1)c_{k+1}=(\alpha-k)c_k.
@@ -599,7 +657,9 @@ $$
 \longrightarrow |x|<1.
 $$
 
-Por el criterio del cociente, $f(x)=\sum_{k=0}^{\infty}c_kx^k$ converge absolutamente en ese intervalo y también en $x=0$. Derivando término a término obtenemos
+Por el criterio del cociente, $f(x)=\sum_{k=0}^{\infty}c_kx^k$ converge absolutamente para $0<|x|<1$ y en $x=0$ vale $1$.
+
+Para identificar la suma, observemos primero que la función que esperamos obtener, $g(x)=(1+x)^\alpha$, satisface $(1+x)g'(x)=\alpha g(x)$. Veamos qué sucede al derivar $f$. El coeficiente de $x^k$ en la derivada proviene del término que llevaba $x^{k+1}$ y es precisamente $(k+1)c_{k+1}$. Por tanto,
 
 $$
 \begin{aligned}
@@ -610,14 +670,14 @@ f'(x)
 \end{aligned}
 $$
 
-Por tanto, $(1+x)f'(x)=\alpha f(x)$. Como $1+x>0$ en el intervalo considerado, podemos calcular
+En la última igualdad hemos usado que $\sum_{k\geq0}k c_kx^k=xf'(x)$. Al pasar ese término a la izquierda queda $(1+x)f'(x)=\alpha f(x)$. Tenemos, pues, dos funciones que satisfacen la misma ecuación y valen $1$ en el origen. Para ver que coinciden, examinemos su cociente $f/g$, que está definido porque $1+x>0$ en $(-1,1)$.
 
 $$
 \frac{d}{dx}\left[(1+x)^{-\alpha}f(x)\right]
 =(1+x)^{-\alpha-1}\big[(1+x)f'(x)-\alpha f(x)\big]=0.
 $$
 
-La expresión entre corchetes en el lado izquierdo es constante. En $x=0$ vale $1$. Acabamos de demostrar que
+El cociente es constante en todo el intervalo y en el origen vale $1$. Luego $f=g$ y hemos demostrado la fórmula
 
 $$
 \boxed{\displaystyle
@@ -625,7 +685,7 @@ $$
 \qquad |x|<1.
 $$
 
-Los extremos $x=\pm1$ requieren un estudio aparte. Para $\alpha=1/2$ obtenemos
+Para los exponentes enteros no negativos la suma se corta y la igualdad vale para todo $x$, con la convención del producto vacío. En los demás casos hay que estudiar aparte los extremos $x=\pm1$. Para $\alpha=1/2$ podemos completar ahora el comienzo que habíamos adivinado,
 
 $$
 \sqrt{1+x}=1+\frac{x}{2}-\frac{x^2}{8}+\frac{x^3}{16}
@@ -636,25 +696,31 @@ Con el cambio $x=-u^2$ aparece $\sqrt{1-u^2}$, la altura del semicírculo unitar
 
 ## 9. ¿Quién descubrió el binomio?
 
-La pregunta histórica se vuelve más precisa después de haber hecho las cuentas. Podemos conocer una identidad para el cuadrado, saber contar elecciones, disponer de una tabla para potencias sucesivas o tener una regla para exponentes fraccionarios. Cada uno de estos conocimientos resuelve un problema diferente. Las semejanzas matemáticas entre ellos, por sí solas, tampoco prueban una transmisión directa de una cultura a otra.
+Si se pregunta quién descubrió el binomio, ¿qué habría que mostrar en un manuscrito para dar por resuelta la cuestión? Un dibujo bastaría para explicar el $2$ de $2ab$. Una tabla podría contener, en su lugar preciso, el $10$ que nos ha ocupado desde el comienzo, sin que en toda la obra apareciese una potencia de una suma. Y acabamos de obtener un coeficiente que jamás encontraremos en esa tabla por muchas filas que le agreguemos. Al buscar los antecedentes de la fórmula conviene averiguar, en cada caso, qué problema tenía entre manos quien hizo el dibujo o construyó la tabla.
 
 ### El cuadrado y la métrica
 
-En el libro II, proposición 4, de los *Elementos*, Euclides corta un segmento en dos. El cuadrado construido sobre el segmento entero equivale a los dos cuadrados construidos sobre las partes y a dos veces el rectángulo comprendido por ellas. Si llamamos $a$ y $b$ a las longitudes, reconocemos $(a+b)^2=a^2+2ab+b^2$. Al trazar por el punto de corte las divisiones correspondientes en ambas direcciones, los dos rectángulos de lados $a$ y $b$ explican geométricamente el $2$. La escritura algebraica es nuestra.[^euclides]
+Cortemos un segmento en dos partes de longitudes $a$ y $b$ y construyamos un cuadrado sobre el segmento entero. Repitamos la división en un lado contiguo, midiendo desde el vértice común, y tracemos por los puntos de división paralelas a los lados. Aparecen dos cuadrados, de áreas $a^2$ y $b^2$, y dos rectángulos de área $ab$. Por mucho que coincidan las áreas de los rectángulos, a nadie se le ocurriría suprimir uno por repetido. Quedaría un hueco en el cuadrado.
 
-En la tradición sánscrita, la clasificación de versos por sílabas breves y largas dio lugar a procedimientos de enumeración. En notación moderna, al contar los esquemas de $n$ sílabas que contienen exactamente $k$ breves, basta especificar las posiciones de las breves. El número de esquemas es $\binom nk$.
+La proposición 4 del libro II de los *Elementos* de Euclides expresa esta igualdad de áreas. La escritura $(a+b)^2=a^2+2ab+b^2$ es nuestra.[^euclides]
+
+En la tradición sánscrita se planteó, a propósito de la métrica, un problema que podemos formular sin hacer mención alguna de áreas o de potencias. ¿Cuántos esquemas de cinco sílabas contienen dos breves y tres largas? Si la segunda y la cuarta son breves, las demás han de ser largas. Al indicar dónde van las breves hemos determinado el esquema entero. Reconocemos una de nuestras diez elecciones. En general, para $n$ sílabas con $k$ breves, el recuento da $\binom nk$.
 
 Entre los aforismos de Piṅgala y el comentario de Halāyudha, del siglo X, media una larga tradición. En este último encontramos la construcción triangular llamada *meru-prastāra*. Jayant Shah examina las dificultades de atribuir esa construcción precisa a Piṅgala a partir de un aforismo especialmente escueto. Conviene distinguir la antigüedad del problema métrico de la fecha en que podemos documentar una determinada solución.[^shah]
 
 ### De extraer raíces a desarrollar potencias
 
-En China, los escritos de Yang Hui conservan noticias de los métodos de Jia Xian, del siglo XI, para el cálculo de raíces y la resolución numérica de ecuaciones. En ese contexto aparecen coeficientes organizados triangularmente.[^china] Podemos entender la utilidad de una tabla de potencias con un ejemplo moderno. Si ya disponemos de una aproximación $u$ a una raíz cúbica y la corregimos en $h$, necesitamos saber cuánto cambia el cubo. La fila $1,3,3,1$ da
+¿Qué utilidad podría tener la fila $1,3,3,1$ para alguien que quiere extraer una raíz cúbica? Si ha encontrado una primera aproximación $u$ y ensaya una corrección $h$, necesitará saber en cuánto cambia el cubo al cambiar $u$ por $u+h$. La fila le da la respuesta,
 
 $$
 (u+h)^3-u^3=3u^2h+3uh^2+h^3.
 $$
 
-En la matemática medieval escrita en árabe, la historia suele remontarse a al-Karají, en torno al año 1000. Hay un testimonio particularmente concreto en la obra de al-Zanjaní, fallecido en 1262. El pasaje traducido por Mohammad Yadegari desarrolla la potencia de una suma hasta el séptimo grado. Ese texto permite hablar de la circulación de la regla con mayor seguridad que de su primer descubridor.[^yadegari]
+Por ejemplo, para aproximar $\sqrt[3]{9}$ partamos de $2$ y ensayemos una corrección de una décima. El primer término del incremento ya vale $3\cdot 2^2\cdot 0{,}1=1{,}2$ y faltan aún dos términos positivos. Sin acabar la cuenta sabemos que $2{,}1$ es demasiado grande.
+
+El ejemplo es moderno. En China, los escritos de Yang Hui conservan noticias de los métodos de Jia Xian, del siglo XI, para extraer raíces y resolver numéricamente ecuaciones. Es en ese contexto donde encontramos coeficientes dispuestos en forma triangular.[^china]
+
+En la matemática medieval escrita en árabe, la historia suele remontarse a al-Karají, en torno al año 1000. Un testimonio particularmente concreto se encuentra en la obra de al-Zanjaní, fallecido en 1262. El pasaje traducido por Mohammad Yadegari desarrolla la potencia de una suma hasta el séptimo grado.[^yadegari] El texto permite documentar la circulación de la regla. Para atribuirle un primer descubridor, o para establecer cómo pasó de una tradición a otra, harían falta testimonios de otra índole.
 
 ### Pascal y el precio de una partida inconclusa
 
@@ -662,13 +728,17 @@ El *Traité du triangle arithmétique*, redactado en 1654 y publicado en 1665, e
 
 Consideremos una versión del problema del reparto. A una jugadora, Ana, le falta una victoria para ganar la apuesta. A Beatriz le faltan dos. Cada ronda es independiente, ambas tienen la misma probabilidad de ganarla y no hay empates. Se interrumpe el juego. ¿Cuánto corresponde a cada una de un fondo de 80 pesos?
 
-Imaginemos que ya hay dos resultados escritos en sobres cerrados. Son igualmente posibles $AA,AB,BA,BB$. Si Ana gana la primera ronda, el segundo sobre ni siquiera se abre. Aun así, $AA$ y $AB$ representan dos posibilidades diferentes de lo que se había guardado. Beatriz solo gana con $BB$. Así, las probabilidades son $3/4$ y $1/4$, y las partes correspondientes son 60 y 20 pesos.
+Anotemos los desenlaces posibles con la inicial de quien gane cada ronda. La lista es corta. Ana puede ganar de inmediato, $A$, o perder y ganar después, $BA$. Beatriz tiene que ganar las dos veces, $BB$. Parecería que le corresponden a Ana dos tercios del dinero. Antes de pagarle, convendría averiguar si los tres desenlaces son igualmente probables.
 
-¿Por qué no contar simplemente los finales efectivos $A,BA,BB$ y darles un tercio a cada uno? Porque el primero tiene probabilidad $1/2$ y los otros dos, $1/4$ cada uno. **Contar casos exige saber cuánto pesa cada caso.** La prolongación a dos rondas permite contar resultados equiprobables.
+Imaginemos que se han sorteado de antemano los resultados de las dos rondas y que se ha guardado cada resultado en un sobre, el de la primera ronda en el sobre 1 y el de la segunda en el sobre 2. Hay cuatro pares de resultados igualmente probables, $AA$, $AB$, $BA$ y $BB$. En los dos primeros casos se abre el primer sobre, Ana cobra y se va. El segundo sobre queda cerrado.
+
+Ahí está la dificultad de la primera cuenta. Bajo la sola letra $A$ habíamos reunido dos casos de probabilidad $1/4$ cada uno, mientras que a $BA$ y a $BB$ les correspondía un caso a cada cual. El sobre que nunca se abre nos permite ver por qué el primer desenlace pesa el doble que cualquiera de los otros dos. Si repartimos el fondo en proporción a las probabilidades de ganar, Ana recibirá $3/4$ de los 80 pesos y Beatriz $1/4$, es decir, 60 y 20 pesos, respectivamente.
 
 ### La frecuencia observada y la probabilidad
 
-En la cuarta parte del *Ars conjectandi*, publicado póstumamente en 1713, Jacob Bernoulli estudió la relación entre la proporción de éxitos observada y la probabilidad subyacente. Una versión de su problema consiste en extraer una piedra de una urna, anotar su color, devolverla y mezclar antes de volver a extraer. El observador desconoce la composición de la urna.[^bernoulli] La cuestión consiste en determinar cuántas extracciones bastan para que la frecuencia relativa difiera de la proporción desconocida en menos de una tolerancia prefijada, con una probabilidad también prefijada. La cota de la sección 7 da una respuesta suficiente mediante una demostración moderna.
+Al lanzar el dado conocíamos la probabilidad de éxito y calculábamos con ella la probabilidad de cada anotación. Invirtamos la situación. Tenemos delante una urna opaca con piedras blancas y negras. Podemos sacar una piedra al azar, anotar su color, devolverla y mezclar, tantas veces como queramos. Lo único que se nos prohíbe es abrir la urna y contar las piedras.
+
+En la cuarta parte del *Ars conjectandi*, publicado póstumamente en 1713, Jacob Bernoulli estudió la relación entre la frecuencia observada y la probabilidad desconocida.[^bernoulli] En nuestra versión de su problema, si deseamos estimar la proporción de piedras blancas, ¿cuántas extracciones bastarán para que el error sea menor que una tolerancia dada con al menos la probabilidad que fijemos de antemano? La cota de la sección 7 da una respuesta moderna. Si admitimos un error de menos de dos puntos porcentuales y pedimos una probabilidad de al menos $15/16$, bastan diez mil extracciones. Nada en el argumento nos asegura que sean necesarias tantas.
 
 ## 10. Los dados de Samuel Pepys
 
@@ -680,9 +750,9 @@ En 1693 Samuel Pepys consultó a Isaac Newton sobre un problema de dados. En la 
 | B | 12 | Al menos dos seises |
 | C | 18 | Al menos tres seises |
 
-Supongamos que los dados están equilibrados y son independientes. En los tres casos el umbral es la sexta parte del número total de dados. ¿Tienen las mismas probabilidades?
+Supongamos que los dados están equilibrados y que los resultados son independientes. Con seis dados esperamos, en promedio, un seis. Si duplicamos el número de dados, se duplica también el número medio de seises, y si lo triplicamos, se triplica. A cada jugador se le pide, pues, que alcance o sobrepase su propia media. ¿A cuál de los tres le confiaríamos el dinero?
 
-Usaremos notación moderna. Sea $X_n$ el número de seises en $n$ dados. Para un dado hay una cara favorable y cinco desfavorables. De las $6^n$ tiradas ordenadas, exactamente $\binom nk5^{n-k}$ contienen $k$ seises. Elegimos dónde caen los seises y completamos los demás puestos con cualquiera de las otras cinco caras.
+Llamemos $S_n$ al número de seises en $n$ dados. En este caso $P(S_n=k)$ puede calcularse contando directamente las tiradas. Para ver de dónde salen los números de la cuenta, imaginemos los dados en fila. Si queremos exactamente $k$ seises, elegimos sus lugares de $\binom nk$ maneras. En cada uno de los $n-k$ lugares restantes podemos poner cualquiera de las otras cinco caras. De las $6^n$ tiradas ordenadas, todas igualmente probables, nos sirven $\binom nk 5^{n-k}$.
 
 Es más corto contar las formas de perder. En A solo se pierde con cero seises. En B se pierde con cero o uno. En C hay que incluir también el caso de dos seises. Así obtenemos
 
@@ -702,7 +772,7 @@ P(B)\approx0{,}61867,\quad
 P(C)\approx0{,}59735.
 $$
 
-La primera apuesta es la más favorable. Como $\mathbb E[X_n]=n/6$, las tres exigen alcanzar el número medio de seises de su respectivo experimento. La probabilidad de alcanzar la media depende de cómo se reparte la masa a ambos lados de ella y de cuánta se concentra en la media misma.
+Conviene elegir la primera apuesta. Vale la pena examinarla un poco más. La probabilidad de sacar un seis o más con seis dados supera el $66\,\%$, aun cuando el número medio de seises sea uno. Al calcular la media, una tirada con tres seises aporta tres veces lo que aporta una tirada con uno. Para cobrar la apuesta, en cambio, ambas sirven por igual.
 
 ## 11. Seis problemas resueltos
 
@@ -710,14 +780,14 @@ La primera apuesta es la más favorable. Como $\mathbb E[X_n]=n/6$, las tres exi
 
 ¿Cuál es el coeficiente de $x^7$ en $(2-3x)^{10}$?
 
-**Solución.** Hay que tomar $-3x$ en siete de los diez factores. Los tres restantes aportan $2$. El coeficiente es
+**Solución.** El único modo de obtener el exponente $7$ es tomar $-3x$ de siete paréntesis y $2$ de los tres restantes. Antes de hacer la cuenta podemos anticipar el signo, pues habrá siete factores negativos. Cada elección aporta $2^3(-3)^7$ al coeficiente, y hay $\binom{10}7$ elecciones. Resulta
 
 $$
 \binom{10}7 2^3(-3)^7
 =120\cdot8\cdot(-2187)=-2\,099\,520.
 $$
 
-El signo proviene de las siete elecciones del término negativo. El $120$ solo cuenta posiciones.
+Si hubiésemos tomado $1$ en lugar de $2$ en los tres paréntesis restantes, la cuenta de posiciones habría sido la misma y el coeficiente habría quedado reducido a la octava parte.
 
 ### 2. Subconjuntos con un elemento distinguido
 
@@ -727,13 +797,15 @@ $$
 k\binom nk=n\binom{n-1}{k-1}.
 $$
 
-**Solución.** Contemos los pares $(S,i)$ tales que $S\subseteq[n]$, $|S|=k$ e $i\in S$. Si elegimos primero $S$, quedan $k$ posibilidades para $i$. Si elegimos primero $i$, debemos completar el conjunto con $k-1$ de los $n-1$ elementos restantes. La igualdad resulta de comparar ambas cuentas.
+**Solución.** En una fila de $n$ lugares queremos poner $k$ marcas y encerrar una de ellas en un círculo. El dibujo terminado queda descrito por un par $(S,i)$, donde $S\subseteq[n]$ es el conjunto de lugares marcados, $|S|=k$ e $i\in S$.
+
+Podemos poner las $k$ marcas y decidir luego a cuál de ellas le dibujamos el círculo. Hay $\binom nk$ maneras de ponerlas y $k$ de elegir la que distinguiremos. Si empezamos por dibujar el círculo, tenemos $n$ lugares para él. Una marca queda obligada a ir allí y faltan $k-1$ por distribuir en los $n-1$ lugares restantes. Ambas cuentas dan una vez cada dibujo terminado.
 
 ### 3. ¿Qué coeficientes son máximos?
 
 Determine los valores de $k$ para los cuales $\binom nk$ alcanza su máximo, con $n\geq1$ fijo.
 
-**Solución.** El cociente de dos términos consecutivos es $(n-k)/(k+1)$. Es mayor que uno si $2k<n-1$, igual a uno si $2k=n-1$ y menor que uno si $2k>n-1$.
+**Solución.** La simetría por sí sola no resuelve el problema. También la fila $5,2,1,2,5$ es simétrica y tiene en el centro su menor término. Averigüemos hasta dónde aumenta la fila del binomio. Al pasar del lugar $k$ al $k+1$ multiplicamos por $(n-k)/(k+1)$. Este cociente es mayor que uno si $2k<n-1$, igual a uno si $2k=n-1$ y menor que uno si $2k>n-1$.
 
 Si $n=2m$, los coeficientes crecen estrictamente hasta $k=m$ y decrecen a partir de allí. Si $n=2m+1$, los máximos se alcanzan en $k=m$ y $k=m+1$. En particular, la fila de orden cinco tiene dos máximos iguales a diez.
 
@@ -741,13 +813,19 @@ Si $n=2m$, los coeficientes crecen estrictamente hasta $k=m$ y decrecen a partir
 
 Una urna contiene tres piedras blancas y dos negras. ¿Qué probabilidad hay de extraer exactamente una blanca en dos extracciones, con reposición y sin ella?
 
-**Solución.** Con reposición y mezcla, los ensayos son independientes y obtenemos
+**Solución.** Supongamos que cada piedra tiene la misma probabilidad de ser extraída. Con reposición y mezcla, la segunda extracción se hace en las mismas condiciones que la primera. Podemos sacar primero la blanca y luego la negra o en el orden inverso. Los dos sucesos son disjuntos y tienen la misma probabilidad. Su suma es
 
 $$
 2\cdot\frac35\cdot\frac25=\frac{12}{25}.
 $$
 
-Sin reposición, las parejas de piedras distintas son equiprobables. De las $\binom52=10$ parejas, hay $3\cdot2=6$ con una piedra de cada color. La probabilidad es $6/10=3/5$. La primera extracción cambia la composición disponible para la segunda. Este es un ejemplo de distribución hipergeométrica.
+Si no devolvemos la primera piedra, la segunda extracción se hace entre cuatro. Cuando ha salido una blanca quedan dos negras. Cuando ha salido una negra quedan tres blancas. La cuenta da
+
+$$
+\frac35\cdot\frac24+\frac25\cdot\frac34=\frac35.
+$$
+
+Podemos comprobarlo numerando las piedras y sacando dos a la vez. De las $\binom52=10$ parejas equiprobables, hay $3\cdot2=6$ con una piedra de cada color. Volvemos a obtener $6/10=3/5$. El número de blancas en esta muestra sin reposición tiene distribución hipergeométrica.
 
 ### 5. Sumar cuadrados de coeficientes
 
@@ -759,7 +837,7 @@ $$
 
 **Solución.** Hay $\binom{2n}n$ maneras de escoger el subconjunto. Si se eligen $k$ elementos de $A$, hay que elegir $n-k$ de $B$. Para ese valor de $k$ tenemos $\binom nk\binom n{n-k}={\binom nk}^2$ posibilidades. Al sumar sobre todos los valores de $k$ contamos cada conjunto exactamente una vez.
 
-También podemos buscar el coeficiente de $x^n$ en ambos miembros de $(1+x)^n(1+x)^n=(1+x)^{2n}$. Elegir $x^k$ en el primer factor obliga a elegir $x^{n-k}$ en el segundo.
+El mismo argumento admite una lectura algebraica. Busquemos el coeficiente de $x^n$ en ambos miembros de $(1+x)^n(1+x)^n=(1+x)^{2n}$. En la izquierda, si del desarrollo de la primera potencia tomamos el término de grado $k$, del de la segunda tendremos que tomar el de grado $n-k$. La única libertad que nos queda es la que teníamos al decidir cuántos elementos tomar de $A$.
 
 ### 6. Un cuadrado en el que desaparece el dos
 
@@ -781,11 +859,11 @@ AB=\begin{pmatrix}1&0\\0&0\end{pmatrix},
 BA=\begin{pmatrix}0&0\\0&1\end{pmatrix}.
 $$
 
-Por tanto, $(A+B)^2=AB+BA$ es la identidad, mientras que $2AB$ tiene entradas diagonales $2$ y $0$. La distributividad sigue produciendo las cuatro elecciones. Lo que falla es la identificación de las dos palabras centrales.
+Así, $(A+B)^2=AB+BA$ es la matriz identidad, mientras que $2AB$ tiene entradas diagonales $2$ y $0$. Podemos incluso señalar el lugar donde se habría cometido el error. Al reemplazar $BA$ por otro $AB$ habríamos trasladado el $1$ de la esquina inferior derecha a la superior izquierda.
 
 ## 12. El coeficiente de un monomio
 
-Ya podemos reconstruir la quinta potencia a partir del coeficiente por el que comenzamos. Los términos extremos tienen coeficiente uno. Los que contienen una sola $a$ o una sola $b$ tienen coeficiente cinco. Los dos restantes corresponden a subconjuntos de dos o tres elementos y tienen coeficiente diez. Por tanto,
+¿Cuántas veces escribimos $a^3b^2$ al desarrollar la quinta potencia? Si nos atenemos a la expresión que solemos entregar como respuesta, una sola vez.
 
 $$
 \begin{aligned}
@@ -794,17 +872,64 @@ $$
 \end{aligned}
 $$
 
-Para pasar del término $10a^3b^2$ a una probabilidad basta sustituir $a=1-p$ y $b=p$. La interpretación del diez permanece intacta. Cuenta los subconjuntos de dos índices de $[5]$. La independencia de los ensayos y la constancia de $p$ hacen que cada uno contribuya con el mismo valor $p^2(1-p)^3$.
+El $10$ que precede a $a^3b^2$ es cuanto queda en esa línea de las diez multiplicaciones que nos ahorramos al contar los pares de lugares. Se ha conservado el número de elecciones y se ha perdido la posibilidad de distinguir una de otra.
+
+Podemos recuperar parte de esa información con una modificación mínima. Escribamos en el segundo paréntesis $a+tb$ y dejemos los otros cuatro como estaban. De las diez elecciones, cuatro toman la $b$ del segundo paréntesis, pues la otra $b$ puede ocupar cualquiera de los cuatro lugares restantes. Las otras seis toman allí la $a$. Por eso, en
+
+$$
+(a+b)(a+tb)(a+b)^3
+$$
+
+el coeficiente de $a^3b^2$, considerado como polinomio en $t$, es $6+4t$. Con $t=1$ recuperamos el diez y con $t=0$ quedan solo las seis elecciones que prescinden de aquella $b$. Mientras dejemos la $t$ escrita, todavía podemos distinguir lo que ocurrió con los dos productos del comienzo. En $ababa$ la segunda letra era una $b$ y ahora leemos $a(tb)aba$. En $baaab$ no ha cambiado una sola letra.
+
+### ¿Y al derivar un producto?
+
+Volvamos a la pregunta del comienzo. ¿Qué hace un «cinco sobre dos» en la quinta derivada de un producto? Para averiguar qué cuenta bastará conocer una regla de derivación. Quien todavía no haya estudiado cálculo puede seguir la cuenta tomando la prima que se escribe junto a una letra como una marca. Cada vez que derivamos un producto de dos funciones obtenemos dos sumandos. En uno le ponemos una prima más al primer factor y en el otro se la ponemos al segundo. Así,
+
+$$
+(fg)'=f'g+fg'.
+$$
+
+Derivemos otra vez, cuidando de dejar separados los sumandos que provienen de cada producto.
+
+$$
+\begin{aligned}
+(fg)''&=(f''g+f'g')+(f'g'+fg'')\\
+      &=f''g+2f'g'+fg''.
+\end{aligned}
+$$
+
+El primer $f'g'$ viene de derivar $g$ cuando $f$ ya había sido derivada. El segundo viene de derivar $f$ cuando $g$ ya había sido derivada. En la última línea se ha perdido la noticia de cuál de las dos funciones derivamos primero. Nos queda el $2$.
+
+Si derivamos el producto cinco veces en total, antes de reunir términos semejantes encontraremos varias veces $f'''g''$. Aquí están las cinco cosas que buscábamos. Son las cinco ocasiones en que, al seguir la formación de un sumando, podemos derivar uno u otro factor. Para que al final haya dos primas en $g$, ¿en cuáles de esas cinco ocasiones la habremos derivado?
+
+Probemos con la segunda y la cuarta. Sigamos únicamente el sumando que nos interesa en cada paso.
+
+$$
+fg\ \longrightarrow\ f'g\ \longrightarrow\ f'g'
+\ \longrightarrow\ f''g'\ \longrightarrow\ f''g''
+\ \longrightarrow\ f'''g''.
+$$
+
+Si derivamos $g$ la primera y la última vez llegamos al mismo resultado. Para abreviar la escritura, pongamos $a$ cada vez que derivemos $f$ y $b$ cada vez que derivemos $g$. Las dos cuentas que acabamos de hacer se escriben $ababa$ y $baaab$.
+
+Hay, pues, $\binom52=10$ sumandos que se reúnen en $10f'''g''$. En general, de las $n$ veces que vamos a derivar, elegimos las $k$ en que le tocará a $g$. Las $n-k$ restantes le corresponden a $f$. Cada elección produce un sumando, y al reunirlos obtenemos la *regla de Leibniz*. Si $f$ y $g$ admiten derivadas hasta el orden $n$, denotamos por $f^{(j)}$ la derivada de orden $j$ de $f$, con $f^{(0)}=f$, y análogamente para $g$. Entonces
+
+$$
+(fg)^{(n)}=\sum_{k=0}^{n}\binom nk f^{(n-k)}g^{(k)}.
+$$
+
+Si me hubiesen preguntado, al ver el producto $fg$, cuáles eran las cinco cosas entre las que había que elegir dos, habría podido pasar un buen rato mirando los dos factores. Las cinco cosas eran las cinco veces que iba a derivar.
 
 ## Apéndice. Una aplicación a los patrones rítmicos
 
-Fijemos el primer pulso de un compás de cinco pulsos. En cada posición puede haber un golpe débil, que representaremos por $a$, o uno acentuado, que representaremos por $b$. Con dos acentos existen $\binom52=10$ patrones. Por ejemplo, $bbaaa$ y $ababa$ son distintos como secuencias y coinciden al reducirlos al monomio $a^3b^2$.
+Marquemos cinco pulsos a intervalos iguales, dando un golpe en cada uno. Llamemos $a$ a un golpe débil y $b$ a uno acentuado. Probemos primero $ababa$ y luego $baaab$, cuidando de que el primer pulso ocupe siempre el mismo lugar. En la quinta potencia pudimos reunir los dos productos. Al derivar también reunimos los dos sumandos. En cuanto damos los golpes, se oye la diferencia. Con dos acentos hay $\binom52=10$ patrones, todos con el mismo monomio $a^3b^2$.
 
 ```{=html}
 <div class="ma-bn" id="ma-bn-ritmo" hidden>
 <div class="bn-label">Laboratorio 2 · Ritmo</div>
 <div class="bn-title">Cinco golpes, una partitura</div>
-<div>Activa o quita acentos. Prueba a mover uno sin cambiar el total. ¿Qué cambia al escuchar y qué se conserva en el producto?</div>
+<div>Escucha los acentos en los pulsos 2 y 4. Luego pásalos al 1 y al 5. ¿Qué cambia al escuchar y qué se conserva en el producto?</div>
 <div class="bn-beats"></div>
 <div class="bn-ctrl"><button class="bn-main" type="button">▶ Escuchar</button><button type="button">Otro patrón con igual número de acentos</button></div>
 <div class="bn-footer" aria-live="polite"></div><div class="bn-msg bn-muted" role="status"></div>
@@ -813,7 +938,7 @@ Fijemos el primer pulso de un compás de cinco pulsos. En cada posición puede h
 (function(){
 const r=document.getElementById('ma-bn-ritmo'), grid=r.querySelector('.bn-beats'), foot=r.querySelector('.bn-footer');
 const [play,other]=r.querySelectorAll('button'), beats=[], digits='⁰¹²³⁴⁵';
-let seq='11000',ctx;
+let seq='01010',ctx;
 const patterns=Array.from({length:32},(_,i)=>(31-i).toString(2).padStart(5,'0'));
 const count=s=>s.split('1').length-1;
 const power=(v,n)=>n===0?'':v+(n===1?'':digits[n]);
@@ -852,13 +977,24 @@ draw();r.hidden=false;
 </script>
 ```
 
-¿Qué cambia si el patrón se repite cíclicamente y se consideran equivalentes dos secuencias que solo difieren por una rotación? Los dos acentos pueden ser vecinos en el círculo o quedar separados por un pulso en el trayecto más corto. Los representantes $bbaaa$ y $babaa$ dan cinco rotaciones distintas cada uno. En total quedan dos clases.
+Repitamos ahora $baaab$ varias veces sin hacer pausa entre una vuelta y la siguiente. Los dos acentos, tan apartados en la escritura, se oyen uno al lado del otro. Basta empezar a leer en el último golpe para obtener $bbaaa$. Si renunciamos a fijar el comienzo del ciclo, convendremos en considerar equivalentes los patrones que se obtienen uno de otro por rotación.
 
-La división por cinco funciona porque las dos clases tienen el mismo tamaño. Para cuatro pulsos y dos acentos, en cambio, $bbaa$ tiene cuatro rotaciones distintas y $baba$ solo dos. Las seis secuencias vuelven a formar dos clases, pero dividir seis por cuatro daría una respuesta incorrecta. Esta es precisamente la razón para verificar, en la deducción de la fórmula factorial, que cada subconjunto de $k$ elementos admite el mismo número de ordenaciones.
+En un círculo de cinco pulsos, o bien los acentos son vecinos, o bien hay un pulso débil entre ellos por el camino más corto. El primer caso tiene por representante a $bbaaa$ y el segundo a $babaa$. Cada uno da cinco rotaciones distintas. Así se reparten los diez patrones en dos clases de cinco.
+
+Parecería que para hacer la cuenta bastaba dividir por el número de pulsos. Ensayemos la regla con cuatro pulsos y dos acentos. Hay $\binom42=6$ patrones. Al empezar la lectura sucesivamente en cada uno de los cuatro lugares obtenemos
+
+$$
+\begin{array}{cccc}
+bbaa&baab&aabb&abba\\
+baba&abab&baba&abab.
+\end{array}
+$$
+
+En la primera fila hay cuatro patrones distintos. En la segunda, al llegar al tercer lugar ya hemos vuelto al principio. Quedan dos clases, una de cuatro elementos y otra de dos. Ahora se ve por qué, para dividir por $k!$, nos tomamos el trabajo de probar que *cada* subconjunto se había contado el mismo número de veces. Basta golpear sobre la mesa las dos filas para advertir la diferencia. El primer patrón necesita cuatro pulsos para volver a empezar. Al segundo le bastan dos.
 
 ## Fuentes y notas de lectura
 
-Las demostraciones y los ejemplos numéricos se presentan en notación actual. Para distinguir las reconstrucciones matemáticas de los testimonios históricos, se indican a continuación los textos y estudios que sustentan cada episodio.
+Las demostraciones y los cálculos están escritos en notación actual. Las notas remiten a las fuentes de cada episodio y distinguen los ejemplos históricos de las reconstrucciones modernas.
 
 [^euclides]: Euclides, *Elementos*, [libro II, proposición 4](https://www.euclids-elements.org/elements/books/bookII/propositions/propII4/). El enunciado geométrico permite localizar los dos rectángulos en la figura.
 
