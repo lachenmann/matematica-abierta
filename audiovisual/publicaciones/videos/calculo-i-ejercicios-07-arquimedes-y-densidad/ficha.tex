@@ -1,0 +1,184 @@
+% !TeX program = xelatex
+% Compilar con XeLaTeX. Las tipografías están en la carpeta fuentes/.
+\RequirePackage{fix-cm}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=19mm,right=19mm,top=25mm,bottom=24mm,
+  headheight=24pt,headsep=13pt,footskip=31pt]{geometry}
+\usepackage[no-math]{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{fancyhdr}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Propiedad arquimediana y densidad},
+  pdfsubject={Cálculo I. Ejercicios resueltos 07. Números reales},
+  pdfkeywords={Matemática Abierta, propiedad arquimediana, densidad, racionales, irracionales, intervalos}}
+\setmainfont[Path=fuentes/,Extension=.ttf,UprightFont=Lora_400Regular,BoldFont=Lora_700Bold,ItalicFont=Lora_400Regular,ItalicFeatures={FakeSlant=0.2}]{Lora_400Regular}
+\setsansfont[Path=fuentes/,Extension=.ttf,UprightFont=DMSans_400Regular,BoldFont=DMSans_700Bold]{DMSans_400Regular}
+\definecolor{tinta}{HTML}{142831}
+\definecolor{petroleo}{HTML}{00635F}
+\definecolor{ocre}{HTML}{965819}
+\definecolor{gris}{HTML}{4B626C}
+\definecolor{linea}{HTML}{AFC2C3}
+\definecolor{cuadro}{HTML}{D4DFE1}
+\definecolor{eje}{HTML}{789399}
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1em}
+\raggedright
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{petroleo}\sffamily\bfseries\fontsize{12}{14}\selectfont Matemática Abierta}
+\fancyhead[R]{\color{gris}\sffamily\bfseries\fontsize{9}{11}\selectfont
+  CÁLCULO I\hspace{9pt}\textcolor{ocre}{/}\hspace{9pt}EJERCICIOS RESUELTOS\hspace{6pt}\textcolor{ocre}{07}}
+\fancyfoot[L]{\color{gris}\sffamily\fontsize{9.5}{11}\selectfont
+  Números reales\hspace{8pt}\textcolor{ocre}{·}\hspace{8pt}Propiedad arquimediana y densidad}
+\fancyfoot[R]{\color{petroleo}\sffamily\bfseries\fontsize{10}{11}\selectfont
+  \thepage\hspace{5pt}\textcolor{gris}{/}\hspace{5pt}5}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{petroleo}\leaders\hrule height .7pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{linea}\leaders\hrule height .5pt\hfill}}
+\renewcommand{\footruleskip}{7pt}
+
+\newcommand{\rotulo}[1]{{\sffamily\bfseries\fontsize{9.3}{11}\selectfont\color{ocre}#1\par}}
+\newcommand{\titulo}[1]{{\fontsize{22.8}{27}\selectfont\bfseries#1\par}}
+\newcommand{\paso}[1]{{\sffamily\bfseries\color{petroleo}\fontsize{12.5}{15}\selectfont#1\par}\nobreak\vspace{3pt}}
+\newcommand{\formula}[1]{{\centering\fontsize{14}{17}\selectfont\color{petroleo}$\displaystyle #1$\par}}
+\newcommand{\cabecera}[3]{%
+  \pdfbookmark[1]{#1. #2}{sol#1}\rotulo{SOLUCIÓN\enspace #1}\vspace{4pt}
+  \titulo{#2}\vspace{12pt}\formula{#3}\vspace{13pt}
+  {\color{linea}\hrule height .5pt}\vspace{12pt}}
+\newcommand{\respuesta}[1]{%
+  \vfill
+  {\color{linea}\hrule height .5pt}\vspace{10pt}
+  \rotulo{CONCLUSIÓN}\vspace{3pt}\formula{#1}\vspace{6pt}}
+\newcommand{\ejercicio}[2]{%
+  \begin{minipage}{\linewidth}
+    \begin{minipage}[c]{.12\linewidth}{\sffamily\bfseries\color{ocre}\fontsize{16}{18}\selectfont #1}\end{minipage}%
+    \begin{minipage}[c]{.88\linewidth}#2\end{minipage}\par\vspace{7pt}
+    \begin{tikzpicture}[x=\linewidth,y=1pt]
+      \foreach \k in {0,...,35} {\draw[cuadro,line width=.32pt] ({\k/35},0)--({\k/35},101.5);}
+      \foreach \k in {0,...,7} {\draw[cuadro,line width=.32pt] (0,{\k*14.5})--(1,{\k*14.5});}
+    \end{tikzpicture}
+  \end{minipage}\par}
+% Cada recta usa una escala lineal. Los segmentos verdes son los valores admitidos.
+\tikzset{
+  base/.style={eje,line width=.8pt,{Stealth[length=5pt]}-{Stealth[length=5pt]}},
+  tramo/.style={petroleo,line width=2.4pt},
+  punto/.style={circle,minimum size=6.4pt,inner sep=0pt,fill=petroleo},
+  hueco/.style={circle,minimum size=6.5pt,inner sep=0pt,draw=ocre,line width=1.4pt,fill=white},
+  cifra/.style={font=\normalsize,text=tinta,inner sep=2pt},
+  marca/.style={line width=.8pt,eje}}
+
+\begin{document}
+\color{tinta}
+\fontsize{11}{15.6}\selectfont
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}\setlength{\abovedisplayshortskip}{5pt}\setlength{\belowdisplayshortskip}{6pt}
+\pdfbookmark[1]{Ejercicios}{ej}\rotulo{ANTES DE VER EL VIDEO}\vspace{4pt}
+\titulo{Propiedad arquimediana y densidad}\vspace{7pt}
+Para resolver estos ejercicios basta una propiedad de los números naturales: por grande que sea un número real, hay un natural que lo supera. Dicho al revés, para cada $\varepsilon>0$ hay un natural $n\ge1$ con $\tfrac1n<\varepsilon$.\par
+\vfill
+\ejercicio{01}{Para cada $n\ge1$, sea $I_n=\bigl(0,\tfrac1n\bigr)$. Halla la intersección de todos los $I_n$. ¿Y si $I_n=\bigl[0,\tfrac1n\bigr]$?}
+\vfill
+\ejercicio{02}{Sean $a$ y $b$ números reales, con $a<b$. Demuestra que hay un $r\in\mathbb Q$ con $a<r<b$.}
+\vfill
+\ejercicio{03}{Con los mismos $a<b$, demuestra que hay un número irracional entre $a$ y $b$. Puedes usar que $\sqrt2\notin\mathbb Q$.}
+\vfill
+\rotulo{DESAFÍO}\vspace{2pt}
+Sean $a<b$. ¿Hay siempre una fracción entre $a$ y $b$ cuyo denominador sea una potencia de $2$? Piensa en una regla que se parte por la mitad, una y otra vez.\par
+\newpage
+
+\cabecera{01}{Ningún positivo aguanta}{\bigcap_{n\ge1}\bigl(0,\tfrac1n\bigr)\qquad\text{y}\qquad\bigcap_{n\ge1}\bigl[0,\tfrac1n\bigr]}
+\paso{Con intervalos abiertos}
+Sea $x>0$. Por la propiedad arquimediana hay un $n\ge1$ con $\tfrac1n<x$. Entonces $x\notin\bigl(0,\tfrac1n\bigr)$, y $x$ no está en la intersección. Si $x\le0$, no pertenece a ninguno de los intervalos. No queda ningún número, y la intersección es vacía.\par
+\vfill
+\paso{Con intervalos cerrados}
+El argumento para los positivos sigue siendo válido: si $\tfrac1n<x$, tampoco se cumple $x\le\tfrac1n$. Los negativos siguen fuera de todos los intervalos. Lo que cambia es el cero, que ahora pertenece a cada $\bigl[0,\tfrac1n\bigr]$. La intersección es $\{0\}$.\par
+\vfill
+\paso{Qué enseña el ejercicio}
+Cada $n$ particular deja pasar a muchos números. Por ejemplo, $x=0{,}22$ está en $I_1$, $I_2$, $I_3$ e $I_4$, y queda fuera a partir de $I_5$. Para estar en la intersección hay que resistir a \textit{todos} los $n$ a la vez, y basta uno solo para quedar fuera. Ese $n$ depende de $x$: mientras más pequeño es $x$, más lejos hay que ir a buscarlo.\par
+\respuesta{\bigcap_{n\ge1}\bigl(0,\tfrac1n\bigr)=\varnothing,\qquad \bigcap_{n\ge1}\bigl[0,\tfrac1n\bigr]=\{0\}}
+\begin{center}\begin{tikzpicture}[x=9.5cm,y=1cm]
+  \foreach \n in {1,...,5}{\draw[tramo] (0,{2.55-.42*\n})--({1/\n},{2.55-.42*\n});
+    \node[hueco] at (0,{2.55-.42*\n}) {};\node[hueco] at ({1/\n},{2.55-.42*\n}) {};\node[cifra,left=6pt] at (0,{2.55-.42*\n}) {$I_{\n}$};}
+  \draw[base] (-.12,0)--(1.12,0);
+  \draw[ocre,dashed,line width=.9pt] (.22,2.3)--(.22,0);\node[circle,minimum size=5.5pt,inner sep=0pt,fill=ocre] at (.22,0) {};
+  \draw[marca] (0,-.09)--(0,.09);\node[cifra,below=4pt] at (0,0) {$0$};
+  \draw[marca] (1,-.09)--(1,.09);\node[cifra,below=4pt] at (1,0) {$1$};\node[cifra,below=5pt,text=ocre] at (.22,0) {$x$};
+\end{tikzpicture}\end{center}
+\newpage
+
+\cabecera{02}{Una regla bastante fina}{a<\frac mn<b}
+\paso{Elegir la regla}
+Pensemos en una regla con marcas cada $\tfrac1n$. Todas sus marcas son números racionales. Para que alguna caiga entre $a$ y $b$ conviene que el paso sea menor que el largo del intervalo. Como $b-a>0$, la propiedad arquimediana da un $n\ge1$ con
+\[ \frac1n<b-a . \]
+\vfill
+\paso{Elegir la marca}
+Sea $m$ el menor entero mayor que $na$. Existe por el lema 1.1 del libro: hay un entero $k$ con $k\le na<k+1$, y basta tomar $m=k+1$. Entonces $m-1\le na<m$. Al dividir por $n>0$,
+\[ \frac{m-1}n\le a<\frac mn . \]
+Es decir, $\tfrac mn$ es la primera marca que queda a la derecha de $a$, y la anterior todavía no lo superaba.\par
+\vfill
+\paso{La marca no se pasa}
+De la primera desigualdad se sigue que $\tfrac mn\le a+\tfrac1n$. Como el paso es menor que $b-a$,
+\[ \frac mn\le a+\frac1n<a+(b-a)=b . \]
+El argumento vale para cualquier signo de $a$, porque $m$ es un entero y puede ser negativo o cero.\par
+\respuesta{a<\frac mn<b,\qquad \frac mn\in\mathbb Q}
+\begin{center}\begin{tikzpicture}[x=9.5cm,y=1cm]
+  \draw[base] (-.12,0)--(1.12,0);
+  \foreach \k in {0,...,5}{\draw[ocre,line width=1pt] ({\k/5},0)--({\k/5},-.28);}
+  \draw[tramo] (.62,0)--(.83,0);\node[hueco] at (.62,0) {};\node[hueco] at (.83,0) {};\node[punto] at (.8,0) {};
+  \node[cifra,above=5pt] at (.62,0) {$a$};\node[cifra,above=5pt] at (.84,0) {$b$};
+  \node[cifra,below=9pt] at (.6,0) {$\frac{m-1}n$};\node[cifra,below=9pt,text=petroleo] at (.8,0) {$\frac mn$};
+  \draw[gris,line width=.7pt,{Stealth[length=4pt]}-{Stealth[length=4pt]}] (.2,.32)--(.4,.32);\node[cifra,above=1pt,text=gris] at (.3,.32) {$\frac1n$};
+\end{tikzpicture}\end{center}
+\newpage
+
+\cabecera{03}{Mover la recta}{a<r+\sqrt2<b,\qquad r\in\mathbb Q}
+\paso{Trasladar el intervalo}
+Restemos $\sqrt2$ en los dos extremos. Como $a<b$, también $a-\sqrt2<b-\sqrt2$. Por el ejercicio 02 hay un racional $r$ con
+\[ a-\sqrt2<r<b-\sqrt2 . \]
+\vfill
+\paso{Volver}
+Al sumar $\sqrt2$ se conserva el orden, y obtenemos $a<r+\sqrt2<b$. El número $r+\sqrt2$ está entre $a$ y $b$.\par
+\vfill
+\paso{Es irracional}
+Supongamos que no lo fuera, es decir, que $r+\sqrt2=q$ con $q\in\mathbb Q$. Entonces $\sqrt2=q-r$ sería una diferencia de dos racionales, y por lo tanto un racional. Pero $\sqrt2\notin\mathbb Q$. La contradicción prueba que $r+\sqrt2$ es irracional.\par
+\vfill
+\paso{Hay infinitos}
+Ahora que tenemos un racional $r_1$ entre $a$ y $b$, podemos repetir el argumento entre $a$ y $r_1$, y así sucesivamente. Entre dos reales distintos hay infinitos racionales y, por la misma razón, infinitos irracionales.\par
+\respuesta{a<r+\sqrt2<b,\qquad r+\sqrt2\notin\mathbb Q}
+\begin{center}\begin{tikzpicture}[x=5.6cm,y=1cm]
+  \draw[base] (-.25,0)--(2.25,0);
+  \foreach \k in {0,1,2}{\draw[marca] (\k,-.09)--(\k,.09);}\node[cifra,below=4pt] at (1,0) {$1$};
+  \draw[eje,line width=2.4pt] (.0858,0)--(.5358,0);\node[hueco] at (.0858,0) {};\node[hueco] at (.5358,0) {};
+  \draw[tramo] (1.5,0)--(1.95,0);\node[hueco] at (1.5,0) {};\node[hueco] at (1.95,0) {};
+  \node[punto] at (.4,0) {};\node[punto] at (1.8142,0) {};
+  \draw[petroleo,line width=.9pt,-{Stealth[length=5pt]}] (.43,.2) to[bend left=22] node[cifra,above=1pt,text=petroleo] {$+\sqrt2$} (1.79,.2);
+  \node[cifra,above=5pt] at (.36,0) {$r$};
+  \node[cifra,below=5pt] at (.06,0) {$a-\sqrt2$};\node[cifra,below=5pt] at (.56,0) {$b-\sqrt2$};
+  \node[cifra,below=5pt] at (1.5,0) {$a$};\node[cifra,below=5pt] at (1.93,0) {$b$};
+\end{tikzpicture}\end{center}
+\newpage
+
+\pdfbookmark[1]{Desafío}{des}\rotulo{DESAFÍO}\vspace{4pt}
+\titulo{Partir la regla por la mitad}\vspace{12pt}\formula{a<\frac k{2^n}<b\,?}\vspace{13pt}
+{\color{linea}\hrule height .5pt}\vspace{12pt}
+\paso{Sí, siempre}
+Repitamos el ejercicio 02 con una regla de paso $\tfrac1{2^n}$. Solo hay que comprobar que ese paso puede hacerse tan pequeño como queramos.\par\vspace{12pt}
+\paso{Las potencias de dos superan a su exponente}
+Veamos por inducción que $2^n>n$ para todo $n\ge1$. Para $n=1$ se tiene $2>1$. Si $2^n>n$, entonces $2^n\ge n+1$, porque ambos son enteros, y
+\[ 2^{n+1}=2\cdot2^n\ge2(n+1)>n+1 . \]
+\par\vspace{8pt}
+\paso{La demostración}
+Por la propiedad arquimediana hay un $n\ge1$ con $\tfrac1n<b-a$. Como $2^n>n$, también $\tfrac1{2^n}<\tfrac1n<b-a$. Sea $k$ el menor entero mayor que $2^na$. Igual que antes, $k-1\le2^na<k$, y al dividir por $2^n$ resulta
+\[ a<\frac k{2^n}\le a+\frac1{2^n}<a+(b-a)=b . \]
+\par\vspace{8pt}
+\paso{Qué usamos de verdad}
+Del número $2$ solo usamos que sus potencias crecen sin límite. El mismo razonamiento sirve con denominadores $10^n$, y entonces dice algo conocido: entre dos reales distintos hay siempre un número con una cantidad finita de decimales. En general, basta un conjunto de denominadores naturales que no esté acotado.\par
+\vfill
+{\color{linea}\hrule height .5pt}\vspace{10pt}
+\rotulo{LECTURA COMPLEMENTARIA}\vspace{3pt}
+\textit{Cálculo para matemáticos}, sección 1.7, «La propiedad arquimediana».\par
+\href{https://matematicaabierta.cl/libros/capitulos/cpm-c01-07.html}{\color{petroleo}matematicaabierta.cl/libros/capitulos/cpm-c01-07.html}\par\vspace{4pt}
+\textit{Cálculo para matemáticos}, sección 1.8, «Entre dos reales siempre hay más números».\par
+\href{https://matematicaabierta.cl/libros/capitulos/cpm-c01-08.html}{\color{petroleo}matematicaabierta.cl/libros/capitulos/cpm-c01-08.html}\par
+\end{document}
