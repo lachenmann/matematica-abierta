@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="A. Peña">
-<meta name="description" content="Por qué aparecen tres factoriales en el coeficiente binomial. Dos demostraciones del teorema, su historia, la distribución binomial, la ley de los grandes números y la serie de Newton.">
+<meta name="description" content="¿Qué cuenta un coeficiente binomial en una potencia, en una probabilidad o al derivar un producto? Dos demostraciones, la serie de Newton, seis problemas resueltos y dos laboratorios interactivos.">
 
 <title>¿De dónde sale la fórmula del binomio? – Matemática Abierta</title>
 <style>
@@ -49,8 +49,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-49d86d542784a1cabcf81d22ba44c1d4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-40240723f2dc28f2266289ab22d7605f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-9d33bab7ca35b7d6ccddbb7ad12bb3dc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-5b989089ec1cd4007c2a37a582055b3f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -152,10 +152,10 @@ window.Quarto = {
 </script>
 
 <meta property="og:title" content="¿De dónde sale la fórmula del binomio? – Matemática Abierta">
-<meta property="og:description" content="Por qué aparecen tres factoriales en el coeficiente binomial. Dos demostraciones del teorema, su historia, la distribución binomial, la ley de los grandes números y la serie de Newton.">
+<meta property="og:description" content="¿Qué cuenta un coeficiente binomial en una potencia, en una probabilidad o al derivar un producto? Dos demostraciones, la serie de Newton, seis problemas resueltos y dos laboratorios interactivos.">
 <meta property="og:site_name" content="Matemática Abierta">
 <meta name="twitter:title" content="¿De dónde sale la fórmula del binomio? – Matemática Abierta">
-<meta name="twitter:description" content="Por qué aparecen tres factoriales en el coeficiente binomial. Dos demostraciones del teorema, su historia, la distribución binomial, la ley de los grandes números y la serie de Newton.">
+<meta name="twitter:description" content="¿Qué cuenta un coeficiente binomial en una potencia, en una probabilidad o al derivar un producto? Dos demostraciones, la serie de Newton, seis problemas resueltos y dos laboratorios interactivos.">
 <meta name="twitter:card" content="summary">
 </head>
 
@@ -407,7 +407,7 @@ window.Quarto = {
 
 <div>
   <div class="description">
-    Por qué aparecen tres factoriales en el coeficiente binomial. Dos demostraciones del teorema, su historia, la distribución binomial, la ley de los grandes números y la serie de Newton.
+    ¿Qué cuenta un coeficiente binomial en una potencia, en una probabilidad o al derivar un producto? Dos demostraciones, la serie de Newton, seis problemas resueltos y dos laboratorios interactivos.
   </div>
 </div>
 
@@ -431,7 +431,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Fecha de última modificación</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">19 de diciembre de 2026</p>
+      <p class="date-modified">27 de diciembre de 2026</p>
     </div>
   </div>
     
@@ -470,13 +470,22 @@ main.content .math.display{max-width:100%;overflow-x:auto}
 .ma-bn [hidden]{display:none!important}
 @media print{.ma-bn{break-inside:avoid}.ma-bn .bn-ctrl{display:none}}
 </style>
-<p>¿Cuál es el coeficiente de <span class="math inline">\(a^3b^2\)</span> en <span class="math inline">\((a+b)^5\)</span>? Podemos determinarlo sin calcular ninguno de los otros coeficientes.</p>
-<p>Escribamos los cinco factores por separado,</p>
+<p>Me pasa con los coeficientes binomiales algo que supongo que le ocurrirá a más de un lector. Una vez que uno aprende a reconocerlos, empieza a verlos por todas partes. Que al desarrollar la quinta potencia de un binomio aparezca un «cinco sobre dos» me parece de lo más natural. Pero si lo que estoy haciendo es derivar cinco veces el producto de dos funciones y de pronto aparece ese mismo</p>
+<p><span class="math display">\[
+\binom52,
+\]</span></p>
+<p>me pregunto qué hace ahí. ¿Qué significa en este caso? ¿Qué tiene que ver la combinatoria con la derivación?</p>
+<p>Puedo saber que esa expresión se lee «cinco sobre dos», calcular su valor y quedarme con la misma duda que tenía antes de hacer la cuenta. Diez, de acuerdo. ¿Diez qué?</p>
+<p>La expresión es una manera de contar. «Cinco sobre dos» nos dice cuántas parejas distintas podemos formar con cinco cosas, sin que importe en qué orden elijamos las dos que forman cada pareja. Lo que a veces cuesta bastante más que hacer la cuenta es descubrir, en la fórmula que tenemos delante, <em>cuáles son las cinco cosas y qué significa elegir dos de ellas</em>.</p>
+<p>Algo semejante me ocurre con ciertas derivadas parciales e integrales en los libros de física. Si quiero saber cómo varía con el tiempo la temperatura del agua de un río, ¿me quedo en el puente con el termómetro sumergido o me subo a un bote y me dejo llevar por la corriente? Bien podría ocurrir que el termómetro del puente marcase toda la tarde lo mismo y que el del bote fuese indicando temperaturas cada vez más altas a medida que nos alejamos río abajo. Si la temperatura está dada en función del lugar y del tiempo, la derivada parcial respecto del tiempo me pide que me quede en el puente. Y si he de integrar el caudal del río entre las dos y las tres de la tarde, me ayuda preguntarme de qué tamaño tendría que ser un depósito para recoger toda el agua que pase bajo el puente durante esa hora.</p>
+<p>Dejemos por ahora las derivadas y busquemos las cinco cosas en la potencia del binomio. Al desarrollar <span class="math inline">\((a+b)^5\)</span>, ¿cuántas veces obtendremos <span class="math inline">\(a^3b^2\)</span>?</p>
 <p><span class="math display">\[
 (a+b)^5=(a+b)(a+b)(a+b)(a+b)(a+b).
 \]</span></p>
-<p>Para obtener <span class="math inline">\(a^3b^2\)</span> por la propiedad distributiva debemos elegir <span class="math inline">\(b\)</span> en dos factores y <span class="math inline">\(a\)</span> en los tres restantes. Si elegimos <span class="math inline">\(b\)</span> en el segundo y el cuarto, el producto es <span class="math inline">\(ababa\)</span>. Si lo elegimos en el primero y el quinto, el producto es <span class="math inline">\(baaab\)</span>. Como <span class="math inline">\(a\)</span> y <span class="math inline">\(b\)</span> conmutan, ambos productos son iguales a <span class="math inline">\(a^3b^2\)</span>. Cada uno aporta una unidad al coeficiente buscado.</p>
-<p>Numeremos los factores de izquierda a derecha. Basta determinar los pares de índices <span class="math inline">\(i,j\)</span> tales que <span class="math inline">\(1\leq i&lt;j\leq5\)</span>.</p>
+<p>Los cinco paréntesis son idénticos. Sus lugares, en cambio, son distintos. Para formar un sumando tomamos una letra de cada paréntesis y multiplicamos las cinco. Si queremos obtener <span class="math inline">\(a^3b^2\)</span>, hay que decidir en cuáles de los cinco lugares tomaremos la <span class="math inline">\(b\)</span>. Una vez elegidos esos dos, ya sabemos qué hacer en los otros tres.</p>
+<p>Supongamos que al multiplicar hemos escrito <span class="math inline">\(ababa\)</span> y, unas líneas más abajo, <span class="math inline">\(baaab\)</span>. Al ordenar las letras nos encontramos con que hemos escrito dos veces <span class="math inline">\(a^3b^2\)</span>. ¿Habremos contado dos veces lo mismo?</p>
+<p>En <span class="math inline">\(ababa\)</span> tomamos la <span class="math inline">\(b\)</span> del segundo paréntesis y la del cuarto. En <span class="math inline">\(baaab\)</span>, la del primero y la del último. Hicimos dos elecciones distintas. Como <span class="math inline">\(a\)</span> y <span class="math inline">\(b\)</span> conmutan, los dos productos son iguales y su suma es <span class="math inline">\(2a^3b^2\)</span>. Si tacháramos uno por repetido, perderíamos una unidad del coeficiente que buscamos.</p>
+<p>Hay, con todo, una manera de contar dos veces lo mismo. Si anotamos «segundo y cuarto» y después «cuarto y segundo», en ambos casos escribiremos <span class="math inline">\(ababa\)</span>. Para evitar la duplicación, leamos de izquierda a derecha y anotemos en qué lugar aparece la primera <span class="math inline">\(b\)</span> y en cuál la segunda. Llamemos <span class="math inline">\(i\)</span> y <span class="math inline">\(j\)</span> a esos lugares. Si <span class="math inline">\(i=1\)</span>, la segunda <span class="math inline">\(b\)</span> puede ir en cualquiera de los cuatro lugares que siguen. Si <span class="math inline">\(i=2\)</span>, ya solo quedan tres.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -508,15 +517,16 @@ main.content .math.display{max-width:100%;overflow-x:auto}
 </tr>
 </tbody>
 </table>
-<p>Por consiguiente, el coeficiente de <span class="math inline">\(a^3b^2\)</span> es <span class="math inline">\(4+3+2+1=10\)</span>.</p>
-<p>Consideremos ahora el mismo problema en <span class="math inline">\((a+b)^n\)</span>. Mientras busquemos el término con <span class="math inline">\(b^2\)</span>, la cuenta anterior sigue siendo sencilla. Para <span class="math inline">\(n\geq2\)</span> obtenemos</p>
+<p>El quinto lugar ni siquiera figura en la primera columna. Si allí apareciese la primera <span class="math inline">\(b\)</span>, ¿dónde pondríamos la segunda? Con la condición <span class="math inline">\(1\leq i&lt;j\leq5\)</span> hemos obtenido una vez cada pareja y, por lo tanto, una vez cada sumando que se reduce a <span class="math inline">\(a^3b^2\)</span>. El coeficiente es <span class="math inline">\(\binom52=4+3+2+1=10\)</span>. Ahora podemos decir qué cuenta el diez e incluso señalar en la tabla dónde quedaron los dos sumandos que por poco confundimos. Uno está en la segunda fila y el otro en la primera.</p>
+<p>Con cien factores podemos ahorrarnos el trabajo de escribir la tabla. Habría <span class="math inline">\(99\)</span> lugares posibles para la segunda <span class="math inline">\(b\)</span> si la primera ocupase el primer lugar, <span class="math inline">\(98\)</span> si ocupase el segundo, y así sucesivamente hasta llegar a uno. Con <span class="math inline">\(n\geq2\)</span> paréntesis, el coeficiente de <span class="math inline">\(a^{n-2}b^2\)</span> es la suma</p>
 <p><span class="math display">\[
 (n-1)+(n-2)+\cdots+1=\frac{n(n-1)}{2}.
 \]</span></p>
-<p>¿Qué sustituye a esta suma cuando queremos hallar el coeficiente de <span class="math inline">\(a^{n-k}b^k\)</span> para un <span class="math inline">\(k\)</span> arbitrario? ¿Y por qué en la respuesta intervienen precisamente los factoriales de <span class="math inline">\(n\)</span>, <span class="math inline">\(k\)</span> y <span class="math inline">\(n-k\)</span>?</p>
+<p>Para ver de dónde sale el divisor <span class="math inline">\(2\)</span>, escribamos la suma otra vez en orden inverso y sumemos las dos filas término a término. Cada pareja suma <span class="math inline">\(n\)</span> y hay <span class="math inline">\(n-1\)</span> parejas. Hemos obtenido el doble de lo que buscábamos.</p>
+<p>¿Y si de los cien factores quisiéramos tomar treinta y siete letras <span class="math inline">\(b\)</span> en lugar de dos? Convendría encontrar un método que nos ahorrase la tabla y nos sirviese para cualquier número <span class="math inline">\(k\)</span> de letras <span class="math inline">\(b\)</span> entre <span class="math inline">\(n\)</span> factores. Vamos a permitirnos lo que hace un momento evitábamos con tanto cuidado. Contaremos muchas veces una misma elección, a condición de averiguar cuántas.</p>
 <section id="la-propiedad-distributiva-y-los-subconjuntos" class="level2">
 <h2 class="anchored" data-anchor-id="la-propiedad-distributiva-y-los-subconjuntos">1. La propiedad distributiva y los subconjuntos</h2>
-<p>Conviene distinguir la formación de los productos de la reducción de términos semejantes. En el caso del cuadrado, por ejemplo,</p>
+<p>Antes conviene ver en qué momento de la multiplicación se pierde la pista de los paréntesis. Para ello basta un cuadrado.</p>
 <p><span class="math display">\[
 \begin{aligned}
 (a+b)^2&amp;=a(a+b)+b(a+b)\\
@@ -524,12 +534,12 @@ main.content .math.display{max-width:100%;overflow-x:auto}
 &amp;=a^2+2ab+b^2.
 \end{aligned}
 \]</span></p>
-<p>La distributividad justifica las dos primeras igualdades. Para reunir <span class="math inline">\(ab\)</span> y <span class="math inline">\(ba\)</span> en la tercera usamos la conmutatividad. Esta distinción importa. Si <span class="math inline">\(A\)</span> y <span class="math inline">\(B\)</span> son matrices cuadradas del mismo tamaño, siempre se cumple</p>
+<p>En la segunda línea todavía se puede señalar con el dedo la <span class="math inline">\(a\)</span> que vino del segundo paréntesis en el producto <span class="math inline">\(ba\)</span>. En la tercera sería inútil buscarla. La propiedad distributiva nos dio los cuatro sumandos y la conmutatividad de la multiplicación nos permitió escribir <span class="math inline">\(ab+ba=2ab\)</span>. Es posible disponer de una propiedad sin la otra. Con matrices cuadradas <span class="math inline">\(A\)</span> y <span class="math inline">\(B\)</span> de igual tamaño siempre se cumple</p>
 <p><span class="math display">\[
 (A+B)^2=A^2+AB+BA+B^2,
 \]</span></p>
 <p>pero la sustitución de <span class="math inline">\(AB+BA\)</span> por <span class="math inline">\(2AB\)</span> es válida si y solo si <span class="math inline">\(AB=BA\)</span>.</p>
-<p>Para precisar qué se cuenta en una potencia de grado <span class="math inline">\(n\)</span>, introduzcamos primero <span class="math inline">\(n\)</span> indeterminadas distintas. Por ejemplo,</p>
+<p>Si nos interesa conservar la procedencia de cada letra, podemos indicarla en la letra misma. Escribamos <span class="math inline">\(x_1,x_2,x_3\)</span> en lugar de las tres <span class="math inline">\(b\)</span> de un cubo y pongamos <span class="math inline">\(1\)</span> en lugar de las <span class="math inline">\(a\)</span>, que por el momento solo nos estorban. Al multiplicar resulta</p>
 <p><span class="math display">\[
 \begin{aligned}
 (1+x_1)(1+x_2)(1+x_3)
@@ -538,59 +548,60 @@ main.content .math.display{max-width:100%;overflow-x:auto}
 &amp;\quad+x_1x_2x_3.
 \end{aligned}
 \]</span></p>
-<p>El monomio <span class="math inline">\(x_1x_3\)</span> determina por completo la elección efectuada en los tres factores. Se tomó <span class="math inline">\(x_1\)</span> en el primero, <span class="math inline">\(1\)</span> en el segundo y <span class="math inline">\(x_3\)</span> en el tercero. Al hacer <span class="math inline">\(x_1=x_2=x_3=x\)</span>, los tres productos de grado dos se convierten en <span class="math inline">\(x^2\)</span>. Su suma es <span class="math inline">\(3x^2\)</span>.</p>
-<p>Denotemos por <span class="math inline">\([n]\)</span> el conjunto <span class="math inline">\(\{1,\ldots,n\}\)</span> y pongamos <span class="math inline">\([0]=\varnothing\)</span>. El desarrollo anterior se generaliza en la identidad</p>
+<p>Leamos <span class="math inline">\(x_1x_3\)</span>. Los subíndices nos dicen que tomamos <span class="math inline">\(x_1\)</span> del primer factor y <span class="math inline">\(x_3\)</span> del tercero. También nos dicen, por omisión, que tomamos <span class="math inline">\(1\)</span> del segundo. Ahora hagamos <span class="math inline">\(x_1=x_2=x_3=x\)</span>. En la segunda línea de la derecha queda <span class="math inline">\(x^2+x^2+x^2\)</span>. Allí donde antes leíamos los pares de índices <span class="math inline">\(\{1,2\}\)</span>, <span class="math inline">\(\{1,3\}\)</span> y <span class="math inline">\(\{2,3\}\)</span>, leemos ahora <span class="math inline">\(3x^2\)</span>.</p>
+<p>Para escribir de una vez el desarrollo con cualquier número de factores, abreviemos <span class="math inline">\(\{1,\ldots,n\}\)</span> por <span class="math inline">\([n]\)</span> y pongamos <span class="math inline">\([0]=\varnothing\)</span>. Cada sumando lleva los índices de un subconjunto <span class="math inline">\(S\)</span> de <span class="math inline">\([n]\)</span>. Si al multiplicar recorremos todos los subconjuntos, obtenemos</p>
 <p><span class="math display">\[
 \prod_{i=1}^{n}(1+x_i)
 =\sum_{S\subseteq[n]}\prod_{i\in S}x_i.
 \]</span></p>
-<p>En efecto, a cada elección completa le corresponde el conjunto <span class="math inline">\(S\)</span> de los índices en los que se tomó <span class="math inline">\(x_i\)</span>. Recíprocamente, dado <span class="math inline">\(S\)</span>, la elección queda determinada en todos los factores. El conjunto vacío corresponde al término constante <span class="math inline">\(1\)</span>, por la convención del producto vacío.</p>
+<p>El signo <span class="math inline">\(\prod\)</span> indica que hemos de multiplicar. Así, para <span class="math inline">\(S=\{1,3\}\)</span>, el producto de la derecha es <span class="math inline">\(x_1x_3\)</span>. Dado <span class="math inline">\(S\)</span>, tomamos <span class="math inline">\(x_i\)</span> cuando <span class="math inline">\(i\)</span> pertenece a <span class="math inline">\(S\)</span> y <span class="math inline">\(1\)</span> en los demás factores. A la inversa, basta leer los subíndices del producto para recuperar <span class="math inline">\(S\)</span>. También el <span class="math inline">\(1\)</span> que encabeza el desarrollo tiene su lugar en la suma. Procede de elegir <span class="math inline">\(1\)</span> en todos los factores y corresponde a <span class="math inline">\(S=\varnothing\)</span>. El producto de una familia vacía de factores vale, por convención, <span class="math inline">\(1\)</span>.</p>
 <p>Si hacemos <span class="math inline">\(x_1=\cdots=x_n=x\)</span>, el producto correspondiente a <span class="math inline">\(S\)</span> se reduce a <span class="math inline">\(x^{|S|}\)</span>, donde <span class="math inline">\(|S|\)</span> denota el número de elementos de <span class="math inline">\(S\)</span>. En consecuencia,</p>
 <p><span class="math display">\[
 (1+x)^n=\sum_{S\subseteq[n]}x^{|S|}.
 \]</span></p>
-<p>Esta igualdad identifica el problema de los coeficientes con el de contar subconjuntos de cardinalidad dada.</p>
+<p>En esta suma podemos buscar el coeficiente de <span class="math inline">\(x^{37}\)</span> sin multiplicar nada. En el ejemplo de los cien factores basta saber cuántos subconjuntos de <span class="math inline">\(37\)</span> elementos tiene <span class="math inline">\([100]\)</span>. Cada uno aporta un <span class="math inline">\(x^{37}\)</span>.</p>
 </section>
 <section id="de-dónde-salen-los-tres-factoriales" class="level2">
 <h2 class="anchored" data-anchor-id="de-dónde-salen-los-tres-factoriales">2. De dónde salen los tres factoriales</h2>
-<p>Para enteros <span class="math inline">\(0\leq k\leq n\)</span>, definimos el <strong>coeficiente binomial</strong> por</p>
+<p>Podemos ya pasar de «cinco sobre dos» a «<span class="math inline">\(n\)</span> sobre <span class="math inline">\(k\)</span>». El <strong>coeficiente binomial</strong> <span class="math inline">\(\binom nk\)</span> cuenta los subconjuntos de <span class="math inline">\(k\)</span> elementos de un conjunto de <span class="math inline">\(n\)</span> elementos. Para enteros <span class="math inline">\(0\leq k\leq n\)</span>, la definición se escribe</p>
 <p><span class="math display">\[
 \binom nk=\bigl|\{S\subseteq[n]\mid |S|=k\}\bigr|.
 \]</span></p>
-<p>La notación se lee «<span class="math inline">\(n\)</span> sobre <span class="math inline">\(k\)</span>». La definición ya permite identificar el coeficiente de <span class="math inline">\(x^k\)</span> en <span class="math inline">\((1+x)^n\)</span>. Falta encontrar un procedimiento para calcularlo.</p>
+<p>Las barras interiores indican cuántos elementos debe tener cada conjunto <span class="math inline">\(S\)</span>. Las exteriores cuentan cuántos conjuntos cumplen el requisito. De <span class="math inline">\(\binom52\)</span> ya sabemos que vale diez. Veamos qué ganamos al volver a calcularlo.</p>
 <section id="listas-ordenadas-y-subconjuntos" class="level3">
 <h3 class="anchored" data-anchor-id="listas-ordenadas-y-subconjuntos">Listas ordenadas y subconjuntos</h3>
-<p>Volvamos al caso <span class="math inline">\(n=5\)</span>, <span class="math inline">\(k=2\)</span>. Si formamos pares ordenados de índices distintos, hay <span class="math inline">\(5\cdot4=20\)</span> posibilidades. Al olvidar el orden, cada subconjunto de dos elementos aparece dos veces. En particular,</p>
+<p>Tomemos un índice cualquiera entre los cinco y, a continuación, uno cualquiera de los cuatro restantes. Esta vez podemos empezar por el <span class="math inline">\(5\)</span>. Hay <span class="math inline">\(5\cdot4=20\)</span> listas de dos índices distintos. Entre ellas figuran las dos que tanto nos preocupaban al comienzo,</p>
 <p><span class="math display">\[
 (2,4)\longmapsto\{2,4\},\qquad
 (4,2)\longmapsto\{2,4\}.
 \]</span></p>
-<p>Recuperamos así <span class="math inline">\(20/2=10\)</span>. Para tres elementos, el conjunto <span class="math inline">\(\{1,3,5\}\)</span> procede de seis listas,</p>
+<p>Estas son las únicas que dan el conjunto <span class="math inline">\(\{2,4\}\)</span>. Como lo mismo ocurre con cada pareja, tenemos <span class="math inline">\(20/2=10\)</span> parejas. Probemos con tres índices. Antes de dividir <span class="math inline">\(5\cdot4\cdot3\)</span> por algún número, escribamos todas las listas que dan, por ejemplo, <span class="math inline">\(\{1,3,5\}\)</span>.</p>
 <p><span class="math display">\[
 \begin{array}{ccc}
 (1,3,5)&amp;(3,1,5)&amp;(5,1,3)\\
 (1,5,3)&amp;(3,5,1)&amp;(5,3,1).
 \end{array}
 \]</span></p>
-<p>Hay tres posibilidades para el primer elemento, dos para el segundo y una para el último. El mismo razonamiento se aplica a todo conjunto de tres elementos. En general, <span class="math inline">\(m\)</span> elementos distintos admiten <span class="math inline">\(m!=m(m-1)\cdots2\cdot1\)</span> ordenaciones. Este número es el <em>factorial de <span class="math inline">\(m\)</span></em>.</p>
+<p>En cada columna hemos fijado el primer índice. Quedaban dos maneras de poner los otros dos, de modo que hay <span class="math inline">\(3\cdot2\cdot1=6\)</span> listas. Cambiando los nombres de los índices obtenemos las seis listas de cualquier otro conjunto de tres elementos. Por eso <span class="math inline">\(\binom53=60/6=10\)</span>. Que hayamos vuelto a obtener diez tendrá una explicación muy sencilla.</p>
+<p>Para ordenar <span class="math inline">\(m\)</span> elementos distintos, con <span class="math inline">\(m\geq1\)</span>, podemos elegir de <span class="math inline">\(m\)</span> maneras el que va en primer lugar, de <span class="math inline">\(m-1\)</span> el que va en segundo y así hasta que solo quede uno. El número de ordenaciones se llama <em>factorial de <span class="math inline">\(m\)</span></em> y se escribe <span class="math inline">\(m!=m(m-1)\cdots 2\cdot1\)</span>.</p>
 </section>
 <section id="doble-recuento-de-las-listas-de-longitud-k" class="level3">
 <h3 class="anchored" data-anchor-id="doble-recuento-de-las-listas-de-longitud-k">Doble recuento de las listas de longitud <span class="math inline">\(k\)</span></h3>
-<p>Sea <span class="math inline">\(1\leq k\leq n\)</span>. Para anotar una lista de <span class="math inline">\(k\)</span> posiciones distintas tenemos <span class="math inline">\(n\)</span> opciones en el primer paso, <span class="math inline">\(n-1\)</span> en el segundo y, cuando ya hemos elegido <span class="math inline">\(k-1\)</span> índices, quedan <span class="math inline">\(n-(k-1)\)</span> opciones. El número de listas es</p>
+<p>Volvamos a los cien paréntesis. Al escoger el índice número treinta y siete ya habremos usado treinta y seis y quedarán <span class="math inline">\(64\)</span> disponibles. Este pequeño detalle explica el <span class="math inline">\(+1\)</span> con que termina el producto siguiente. Si <span class="math inline">\(1\leq k\leq n\)</span>, para el último puesto de la lista quedan <span class="math inline">\(n-(k-1)\)</span> posibilidades. En total hay tantas listas de <span class="math inline">\(k\)</span> índices distintos como indica el producto</p>
 <p><span class="math display">\[
 \underbrace{n(n-1)\cdots(n-k+1)}_{k\ \text{factores}}.
 \]</span></p>
-<p>Por otra parte, toda lista puede construirse eligiendo primero el conjunto de sus posiciones y ordenándolo después. Hay <span class="math inline">\(\binom nk\)</span> conjuntos y cada uno admite exactamente <span class="math inline">\(k!\)</span> órdenes. Hemos contado las mismas listas de dos maneras. Por eso</p>
+<p>Por otra parte, toda lista puede construirse eligiendo primero los <span class="math inline">\(k\)</span> índices que la componen y ordenándolos después. Hay <span class="math inline">\(\binom nk\)</span> conjuntos y cada uno admite exactamente <span class="math inline">\(k!\)</span> órdenes. Hemos contado las mismas listas de dos maneras. Por eso</p>
 <p><span class="math display">\[
 \binom nk\,k!=n(n-1)\cdots(n-k+1).
 \]</span></p>
-<p>Podemos dividir por <span class="math inline">\(k!\)</span> porque <strong>cada subconjunto de cardinalidad <span class="math inline">\(k\)</span></strong> aparece en exactamente <span class="math inline">\(k!\)</span> listas. Si unos aparecieran dos veces y otros seis, dividir el total por un único número exigiría otra justificación.</p>
-<p>Ya tenemos una fórmula útil. Para ponerla en la forma habitual basta observar dónde se interrumpe el producto de la derecha.</p>
+<p>Ya podríamos dar por terminada la cuenta. Para los cien paréntesis la respuesta es <span class="math inline">\(\frac{100\cdot99\cdots64}{37!}\)</span>. La división es exacta porque a cada conjunto de índices le corresponden precisamente <span class="math inline">\(37!\)</span> listas. Si unos conjuntos diesen origen a más listas que otros, ¿por cuál de esos números dividiríamos? En el apéndice encontraremos un caso en que esta dificultad se presenta de veras.</p>
+<p>Hasta aquí ha aparecido un solo factorial. Los otros dos entran juntos cuando abreviamos el numerador. Para completar <span class="math inline">\(100!\)</span> nos faltan los factores que van desde <span class="math inline">\(63\)</span> hasta <span class="math inline">\(1\)</span>, de modo que el producto que teníamos es <span class="math inline">\(100!/63!\)</span>. En general,</p>
 <p><span class="math display">\[
 n!=\underbrace{n(n-1)\cdots(n-k+1)}_{\text{factores usados}}\,
 \underbrace{(n-k)!}_{\text{factores restantes}}.
 \]</span></p>
-<p>De ambas igualdades se obtiene</p>
+<p>De ambas igualdades se obtiene la expresión habitual</p>
 <p><span class="math display">\[
 \boxed{\displaystyle \binom nk=\frac{n!}{k!(n-k)!}}.
 \]</span></p>
@@ -598,20 +609,20 @@ n!=\underbrace{n(n-1)\cdots(n-k+1)}_{\text{factores usados}}\,
 </section>
 <section id="una-segunda-deducción-por-permutaciones" class="level3">
 <h3 class="anchored" data-anchor-id="una-segunda-deducción-por-permutaciones">Una segunda deducción por permutaciones</h3>
-<p>Consideremos ahora todas las permutaciones <span class="math inline">\((i_1,\ldots,i_n)\)</span> de <span class="math inline">\([n]\)</span>. A cada una le asociamos el conjunto de sus primeros <span class="math inline">\(k\)</span> elementos. Por ejemplo, si <span class="math inline">\(n=5\)</span> y <span class="math inline">\(k=2\)</span>, las permutaciones</p>
+<p>En la cuenta anterior el <span class="math inline">\(63!\)</span> apareció porque convenía abreviar un producto. ¿Qué ordena ese factorial? Escribamos ahora los <span class="math inline">\(n\)</span> índices en fila, aun los que no vamos a elegir, y tracemos una raya vertical después del lugar <span class="math inline">\(k\)</span>. Los índices a la izquierda de la raya indicarán dónde tomar <span class="math inline">\(b\)</span> y los de la derecha, dónde tomar <span class="math inline">\(a\)</span>. Así, para <span class="math inline">\(n=5\)</span> y <span class="math inline">\(k=2\)</span>, las dos filas</p>
 <p><span class="math display">\[
-(2,4,1,3,5),\qquad (4,2,5,1,3)
+(2,4\mid 1,3,5),\qquad (4,2\mid 5,1,3)
 \]</span></p>
-<p>determinan el mismo subconjunto <span class="math inline">\(\{2,4\}\)</span>. Fijado un conjunto <span class="math inline">\(S\)</span> de <span class="math inline">\(k\)</span> elementos, para obtener todas las permutaciones que lo determinan basta ordenar sus elementos en los primeros <span class="math inline">\(k\)</span> lugares y los de su complemento en los restantes. La primera ordenación admite <span class="math inline">\(k!\)</span> posibilidades y la segunda <span class="math inline">\((n-k)!\)</span>. Cualquier elección de la primera se puede combinar con cualquiera de la segunda.</p>
-<p>Las <span class="math inline">\(n!\)</span> permutaciones se reparten, por tanto, en clases de <span class="math inline">\(k!(n-k)!\)</span> elementos. Se sigue que</p>
+<p>dan la misma instrucción. En ambas tomaremos <span class="math inline">\(b\)</span> en los lugares <span class="math inline">\(2\)</span> y <span class="math inline">\(4\)</span>. Podemos permutar de dos maneras los índices de la izquierda y de seis los de la derecha sin cambiar una sola letra de <span class="math inline">\(ababa\)</span>. Cada orden de un lado admite todos los del otro, lo que da <span class="math inline">\(2!\,3!=12\)</span> permutaciones para esa elección.</p>
+<p>En general, fijado el subconjunto de <span class="math inline">\(k\)</span> índices, quedan <span class="math inline">\(k!\)</span> maneras de ordenar los elegidos y <span class="math inline">\((n-k)!\)</span> de ordenar los que dejamos fuera. Las <span class="math inline">\(n!\)</span> permutaciones se reparten, pues, en grupos de <span class="math inline">\(k!(n-k)!\)</span> permutaciones cada uno. Hemos probado de nuevo que</p>
 <p><span class="math display">\[
 n!=\binom nk k!(n-k)!.
 \]</span></p>
-<p>Esta prueba muestra directamente la función de los dos factoriales del denominador. Para <span class="math inline">\(n=5\)</span> y <span class="math inline">\(k=2\)</span>, cada conjunto procede de <span class="math inline">\(2!\,3!=12\)</span> permutaciones, de modo que <span class="math inline">\(5!/12=10\)</span>.</p>
+<p>En la fila de cien índices, el <span class="math inline">\(63!\)</span> cuenta las maneras de ordenar los lugares de las <span class="math inline">\(a\)</span>. Tan innecesario era decidir en qué orden íbamos a escogerlos que, en la primera cuenta, ni siquiera nos tomamos el trabajo de anotarlos.</p>
 </section>
 <section id="simetría" class="level3">
 <h3 class="anchored" data-anchor-id="simetría">Simetría</h3>
-<p>La aplicación <span class="math inline">\(S\mapsto[n]\setminus S\)</span> establece una biyección entre los subconjuntos de <span class="math inline">\(k\)</span> elementos y los de <span class="math inline">\(n-k\)</span> elementos. En efecto, al tomar el complemento dos veces se recupera el conjunto inicial. Por consiguiente,</p>
+<p>Para indicar dónde tomar las dos <span class="math inline">\(b\)</span> de <span class="math inline">\(ababa\)</span> podemos entregar la lista de los tres lugares en que hay que tomar <span class="math inline">\(a\)</span>. Al elegir <span class="math inline">\(\{2,4\}\)</span> dejamos fuera <span class="math inline">\(\{1,3,5\}\)</span> y, al indicar qué lugares dejamos fuera, ya hemos dicho cuáles elegimos. Esto explica la coincidencia que observamos entre <span class="math inline">\(\binom52\)</span> y <span class="math inline">\(\binom53\)</span>. En general, a cada subconjunto <span class="math inline">\(S\)</span> le corresponde su complemento <span class="math inline">\([n]\setminus S\)</span>, y al tomar de nuevo el complemento recuperamos <span class="math inline">\(S\)</span>. Tenemos así una correspondencia uno a uno, o biyección, entre los subconjuntos de <span class="math inline">\(k\)</span> elementos y los de <span class="math inline">\(n-k\)</span> elementos. Por consiguiente,</p>
 <p><span class="math display">\[
 \binom nk=\binom n{n-k}.
 \]</span></p>
@@ -620,23 +631,24 @@ n!=\binom nk k!(n-k)!.
 </section>
 <section id="el-teorema-del-binomio" class="level2">
 <h2 class="anchored" data-anchor-id="el-teorema-del-binomio">3. El teorema del binomio</h2>
-<p><strong>Teorema.</strong> Para todo entero <span class="math inline">\(n\geq0\)</span> y para indeterminadas conmutativas <span class="math inline">\(a,b\)</span> se tiene la identidad polinómica</p>
+<p>Al sustituir las <span class="math inline">\(a\)</span> por unos nos ahorramos escribirlas. Restituyámoslas. Allí donde un sumando tenía <span class="math inline">\(k\)</span> letras <span class="math inline">\(b\)</span>, habrá que reponer <span class="math inline">\(n-k\)</span> letras <span class="math inline">\(a\)</span>. Con esto podemos escribir de una vez la potencia entera.</p>
+<p><strong>Teorema.</strong> Para todo entero <span class="math inline">\(n\geq0\)</span> y para indeterminadas <span class="math inline">\(a\)</span> y <span class="math inline">\(b\)</span> que conmutan, se tiene la identidad polinómica</p>
 <p><span class="math display">\[
 \boxed{\displaystyle
 (a+b)^n=\sum_{k=0}^{n}\binom nk a^{n-k}b^k.}
 \]</span></p>
 <p><strong>Demostración.</strong> Numeremos del 1 al <span class="math inline">\(n\)</span> los factores del producto. A cada subconjunto <span class="math inline">\(S\)</span> de <span class="math inline">\(\{1,\ldots,n\}\)</span> asignémosle la instrucción de elegir <span class="math inline">\(b\)</span> en los factores cuyos índices pertenecen a <span class="math inline">\(S\)</span> y <span class="math inline">\(a\)</span> en los demás.</p>
-<p>Cada subconjunto determina una elección completa y, recíprocamente, de cada elección se recupera un único subconjunto leyendo dónde se eligió <span class="math inline">\(b\)</span>. Por la distributividad, al recorrer los subconjuntos aparecen todos los sumandos del desarrollo una sola vez, antes de agrupar.</p>
+<p>La distributividad da un sumando por cada elección. ¿Podría faltar alguno en nuestro recuento? De cualquier elección podemos recuperar <span class="math inline">\(S\)</span> leyendo, antes de ordenar las letras, en qué lugares aparece <span class="math inline">\(b\)</span>. Así, toda elección figura en la suma y figura una sola vez.</p>
 <p>Si <span class="math inline">\(S\)</span> tiene <span class="math inline">\(k\)</span> elementos, su producto es <span class="math inline">\(a^{n-k}b^k\)</span>. Hay <span class="math inline">\(\binom nk\)</span> subconjuntos de ese tamaño. Al reunirlos y recorrer <span class="math inline">\(k=0,1,\ldots,n\)</span> obtenemos la identidad. Para <span class="math inline">\(n=0\)</span> el producto vacío vale <span class="math inline">\(1\)</span> y el único subconjunto es el vacío. <span class="math inline">\(\square\)</span></p>
-<p>La fórmula factorial nos dice cómo <strong>calcular</strong> cada coeficiente. La demostración del teorema explica <strong>por qué ese coeficiente ocupa ese lugar</strong>. Habríamos podido demostrar el teorema antes de aprender a calcular factoriales.</p>
+<p>En ninguna línea de la demostración tuvimos que calcular un factorial. Aun si ignorásemos cuánto vale <span class="math inline">\(\binom{100}{37}\)</span>, sabríamos ya que es el coeficiente de <span class="math inline">\(a^{63}b^{37}\)</span> y que coincide con el de <span class="math inline">\(a^{37}b^{63}\)</span>.</p>
 <section id="dos-identidades-para-las-sumas-de-coeficientes" class="level3">
 <h3 class="anchored" data-anchor-id="dos-identidades-para-las-sumas-de-coeficientes">Dos identidades para las sumas de coeficientes</h3>
-<p>Tomemos <span class="math inline">\(a=b=1\)</span>. Todos los productos valen uno. Obtenemos</p>
+<p>Al desarrollar la quinta potencia elegimos entre dos letras en cada uno de cinco factores. Antes de agrupar debe haber <span class="math inline">\(2^5=32\)</span> sumandos. ¿Cómo podríamos comprobar que al agruparlos todavía están los treinta y dos? Si sustituimos ambas letras por <span class="math inline">\(1\)</span>, cada producto valdrá <span class="math inline">\(1\)</span> y, una vez agrupados los términos, de cada uno quedará solamente el coeficiente. Para cualquier <span class="math inline">\(n\)</span> resulta</p>
 <p><span class="math display">\[
 \sum_{k=0}^{n}\binom nk=2^n.
 \]</span></p>
-<p>A la izquierda contamos los subconjuntos según su tamaño. A la derecha decidimos para cada elemento, por separado, si entra o queda fuera. Para <span class="math inline">\(n=5\)</span> la suma es <span class="math inline">\(1+5+10+10+5+1=32\)</span>.</p>
-<p>Ahora tomemos <span class="math inline">\(a=1\)</span>, <span class="math inline">\(b=-1\)</span> y <span class="math inline">\(n\geq1\)</span>. Resulta</p>
+<p>A la izquierda contamos los subconjuntos según su tamaño. A la derecha decidimos para cada elemento si entra o queda fuera. En la quinta potencia, <span class="math inline">\(1+5+10+10+5+1=32\)</span>. Si por descuido hubiésemos tachado uno de nuestros dos productos iniciales, la suma habría dado <span class="math inline">\(31\)</span>. Desde luego, una omisión y una repetición podrían compensarse.</p>
+<p>Podemos hacer que unos coeficientes se sumen y otros se resten. Tomemos <span class="math inline">\(a=1\)</span> y <span class="math inline">\(b=-1\)</span>. El signo de cada sumando dependerá de la paridad del número de <span class="math inline">\(b\)</span> elegidas. Para <span class="math inline">\(n\geq1\)</span>, como <span class="math inline">\((1-1)^n=0\)</span>, obtenemos</p>
 <p><span class="math display">\[
 \sum_{k=0}^{n}(-1)^k\binom nk=0.
 \]</span></p>
@@ -645,7 +657,8 @@ n!=\binom nk k!(n-k)!.
 </section>
 <section id="la-identidad-de-pascal-y-la-prueba-por-inducción" class="level2">
 <h2 class="anchored" data-anchor-id="la-identidad-de-pascal-y-la-prueba-por-inducción">4. La identidad de Pascal y la prueba por inducción</h2>
-<p>Dividamos los subconjuntos de <span class="math inline">\(k\)</span> elementos de <span class="math inline">\([n]\)</span> en dos clases según contengan o no a <span class="math inline">\(n\)</span>.</p>
+<p>De los diez sumandos que dan <span class="math inline">\(a^3b^2\)</span>, ¿cuántos terminan en <span class="math inline">\(b\)</span> antes de ordenar las letras? Si reservamos para ella el último paréntesis, la otra <span class="math inline">\(b\)</span> puede ir en cualquiera de los cuatro primeros. Obtenemos cuatro sumandos. Si reservamos el último paréntesis para una <span class="math inline">\(a\)</span>, debemos colocar las dos <span class="math inline">\(b\)</span> entre los cuatro primeros y obtenemos <span class="math inline">\(\binom42=6\)</span>. Acabamos de escribir <span class="math inline">\(10=6+4\)</span> mirando únicamente la última letra.</p>
+<p>Para repetir el argumento con <span class="math inline">\(n\)</span> factores y <span class="math inline">\(k\)</span> letras <span class="math inline">\(b\)</span>, dividamos los subconjuntos de <span class="math inline">\(k\)</span> elementos de <span class="math inline">\([n]\)</span> según contengan o no al índice <span class="math inline">\(n\)</span>.</p>
 <ul>
 <li>Los que no contienen a <span class="math inline">\(n\)</span> son precisamente los subconjuntos de <span class="math inline">\(k\)</span> elementos de <span class="math inline">\([n-1]\)</span>.</li>
 <li>Si un subconjunto contiene a <span class="math inline">\(n\)</span>, al quitarle ese elemento obtenemos un subconjunto de <span class="math inline">\(k-1\)</span> elementos de <span class="math inline">\([n-1]\)</span>. La operación inversa consiste en añadir <span class="math inline">\(n\)</span>.</li>
@@ -668,10 +681,11 @@ n\backslash k&amp;0&amp;1&amp;2&amp;3&amp;4&amp;5&amp;6\\ \hline
 6&amp;1&amp;6&amp;15&amp;20&amp;15&amp;6&amp;1
 \end{array}
 \]</span></p>
-<p>En esta disposición, el <span class="math inline">\(10\)</span> destacado recoge el <span class="math inline">\(6\)</span> que está encima y el <span class="math inline">\(4\)</span> que está en diagonal, arriba y a la izquierda. Al centrar las filas aparece la figura triangular habitual.</p>
+<p>En la tabla, el <span class="math inline">\(6\)</span> que está encima del <span class="math inline">\(10\)</span> destacado cuenta los sumandos que terminan en <span class="math inline">\(a\)</span>. El <span class="math inline">\(4\)</span> de su izquierda cuenta los que terminan en <span class="math inline">\(b\)</span>. Si centramos las filas, el <span class="math inline">\(10\)</span> quedará entre los dos números de los que procede y aparecerá el conocido triángulo de Pascal.</p>
 <section id="una-segunda-prueba-del-teorema" class="level3">
 <h3 class="anchored" data-anchor-id="una-segunda-prueba-del-teorema">Una segunda prueba del teorema</h3>
-<p>También podemos avanzar de una potencia a la siguiente. El caso inicial es <span class="math inline">\((a+b)^0=1\)</span>. Supongamos probado el desarrollo para la potencia <span class="math inline">\(n-1\)</span> y multipliquémoslo por <span class="math inline">\(a+b\)</span>. Para obtener <span class="math inline">\(a^{n-k}b^k\)</span> en un término interior hay exactamente dos contribuciones,</p>
+<p>Miremos ahora la misma cuenta del lado de la multiplicación. En <span class="math inline">\((a+b)^4\)</span> solo hay dos términos que nos sirvan para formar <span class="math inline">\(a^3b^2\)</span> al multiplicar por <span class="math inline">\(a+b\)</span>. Son <span class="math inline">\(6a^2b^2\)</span>, que multiplicaremos por <span class="math inline">\(a\)</span>, y <span class="math inline">\(4a^3b\)</span>, que multiplicaremos por <span class="math inline">\(b\)</span>. Ya se ve cómo pasar de una potencia a la siguiente.</p>
+<p>Procedamos por inducción. Para <span class="math inline">\(n=0\)</span> ambos miembros del teorema valen <span class="math inline">\(1\)</span>. Supongamos conocido el desarrollo de <span class="math inline">\((a+b)^{n-1}\)</span>, con <span class="math inline">\(n\geq1\)</span>, y multipliquémoslo por <span class="math inline">\(a+b\)</span>. Si <span class="math inline">\(1\leq k&lt;n\)</span>, las únicas contribuciones a <span class="math inline">\(a^{n-k}b^k\)</span> son</p>
 <p><span class="math display">\[
 \begin{aligned}
 a\cdot\binom{n-1}k a^{n-1-k}b^k,\\
@@ -679,13 +693,15 @@ b\cdot\binom{n-1}{k-1}a^{n-k}b^{k-1}.
 \end{aligned}
 \]</span></p>
 <p>Al sumar los coeficientes obtenemos <span class="math inline">\(\binom nk\)</span> por la regla de Pascal. Los extremos <span class="math inline">\(a^n\)</span> y <span class="math inline">\(b^n\)</span> proceden cada uno de una sola multiplicación y tienen coeficiente uno. Esto completa la inducción.</p>
-<p>La primera contribución procede de los subconjuntos que omiten el índice <span class="math inline">\(n\)</span> y la segunda de los que lo contienen. Esta correspondencia explica por qué la multiplicación por <span class="math inline">\(a+b\)</span> reproduce la recurrencia de Pascal.</p>
+<p>En la primera prueba recorrimos todas las elecciones de una vez. En esta última nos bastó distinguir lo que podía ocurrir en un solo paréntesis, pues la hipótesis de inducción ya daba cuenta de los anteriores.</p>
 </section>
 <section id="cómo-calcular-una-fila-sin-factoriales-grandes" class="level3">
 <h3 class="anchored" data-anchor-id="cómo-calcular-una-fila-sin-factoriales-grandes">Cómo calcular una fila sin factoriales grandes</h3>
-<p>También hay una regla para avanzar dentro de la misma fila. Al dividir dos coeficientes consecutivos se cancelan casi todos los factores y queda</p>
+<p>Para hallar <span class="math inline">\(\binom{100}{37}\)</span> por la regla de Pascal necesitaríamos parte de las filas anteriores. Podemos quedarnos en la fila cien si averiguamos por cuánto hay que multiplicar cada coeficiente para pasar al siguiente. Al dividir las expresiones factoriales se cancelan los dos <span class="math inline">\(n!\)</span> y queda</p>
 <p><span class="math display">\[
-\frac{\binom n{k+1}}{\binom nk}=\frac{n-k}{k+1},
+\frac{\binom n{k+1}}{\binom nk}
+=\frac{k!}{(k+1)!}\,\frac{(n-k)!}{(n-k-1)!}
+=\frac{n-k}{k+1},
 \qquad 0\leq k&lt;n.
 \]</span></p>
 <p>En la fila de <span class="math inline">\(n=5\)</span> empezamos con <span class="math inline">\(1\)</span>. Multiplicamos sucesivamente por <span class="math inline">\(5/1\)</span>, <span class="math inline">\(4/2\)</span>, <span class="math inline">\(3/3\)</span>, <span class="math inline">\(2/4\)</span> y <span class="math inline">\(1/5\)</span>. Así aparecen <span class="math inline">\(5,10,10,5,1\)</span>. La igualdad de los dos coeficientes centrales se debe a que el tercer multiplicador es exactamente uno.</p>
@@ -693,23 +709,24 @@ b\cdot\binom{n-1}{k-1}a^{n-k}b^{k-1}.
 </section>
 <section id="la-distribución-binomial" class="level2">
 <h2 class="anchored" data-anchor-id="la-distribución-binomial">5. La distribución binomial</h2>
-<p>Sean <span class="math inline">\(X_1,\ldots,X_n\)</span> variables aleatorias independientes, cada una de las cuales toma el valor <span class="math inline">\(1\)</span> con probabilidad <span class="math inline">\(p\)</span> y el valor <span class="math inline">\(0\)</span> con probabilidad <span class="math inline">\(q=1-p\)</span>. Cada variable representa un <em>ensayo de Bernoulli</em>. Llamaremos éxito al resultado <span class="math inline">\(1\)</span>. La suma</p>
+<p>Lancemos cinco veces un dado equilibrado. Cada vez que salga un cinco o un seis anotaremos un <span class="math inline">\(1\)</span>. En los demás casos anotaremos un <span class="math inline">\(0\)</span>. Al terminar, un observador nos dice que en el papel hay exactamente dos unos. Otro, algo más locuaz, nos dice que los dos unos están en el segundo y el cuarto lugar. Si antes de lanzar el dado hubiésemos apostado a lo que dice cada uno, ¿qué probabilidad habríamos tenido de ganar en cada apuesta?</p>
+<p>Llamemos <em>éxito</em> al resultado que anotamos con un <span class="math inline">\(1\)</span>. En el ejemplo su probabilidad es <span class="math inline">\(p=2/6=1/3\)</span>. Para poder cambiar de experimento, admitamos cualquier <span class="math inline">\(p\)</span> entre <span class="math inline">\(0\)</span> y <span class="math inline">\(1\)</span> y escribamos <span class="math inline">\(q=1-p\)</span>. Un experimento con estos dos resultados es un <em>ensayo de Bernoulli</em>. Supondremos que los ensayos son independientes y que la probabilidad de éxito es la misma en todos ellos. Si <span class="math inline">\(X_i\)</span> es el número, <span class="math inline">\(0\)</span> o <span class="math inline">\(1\)</span>, que anotamos en el ensayo <span class="math inline">\(i\)</span>, la suma</p>
 <p><span class="math display">\[
 X=X_1+\cdots+X_n
 \]</span></p>
-<p>cuenta los éxitos. Queremos determinar <span class="math inline">\(P(X=k)\)</span>.</p>
+<p>cuenta los éxitos en <span class="math inline">\(n\)</span> ensayos. Con <span class="math inline">\(P(X=k)\)</span> denotamos la probabilidad de obtener exactamente <span class="math inline">\(k\)</span> éxitos.</p>
 <section id="de-un-resultado-particular-al-suceso-xk" class="level3">
 <h3 class="anchored" data-anchor-id="de-un-resultado-particular-al-suceso-xk">De un resultado particular al suceso <span class="math inline">\(X=k\)</span></h3>
-<p>Para <span class="math inline">\(n=5\)</span>, el resultado <span class="math inline">\((0,1,0,1,0)\)</span> tiene dos éxitos, en las posiciones <span class="math inline">\(2\)</span> y <span class="math inline">\(4\)</span>. Por independencia, su probabilidad es</p>
+<p>El segundo observador nos ha dado la anotación completa, <span class="math inline">\((0,1,0,1,0)\)</span>. La independencia de los lanzamientos nos permite multiplicar las probabilidades de los cinco resultados en el orden en que se produjeron.</p>
 <p><span class="math display">\[
 q\cdot p\cdot q\cdot p\cdot q=p^2q^3.
 \]</span></p>
-<p>Para calcular <span class="math inline">\(P(X=2)\)</span> hay que considerar todos los resultados con dos unos. Constituyen una familia de diez resultados incompatibles, uno por cada subconjunto de dos elementos de <span class="math inline">\([5]\)</span>. Cada uno aporta <span class="math inline">\(p^2q^3\)</span>. De aquí se obtiene</p>
+<p>¿Cuáles son aquí las cinco cosas? Esta vez son los lanzamientos. Elegir dos de ellos equivale a indicar en cuáles anotamos un <span class="math inline">\(1\)</span>. Para el primer observador habría servido igualmente la anotación <span class="math inline">\((1,0,0,0,1)\)</span>. Son las dos elecciones del comienzo, <span class="math inline">\(ababa\)</span> y <span class="math inline">\(baaab\)</span>, escritas con ceros y unos. Hay diez anotaciones con dos unos y cada una tiene probabilidad <span class="math inline">\(p^2q^3\)</span>. Como en una misma serie de cinco lanzamientos solo puede ocurrir una de ellas, sumamos sus probabilidades.</p>
 <p><span class="math display">\[
 P(X=2)=10p^2q^3.
 \]</span></p>
-<p>Por ejemplo, si <span class="math inline">\(p=1/3\)</span>, la probabilidad del resultado <span class="math inline">\((0,1,0,1,0)\)</span> es <span class="math inline">\(8/243\)</span>, mientras que la del suceso <span class="math inline">\(X=2\)</span> es <span class="math inline">\(80/243\)</span>, aproximadamente un <span class="math inline">\(32{,}92\,\%\)</span>.</p>
-<p>En general, los <span class="math inline">\(2^5\)</span> resultados elementales no son equiprobables. Para <span class="math inline">\(p=1/3\)</span>, la sucesión de cinco ceros tiene probabilidad <span class="math inline">\(32/243\)</span> y la de cinco unos, <span class="math inline">\(1/243\)</span>. Lo que permite multiplicar por diez es la igualdad de las probabilidades <strong>dentro de la clase con dos éxitos</strong>.</p>
+<p>Con el dado del ejemplo, la apuesta del primer observador se gana con probabilidad <span class="math inline">\(80/243\)</span>, aproximadamente un <span class="math inline">\(32{,}92\,\%\)</span>. La del segundo, que precisa además los lugares, se gana con probabilidad <span class="math inline">\(8/243\)</span>.</p>
+<p>Podría tentarnos dividir diez por treinta y dos. Después de todo, diez de las treinta y dos anotaciones posibles nos sirven. Pero la de cinco ceros tiene probabilidad <span class="math inline">\(32/243\)</span> y la de cinco unos, apenas <span class="math inline">\(1/243\)</span>. La primera es treinta y dos veces más probable que la segunda. Lo que nos permitió multiplicar por diez fue la igualdad de las probabilidades <em>entre las anotaciones que tienen dos unos</em>.</p>
 </section>
 <section id="el-caso-general" class="level3">
 <h3 class="anchored" data-anchor-id="el-caso-general">El caso general</h3>
@@ -729,11 +746,11 @@ P(X=k)&amp;=\sum_{\substack{S\subseteq[n]\\|S|=k}}P(E_S)\\
 <p><span class="math display">\[
 \sum_{k=0}^{n}\binom nk q^{n-k}p^k=(q+p)^n=1.
 \]</span></p>
-<p>Esta comprobación por sí sola no explica el modelo. Hay muchas listas de números que suman uno. Lo que identifica aquí las probabilidades es la combinación de independencia, probabilidad constante y recuento de secuencias incompatibles.</p>
+<p>También si hubiésemos asignado a cada anotación de cinco resultados la probabilidad <span class="math inline">\(1/32\)</span>, la suma habría dado uno. Volvamos a los dos pasos del cálculo. Primero multiplicamos las probabilidades dentro de cada anotación. Después, al sumar las de todas las anotaciones con <span class="math inline">\(k\)</span> éxitos, encontramos sumandos iguales. ¿En cuál de estos pasos interviene la independencia y en cuál la constancia de <span class="math inline">\(p\)</span>?</p>
 <div class="ma-bn" id="ma-bn-azar" hidden="">
 <div class="bn-label">Laboratorio 1 · Probabilidad</div>
 <div class="bn-title">Exactamente o al menos</div>
-<div>Fija la probabilidad de éxito en 0,50 y compara las barras. Luego bájala a 0,25. ¿Hacia qué lado se desplaza la mayor parte de la probabilidad?</div>
+<div>Con cinco ensayos y una probabilidad de éxito de 0,50, elige tres éxitos. ¿Qué barras habría que sumar para calcular la probabilidad de obtener al menos tres? Comprueba tu respuesta y repite la cuenta con una probabilidad de 0,25.</div>
 <label>Ensayos (n)<input type="range" min="1" max="30" value="5"><output>5</output></label>
 <label>Probabilidad (p)<input type="range" min="0" max="100" value="50"><output>0,50</output></label>
 <label>Éxitos (k)<input type="range" min="0" max="5" value="2"><output>2</output></label>
@@ -773,7 +790,7 @@ r.hidden=false;draw();if(window.ResizeObserver)new ResizeObserver(draw).observe(
 </section>
 <section id="el-papel-de-las-hipótesis" class="level3">
 <h3 class="anchored" data-anchor-id="el-papel-de-las-hipótesis">El papel de las hipótesis</h3>
-<p><strong>Dependencia.</strong> Sea <span class="math inline">\(Y\)</span> una variable que toma los valores <span class="math inline">\(0\)</span> y <span class="math inline">\(1\)</span> con probabilidades iguales, y pongamos <span class="math inline">\(X_1=\cdots=X_5=Y\)</span>. Cada variable tiene probabilidad de éxito <span class="math inline">\(1/2\)</span>, pero <span class="math inline">\(X=5Y\)</span> solo toma los valores <span class="math inline">\(0\)</span> y <span class="math inline">\(5\)</span>. En particular, <span class="math inline">\(P(X=2)=0\)</span>, mientras que la fórmula binomial daría <span class="math inline">\(10/32\)</span>.</p>
+<p><strong>Dependencia.</strong> Lancemos una moneda equilibrada una sola vez y copiemos cinco veces el resultado. Si llamamos <span class="math inline">\(Y\)</span> a la primera anotación, tenemos <span class="math inline">\(X_1=\cdots=X_5=Y\)</span>. Leída por separado, cada casilla tiene probabilidad <span class="math inline">\(1/2\)</span> de contener un uno. Leída la primera, conocemos las otras cuatro. La suma <span class="math inline">\(X=5Y\)</span> solo puede valer <span class="math inline">\(0\)</span> o <span class="math inline">\(5\)</span>. En particular, <span class="math inline">\(P(X=2)=0\)</span>, cuando la fórmula binomial daría <span class="math inline">\(10/32\)</span>.</p>
 <p><strong>Probabilidades distintas.</strong> Sean <span class="math inline">\(X_1,X_2\)</span> independientes, con probabilidades de éxito <span class="math inline">\(1/4\)</span> y <span class="math inline">\(3/4\)</span>, respectivamente. En este caso,</p>
 <p><span class="math display">\[
 \begin{aligned}
@@ -781,7 +798,7 @@ P(X_1=1,X_2=0)&amp;=\frac14\cdot\frac14=\frac1{16},\\
 P(X_1=0,X_2=1)&amp;=\frac34\cdot\frac34=\frac9{16}.
 \end{aligned}
 \]</span></p>
-<p>Hay dos formas de obtener un éxito, pero sus probabilidades difieren. Al sumarlas obtenemos <span class="math inline">\(10/16\)</span>. Reemplazar las dos probabilidades de éxito por su promedio <span class="math inline">\(1/2\)</span> habría dado <span class="math inline">\(8/16\)</span>.</p>
+<p>Seguimos teniendo dos maneras de obtener un éxito y seguimos sumando sus probabilidades. Esta vez, sin embargo, uno de los sumandos vale nueve veces el otro. La suma da <span class="math inline">\(10/16\)</span>. Si hubiésemos reemplazado las dos probabilidades de éxito por su promedio <span class="math inline">\(1/2\)</span>, habríamos obtenido <span class="math inline">\(8/16\)</span>.</p>
 <p>La forma del cálculo se conserva si los ensayos son independientes y sus probabilidades de éxito varían. Escribiendo <span class="math inline">\(p_i=P(X_i=1)\)</span> y <span class="math inline">\(q_i=1-p_i\)</span>, se obtiene</p>
 <p><span class="math display">\[
 P(X=k)=
@@ -789,34 +806,44 @@ P(X=k)=
 \left(\prod_{i\in S}p_i\right)
 \left(\prod_{i\in[n]\setminus S}q_i\right).
 \]</span></p>
-<p>La suma sigue teniendo <span class="math inline">\(\binom nk\)</span> términos. Solo cuando los sumandos son iguales podemos sustituirla por ese número multiplicado por el valor común.</p>
+<p>La suma tiene los mismos <span class="math inline">\(\binom nk\)</span> términos de antes. Ahora importa saber cuáles son los índices de <span class="math inline">\(S\)</span>, pues de ellos depende el valor de cada producto.</p>
 </section>
 </section>
 <section id="función-generadora-esperanza-y-varianza" class="level2">
 <h2 class="anchored" data-anchor-id="función-generadora-esperanza-y-varianza">6. Función generadora, esperanza y varianza</h2>
-<p>Introduzcamos una indeterminada <span class="math inline">\(t\)</span> y formemos el polinomio</p>
+<p>Volvamos a los dos ensayos con probabilidades de éxito <span class="math inline">\(1/4\)</span> y <span class="math inline">\(3/4\)</span>. Si escribimos <span class="math inline">\((q_1+p_1)(q_2+p_2)\)</span> y hacemos las sumas, obtenemos <span class="math inline">\(1\cdot1=1\)</span>. ¿Qué parte de ese uno corresponde a los resultados con un solo éxito? Podemos conservar el dato añadiendo una letra <span class="math inline">\(t\)</span> cada vez que haya un éxito. Hagamos la multiplicación sin darle valor todavía a esa letra.</p>
 <p><span class="math display">\[
-G(t)=\prod_{i=1}^{n}(q_i+p_i t).
+\begin{aligned}
+(q_1+p_1t)(q_2+p_2t)
+&amp;=q_1q_2+(p_1q_2+q_1p_2)t+p_1p_2t^2\\
+&amp;=\frac3{16}+\frac{10}{16}t+\frac3{16}t^2.
+\end{aligned}
 \]</span></p>
-<p>En cada factor, elegir <span class="math inline">\(p_i t\)</span> corresponde a obtener un éxito en el ensayo <span class="math inline">\(i\)</span>. Para formar el coeficiente de <span class="math inline">\(t^k\)</span> hay que hacer esa elección en un conjunto de <span class="math inline">\(k\)</span> índices y tomar <span class="math inline">\(q_i\)</span> en los restantes. Por la fórmula anterior, ese coeficiente vale exactamente <span class="math inline">\(P(X=k)\)</span>. Si todos los <span class="math inline">\(p_i\)</span> son iguales a <span class="math inline">\(p\)</span>, el producto se reduce a una potencia. Obtenemos así</p>
+<p>El <span class="math inline">\(10/16\)</span> que acabamos de calcular está junto a <span class="math inline">\(t\)</span>. Las dos anotaciones con un solo éxito han quedado reunidas por el exponente de una letra, exactamente como en la primera sección. Para <span class="math inline">\(n\)</span> ensayos independientes, el mismo procedimiento da el polinomio</p>
+<p><span class="math display">\[
+G(t)=\prod_{i=1}^{n}(q_i+p_i t)
+=\sum_{k=0}^{n}P(X=k)t^k.
+\]</span></p>
+<p>En efecto, cada vez que elegimos <span class="math inline">\(p_i t\)</span> en <span class="math inline">\(k\)</span> factores y <span class="math inline">\(q_i\)</span> en los restantes, el exponente registra el número de éxitos y el producto de las probabilidades da la de esa anotación. Este polinomio se llama <em>función generadora de probabilidades</em> de <span class="math inline">\(X\)</span>. Cuando todos los <span class="math inline">\(p_i\)</span> son iguales a <span class="math inline">\(p\)</span>, los factores son iguales y obtenemos</p>
 <p><span class="math display">\[
 G(t)=(q+pt)^n=\sum_{k=0}^{n}P(X=k)t^k.
 \]</span></p>
-<p>El polinomio <span class="math inline">\(G\)</span> se llama <em>función generadora de probabilidades</em> de <span class="math inline">\(X\)</span>. Para dos ensayos,</p>
+<p>Volvamos por un momento a dos ensayos, ahora con la misma probabilidad de éxito.</p>
 <p><span class="math display">\[
 G(t)=q^2+2pqt+p^2t^2.
 \]</span></p>
-<p>Los coeficientes de <span class="math inline">\(1\)</span>, <span class="math inline">\(t\)</span> y <span class="math inline">\(t^2\)</span> son las probabilidades de obtener cero, uno y dos éxitos, respectivamente. Al sustituir <span class="math inline">\(t=1\)</span> recuperamos la suma de las probabilidades.</p>
-<p>¿Qué operación hace bajar el exponente <span class="math inline">\(k\)</span> y lo convierte en un factor? La derivación. Al derivar y evaluar en uno obtenemos la <strong>esperanza</strong> o media ponderada de los valores posibles,</p>
+<p>Si ponemos <span class="math inline">\(t=1\)</span>, los tres coeficientes se suman y recuperamos la probabilidad total. Supongamos, en cambio, que queremos calcular el número medio de éxitos. Debemos contar cero veces la probabilidad de obtener ninguno, una vez la de obtener uno y dos veces la de obtener dos. Lo que buscamos es <span class="math inline">\(0\cdot q^2+1\cdot 2pq+2\cdot p^2\)</span>. Los multiplicadores que necesitamos están a la vista en el polinomio. Son los exponentes.</p>
+<p>Quien conozca la derivada de una potencia reconocerá aquí una manera de hacer la cuenta de una sola vez. Al derivar <span class="math inline">\(t^k\)</span> obtenemos <span class="math inline">\(kt^{k-1}\)</span> para <span class="math inline">\(k\geq1\)</span>, y al poner luego <span class="math inline">\(t=1\)</span> queda <span class="math inline">\(k\)</span>. El término constante desaparece, como queríamos. Así se obtiene la <strong>esperanza</strong> de <span class="math inline">\(X\)</span>, es decir, la media de sus valores ponderados por sus probabilidades,</p>
 <p><span class="math display">\[
 G'(1)=\sum_{k=1}^{n}kP(X=k)=\mathbb E[X].
 \]</span></p>
-<p>Como <span class="math inline">\(G'(t)=np(q+pt)^{n-1}\)</span> para <span class="math inline">\(n\geq1\)</span>, se sigue que <span class="math inline">\(\mathbb E[X]=np\)</span>.</p>
-<p>Una segunda derivación produce <span class="math inline">\(k(k-1)\)</span> en lugar de <span class="math inline">\(k^2\)</span>. Para <span class="math inline">\(n\geq2\)</span>,</p>
+<p>Por otra parte, podemos derivar <span class="math inline">\(G\)</span> tal como estaba antes de desarrollar la potencia. Para <span class="math inline">\(n\geq1\)</span> resulta <span class="math inline">\(G'(t)=np(q+pt)^{n-1}\)</span>. Como <span class="math inline">\(q+p=1\)</span>, obtenemos <span class="math inline">\(\mathbb E[X]=np\)</span>. En los cinco lanzamientos del dado la media es <span class="math inline">\(5/3\)</span>. Por muchas veces que repitamos el experimento, nunca anotaremos un éxito y dos tercios en una partida. La media puede quedar entre dos valores consecutivos de la variable.</p>
+<p>Dos experimentos con la misma media pueden dar resultados muy distintos. En cinco lanzamientos independientes de una moneda equilibrada y en las cinco copias de un solo lanzamiento, la media es <span class="math inline">\(5/2\)</span>. En el segundo experimento todos los resultados quedan tan lejos de la media como es posible. Para medir la dispersión tomemos el promedio de los cuadrados de las distancias a la media. Es la <strong>varianza</strong>.</p>
+<p>Al desarrollar <span class="math inline">\((X-\mu)^2\)</span>, donde <span class="math inline">\(\mu=\mathbb E[X]\)</span>, vamos a necesitar la media de <span class="math inline">\(X^2\)</span>. Una segunda derivación casi nos da lo que buscamos. El exponente <span class="math inline">\(k\)</span> baja una vez y, la segunda, baja <span class="math inline">\(k-1\)</span>. Para la binomial con <span class="math inline">\(n\geq2\)</span> resulta</p>
 <p><span class="math display">\[
 G''(1)=\mathbb E[X(X-1)]=n(n-1)p^2.
 \]</span></p>
-<p>Usamos <span class="math inline">\(X^2=X(X-1)+X\)</span> y obtenemos <span class="math inline">\(\mathbb E[X^2]=n(n-1)p^2+np\)</span>. La <strong>varianza</strong> es la media del cuadrado de la distancia a la media. Si escribimos <span class="math inline">\(\mu=\mathbb E[X]\)</span> y desarrollamos el cuadrado, resulta</p>
+<p>Para completar <span class="math inline">\(k^2\)</span> a partir de <span class="math inline">\(k(k-1)\)</span> falta sumar <span class="math inline">\(k\)</span>. De modo que <span class="math inline">\(X^2=X(X-1)+X\)</span> nos da <span class="math inline">\(\mathbb E[X^2]=n(n-1)p^2+np\)</span>. Ya podemos calcular la varianza.</p>
 <p><span class="math display">\[
 \begin{aligned}
 \operatorname{Var}(X)
@@ -826,15 +853,18 @@ G''(1)=\mathbb E[X(X-1)]=n(n-1)p^2.
 &amp;=np(1-p).
 \end{aligned}
 \]</span></p>
-<p>Para <span class="math inline">\(n=1\)</span> se llega a lo mismo observando que <span class="math inline">\(X^2=X\)</span>, y para <span class="math inline">\(n=0\)</span> la variable es constantemente cero.</p>
+<p>Para <span class="math inline">\(n=1\)</span> se llega a lo mismo observando que <span class="math inline">\(X^2=X\)</span>, y para <span class="math inline">\(n=0\)</span> la variable vale siempre cero. En los cinco lanzamientos independientes de la moneda la varianza es <span class="math inline">\(5/4\)</span>. Si copiamos cinco veces un solo resultado, la distancia a la media es siempre <span class="math inline">\(5/2\)</span> y la varianza es <span class="math inline">\(25/4\)</span>. El segundo cálculo se hizo directamente, pues las cinco copias son dependientes.</p>
 </section>
 <section id="la-frecuencia-relativa-y-la-ley-de-los-grandes-números" class="level2">
 <h2 class="anchored" data-anchor-id="la-frecuencia-relativa-y-la-ley-de-los-grandes-números">7. La frecuencia relativa y la ley de los grandes números</h2>
-<p>Para estudiar qué ocurre al aumentar el número de ensayos, denotemos ahora por <span class="math inline">\(X_n\)</span> el número de éxitos en los primeros <span class="math inline">\(n\)</span> ensayos de Bernoulli independientes con probabilidad común <span class="math inline">\(p\)</span>. Para <span class="math inline">\(n\geq1\)</span>, definamos la frecuencia relativa <span class="math inline">\(F_n=X_n/n\)</span>. Su media es <span class="math inline">\(p\)</span>. Al dividir la distancia a la media por <span class="math inline">\(n\)</span>, el cuadrado de esa distancia queda dividido por <span class="math inline">\(n^2\)</span>. Por tanto,</p>
+<p>Acabamos de obtener un resultado que a primera vista puede desconcertarnos. Cuantas más veces lancemos una moneda equilibrada, mayor será la varianza del número de caras. ¿Cómo se concilia esto con la afirmación de que, a la larga, sale cara aproximadamente la mitad de las veces?</p>
+<p>Supongamos que han salido <span class="math inline">\(55\)</span> caras en <span class="math inline">\(100\)</span> lanzamientos y, en otra serie, <span class="math inline">\(5\,050\)</span> caras en <span class="math inline">\(10\,000\)</span>. En la segunda serie nos hemos apartado de la mitad en cincuenta caras y en la primera apenas en cinco. Las frecuencias, en cambio, han pasado de <span class="math inline">\(0{,}55\)</span> a <span class="math inline">\(0{,}505\)</span>. El error, medido como fracción del total de lanzamientos, se ha reducido a la décima parte.</p>
+<p>Denotemos por <span class="math inline">\(S_n=X_1+\cdots+X_n\)</span> el número de éxitos en los primeros <span class="math inline">\(n\)</span> ensayos independientes con probabilidad común <span class="math inline">\(p\)</span>, y por <span class="math inline">\(F_n=S_n/n\)</span> su frecuencia relativa, para <span class="math inline">\(n\geq1\)</span>. La media de <span class="math inline">\(F_n\)</span> es <span class="math inline">\(np/n=p\)</span>. Como <span class="math inline">\(F_n-p=(S_n-np)/n\)</span>, al elevar al cuadrado dividimos por <span class="math inline">\(n^2\)</span> una cantidad cuya media crece a lo sumo como <span class="math inline">\(n\)</span>. Más precisamente,</p>
 <p><span class="math display">\[
-\mathbb E[(F_n-p)^2]=\frac{p(1-p)}{n}.
+\mathbb E[(F_n-p)^2]=\frac{\operatorname{Var}(S_n)}{n^2}
+=\frac{np(1-p)}{n^2}=\frac{p(1-p)}{n}.
 \]</span></p>
-<p>Fijemos una tolerancia <span class="math inline">\(\varepsilon&gt;0\)</span>. En cada resultado para el cual <span class="math inline">\(|F_n-p|\geq\varepsilon\)</span>, el cuadrado del error aporta por lo menos <span class="math inline">\(\varepsilon^2\)</span>. En los demás aporta una cantidad no negativa. Así,</p>
+<p>De poco nos serviría conocer el promedio de los errores al cuadrado si no pudiéramos decir algo acerca de la probabilidad de cometer un error grande. Fijemos lo que entenderemos por grande, digamos un error de al menos <span class="math inline">\(\varepsilon&gt;0\)</span>. Al calcular la media de los cuadrados, conservemos solo los casos en que <span class="math inline">\(|F_n-p|\geq\varepsilon\)</span> y rebajemos cada cuadrado conservado a <span class="math inline">\(\varepsilon^2\)</span> si excede ese valor. Hemos omitido cantidades no negativas y disminuido otras. De aquí la desigualdad</p>
 <p><span class="math display">\[
 \mathbb E[(F_n-p)^2]\geq
 \varepsilon^2 P(|F_n-p|\geq\varepsilon).
@@ -846,24 +876,30 @@ P(|F_n-p|\geq\varepsilon)
 \leq\frac1{4n\varepsilon^2}.
 \]</span></p>
 <p>Para cualquier tolerancia fija, el último miembro tiende a cero. Es la <strong>ley débil de los grandes números para ensayos de Bernoulli</strong>. Hemos usado el argumento de la desigualdad de Bienaymé y Chebyshev, posterior a Bernoulli.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
-<p>Por ejemplo, si <span class="math inline">\(n=10\,000\)</span> y toleramos un error de dos puntos porcentuales, la probabilidad de errar en al menos esa cantidad es a lo sumo <span class="math inline">\(1/16\)</span>. La cota es válida aun sin conocer <span class="math inline">\(p\)</span> y puede ser bastante conservadora. Tampoco promete que el error disminuya en cada nueva observación.</p>
+<p>Por ejemplo, con <span class="math inline">\(10\,000\)</span> ensayos y <span class="math inline">\(\varepsilon=0{,}02\)</span>, la probabilidad de que la frecuencia difiera de <span class="math inline">\(p\)</span> en dos puntos porcentuales o más es a lo sumo <span class="math inline">\(1/16\)</span>. Podemos dar esta garantía sin conocer <span class="math inline">\(p\)</span>. Conviene advertir lo que ocurriría si, después de cien lanzamientos, hubiésemos obtenido exactamente cincuenta caras. Cualquiera que sea el resultado del lanzamiento siguiente, nos alejaremos de la mitad. La ley que acabamos de probar lo permite sin dificultad.</p>
 <section id="el-teorema-de-de-moivre-y-laplace" class="level3">
 <h3 class="anchored" data-anchor-id="el-teorema-de-de-moivre-y-laplace">El teorema de De Moivre y Laplace</h3>
-<p>Con <span class="math inline">\(p=1/2\)</span>, al pasar de 100 a 10 000 ensayos, la desviación típica del <strong>número</strong> de éxitos, que es la raíz cuadrada de su varianza, crece de <span class="math inline">\(5\)</span> a <span class="math inline">\(50\)</span>. La desviación típica de la <strong>proporción</strong> baja de <span class="math inline">\(0{,}05\)</span> a <span class="math inline">\(0{,}005\)</span>. El recuento fluctúa más en términos absolutos y la frecuencia se vuelve más precisa.</p>
+<p>Los dos ejemplos con que abrimos esta sección se escogieron a propósito. La raíz cuadrada de la varianza se llama <em>desviación típica</em>. Cuando <span class="math inline">\(p=1/2\)</span>, la del número de caras es <span class="math inline">\(\sqrt n/2\)</span>, que vale <span class="math inline">\(5\)</span> para cien lanzamientos y <span class="math inline">\(50\)</span> para diez mil. En ambas series el resultado elegido quedó exactamente una desviación típica por encima de la media. Si dividimos esas desviaciones por el número de lanzamientos obtenemos <span class="math inline">\(0{,}05\)</span> y <span class="math inline">\(0{,}005\)</span>, las desviaciones típicas de las respectivas frecuencias.</p>
 <p>¿Qué forma tienen las fluctuaciones si las medimos en unidades de su propia desviación típica? En 1733 Abraham de Moivre abordó la aproximación normal de las probabilidades binomiales en el caso simétrico. Laplace extendió después el alcance de la aproximación.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> En lenguaje actual, para <span class="math inline">\(0&lt;p&lt;1\)</span> fijo y <span class="math inline">\(u&lt;v\)</span> reales, el teorema de De Moivre y Laplace afirma que</p>
 <p><span class="math display">\[
 \lim_{n\to\infty}
-P\left(u\leq\frac{X_n-np}{\sqrt{np(1-p)}}\leq v\right)
+P\left(u\leq\frac{S_n-np}{\sqrt{np(1-p)}}\leq v\right)
 =\frac1{\sqrt{2\pi}}\int_u^v e^{-x^2/2}\,dx.
 \]</span></p>
-<p>A la izquierda sumamos probabilidades de valores discretos. A la derecha calculamos el área de una franja bajo la campana normal. La ley débil que acabamos de demostrar explica la concentración de las frecuencias. Identificar la forma de la campana exige un teorema adicional, que aquí dejamos enunciado.</p>
+<p>La fracción de la izquierda indica a cuántas desviaciones típicas de la media se encuentra el resultado, con signo negativo si queda por debajo. Tomando, por ejemplo, <span class="math inline">\(u=-1\)</span> y <span class="math inline">\(v=1\)</span>, sumamos las probabilidades de los recuentos que distan de la media a lo sumo una desviación típica. Al crecer <span class="math inline">\(n\)</span>, esa suma se aproxima al área bajo la campana normal entre <span class="math inline">\(-1\)</span> y <span class="math inline">\(1\)</span>. La ley débil nos permitió fijar un margen de error para la frecuencia. Aquí el margen en la frecuencia se va estrechando con <span class="math inline">\(n\)</span> y podemos averiguar qué proporción de la probabilidad queda dentro de él. Este segundo teorema lo dejamos sin demostración.</p>
 </section>
 </section>
 <section id="la-serie-binomial-para-exponentes-reales" class="level2">
 <h2 class="anchored" data-anchor-id="la-serie-binomial-para-exponentes-reales">8. La serie binomial para exponentes reales</h2>
-<p>Queda una dificultad. Hemos explicado <span class="math inline">\(\binom52\)</span> eligiendo dos lugares entre cinco. ¿Qué podría significar <span class="math inline">\(\binom{1/2}2\)</span>? La definición por cardinalidades exige que el índice superior sea un entero no negativo.</p>
-<p>En un relato retrospectivo, Newton situó a comienzos de 1665 su hallazgo de una regla para desarrollar potencias de un binomio en serie.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> Podemos reconstruir el paso matemático con herramientas actuales. La clave está en detenerse <strong>un paso antes</strong> de introducir los tres factoriales.</p>
-<p>Para <span class="math inline">\(k\)</span> fijo, la expresión</p>
+<p>Regresemos a la cuenta de las dos <span class="math inline">\(b\)</span>. Antes de introducir los factoriales ya sabíamos que el coeficiente de <span class="math inline">\(x^2\)</span> en <span class="math inline">\((1+x)^n\)</span>, para <span class="math inline">\(n\geq2\)</span>, era <span class="math inline">\(n(n-1)/2\)</span>. Si en esta última expresión ponemos <span class="math inline">\(n=1/2\)</span> obtenemos <span class="math inline">\(-1/8\)</span>. No hay manera de elegir dos paréntesis entre medio paréntesis. Tampoco hay colección alguna que tenga menos un octavo de elemento. Y, sin embargo, ese cálculo nos da el coeficiente de <span class="math inline">\(x^2\)</span> en el desarrollo de <span class="math inline">\(\sqrt{1+x}\)</span>.</p>
+<p>Podemos comprobarlo sin conocer de antemano la serie de la raíz. En <span class="math inline">\(x=0\)</span> la raíz vale <span class="math inline">\(1\)</span>, de modo que su desarrollo en potencias de <span class="math inline">\(x\)</span>, si existe, ha de comenzar por <span class="math inline">\(1+ux+vx^2+\cdots\)</span>. Al elevarlo al cuadrado debe quedar <span class="math inline">\(1+x\)</span>.</p>
+<p><span class="math display">\[
+(1+ux+vx^2+\cdots)^2
+=1+2ux+(u^2+2v)x^2+\cdots.
+\]</span></p>
+<p>Se necesita <span class="math inline">\(2u=1\)</span> y, puesto que en <span class="math inline">\(1+x\)</span> no hay término de segundo grado, <span class="math inline">\(u^2+2v=0\)</span>. Resulta <span class="math inline">\(u=1/2\)</span> y de nuevo <span class="math inline">\(v=-1/8\)</span>. Hasta aquí solo hemos averiguado cómo tendría que empezar el desarrollo, en caso de existir.</p>
+<p>En un relato retrospectivo, Newton situó a comienzos de 1665 su hallazgo de una regla para desarrollar potencias de un binomio en serie.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> Para estudiar hoy esa regla conviene volver al punto en que interrumpimos el producto de <span class="math inline">\(k\)</span> factores, justo antes de escribirlo como cociente de factoriales.</p>
+<p>Para cada entero fijo <span class="math inline">\(k\geq1\)</span>, la expresión</p>
 <p><span class="math display">\[
 \frac{n(n-1)\cdots(n-k+1)}{k!}
 \]</span></p>
@@ -878,11 +914,11 @@ P\left(u\leq\frac{X_n-np}{\sqrt{np(1-p)}}\leq v\right)
 <p><span class="math display">\[
 \binom{1/2}2=\frac{(1/2)(-1/2)}2=-\frac18.
 \]</span></p>
-<p>El coeficiente <span class="math inline">\(-1/8\)</span> muestra que la extensión conserva la fórmula polinómica y pierde, en general, la interpretación como cardinalidad.</p>
+<p>La pregunta «¿qué está contando?» nos ha servido también aquí, aunque de un modo algo inesperado. El <span class="math inline">\(-1/8\)</span> no puede contar subconjuntos. Lo que se ha extendido a los exponentes reales es la expresión polinómica que obtuvimos al contarlos. Su valor coincide con el que nos exigía el cuadrado de la serie. Para <span class="math inline">\(k=3,4,\ldots\)</span> la regla sigue dando coeficientes, y ahora ya no hay un último término.</p>
 <section id="por-qué-la-serie-da-la-potencia-correcta" class="level3">
 <h3 class="anchored" data-anchor-id="por-qué-la-serie-da-la-potencia-correcta">¿Por qué la serie da la potencia correcta?</h3>
-<p>Escribir los coeficientes sugiere una serie. Justificar que converge y que su suma es la función deseada requiere un argumento. El siguiente utiliza derivación de series de potencias en el interior de su intervalo de convergencia.</p>
-<p>Sea <span class="math inline">\(c_k=\binom{\alpha}k\)</span>. Por la definición,</p>
+<p>Hay dos asuntos pendientes. Una suma infinita puede no converger y, aunque converja, falta identificar su suma. Para resolver el primero compararemos términos consecutivos. La misma relación que nos permite compararlos nos servirá luego para reconocer la función. En este paso usaremos el criterio del cociente y la derivación de una serie de potencias en el interior de su intervalo de convergencia.</p>
+<p>Sea <span class="math inline">\(c_k=\binom{\alpha}k\)</span>. Para pasar de <span class="math inline">\(c_k\)</span> a <span class="math inline">\(c_{k+1}\)</span> añadimos el factor <span class="math inline">\(\alpha-k\)</span> al numerador y el factor <span class="math inline">\(k+1\)</span> al denominador. Es la regla que nos permitía avanzar dentro de una fila del triángulo de Pascal, escrita ahora en la forma</p>
 <p><span class="math display">\[
 (k+1)c_{k+1}=(\alpha-k)c_k.
 \]</span></p>
@@ -892,7 +928,8 @@ P\left(u\leq\frac{X_n-np}{\sqrt{np(1-p)}}\leq v\right)
 =\frac{|\alpha-k|}{k+1}|x|
 \longrightarrow |x|&lt;1.
 \]</span></p>
-<p>Por el criterio del cociente, <span class="math inline">\(f(x)=\sum_{k=0}^{\infty}c_kx^k\)</span> converge absolutamente en ese intervalo y también en <span class="math inline">\(x=0\)</span>. Derivando término a término obtenemos</p>
+<p>Por el criterio del cociente, <span class="math inline">\(f(x)=\sum_{k=0}^{\infty}c_kx^k\)</span> converge absolutamente para <span class="math inline">\(0&lt;|x|&lt;1\)</span> y en <span class="math inline">\(x=0\)</span> vale <span class="math inline">\(1\)</span>.</p>
+<p>Para identificar la suma, observemos primero que la función que esperamos obtener, <span class="math inline">\(g(x)=(1+x)^\alpha\)</span>, satisface <span class="math inline">\((1+x)g'(x)=\alpha g(x)\)</span>. Veamos qué sucede al derivar <span class="math inline">\(f\)</span>. El coeficiente de <span class="math inline">\(x^k\)</span> en la derivada proviene del término que llevaba <span class="math inline">\(x^{k+1}\)</span> y es precisamente <span class="math inline">\((k+1)c_{k+1}\)</span>. Por tanto,</p>
 <p><span class="math display">\[
 \begin{aligned}
 f'(x)
@@ -901,18 +938,18 @@ f'(x)
 &amp;=\alpha f(x)-xf'(x).
 \end{aligned}
 \]</span></p>
-<p>Por tanto, <span class="math inline">\((1+x)f'(x)=\alpha f(x)\)</span>. Como <span class="math inline">\(1+x&gt;0\)</span> en el intervalo considerado, podemos calcular</p>
+<p>En la última igualdad hemos usado que <span class="math inline">\(\sum_{k\geq0}k c_kx^k=xf'(x)\)</span>. Al pasar ese término a la izquierda queda <span class="math inline">\((1+x)f'(x)=\alpha f(x)\)</span>. Tenemos, pues, dos funciones que satisfacen la misma ecuación y valen <span class="math inline">\(1\)</span> en el origen. Para ver que coinciden, examinemos su cociente <span class="math inline">\(f/g\)</span>, que está definido porque <span class="math inline">\(1+x&gt;0\)</span> en <span class="math inline">\((-1,1)\)</span>.</p>
 <p><span class="math display">\[
 \frac{d}{dx}\left[(1+x)^{-\alpha}f(x)\right]
 =(1+x)^{-\alpha-1}\big[(1+x)f'(x)-\alpha f(x)\big]=0.
 \]</span></p>
-<p>La expresión entre corchetes en el lado izquierdo es constante. En <span class="math inline">\(x=0\)</span> vale <span class="math inline">\(1\)</span>. Acabamos de demostrar que</p>
+<p>El cociente es constante en todo el intervalo y en el origen vale <span class="math inline">\(1\)</span>. Luego <span class="math inline">\(f=g\)</span> y hemos demostrado la fórmula</p>
 <p><span class="math display">\[
 \boxed{\displaystyle
 (1+x)^\alpha=\sum_{k=0}^{\infty}\binom{\alpha}k x^k},
 \qquad |x|&lt;1.
 \]</span></p>
-<p>Los extremos <span class="math inline">\(x=\pm1\)</span> requieren un estudio aparte. Para <span class="math inline">\(\alpha=1/2\)</span> obtenemos</p>
+<p>Para los exponentes enteros no negativos la suma se corta y la igualdad vale para todo <span class="math inline">\(x\)</span>, con la convención del producto vacío. En los demás casos hay que estudiar aparte los extremos <span class="math inline">\(x=\pm1\)</span>. Para <span class="math inline">\(\alpha=1/2\)</span> podemos completar ahora el comienzo que habíamos adivinado,</p>
 <p><span class="math display">\[
 \sqrt{1+x}=1+\frac{x}{2}-\frac{x^2}{8}+\frac{x^3}{16}
 -\frac{5x^4}{128}+\cdots.
@@ -922,31 +959,36 @@ f'(x)
 </section>
 <section id="quién-descubrió-el-binomio" class="level2">
 <h2 class="anchored" data-anchor-id="quién-descubrió-el-binomio">9. ¿Quién descubrió el binomio?</h2>
-<p>La pregunta histórica se vuelve más precisa después de haber hecho las cuentas. Podemos conocer una identidad para el cuadrado, saber contar elecciones, disponer de una tabla para potencias sucesivas o tener una regla para exponentes fraccionarios. Cada uno de estos conocimientos resuelve un problema diferente. Las semejanzas matemáticas entre ellos, por sí solas, tampoco prueban una transmisión directa de una cultura a otra.</p>
+<p>Si se pregunta quién descubrió el binomio, ¿qué habría que mostrar en un manuscrito para dar por resuelta la cuestión? Un dibujo bastaría para explicar el <span class="math inline">\(2\)</span> de <span class="math inline">\(2ab\)</span>. Una tabla podría contener, en su lugar preciso, el <span class="math inline">\(10\)</span> que nos ha ocupado desde el comienzo, sin que en toda la obra apareciese una potencia de una suma. Y acabamos de obtener un coeficiente que jamás encontraremos en esa tabla por muchas filas que le agreguemos. Al buscar los antecedentes de la fórmula conviene averiguar, en cada caso, qué problema tenía entre manos quien hizo el dibujo o construyó la tabla.</p>
 <section id="el-cuadrado-y-la-métrica" class="level3">
 <h3 class="anchored" data-anchor-id="el-cuadrado-y-la-métrica">El cuadrado y la métrica</h3>
-<p>En el libro II, proposición 4, de los <em>Elementos</em>, Euclides corta un segmento en dos. El cuadrado construido sobre el segmento entero equivale a los dos cuadrados construidos sobre las partes y a dos veces el rectángulo comprendido por ellas. Si llamamos <span class="math inline">\(a\)</span> y <span class="math inline">\(b\)</span> a las longitudes, reconocemos <span class="math inline">\((a+b)^2=a^2+2ab+b^2\)</span>. Al trazar por el punto de corte las divisiones correspondientes en ambas direcciones, los dos rectángulos de lados <span class="math inline">\(a\)</span> y <span class="math inline">\(b\)</span> explican geométricamente el <span class="math inline">\(2\)</span>. La escritura algebraica es nuestra.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
-<p>En la tradición sánscrita, la clasificación de versos por sílabas breves y largas dio lugar a procedimientos de enumeración. En notación moderna, al contar los esquemas de <span class="math inline">\(n\)</span> sílabas que contienen exactamente <span class="math inline">\(k\)</span> breves, basta especificar las posiciones de las breves. El número de esquemas es <span class="math inline">\(\binom nk\)</span>.</p>
+<p>Cortemos un segmento en dos partes de longitudes <span class="math inline">\(a\)</span> y <span class="math inline">\(b\)</span> y construyamos un cuadrado sobre el segmento entero. Repitamos la división en un lado contiguo, midiendo desde el vértice común, y tracemos por los puntos de división paralelas a los lados. Aparecen dos cuadrados, de áreas <span class="math inline">\(a^2\)</span> y <span class="math inline">\(b^2\)</span>, y dos rectángulos de área <span class="math inline">\(ab\)</span>. Por mucho que coincidan las áreas de los rectángulos, a nadie se le ocurriría suprimir uno por repetido. Quedaría un hueco en el cuadrado.</p>
+<p>La proposición 4 del libro II de los <em>Elementos</em> de Euclides expresa esta igualdad de áreas. La escritura <span class="math inline">\((a+b)^2=a^2+2ab+b^2\)</span> es nuestra.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
+<p>En la tradición sánscrita se planteó, a propósito de la métrica, un problema que podemos formular sin hacer mención alguna de áreas o de potencias. ¿Cuántos esquemas de cinco sílabas contienen dos breves y tres largas? Si la segunda y la cuarta son breves, las demás han de ser largas. Al indicar dónde van las breves hemos determinado el esquema entero. Reconocemos una de nuestras diez elecciones. En general, para <span class="math inline">\(n\)</span> sílabas con <span class="math inline">\(k\)</span> breves, el recuento da <span class="math inline">\(\binom nk\)</span>.</p>
 <p>Entre los aforismos de Piṅgala y el comentario de Halāyudha, del siglo X, media una larga tradición. En este último encontramos la construcción triangular llamada <em>meru-prastāra</em>. Jayant Shah examina las dificultades de atribuir esa construcción precisa a Piṅgala a partir de un aforismo especialmente escueto. Conviene distinguir la antigüedad del problema métrico de la fecha en que podemos documentar una determinada solución.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
 </section>
 <section id="de-extraer-raíces-a-desarrollar-potencias" class="level3">
 <h3 class="anchored" data-anchor-id="de-extraer-raíces-a-desarrollar-potencias">De extraer raíces a desarrollar potencias</h3>
-<p>En China, los escritos de Yang Hui conservan noticias de los métodos de Jia Xian, del siglo XI, para el cálculo de raíces y la resolución numérica de ecuaciones. En ese contexto aparecen coeficientes organizados triangularmente.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> Podemos entender la utilidad de una tabla de potencias con un ejemplo moderno. Si ya disponemos de una aproximación <span class="math inline">\(u\)</span> a una raíz cúbica y la corregimos en <span class="math inline">\(h\)</span>, necesitamos saber cuánto cambia el cubo. La fila <span class="math inline">\(1,3,3,1\)</span> da</p>
+<p>¿Qué utilidad podría tener la fila <span class="math inline">\(1,3,3,1\)</span> para alguien que quiere extraer una raíz cúbica? Si ha encontrado una primera aproximación <span class="math inline">\(u\)</span> y ensaya una corrección <span class="math inline">\(h\)</span>, necesitará saber en cuánto cambia el cubo al cambiar <span class="math inline">\(u\)</span> por <span class="math inline">\(u+h\)</span>. La fila le da la respuesta,</p>
 <p><span class="math display">\[
 (u+h)^3-u^3=3u^2h+3uh^2+h^3.
 \]</span></p>
-<p>En la matemática medieval escrita en árabe, la historia suele remontarse a al-Karají, en torno al año 1000. Hay un testimonio particularmente concreto en la obra de al-Zanjaní, fallecido en 1262. El pasaje traducido por Mohammad Yadegari desarrolla la potencia de una suma hasta el séptimo grado. Ese texto permite hablar de la circulación de la regla con mayor seguridad que de su primer descubridor.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a></p>
+<p>Por ejemplo, para aproximar <span class="math inline">\(\sqrt[3]{9}\)</span> partamos de <span class="math inline">\(2\)</span> y ensayemos una corrección de una décima. El primer término del incremento ya vale <span class="math inline">\(3\cdot 2^2\cdot 0{,}1=1{,}2\)</span> y faltan aún dos términos positivos. Sin acabar la cuenta sabemos que <span class="math inline">\(2{,}1\)</span> es demasiado grande.</p>
+<p>El ejemplo es moderno. En China, los escritos de Yang Hui conservan noticias de los métodos de Jia Xian, del siglo XI, para extraer raíces y resolver numéricamente ecuaciones. Es en ese contexto donde encontramos coeficientes dispuestos en forma triangular.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></p>
+<p>En la matemática medieval escrita en árabe, la historia suele remontarse a al-Karají, en torno al año 1000. Un testimonio particularmente concreto se encuentra en la obra de al-Zanjaní, fallecido en 1262. El pasaje traducido por Mohammad Yadegari desarrolla la potencia de una suma hasta el séptimo grado.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a> El texto permite documentar la circulación de la regla. Para atribuirle un primer descubridor, o para establecer cómo pasó de una tradición a otra, harían falta testimonios de otra índole.</p>
 </section>
 <section id="pascal-y-el-precio-de-una-partida-inconclusa" class="level3">
 <h3 class="anchored" data-anchor-id="pascal-y-el-precio-de-una-partida-inconclusa">Pascal y el precio de una partida inconclusa</h3>
 <p>El <em>Traité du triangle arithmétique</em>, redactado en 1654 y publicado en 1665, estudia la tabla y reúne entre sus aplicaciones las combinaciones, el reparto de apuestas y las potencias de un binomio. En 1654 Pascal y Fermat habían intercambiado cartas sobre problemas de juegos de azar.<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a></p>
 <p>Consideremos una versión del problema del reparto. A una jugadora, Ana, le falta una victoria para ganar la apuesta. A Beatriz le faltan dos. Cada ronda es independiente, ambas tienen la misma probabilidad de ganarla y no hay empates. Se interrumpe el juego. ¿Cuánto corresponde a cada una de un fondo de 80 pesos?</p>
-<p>Imaginemos que ya hay dos resultados escritos en sobres cerrados. Son igualmente posibles <span class="math inline">\(AA,AB,BA,BB\)</span>. Si Ana gana la primera ronda, el segundo sobre ni siquiera se abre. Aun así, <span class="math inline">\(AA\)</span> y <span class="math inline">\(AB\)</span> representan dos posibilidades diferentes de lo que se había guardado. Beatriz solo gana con <span class="math inline">\(BB\)</span>. Así, las probabilidades son <span class="math inline">\(3/4\)</span> y <span class="math inline">\(1/4\)</span>, y las partes correspondientes son 60 y 20 pesos.</p>
-<p>¿Por qué no contar simplemente los finales efectivos <span class="math inline">\(A,BA,BB\)</span> y darles un tercio a cada uno? Porque el primero tiene probabilidad <span class="math inline">\(1/2\)</span> y los otros dos, <span class="math inline">\(1/4\)</span> cada uno. <strong>Contar casos exige saber cuánto pesa cada caso.</strong> La prolongación a dos rondas permite contar resultados equiprobables.</p>
+<p>Anotemos los desenlaces posibles con la inicial de quien gane cada ronda. La lista es corta. Ana puede ganar de inmediato, <span class="math inline">\(A\)</span>, o perder y ganar después, <span class="math inline">\(BA\)</span>. Beatriz tiene que ganar las dos veces, <span class="math inline">\(BB\)</span>. Parecería que le corresponden a Ana dos tercios del dinero. Antes de pagarle, convendría averiguar si los tres desenlaces son igualmente probables.</p>
+<p>Imaginemos que se han sorteado de antemano los resultados de las dos rondas y que se ha guardado cada resultado en un sobre, el de la primera ronda en el sobre 1 y el de la segunda en el sobre 2. Hay cuatro pares de resultados igualmente probables, <span class="math inline">\(AA\)</span>, <span class="math inline">\(AB\)</span>, <span class="math inline">\(BA\)</span> y <span class="math inline">\(BB\)</span>. En los dos primeros casos se abre el primer sobre, Ana cobra y se va. El segundo sobre queda cerrado.</p>
+<p>Ahí está la dificultad de la primera cuenta. Bajo la sola letra <span class="math inline">\(A\)</span> habíamos reunido dos casos de probabilidad <span class="math inline">\(1/4\)</span> cada uno, mientras que a <span class="math inline">\(BA\)</span> y a <span class="math inline">\(BB\)</span> les correspondía un caso a cada cual. El sobre que nunca se abre nos permite ver por qué el primer desenlace pesa el doble que cualquiera de los otros dos. Si repartimos el fondo en proporción a las probabilidades de ganar, Ana recibirá <span class="math inline">\(3/4\)</span> de los 80 pesos y Beatriz <span class="math inline">\(1/4\)</span>, es decir, 60 y 20 pesos, respectivamente.</p>
 </section>
 <section id="la-frecuencia-observada-y-la-probabilidad" class="level3">
 <h3 class="anchored" data-anchor-id="la-frecuencia-observada-y-la-probabilidad">La frecuencia observada y la probabilidad</h3>
-<p>En la cuarta parte del <em>Ars conjectandi</em>, publicado póstumamente en 1713, Jacob Bernoulli estudió la relación entre la proporción de éxitos observada y la probabilidad subyacente. Una versión de su problema consiste en extraer una piedra de una urna, anotar su color, devolverla y mezclar antes de volver a extraer. El observador desconoce la composición de la urna.<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a> La cuestión consiste en determinar cuántas extracciones bastan para que la frecuencia relativa difiera de la proporción desconocida en menos de una tolerancia prefijada, con una probabilidad también prefijada. La cota de la sección 7 da una respuesta suficiente mediante una demostración moderna.</p>
+<p>Al lanzar el dado conocíamos la probabilidad de éxito y calculábamos con ella la probabilidad de cada anotación. Invirtamos la situación. Tenemos delante una urna opaca con piedras blancas y negras. Podemos sacar una piedra al azar, anotar su color, devolverla y mezclar, tantas veces como queramos. Lo único que se nos prohíbe es abrir la urna y contar las piedras.</p>
+<p>En la cuarta parte del <em>Ars conjectandi</em>, publicado póstumamente en 1713, Jacob Bernoulli estudió la relación entre la frecuencia observada y la probabilidad desconocida.<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a> En nuestra versión de su problema, si deseamos estimar la proporción de piedras blancas, ¿cuántas extracciones bastarán para que el error sea menor que una tolerancia dada con al menos la probabilidad que fijemos de antemano? La cota de la sección 7 da una respuesta moderna. Si admitimos un error de menos de dos puntos porcentuales y pedimos una probabilidad de al menos <span class="math inline">\(15/16\)</span>, bastan diez mil extracciones. Nada en el argumento nos asegura que sean necesarias tantas.</p>
 </section>
 </section>
 <section id="los-dados-de-samuel-pepys" class="level2">
@@ -978,8 +1020,8 @@ f'(x)
 </tr>
 </tbody>
 </table>
-<p>Supongamos que los dados están equilibrados y son independientes. En los tres casos el umbral es la sexta parte del número total de dados. ¿Tienen las mismas probabilidades?</p>
-<p>Usaremos notación moderna. Sea <span class="math inline">\(X_n\)</span> el número de seises en <span class="math inline">\(n\)</span> dados. Para un dado hay una cara favorable y cinco desfavorables. De las <span class="math inline">\(6^n\)</span> tiradas ordenadas, exactamente <span class="math inline">\(\binom nk5^{n-k}\)</span> contienen <span class="math inline">\(k\)</span> seises. Elegimos dónde caen los seises y completamos los demás puestos con cualquiera de las otras cinco caras.</p>
+<p>Supongamos que los dados están equilibrados y que los resultados son independientes. Con seis dados esperamos, en promedio, un seis. Si duplicamos el número de dados, se duplica también el número medio de seises, y si lo triplicamos, se triplica. A cada jugador se le pide, pues, que alcance o sobrepase su propia media. ¿A cuál de los tres le confiaríamos el dinero?</p>
+<p>Llamemos <span class="math inline">\(S_n\)</span> al número de seises en <span class="math inline">\(n\)</span> dados. En este caso <span class="math inline">\(P(S_n=k)\)</span> puede calcularse contando directamente las tiradas. Para ver de dónde salen los números de la cuenta, imaginemos los dados en fila. Si queremos exactamente <span class="math inline">\(k\)</span> seises, elegimos sus lugares de <span class="math inline">\(\binom nk\)</span> maneras. En cada uno de los <span class="math inline">\(n-k\)</span> lugares restantes podemos poner cualquiera de las otras cinco caras. De las <span class="math inline">\(6^n\)</span> tiradas ordenadas, todas igualmente probables, nos sirven <span class="math inline">\(\binom nk 5^{n-k}\)</span>.</p>
 <p>Es más corto contar las formas de perder. En A solo se pierde con cero seises. En B se pierde con cero o uno. En C hay que incluir también el caso de dos seises. Así obtenemos</p>
 <p><span class="math display">\[
 \begin{aligned}
@@ -994,19 +1036,19 @@ P(A)\approx0{,}66510,\quad
 P(B)\approx0{,}61867,\quad
 P(C)\approx0{,}59735.
 \]</span></p>
-<p>La primera apuesta es la más favorable. Como <span class="math inline">\(\mathbb E[X_n]=n/6\)</span>, las tres exigen alcanzar el número medio de seises de su respectivo experimento. La probabilidad de alcanzar la media depende de cómo se reparte la masa a ambos lados de ella y de cuánta se concentra en la media misma.</p>
+<p>Conviene elegir la primera apuesta. Vale la pena examinarla un poco más. La probabilidad de sacar un seis o más con seis dados supera el <span class="math inline">\(66\,\%\)</span>, aun cuando el número medio de seises sea uno. Al calcular la media, una tirada con tres seises aporta tres veces lo que aporta una tirada con uno. Para cobrar la apuesta, en cambio, ambas sirven por igual.</p>
 </section>
 <section id="seis-problemas-resueltos" class="level2">
 <h2 class="anchored" data-anchor-id="seis-problemas-resueltos">11. Seis problemas resueltos</h2>
 <section id="un-coeficiente-sin-desarrollar-toda-la-potencia" class="level3">
 <h3 class="anchored" data-anchor-id="un-coeficiente-sin-desarrollar-toda-la-potencia">1. Un coeficiente sin desarrollar toda la potencia</h3>
 <p>¿Cuál es el coeficiente de <span class="math inline">\(x^7\)</span> en <span class="math inline">\((2-3x)^{10}\)</span>?</p>
-<p><strong>Solución.</strong> Hay que tomar <span class="math inline">\(-3x\)</span> en siete de los diez factores. Los tres restantes aportan <span class="math inline">\(2\)</span>. El coeficiente es</p>
+<p><strong>Solución.</strong> El único modo de obtener el exponente <span class="math inline">\(7\)</span> es tomar <span class="math inline">\(-3x\)</span> de siete paréntesis y <span class="math inline">\(2\)</span> de los tres restantes. Antes de hacer la cuenta podemos anticipar el signo, pues habrá siete factores negativos. Cada elección aporta <span class="math inline">\(2^3(-3)^7\)</span> al coeficiente, y hay <span class="math inline">\(\binom{10}7\)</span> elecciones. Resulta</p>
 <p><span class="math display">\[
 \binom{10}7 2^3(-3)^7
 =120\cdot8\cdot(-2187)=-2\,099\,520.
 \]</span></p>
-<p>El signo proviene de las siete elecciones del término negativo. El <span class="math inline">\(120\)</span> solo cuenta posiciones.</p>
+<p>Si hubiésemos tomado <span class="math inline">\(1\)</span> en lugar de <span class="math inline">\(2\)</span> en los tres paréntesis restantes, la cuenta de posiciones habría sido la misma y el coeficiente habría quedado reducido a la octava parte.</p>
 </section>
 <section id="subconjuntos-con-un-elemento-distinguido" class="level3">
 <h3 class="anchored" data-anchor-id="subconjuntos-con-un-elemento-distinguido">2. Subconjuntos con un elemento distinguido</h3>
@@ -1014,22 +1056,27 @@ P(C)\approx0{,}59735.
 <p><span class="math display">\[
 k\binom nk=n\binom{n-1}{k-1}.
 \]</span></p>
-<p><strong>Solución.</strong> Contemos los pares <span class="math inline">\((S,i)\)</span> tales que <span class="math inline">\(S\subseteq[n]\)</span>, <span class="math inline">\(|S|=k\)</span> e <span class="math inline">\(i\in S\)</span>. Si elegimos primero <span class="math inline">\(S\)</span>, quedan <span class="math inline">\(k\)</span> posibilidades para <span class="math inline">\(i\)</span>. Si elegimos primero <span class="math inline">\(i\)</span>, debemos completar el conjunto con <span class="math inline">\(k-1\)</span> de los <span class="math inline">\(n-1\)</span> elementos restantes. La igualdad resulta de comparar ambas cuentas.</p>
+<p><strong>Solución.</strong> En una fila de <span class="math inline">\(n\)</span> lugares queremos poner <span class="math inline">\(k\)</span> marcas y encerrar una de ellas en un círculo. El dibujo terminado queda descrito por un par <span class="math inline">\((S,i)\)</span>, donde <span class="math inline">\(S\subseteq[n]\)</span> es el conjunto de lugares marcados, <span class="math inline">\(|S|=k\)</span> e <span class="math inline">\(i\in S\)</span>.</p>
+<p>Podemos poner las <span class="math inline">\(k\)</span> marcas y decidir luego a cuál de ellas le dibujamos el círculo. Hay <span class="math inline">\(\binom nk\)</span> maneras de ponerlas y <span class="math inline">\(k\)</span> de elegir la que distinguiremos. Si empezamos por dibujar el círculo, tenemos <span class="math inline">\(n\)</span> lugares para él. Una marca queda obligada a ir allí y faltan <span class="math inline">\(k-1\)</span> por distribuir en los <span class="math inline">\(n-1\)</span> lugares restantes. Ambas cuentas dan una vez cada dibujo terminado.</p>
 </section>
 <section id="qué-coeficientes-son-máximos" class="level3">
 <h3 class="anchored" data-anchor-id="qué-coeficientes-son-máximos">3. ¿Qué coeficientes son máximos?</h3>
 <p>Determine los valores de <span class="math inline">\(k\)</span> para los cuales <span class="math inline">\(\binom nk\)</span> alcanza su máximo, con <span class="math inline">\(n\geq1\)</span> fijo.</p>
-<p><strong>Solución.</strong> El cociente de dos términos consecutivos es <span class="math inline">\((n-k)/(k+1)\)</span>. Es mayor que uno si <span class="math inline">\(2k&lt;n-1\)</span>, igual a uno si <span class="math inline">\(2k=n-1\)</span> y menor que uno si <span class="math inline">\(2k&gt;n-1\)</span>.</p>
+<p><strong>Solución.</strong> La simetría por sí sola no resuelve el problema. También la fila <span class="math inline">\(5,2,1,2,5\)</span> es simétrica y tiene en el centro su menor término. Averigüemos hasta dónde aumenta la fila del binomio. Al pasar del lugar <span class="math inline">\(k\)</span> al <span class="math inline">\(k+1\)</span> multiplicamos por <span class="math inline">\((n-k)/(k+1)\)</span>. Este cociente es mayor que uno si <span class="math inline">\(2k&lt;n-1\)</span>, igual a uno si <span class="math inline">\(2k=n-1\)</span> y menor que uno si <span class="math inline">\(2k&gt;n-1\)</span>.</p>
 <p>Si <span class="math inline">\(n=2m\)</span>, los coeficientes crecen estrictamente hasta <span class="math inline">\(k=m\)</span> y decrecen a partir de allí. Si <span class="math inline">\(n=2m+1\)</span>, los máximos se alcanzan en <span class="math inline">\(k=m\)</span> y <span class="math inline">\(k=m+1\)</span>. En particular, la fila de orden cinco tiene dos máximos iguales a diez.</p>
 </section>
 <section id="dos-muestras-de-una-misma-urna" class="level3">
 <h3 class="anchored" data-anchor-id="dos-muestras-de-una-misma-urna">4. Dos muestras de una misma urna</h3>
 <p>Una urna contiene tres piedras blancas y dos negras. ¿Qué probabilidad hay de extraer exactamente una blanca en dos extracciones, con reposición y sin ella?</p>
-<p><strong>Solución.</strong> Con reposición y mezcla, los ensayos son independientes y obtenemos</p>
+<p><strong>Solución.</strong> Supongamos que cada piedra tiene la misma probabilidad de ser extraída. Con reposición y mezcla, la segunda extracción se hace en las mismas condiciones que la primera. Podemos sacar primero la blanca y luego la negra o en el orden inverso. Los dos sucesos son disjuntos y tienen la misma probabilidad. Su suma es</p>
 <p><span class="math display">\[
 2\cdot\frac35\cdot\frac25=\frac{12}{25}.
 \]</span></p>
-<p>Sin reposición, las parejas de piedras distintas son equiprobables. De las <span class="math inline">\(\binom52=10\)</span> parejas, hay <span class="math inline">\(3\cdot2=6\)</span> con una piedra de cada color. La probabilidad es <span class="math inline">\(6/10=3/5\)</span>. La primera extracción cambia la composición disponible para la segunda. Este es un ejemplo de distribución hipergeométrica.</p>
+<p>Si no devolvemos la primera piedra, la segunda extracción se hace entre cuatro. Cuando ha salido una blanca quedan dos negras. Cuando ha salido una negra quedan tres blancas. La cuenta da</p>
+<p><span class="math display">\[
+\frac35\cdot\frac24+\frac25\cdot\frac34=\frac35.
+\]</span></p>
+<p>Podemos comprobarlo numerando las piedras y sacando dos a la vez. De las <span class="math inline">\(\binom52=10\)</span> parejas equiprobables, hay <span class="math inline">\(3\cdot2=6\)</span> con una piedra de cada color. Volvemos a obtener <span class="math inline">\(6/10=3/5\)</span>. El número de blancas en esta muestra sin reposición tiene distribución hipergeométrica.</p>
 </section>
 <section id="sumar-cuadrados-de-coeficientes" class="level3">
 <h3 class="anchored" data-anchor-id="sumar-cuadrados-de-coeficientes">5. Sumar cuadrados de coeficientes</h3>
@@ -1038,7 +1085,7 @@ k\binom nk=n\binom{n-1}{k-1}.
 \sum_{k=0}^{n}{\binom nk}^2=\binom{2n}n.
 \]</span></p>
 <p><strong>Solución.</strong> Hay <span class="math inline">\(\binom{2n}n\)</span> maneras de escoger el subconjunto. Si se eligen <span class="math inline">\(k\)</span> elementos de <span class="math inline">\(A\)</span>, hay que elegir <span class="math inline">\(n-k\)</span> de <span class="math inline">\(B\)</span>. Para ese valor de <span class="math inline">\(k\)</span> tenemos <span class="math inline">\(\binom nk\binom n{n-k}={\binom nk}^2\)</span> posibilidades. Al sumar sobre todos los valores de <span class="math inline">\(k\)</span> contamos cada conjunto exactamente una vez.</p>
-<p>También podemos buscar el coeficiente de <span class="math inline">\(x^n\)</span> en ambos miembros de <span class="math inline">\((1+x)^n(1+x)^n=(1+x)^{2n}\)</span>. Elegir <span class="math inline">\(x^k\)</span> en el primer factor obliga a elegir <span class="math inline">\(x^{n-k}\)</span> en el segundo.</p>
+<p>El mismo argumento admite una lectura algebraica. Busquemos el coeficiente de <span class="math inline">\(x^n\)</span> en ambos miembros de <span class="math inline">\((1+x)^n(1+x)^n=(1+x)^{2n}\)</span>. En la izquierda, si del desarrollo de la primera potencia tomamos el término de grado <span class="math inline">\(k\)</span>, del de la segunda tendremos que tomar el de grado <span class="math inline">\(n-k\)</span>. La única libertad que nos queda es la que teníamos al decidir cuántos elementos tomar de <span class="math inline">\(A\)</span>.</p>
 </section>
 <section id="un-cuadrado-en-el-que-desaparece-el-dos" class="level3">
 <h3 class="anchored" data-anchor-id="un-cuadrado-en-el-que-desaparece-el-dos">6. Un cuadrado en el que desaparece el dos</h3>
@@ -1055,27 +1102,60 @@ AB=\begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix},
 \qquad
 BA=\begin{pmatrix}0&amp;0\\0&amp;1\end{pmatrix}.
 \]</span></p>
-<p>Por tanto, <span class="math inline">\((A+B)^2=AB+BA\)</span> es la identidad, mientras que <span class="math inline">\(2AB\)</span> tiene entradas diagonales <span class="math inline">\(2\)</span> y <span class="math inline">\(0\)</span>. La distributividad sigue produciendo las cuatro elecciones. Lo que falla es la identificación de las dos palabras centrales.</p>
+<p>Así, <span class="math inline">\((A+B)^2=AB+BA\)</span> es la matriz identidad, mientras que <span class="math inline">\(2AB\)</span> tiene entradas diagonales <span class="math inline">\(2\)</span> y <span class="math inline">\(0\)</span>. Podemos incluso señalar el lugar donde se habría cometido el error. Al reemplazar <span class="math inline">\(BA\)</span> por otro <span class="math inline">\(AB\)</span> habríamos trasladado el <span class="math inline">\(1\)</span> de la esquina inferior derecha a la superior izquierda.</p>
 </section>
 </section>
 <section id="el-coeficiente-de-un-monomio" class="level2">
 <h2 class="anchored" data-anchor-id="el-coeficiente-de-un-monomio">12. El coeficiente de un monomio</h2>
-<p>Ya podemos reconstruir la quinta potencia a partir del coeficiente por el que comenzamos. Los términos extremos tienen coeficiente uno. Los que contienen una sola <span class="math inline">\(a\)</span> o una sola <span class="math inline">\(b\)</span> tienen coeficiente cinco. Los dos restantes corresponden a subconjuntos de dos o tres elementos y tienen coeficiente diez. Por tanto,</p>
+<p>¿Cuántas veces escribimos <span class="math inline">\(a^3b^2\)</span> al desarrollar la quinta potencia? Si nos atenemos a la expresión que solemos entregar como respuesta, una sola vez.</p>
 <p><span class="math display">\[
 \begin{aligned}
 (a+b)^5={}&amp;a^5+5a^4b+10a^3b^2\\
            &amp;+10a^2b^3+5ab^4+b^5.
 \end{aligned}
 \]</span></p>
-<p>Para pasar del término <span class="math inline">\(10a^3b^2\)</span> a una probabilidad basta sustituir <span class="math inline">\(a=1-p\)</span> y <span class="math inline">\(b=p\)</span>. La interpretación del diez permanece intacta. Cuenta los subconjuntos de dos índices de <span class="math inline">\([5]\)</span>. La independencia de los ensayos y la constancia de <span class="math inline">\(p\)</span> hacen que cada uno contribuya con el mismo valor <span class="math inline">\(p^2(1-p)^3\)</span>.</p>
+<p>El <span class="math inline">\(10\)</span> que precede a <span class="math inline">\(a^3b^2\)</span> es cuanto queda en esa línea de las diez multiplicaciones que nos ahorramos al contar los pares de lugares. Se ha conservado el número de elecciones y se ha perdido la posibilidad de distinguir una de otra.</p>
+<p>Podemos recuperar parte de esa información con una modificación mínima. Escribamos en el segundo paréntesis <span class="math inline">\(a+tb\)</span> y dejemos los otros cuatro como estaban. De las diez elecciones, cuatro toman la <span class="math inline">\(b\)</span> del segundo paréntesis, pues la otra <span class="math inline">\(b\)</span> puede ocupar cualquiera de los cuatro lugares restantes. Las otras seis toman allí la <span class="math inline">\(a\)</span>. Por eso, en</p>
+<p><span class="math display">\[
+(a+b)(a+tb)(a+b)^3
+\]</span></p>
+<p>el coeficiente de <span class="math inline">\(a^3b^2\)</span>, considerado como polinomio en <span class="math inline">\(t\)</span>, es <span class="math inline">\(6+4t\)</span>. Con <span class="math inline">\(t=1\)</span> recuperamos el diez y con <span class="math inline">\(t=0\)</span> quedan solo las seis elecciones que prescinden de aquella <span class="math inline">\(b\)</span>. Mientras dejemos la <span class="math inline">\(t\)</span> escrita, todavía podemos distinguir lo que ocurrió con los dos productos del comienzo. En <span class="math inline">\(ababa\)</span> la segunda letra era una <span class="math inline">\(b\)</span> y ahora leemos <span class="math inline">\(a(tb)aba\)</span>. En <span class="math inline">\(baaab\)</span> no ha cambiado una sola letra.</p>
+<section id="y-al-derivar-un-producto" class="level3">
+<h3 class="anchored" data-anchor-id="y-al-derivar-un-producto">¿Y al derivar un producto?</h3>
+<p>Volvamos a la pregunta del comienzo. ¿Qué hace un «cinco sobre dos» en la quinta derivada de un producto? Para averiguar qué cuenta bastará conocer una regla de derivación. Quien todavía no haya estudiado cálculo puede seguir la cuenta tomando la prima que se escribe junto a una letra como una marca. Cada vez que derivamos un producto de dos funciones obtenemos dos sumandos. En uno le ponemos una prima más al primer factor y en el otro se la ponemos al segundo. Así,</p>
+<p><span class="math display">\[
+(fg)'=f'g+fg'.
+\]</span></p>
+<p>Derivemos otra vez, cuidando de dejar separados los sumandos que provienen de cada producto.</p>
+<p><span class="math display">\[
+\begin{aligned}
+(fg)''&amp;=(f''g+f'g')+(f'g'+fg'')\\
+      &amp;=f''g+2f'g'+fg''.
+\end{aligned}
+\]</span></p>
+<p>El primer <span class="math inline">\(f'g'\)</span> viene de derivar <span class="math inline">\(g\)</span> cuando <span class="math inline">\(f\)</span> ya había sido derivada. El segundo viene de derivar <span class="math inline">\(f\)</span> cuando <span class="math inline">\(g\)</span> ya había sido derivada. En la última línea se ha perdido la noticia de cuál de las dos funciones derivamos primero. Nos queda el <span class="math inline">\(2\)</span>.</p>
+<p>Si derivamos el producto cinco veces en total, antes de reunir términos semejantes encontraremos varias veces <span class="math inline">\(f'''g''\)</span>. Aquí están las cinco cosas que buscábamos. Son las cinco ocasiones en que, al seguir la formación de un sumando, podemos derivar uno u otro factor. Para que al final haya dos primas en <span class="math inline">\(g\)</span>, ¿en cuáles de esas cinco ocasiones la habremos derivado?</p>
+<p>Probemos con la segunda y la cuarta. Sigamos únicamente el sumando que nos interesa en cada paso.</p>
+<p><span class="math display">\[
+fg\ \longrightarrow\ f'g\ \longrightarrow\ f'g'
+\ \longrightarrow\ f''g'\ \longrightarrow\ f''g''
+\ \longrightarrow\ f'''g''.
+\]</span></p>
+<p>Si derivamos <span class="math inline">\(g\)</span> la primera y la última vez llegamos al mismo resultado. Para abreviar la escritura, pongamos <span class="math inline">\(a\)</span> cada vez que derivemos <span class="math inline">\(f\)</span> y <span class="math inline">\(b\)</span> cada vez que derivemos <span class="math inline">\(g\)</span>. Las dos cuentas que acabamos de hacer se escriben <span class="math inline">\(ababa\)</span> y <span class="math inline">\(baaab\)</span>.</p>
+<p>Hay, pues, <span class="math inline">\(\binom52=10\)</span> sumandos que se reúnen en <span class="math inline">\(10f'''g''\)</span>. En general, de las <span class="math inline">\(n\)</span> veces que vamos a derivar, elegimos las <span class="math inline">\(k\)</span> en que le tocará a <span class="math inline">\(g\)</span>. Las <span class="math inline">\(n-k\)</span> restantes le corresponden a <span class="math inline">\(f\)</span>. Cada elección produce un sumando, y al reunirlos obtenemos la <em>regla de Leibniz</em>. Si <span class="math inline">\(f\)</span> y <span class="math inline">\(g\)</span> admiten derivadas hasta el orden <span class="math inline">\(n\)</span>, denotamos por <span class="math inline">\(f^{(j)}\)</span> la derivada de orden <span class="math inline">\(j\)</span> de <span class="math inline">\(f\)</span>, con <span class="math inline">\(f^{(0)}=f\)</span>, y análogamente para <span class="math inline">\(g\)</span>. Entonces</p>
+<p><span class="math display">\[
+(fg)^{(n)}=\sum_{k=0}^{n}\binom nk f^{(n-k)}g^{(k)}.
+\]</span></p>
+<p>Si me hubiesen preguntado, al ver el producto <span class="math inline">\(fg\)</span>, cuáles eran las cinco cosas entre las que había que elegir dos, habría podido pasar un buen rato mirando los dos factores. Las cinco cosas eran las cinco veces que iba a derivar.</p>
+</section>
 </section>
 <section id="apéndice.-una-aplicación-a-los-patrones-rítmicos" class="level2">
 <h2 class="anchored" data-anchor-id="apéndice.-una-aplicación-a-los-patrones-rítmicos">Apéndice. Una aplicación a los patrones rítmicos</h2>
-<p>Fijemos el primer pulso de un compás de cinco pulsos. En cada posición puede haber un golpe débil, que representaremos por <span class="math inline">\(a\)</span>, o uno acentuado, que representaremos por <span class="math inline">\(b\)</span>. Con dos acentos existen <span class="math inline">\(\binom52=10\)</span> patrones. Por ejemplo, <span class="math inline">\(bbaaa\)</span> y <span class="math inline">\(ababa\)</span> son distintos como secuencias y coinciden al reducirlos al monomio <span class="math inline">\(a^3b^2\)</span>.</p>
+<p>Marquemos cinco pulsos a intervalos iguales, dando un golpe en cada uno. Llamemos <span class="math inline">\(a\)</span> a un golpe débil y <span class="math inline">\(b\)</span> a uno acentuado. Probemos primero <span class="math inline">\(ababa\)</span> y luego <span class="math inline">\(baaab\)</span>, cuidando de que el primer pulso ocupe siempre el mismo lugar. En la quinta potencia pudimos reunir los dos productos. Al derivar también reunimos los dos sumandos. En cuanto damos los golpes, se oye la diferencia. Con dos acentos hay <span class="math inline">\(\binom52=10\)</span> patrones, todos con el mismo monomio <span class="math inline">\(a^3b^2\)</span>.</p>
 <div class="ma-bn" id="ma-bn-ritmo" hidden="">
 <div class="bn-label">Laboratorio 2 · Ritmo</div>
 <div class="bn-title">Cinco golpes, una partitura</div>
-<div>Activa o quita acentos. Prueba a mover uno sin cambiar el total. ¿Qué cambia al escuchar y qué se conserva en el producto?</div>
+<div>Escucha los acentos en los pulsos 2 y 4. Luego pásalos al 1 y al 5. ¿Qué cambia al escuchar y qué se conserva en el producto?</div>
 <div class="bn-beats"></div>
 <div class="bn-ctrl"><button class="bn-main" type="button">▶ Escuchar</button><button type="button">Otro patrón con igual número de acentos</button></div>
 <div class="bn-footer" aria-live="polite"></div><div class="bn-msg bn-muted" role="status"></div>
@@ -1084,7 +1164,7 @@ BA=\begin{pmatrix}0&amp;0\\0&amp;1\end{pmatrix}.
 (function(){
 const r=document.getElementById('ma-bn-ritmo'), grid=r.querySelector('.bn-beats'), foot=r.querySelector('.bn-footer');
 const [play,other]=r.querySelectorAll('button'), beats=[], digits='⁰¹²³⁴⁵';
-let seq='11000',ctx;
+let seq='01010',ctx;
 const patterns=Array.from({length:32},(_,i)=>(31-i).toString(2).padStart(5,'0'));
 const count=s=>s.split('1').length-1;
 const power=(v,n)=>n===0?'':v+(n===1?'':digits[n]);
@@ -1121,12 +1201,20 @@ finally{buttons.forEach(b=>b.disabled=false)}
 draw();r.hidden=false;
 })();
 </script>
-<p>¿Qué cambia si el patrón se repite cíclicamente y se consideran equivalentes dos secuencias que solo difieren por una rotación? Los dos acentos pueden ser vecinos en el círculo o quedar separados por un pulso en el trayecto más corto. Los representantes <span class="math inline">\(bbaaa\)</span> y <span class="math inline">\(babaa\)</span> dan cinco rotaciones distintas cada uno. En total quedan dos clases.</p>
-<p>La división por cinco funciona porque las dos clases tienen el mismo tamaño. Para cuatro pulsos y dos acentos, en cambio, <span class="math inline">\(bbaa\)</span> tiene cuatro rotaciones distintas y <span class="math inline">\(baba\)</span> solo dos. Las seis secuencias vuelven a formar dos clases, pero dividir seis por cuatro daría una respuesta incorrecta. Esta es precisamente la razón para verificar, en la deducción de la fórmula factorial, que cada subconjunto de <span class="math inline">\(k\)</span> elementos admite el mismo número de ordenaciones.</p>
+<p>Repitamos ahora <span class="math inline">\(baaab\)</span> varias veces sin hacer pausa entre una vuelta y la siguiente. Los dos acentos, tan apartados en la escritura, se oyen uno al lado del otro. Basta empezar a leer en el último golpe para obtener <span class="math inline">\(bbaaa\)</span>. Si renunciamos a fijar el comienzo del ciclo, convendremos en considerar equivalentes los patrones que se obtienen uno de otro por rotación.</p>
+<p>En un círculo de cinco pulsos, o bien los acentos son vecinos, o bien hay un pulso débil entre ellos por el camino más corto. El primer caso tiene por representante a <span class="math inline">\(bbaaa\)</span> y el segundo a <span class="math inline">\(babaa\)</span>. Cada uno da cinco rotaciones distintas. Así se reparten los diez patrones en dos clases de cinco.</p>
+<p>Parecería que para hacer la cuenta bastaba dividir por el número de pulsos. Ensayemos la regla con cuatro pulsos y dos acentos. Hay <span class="math inline">\(\binom42=6\)</span> patrones. Al empezar la lectura sucesivamente en cada uno de los cuatro lugares obtenemos</p>
+<p><span class="math display">\[
+\begin{array}{cccc}
+bbaa&amp;baab&amp;aabb&amp;abba\\
+baba&amp;abab&amp;baba&amp;abab.
+\end{array}
+\]</span></p>
+<p>En la primera fila hay cuatro patrones distintos. En la segunda, al llegar al tercer lugar ya hemos vuelto al principio. Quedan dos clases, una de cuatro elementos y otra de dos. Ahora se ve por qué, para dividir por <span class="math inline">\(k!\)</span>, nos tomamos el trabajo de probar que <em>cada</em> subconjunto se había contado el mismo número de veces. Basta golpear sobre la mesa las dos filas para advertir la diferencia. El primer patrón necesita cuatro pulsos para volver a empezar. Al segundo le bastan dos.</p>
 </section>
 <section id="fuentes-y-notas-de-lectura" class="level2">
 <h2 class="anchored" data-anchor-id="fuentes-y-notas-de-lectura">Fuentes y notas de lectura</h2>
-<p>Las demostraciones y los ejemplos numéricos se presentan en notación actual. Para distinguir las reconstrucciones matemáticas de los testimonios históricos, se indican a continuación los textos y estudios que sustentan cada episodio.</p>
+<p>Las demostraciones y los cálculos están escritos en notación actual. Las notas remiten a las fuentes de cada episodio y distinguen los ejemplos históricos de las reconstrucciones modernas.</p>
 
 
 </section>
