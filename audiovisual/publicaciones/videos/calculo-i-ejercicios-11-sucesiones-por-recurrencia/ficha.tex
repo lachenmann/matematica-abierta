@@ -1,0 +1,255 @@
+% !TeX program = xelatex
+% Compilar con XeLaTeX. Las tipografías están en la carpeta fuentes/.
+\RequirePackage{fix-cm}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=19mm,right=19mm,top=25mm,bottom=24mm,
+  headheight=24pt,headsep=13pt,footskip=31pt]{geometry}
+\usepackage[no-math]{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Sucesiones por recurrencia},
+  pdfsubject={Cálculo I. Ejercicios resueltos 11. Sucesiones},
+  pdfkeywords={Matemática Abierta, recurrencia, sucesiones monótonas, método de Herón, convergencia}}
+\setmainfont[Path=fuentes/,Extension=.ttf,UprightFont=Lora_400Regular,BoldFont=Lora_700Bold,ItalicFont=Lora_400Regular,ItalicFeatures={FakeSlant=0.2}]{Lora_400Regular}
+\setsansfont[Path=fuentes/,Extension=.ttf,UprightFont=DMSans_400Regular,BoldFont=DMSans_700Bold]{DMSans_400Regular}
+\definecolor{tinta}{HTML}{142831}
+\definecolor{petroleo}{HTML}{00635F}
+\definecolor{ocre}{HTML}{965819}
+\definecolor{gris}{HTML}{4B626C}
+\definecolor{linea}{HTML}{AFC2C3}
+\definecolor{cuadro}{HTML}{D4DFE1}
+\definecolor{eje}{HTML}{789399}
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1em}
+\raggedright
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{petroleo}\sffamily\bfseries\fontsize{12}{14}\selectfont Matemática Abierta}
+\fancyhead[R]{\color{gris}\sffamily\bfseries\fontsize{9}{11}\selectfont
+  CÁLCULO I\hspace{9pt}\textcolor{ocre}{/}\hspace{9pt}EJERCICIOS RESUELTOS\hspace{6pt}\textcolor{ocre}{11}}
+\fancyfoot[L]{\color{gris}\sffamily\fontsize{9.5}{11}\selectfont
+  Sucesiones\hspace{8pt}\textcolor{ocre}{·}\hspace{8pt}Sucesiones por recurrencia}
+\fancyfoot[R]{\color{petroleo}\sffamily\bfseries\fontsize{10}{11}\selectfont
+  \thepage\hspace{5pt}\textcolor{gris}{/}\hspace{5pt}5}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{petroleo}\leaders\hrule height .7pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{linea}\leaders\hrule height .5pt\hfill}}
+\renewcommand{\footruleskip}{7pt}
+
+\newcommand{\rotulo}[1]{{\sffamily\bfseries\fontsize{9.3}{11}\selectfont\color{ocre}#1\par}}
+\newcommand{\titulo}[1]{{\fontsize{22.8}{27}\selectfont\bfseries#1\par}}
+\newcommand{\paso}[1]{{\sffamily\bfseries\color{petroleo}\fontsize{12.5}{15}\selectfont#1\par}\nobreak\vspace{3pt}}
+\newcommand{\formula}[1]{{\centering\fontsize{14}{17}\selectfont\color{petroleo}$\displaystyle #1$\par}}
+\newcommand{\cabecera}[3]{%
+  \pdfbookmark[1]{#1. #2}{sol#1}\rotulo{SOLUCIÓN\enspace #1}\vspace{4pt}
+  \titulo{#2}\vspace{12pt}\formula{#3}\vspace{13pt}
+  {\color{linea}\hrule height .5pt}\vspace{12pt}}
+\newcommand{\respuesta}[1]{%
+  \vfill
+  {\color{linea}\hrule height .5pt}\vspace{10pt}
+  \rotulo{CONCLUSIÓN}\vspace{3pt}\formula{#1}\vspace{6pt}}
+\newcommand{\ejercicio}[2]{%
+  \begin{minipage}{\linewidth}
+    \begin{minipage}[c]{.12\linewidth}{\sffamily\bfseries\color{ocre}\fontsize{16}{18}\selectfont #1}\end{minipage}%
+    \begin{minipage}[c]{.88\linewidth}#2\end{minipage}\par\vspace{7pt}
+    \begin{tikzpicture}[x=\linewidth,y=1pt]
+      \foreach \k in {0,...,35} {\draw[cuadro,line width=.32pt] ({\k/35},0)--({\k/35},101.5);}
+      \foreach \k in {0,...,7} {\draw[cuadro,line width=.32pt] (0,{\k*14.5})--(1,{\k*14.5});}
+    \end{tikzpicture}
+  \end{minipage}\par}
+% Estilos de los gráficos.
+\tikzset{
+  base/.style={eje,line width=.8pt,{Stealth[length=5pt]}-{Stealth[length=5pt]}},
+  tramo/.style={petroleo,line width=2.4pt},
+  punto/.style={circle,minimum size=6.4pt,inner sep=0pt,fill=petroleo},
+  hueco/.style={circle,minimum size=6.5pt,inner sep=0pt,draw=ocre,line width=1.4pt,fill=white},
+  cifra/.style={font=\normalsize,text=tinta,inner sep=2pt},
+  marca/.style={line width=.8pt,eje}}
+
+\begin{document}
+\color{tinta}
+\fontsize{11}{15.6}\selectfont
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}\setlength{\abovedisplayshortskip}{5pt}\setlength{\belowdisplayshortskip}{6pt}
+\newcommand{\figura}[1]{\par\begingroup\centering #1\par\endgroup}
+\newcommand{\nota}[1]{\par\vspace{3pt}{\centering\color{gris}\sffamily\fontsize{10}{12}\selectfont #1\par}}
+\newcommand{\reto}[2]{\pdfbookmark[1]{Desafío}{des}\rotulo{DESAFÍO}\vspace{4pt}
+  \titulo{#1}\vspace{12pt}\formula{#2}\vspace{13pt}
+  {\color{linea}\hrule height .5pt}\vspace{12pt}}
+\pdfbookmark[1]{Ejercicios}{ej}\rotulo{ANTES DE VER EL VIDEO}\vspace{4pt}
+\titulo{Sucesiones por recurrencia}\vspace{7pt}
+En una sucesión definida por recurrencia, cada término se calcula a partir del anterior. Una sucesión creciente y acotada superiormente tiene límite. También lo tiene una sucesión decreciente y acotada inferiormente. En estos ejercicios, distingue dos preguntas. ¿Existe el límite? Si existe, ¿cuánto vale?\par
+\vfill
+\ejercicio{01}{Sea $a_1=1$ y $a_{n+1}=\sqrt{2a_n+3}$ para $n\ge 1$. Demuestra que la sucesión tiene límite y encuéntralo.}
+\vfill
+\ejercicio{02}{Sea $x_1>0$ y $x_{n+1}=\dfrac12\left(x_n+\dfrac{10}{x_n}\right)$ para $n\ge 1$. Demuestra que la sucesión tiene como límite $\sqrt{10}$.}
+\vfill
+\ejercicio{03}{Sea $b_1=1$ y $b_{n+1}=2b_n+1$ para $n\ge 1$. Un estudiante llama $L$ al límite, escribe $L=2L+1$ y concluye que $L=-1$. ¿Dónde está el error?}
+\vfill
+\rotulo{DESAFÍO}\vspace{3pt}
+Vuelve a la primera sucesión, pero ahora empieza en $a_1=11$. ¿Tiene límite? ¿Cuál es? Prueba unos pasos con la calculadora y fíjate en qué cambia y qué se mantiene en la demostración.\par
+\newpage
+
+\cabecera{01}{Raíces dentro de raíces}{a_1=1,\qquad a_{n+1}=\sqrt{2a_n+3},\qquad n\ge1}
+\paso{Un techo para todos los términos}
+Al empezar en $1$ obtenemos $\sqrt5$, luego $\sqrt{2\sqrt5+3}$ y así sucesivamente. La calculadora sugiere que los términos se acercan al $3$ por debajo. Probemos por inducción que $0<a_n<3$. Vale para $a_1=1$. Si vale para $a_n$, entonces
+\[
+ 0<2a_n+3<9 \quad\Longrightarrow\quad 0<a_{n+1}<3 .
+\]
+\vfill
+\paso{Comparar dos términos consecutivos}
+Como ambos son positivos, podemos comparar sus cuadrados.
+\[
+ a_{n+1}^2-a_n^2=2a_n+3-a_n^2=(3-a_n)(1+a_n)>0.
+\]
+Los dos factores son positivos. Luego $a_{n+1}>a_n$. La sucesión crece y está acotada superiormente por $3$, de modo que tiene límite. Llamémoslo $L$.\par
+\vfill
+\paso{Calcular el valor}
+La sucesión $(a_{n+1})$ es la misma lista a partir del segundo término. También tiende a $L$. Al tomar límites en $a_{n+1}^2=2a_n+3$, obtenemos
+\[
+ L^2=2L+3 \quad\Longleftrightarrow\quad (L-3)(L+1)=0 .
+\]
+Como $a_n\ge 1$ para todo $n$, se tiene $L\ge1$. Esto descarta la raíz $-1$.\par
+\vfill
+\begin{minipage}[c]{.49\linewidth}
+\paso{Seguir la escalera}
+Desde $(1,0)$ subimos hasta la curva \mbox{$y=\sqrt{2x+3}$}. Avanzamos en horizontal hasta la recta \mbox{$y=x$}. La altura alcanzada es la nueva abscisa. Al repetir estos pasos nos acercamos a $(3,3)$.\par
+\end{minipage}\hfill
+\begin{minipage}[c]{.48\linewidth}
+\figura{\begin{tikzpicture}[x=1.19cm,y=1.19cm]
+ \draw[eje,-{Stealth}] (0,0)--(3.86,0) node[right] {$x$};
+ \draw[eje,-{Stealth}] (0,0)--(0,3.78) node[above] {$y$};
+ \foreach \i in {1,2,3}{
+   \draw[eje] (\i,.05)--(\i,-.05) node[below,text=tinta,font=\small] {$\i$};
+   \draw[eje] (.05,\i)--(-.05,\i) node[left,text=tinta,font=\small] {$\i$};
+ }
+ \draw[petroleo,thick,domain=0:3.65,samples=90] plot (\x,{sqrt(2*\x+3)});
+ \draw[gris,thick] (0,0)--(3.59,3.59);
+ \draw[ocre,line width=1.3pt] (1,0) |- (2.236068,2.236068) |- (2.733521,2.733521) |- (2.909818,2.909818) |- (2.969787,2.969787);
+ \node[punto,fill=ocre] at (3,3) {};
+ \node[above left,text=ocre] at (3,3) {$(3,3)$};
+\end{tikzpicture}}
+\end{minipage}\par
+\respuesta{\lim_{n\to\infty} a_n=3}
+\newpage
+
+\cabecera{02}{Una raíz cuadrada hecha a mano}{x_1>0,\qquad x_{n+1}=\frac12\left(x_n+\frac{10}{x_n}\right),\qquad n\ge1}
+\paso{Rectángulos de área 10}
+Si un lado mide $x_n$, el otro mide $10/x_n$. El método de Herón toma el promedio de los dos como nuevo lado. A partir de $4$ obtenemos los siguientes rectángulos, dibujados a la misma escala.\par
+\vspace{7pt}
+\figura{\begin{tikzpicture}[x=.65cm,y=.65cm]
+ \foreach \cx/\a/\t/\b in {0/4/{4}/{2{,}5},8/3.25/{3{,}25}/{3{,}077},16/3.16346154/{3{,}1635}/{3{,}1611}}{
+   \pgfmathsetmacro{\h}{10/\a}
+   \draw[petroleo,fill=petroleo!8,line width=1pt] (\cx-\a/2,0) rectangle (\cx+\a/2,\h);
+   \node[text=petroleo] at (\cx,\h/2) {$10$};
+   \node[above] at (\cx,\h) {$\t$};
+   \node[right] at (\cx+\a/2,\h/2) {$\b$};
+ }
+\end{tikzpicture}}
+\nota{Las longitudes están redondeadas. Los tres rectángulos tienen la misma área.}
+\vfill
+\paso{Un piso a partir del segundo término}
+Si $x_n>0$, también $10/x_n>0$ y su promedio es positivo. Por inducción todos los términos son positivos. Para cualquier $n\ge1$,
+\[
+ x_{n+1}-\sqrt{10}
+ =\frac{x_n^2-2\sqrt{10}\,x_n+10}{2x_n}
+ =\frac{(x_n-\sqrt{10})^2}{2x_n}\ge0.
+\]
+Así, $x_n\ge\sqrt{10}$ para $n\ge2$, aunque $x_1$ esté por debajo de $\sqrt{10}$.\par
+\vfill
+\paso{Desde ahí la sucesión no crece}
+Para $n\ge2$, sabemos que $x_n^2\ge10$. Por lo tanto,
+\[
+ x_n-x_{n+1}=\frac{x_n^2-10}{2x_n}\ge0.
+\]
+La cola que empieza en $x_2$ es decreciente en sentido amplio y tiene un piso. Su límite $L$ también es el de la sucesión completa y satisface $L\ge\sqrt{10}$.\par
+\vfill
+\paso{El valor y la rapidez}
+Pasamos al límite en $2x_nx_{n+1}=x_n^2+10$. Resulta $2L^2=L^2+10$, de donde $L^2=10$. El piso descarta la raíz negativa.\par\vspace{4pt}
+Si $x_1=4$, el error $e_n=x_n-\sqrt{10}$ cumple $e_{n+1}=e_n^2/(2x_n)$ con $2x_n>6$. Así se explica la rapidez. En el cuarto término ya tenemos $x_4\approx3{,}162278$ y $e_4\approx0{,}0000002$.\par
+\respuesta{\lim_{n\to\infty} x_n=\sqrt{10}\qquad\text{para todo }x_1>0}
+\newpage
+
+\cabecera{03}{El límite que nunca existió}{b_1=1,\qquad b_{n+1}=2b_n+1,\qquad n\ge1}
+\paso{¿Qué hizo el estudiante?}
+Empezó con la frase «Llamemos $L$ al límite». Después reemplazó por $L$ tanto el término $b_n$ como su sucesor $b_{n+1}$ y resolvió la ecuación.
+\[
+ L=2L+1\quad\Longrightarrow\quad L=-1.
+\]
+Las cuentas están bien. La dificultad se encuentra en la primera frase.\par
+\vfill
+\paso{Mirar los primeros términos}
+Cada vez que duplicamos un número positivo y le sumamos $1$ obtenemos otro número positivo.
+\[
+ 1,\quad 3,\quad 7,\quad 15,\quad 31,\quad 63,\quad\ldots
+\]
+Por inducción, $b_n\ge 1$ para todo $n$. Si existiera un límite real $L$, tendría que cumplir $L\ge1$. Esto ya excluye el valor $-1$.\par
+\vfill
+\paso{Lo que prueba la ecuación}
+Supongamos por un momento que $b_n$ converge a un número real $L$. En ese caso $b_{n+1}$ también converge a $L$, y sí podemos tomar límites en la recurrencia. Así obtenemos dos consecuencias de la misma hipótesis.
+\vspace{10pt}
+\figura{\begin{tikzpicture}[x=1cm,y=1cm]
+ \node[draw=petroleo,fill=petroleo!6,inner sep=7pt] (h) at (0,0) {$b_n\to L$};
+ \node[anchor=west] (a) at (3,.63) {$b_n\ge1\quad\Longrightarrow\quad L\ge1$};
+ \node[anchor=west] (b) at (3,-.63) {$L=2L+1\quad\Longrightarrow\quad L=-1$};
+ \draw[petroleo,thick,-{Stealth}] (h.east)--(a.west);
+ \draw[petroleo,thick,-{Stealth}] (h.east)--(b.west);
+\end{tikzpicture}}
+\vspace{7pt}
+Ningún número real cumple las dos condiciones. Por lo tanto, la hipótesis de que existe un límite real lleva a una contradicción.\par
+\vfill
+\paso{¿Hasta dónde crece?}
+Sumemos $1$ a la recurrencia. Queda $b_{n+1}+1=2(b_n+1)$. La nueva lista empieza en $b_1+1=2$ y se duplica en cada paso. Así, $b_n+1=2^n$ y
+\[
+ b_n=2^n-1 .
+\]
+Esto muestra además que la sucesión crece sin cota superior.\par
+\respuesta{b_n\longrightarrow +\infty\qquad\text{y no hay límite real.}}
+\newpage
+
+\reto{La misma regla, otro punto de partida}{a_1=11,\qquad a_{n+1}=\sqrt{2a_n+3},\qquad n\ge1}
+\paso{Los primeros pasos}
+Al empezar en $11$ obtenemos $5$ y luego $\sqrt{13}$. Comparemos las dos listas a tres decimales.\par
+\vspace{9pt}
+\figura{\renewcommand{\arraystretch}{1.32}\begin{tabular}{@{}lrrrrr@{}}
+ \toprule
+ \textcolor{gris}{\sffamily Índice} & $1$ & $2$ & $3$ & $4$ & $5$ \\
+ \midrule
+ \textcolor{petroleo}{\sffamily Desde 1} & $1$ & $2{,}236$ & $2{,}734$ & $2{,}910$ & $2{,}970$\\
+ \textcolor{ocre}{\sffamily Desde 11} & $11$ & $5$ & $3{,}606$ & $3{,}195$ & $3{,}064$\\
+ \bottomrule
+\end{tabular}}
+\vfill
+\paso{El techo se convierte en piso}
+Como $a_1=11>3$ y $a_n>3$ implica $a_{n+1}=\sqrt{2a_n+3}>3$, la inducción da $a_n>3$ para todo $n\ge1$.\par
+\vfill
+\paso{La misma factorización cambia de signo}
+El factor $3-a_n$ cambia de signo respecto del ejercicio 1 y $1+a_n$ sigue siendo positivo. Luego
+\[
+ a_{n+1}^2-a_n^2=(3-a_n)(1+a_n)<0.
+\]
+Los dos términos son positivos, así que $a_{n+1}<a_n$. La sucesión decrece y tiene un piso. Por lo tanto, converge a un número $L\ge3$.\par
+\vfill
+\paso{La ecuación se mantiene}
+Ahora podemos pasar al límite en $a_{n+1}^2=2a_n+3$ y recuperar la ecuación del ejercicio 1.
+\[
+ L^2=2L+3\quad\Longleftrightarrow\quad (L-3)(L+1)=0.
+\]
+Solo $3$ satisface $L\ge3$. Desde $1$ nos acercamos por debajo y desde $11$, por encima.\par
+\vfill
+\paso{Un argumento para los dos puntos de partida}
+Multipliquemos y dividamos por $\sqrt{2a_n+3}+3$. Para ambas listas se cumple
+\[
+ |a_{n+1}-3|=\frac{2\,|a_n-3|}{\sqrt{2a_n+3}+3}\le\frac23\,|a_n-3|.
+\]
+Cada paso deja a lo sumo dos tercios de la distancia anterior. Al repetir la cota resulta
+$|a_n-3|\le(2/3)^{n-1}|a_1-3|$, que tiende a cero en los dos casos.\par
+\respuesta{a_n>3,\qquad a_{n+1}<a_n,\qquad \lim_{n\to\infty}a_n=3}
+\vfill
+{\color{linea}\hrule height .5pt}\vspace{10pt}
+\rotulo{LECTURA COMPLEMENTARIA}\vspace{3pt}
+\href{https://matematicaabierta.cl/libros/capitulos/sucesiones-y-la-primera-nocion-rigurosa-de-limite.html}{\color{petroleo}\textit{Cálculo para matemáticos}, capítulo 3, «Sucesiones y la primera noción rigurosa de límite».}\par
+\end{document}
