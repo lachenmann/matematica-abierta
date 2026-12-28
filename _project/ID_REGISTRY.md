@@ -62,7 +62,7 @@
 | MA-ART-0020-HIST | article | La prueba histórica de Euler del problema de Basilea | `blog/euler-basilea-prueba-historica.qmd` | published; complemento canónico de MA-ART-0020; autorización 16-10-2026 |
 | MA-ART-0032 | article | ¿Qué dice realmente Jámblico sobre Hipaso? | `blog/que-dice-realmente-jamblico-sobre-hipaso.qmd` | published; maestro Obsidian MA-ART-0032 v0.2.5; autorización 07-12-2026 |
 | MA-ART-0034 | article | ¿Qué es un tensor? | `blog/que-es-un-tensor.qmd` | published; maestro Obsidian MA-ART-0034 v0.1.1; autorización 19-12-2026 |
-| MA-ART-0035 | article | ¿De dónde sale la fórmula del binomio? | `blog/de-donde-sale-la-formula-del-binomio.qmd` | published · maestro Obsidian MA-ART-0035 v1.1.0 · autorización 19-12-2026 |
+| MA-ART-0035 | article | ¿De dónde sale la fórmula del binomio? | `blog/de-donde-sale-la-formula-del-binomio.qmd` | published · maestro Obsidian MA-ART-0035 v1.2.0 · autorización 27-12-2026 |
 | MA-ART-0037 | article | La trascendencia de π | `blog/la-trascendencia-de-pi.qmd` | published · maestro Obsidian MA-ART-0037 v0.1.1 · autorización 26-12-2026 |
 | MA-ART-0038 | article | La irracionalidad de π | `blog/la-irracionalidad-de-pi.qmd` | published · maestro Obsidian MA-ART-0038 v0.1.0 · autorización 26-12-2026 |
 | MA-APP-0001 | interactive-application | Laboratorio interactivo de la desigualdad triangular | `teoria/resultados/laboratorio-desigualdad-triangular.qmd` | review |
