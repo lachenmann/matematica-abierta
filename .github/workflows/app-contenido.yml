@@ -1,0 +1,48 @@
+name: Contenido de la app
+
+# Cada vez que el sitio se publica bien, convierte sus textos para la app Android
+# y los deja en la rama app-contenido. No modifica main ni gh-pages.
+on:
+  workflow_run:
+    workflows: ["Quarto Publish"]
+    types: [completed]
+  workflow_dispatch:
+
+concurrency:
+  group: app-contenido
+  cancel-in-progress: true
+
+jobs:
+  convertir:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: tools/app_android
+          path: fuente
+      - uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+          path: sitio
+      - run: python3 -m pip install lxml==6.1.3 pillow==13.0.0
+      - name: Convertir el sitio
+        run: python3 fuente/tools/app_android/biblioteca.py sitio contenido/data
+      - name: Preparar los archivos por huella
+        run: |
+          curl -fsSL "https://raw.githubusercontent.com/${{ github.repository }}/app-contenido/indice.json" -o anterior.json || : > anterior.json
+          python3 fuente/tools/app_android/publicar.py contenido/data rama anterior.json
+      - name: Publicar la rama app-contenido
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd rama
+          git init -q -b app-contenido
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Contenido de la app"
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" app-contenido
