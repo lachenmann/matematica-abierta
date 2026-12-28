@@ -35,10 +35,10 @@ La ficha se publica antes que el video. Así la descripción sale con un enlace 
 <!-- indice:inicio -->
 | Publicado | Video | Duración | Ficha | Subtítulos |
 |---|---|---|---|---|
-| Preparado | [Propiedad arquimediana y densidad – Cálculo I · Ejercicios resueltos 07](videos/calculo-i-ejercicios-07-arquimedes-y-densidad/video.json) | 4:41 | [PDF](../../cursos/calculo-i/fichas/arquimedes-y-densidad.pdf) | propios |
 | Preparado | [Tres desigualdades con una sola idea – Cálculo I · Ejercicios resueltos 08](videos/calculo-i-ejercicios-08-tres-desigualdades/video.json) | 8:49 | [PDF](../../cursos/calculo-i/fichas/tres-desigualdades.pdf) | propios |
 | Preparado | [Interior, frontera y puntos de acumulación – Cálculo I · Ejercicios resueltos 09](videos/calculo-i-ejercicios-09-interior-frontera-acumulacion/video.json) | 9:08 | [PDF](../../cursos/calculo-i/fichas/interior-frontera-acumulacion.pdf) | propios |
-| Preparado | [Prueba de números reales resuelta: 3 preguntas, 60 puntos – Cálculo I · Prueba 01](videos/calculo-i-prueba-01-numeros-reales/video.json) | 5:29 | [PDF](../../cursos/calculo-i/fichas/prueba-numeros-reales.pdf) | propios |
+| 2026-12-27 | [Prueba de números reales resuelta: 3 preguntas, 60 puntos – Cálculo I · Prueba 01](videos/calculo-i-prueba-01-numeros-reales/video.json) | 5:29 | [PDF](../../cursos/calculo-i/fichas/prueba-numeros-reales.pdf) | propios |
+| 2026-12-27 | [Propiedad arquimediana y densidad – Cálculo I · Ejercicios resueltos 07](videos/calculo-i-ejercicios-07-arquimedes-y-densidad/video.json) | 4:41 | [PDF](../../cursos/calculo-i/fichas/arquimedes-y-densidad.pdf) | propios |
 | 2026-12-25 | [Supremo e ínfimo – Cálculo I · Ejercicios resueltos 06](videos/calculo-i-ejercicios-06-supremo-e-infimo/video.json) | 5:53 | [PDF](../../cursos/calculo-i/fichas/supremo-e-infimo.pdf) | propios |
 | 2026-12-19 | [Desigualdad de Bernoulli – Demostración y 4 ejercicios resueltos](videos/calculo-i-desigualdad-de-bernoulli/video.json) | 7:17 | [PDF](../../cursos/calculo-i/fichas/bernoulli.pdf) | propios |
 | 2026-12-19 | [Desigualdad triangular: demostración y ejercicios – Cálculo I](videos/calculo-i-desigualdad-triangular/video.json) | 7:44 | [PDF](../../cursos/calculo-i/fichas/desigualdad-triangular.pdf) | propios |
