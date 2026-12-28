@@ -1,0 +1,251 @@
+% !TeX program = xelatex
+% Compilar con XeLaTeX. Las tipografías están en la carpeta fuentes/.
+\RequirePackage{fix-cm}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=19mm,right=19mm,top=25mm,bottom=24mm,
+  headheight=24pt,headsep=13pt,footskip=31pt]{geometry}
+\usepackage[no-math]{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={El límite de una sucesión},
+  pdfsubject={Cálculo I. Ejercicios resueltos 10. Sucesiones},
+  pdfkeywords={Matemática Abierta, límite, tolerancia, umbral, valor absoluto}}
+\setmainfont[Path=fuentes/,Extension=.ttf,UprightFont=Lora_400Regular,BoldFont=Lora_700Bold,ItalicFont=Lora_400Regular,ItalicFeatures={FakeSlant=0.2}]{Lora_400Regular}
+\setsansfont[Path=fuentes/,Extension=.ttf,UprightFont=DMSans_400Regular,BoldFont=DMSans_700Bold]{DMSans_400Regular}
+\definecolor{tinta}{HTML}{142831}
+\definecolor{petroleo}{HTML}{00635F}
+\definecolor{ocre}{HTML}{965819}
+\definecolor{gris}{HTML}{4B626C}
+\definecolor{linea}{HTML}{AFC2C3}
+\definecolor{cuadro}{HTML}{D4DFE1}
+\definecolor{eje}{HTML}{789399}
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1em}
+\raggedright
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{petroleo}\sffamily\bfseries\fontsize{12}{14}\selectfont Matemática Abierta}
+\fancyhead[R]{\color{gris}\sffamily\bfseries\fontsize{9}{11}\selectfont
+  CÁLCULO I\hspace{9pt}\textcolor{ocre}{/}\hspace{9pt}EJERCICIOS RESUELTOS\hspace{6pt}\textcolor{ocre}{10}}
+\fancyfoot[L]{\color{gris}\sffamily\fontsize{9.5}{11}\selectfont
+  Sucesiones\hspace{8pt}\textcolor{ocre}{·}\hspace{8pt}El límite de una sucesión}
+\fancyfoot[R]{\color{petroleo}\sffamily\bfseries\fontsize{10}{11}\selectfont
+  \thepage\hspace{5pt}\textcolor{gris}{/}\hspace{5pt}5}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{petroleo}\leaders\hrule height .7pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{linea}\leaders\hrule height .5pt\hfill}}
+\renewcommand{\footruleskip}{7pt}
+
+\newcommand{\rotulo}[1]{{\sffamily\bfseries\fontsize{9.3}{11}\selectfont\color{ocre}#1\par}}
+\newcommand{\titulo}[1]{{\fontsize{22.8}{27}\selectfont\bfseries#1\par}}
+\newcommand{\paso}[1]{{\sffamily\bfseries\color{petroleo}\fontsize{12.5}{15}\selectfont#1\par}\nobreak\vspace{3pt}}
+\newcommand{\formula}[1]{{\centering\fontsize{14}{17}\selectfont\color{petroleo}$\displaystyle #1$\par}}
+\newcommand{\cabecera}[3]{%
+  \pdfbookmark[1]{#1. #2}{sol#1}\rotulo{SOLUCIÓN\enspace #1}\vspace{4pt}
+  \titulo{#2}\vspace{12pt}\formula{#3}\vspace{13pt}
+  {\color{linea}\hrule height .5pt}\vspace{12pt}}
+\newcommand{\respuesta}[1]{%
+  \vfill
+  {\color{linea}\hrule height .5pt}\vspace{10pt}
+  \rotulo{CONCLUSIÓN}\vspace{3pt}\formula{#1}\vspace{6pt}}
+\newcommand{\ejercicio}[2]{%
+  \begin{minipage}{\linewidth}
+    \begin{minipage}[c]{.12\linewidth}{\sffamily\bfseries\color{ocre}\fontsize{16}{18}\selectfont #1}\end{minipage}%
+    \begin{minipage}[c]{.88\linewidth}#2\end{minipage}\par\vspace{7pt}
+    \begin{tikzpicture}[x=\linewidth,y=1pt]
+      \foreach \k in {0,...,35} {\draw[cuadro,line width=.32pt] ({\k/35},0)--({\k/35},101.5);}
+      \foreach \k in {0,...,7} {\draw[cuadro,line width=.32pt] (0,{\k*14.5})--(1,{\k*14.5});}
+    \end{tikzpicture}
+  \end{minipage}\par}
+% Estilos de los gráficos.
+\tikzset{
+  base/.style={eje,line width=.8pt,{Stealth[length=5pt]}-{Stealth[length=5pt]}},
+  tramo/.style={petroleo,line width=2.4pt},
+  punto/.style={circle,minimum size=6.4pt,inner sep=0pt,fill=petroleo},
+  hueco/.style={circle,minimum size=6.5pt,inner sep=0pt,draw=ocre,line width=1.4pt,fill=white},
+  cifra/.style={font=\normalsize,text=tinta,inner sep=2pt},
+  marca/.style={line width=.8pt,eje}}
+
+\begin{document}
+\color{tinta}
+\fontsize{11}{15.6}\selectfont
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}\setlength{\abovedisplayshortskip}{5pt}\setlength{\belowdisplayshortskip}{6pt}
+\newcommand{\figura}[1]{\par\begingroup\centering #1\par\endgroup}
+\newcommand{\nota}[1]{\par\vspace{3pt}{\centering\color{gris}\sffamily\fontsize{10}{12}\selectfont #1\par}}
+\newcommand{\reto}[2]{\pdfbookmark[1]{Desafío}{des}\rotulo{DESAFÍO}\vspace{4pt}
+  \titulo{#1}\vspace{12pt}\formula{#2}\vspace{13pt}
+  {\color{linea}\hrule height .5pt}\vspace{12pt}}
+\pdfbookmark[1]{Ejercicios}{ej}\rotulo{ANTES DE VER EL VIDEO}\vspace{4pt}
+\titulo{El límite de una sucesión}\vspace{7pt}
+Decimos que $a_n$ tiene límite $L$ si para cada tolerancia $\varepsilon>0$ podemos elegir un natural $N$ tal que $|a_n-L|<\varepsilon$ para todo $n>N$. Primero te dan la tolerancia. Después eliges el umbral. Puedes cambiarlo cada vez que cambie la tolerancia.\par
+\vfill
+\ejercicio{01}{Sea $a_n=\dfrac{3n+1}{n+2}$, con $n\ge 1$. Demuestra que su límite es $3$. ¿Desde qué término en adelante es la distancia al $3$ menor que una décima?}
+\vfill
+\ejercicio{02}{Sea $b_n=\sqrt{n^2+6n}-n$, con $n\ge 1$. Los dos números que se restan crecen sin límite. ¿Hacia dónde va la diferencia? Haz una conjetura y demuéstrala.}
+\vfill
+\ejercicio{03}{Sea $c_n=(-1)^n\left(1+\dfrac1n\right)$, con $n\ge 1$. Demuestra que esta sucesión no tiene límite.}
+\vfill
+\rotulo{DESAFÍO}\vspace{3pt}
+Si $a_n\to L$, ¿se cumple que $|a_n|\to |L|$? Y si los valores absolutos tienen límite, ¿lo tiene también la sucesión original?\par
+\newpage
+
+\cabecera{01}{Responder a cualquier tolerancia}{a_n=\frac{3n+1}{n+2},\qquad n\ge1}
+\paso{¿Cuánto falta para llegar al 3?}
+Al restar $3$ desaparecen los términos con $n$ en el numerador.
+\[
+ a_n-3=\frac{3n+1-3(n+2)}{n+2}=\frac{-5}{n+2},
+ \qquad |a_n-3|=\frac{5}{n+2}.
+\]
+El signo negativo nos dice que todos los términos están por debajo del $3$. Para decidir si ya están lo bastante cerca, basta mirar la distancia.\par
+\vfill
+\paso{Elegir un umbral que siempre sirva}
+Dado $\varepsilon>0$, elige un natural $N\ge 5/\varepsilon$. La propiedad arquimediana garantiza que existe. Si $n>N$, entonces $n>5/\varepsilon$ y
+\[
+ |a_n-3|=\frac5{n+2}<\frac5n<\varepsilon.
+\]
+La misma elección funciona para todos los índices que siguen a $N$, por pequeña que sea la tolerancia que nos hayan dado.\par
+\vfill
+\paso{¿Desde el 49 o después del 50?}
+Con $\varepsilon=1/10$, la receta anterior permite tomar $N=50$. Si queremos saber exactamente cuándo se entra en la franja, podemos despejar $n$ sin agrandar la fracción.
+\[
+ \frac5{n+2}<\frac1{10}\quad\Longleftrightarrow\quad
+ 50<n+2\quad\Longleftrightarrow\quad n>48 .
+\]
+El término $48$ queda en el borde, pues $5/50=1/10$. El $49$ ya está dentro y los que siguen se acercan aún más al $3$.\par
+\vspace{10pt}
+\figura{\begin{tikzpicture}[x=1.64cm,y=1cm]
+ \fill[petroleo!8] (-.45,0) rectangle (7.45,1.04);
+ \draw[petroleo,line width=.8pt] (-.45,0)--(7.45,0);
+ \node[left,text=petroleo] at (-.45,0) {$2{,}9$};
+ \draw[eje] (-.45,-.87)--(7.45,-.87);
+ \foreach \i in {0,...,7}{
+    \pgfmathtruncatemacro{\n}{45+\i}
+    \pgfmathsetmacro{\yy}{108*(.1-5/(\n+2))}
+    \draw[eje] (\i,-.81)--(\i,-.93);
+    \node[below] at (\i,-.91) {$\n$};
+    \ifnum\i<4 \node[punto,fill=ocre] at (\i,\yy) {};\else \node[punto] at (\i,\yy) {};\fi
+ }
+ \node[right] at (7.45,-.87) {$n$};
+\end{tikzpicture}}
+\nota{Ampliación del borde inferior de la franja. La desigualdad es estricta.}
+\respuesta{\lim_{n\to\infty}a_n=3\qquad\text{y}\qquad |a_n-3|<\frac1{10}\ \Longleftrightarrow\ n\ge49}
+\newpage
+
+\cabecera{02}{La esquina que falta}{b_n=\sqrt{n^2+6n}-n,\qquad n\ge1}
+\paso{Una conjetura}
+Para $n=10$, $100$ y $1000$ obtenemos, respectivamente, $2{,}65$, $2{,}96$ y $2{,}996$ al redondear. ¿Por qué se acerca la diferencia al $3$?\par
+\vfill
+\begin{minipage}[c]{.58\linewidth}
+\paso{Completar un cuadrado}
+A un cuadrado de lado $n$ le agregamos seis franjas de ancho $1$ y largo $n$. Tres van arriba y tres a la derecha. Para completar el cuadrado de lado $n+3$ falta una esquina de lado $3$.\par\vspace{6pt}
+La diferencia entre las áreas es siempre la misma.
+\[
+ (n+3)^2-(n^2+6n)=9.
+\]
+\end{minipage}\hfill
+\begin{minipage}[c]{.39\linewidth}
+\figura{\begin{tikzpicture}[x=.49cm,y=.49cm]
+ \fill[petroleo!6] (0,0) rectangle (6,6);
+ \fill[petroleo!18] (6,0) rectangle (9,6);
+ \fill[petroleo!18] (0,6) rectangle (6,9);
+ \draw[petroleo] (0,0) rectangle (6,6);
+ \foreach \i in {6,7,8}{\draw[petroleo] (\i,0) rectangle ++(1,6);\draw[petroleo] (0,\i) rectangle ++(6,1);}
+ \draw[ocre,fill=ocre!12,line width=1pt] (6,6) rectangle (9,9);
+ \node at (3,3) {$n^2$};\node[text=ocre] at (7.5,7.5) {$9$};
+ \node[below] at (3,0) {$n$};\node[below] at (7.5,0) {$3$};
+ \node[left] at (0,3) {$n$};\node[left] at (0,7.5) {$3$};
+\end{tikzpicture}}
+\end{minipage}\par
+\vfill
+\paso{De la diferencia de áreas a la diferencia de lados}
+Como $\sqrt{n^2+6n}<n+3$, tenemos $b_n<3$. Para calcular la distancia, multiplicamos y dividimos por la suma de los lados.
+\begin{align*}
+ |b_n-3|&=n+3-\sqrt{n^2+6n}\\
+ &=\frac{(n+3)^2-(n^2+6n)}{n+3+\sqrt{n^2+6n}}
+ =\frac9{n+3+\sqrt{n^2+6n}} .
+\end{align*}
+El $9$ de la esquina queda arriba. Abajo tenemos más de $2n$, porque $\sqrt{n^2+6n}>n$.\par
+\vfill
+\paso{Controlar la distancia}
+Dado $\varepsilon>0$, tomemos un natural $N\ge 9/(2\varepsilon)$. Para todo $n>N$ se cumple
+\[
+ |b_n-3|<\frac9{2n}<\varepsilon .
+\]
+\respuesta{\lim_{n\to\infty}\left(\sqrt{n^2+6n}-n\right)=3}
+\newpage
+
+\cabecera{03}{Dos grupos que no se juntan}{c_n=(-1)^n\left(1+\frac1n\right),\qquad n\ge1}
+\paso{Los signos se alternan}
+Los índices impares dan términos menores que $-1$. Los pares dan términos mayores que $1$. Al avanzar en la lista, los dos grupos siguen separados.\par
+\vspace{9pt}
+\figura{\begin{tikzpicture}[x=.94cm,y=.83cm]
+ \draw[eje,-{Stealth}] (.35,0)--(15.1,0) node[right] {$n$};
+ \foreach \k in {-1,1}{\draw[gris,dashed] (.35,\k)--(14.8,\k);\node[left] at (.35,\k) {$\k$};}
+ \foreach \n in {1,...,14}{
+   \node[below,inner sep=2pt,font=\small] at (\n,0) {$\n$};
+   \ifodd\n \node[punto,fill=ocre] at (\n,{-1-1/\n}) {};\else \node[punto] at (\n,{1+1/\n}) {};\fi
+ }
+ \node[left,text=ocre] at (1,-2) {$-2$};
+ \node[above,text=petroleo] at (2,1.5) {$\frac32$};
+\end{tikzpicture}}
+\vfill
+\paso{Descartar todos los candidatos de una vez}
+Supongamos que hay un límite $L$. Podemos pedir la tolerancia $\varepsilon=1$. Tendría que existir un $N$ tal que todos los términos de índice mayor que $N$ estén en el intervalo abierto $(L-1,L+1)$.\par
+\vfill
+\paso{Dos vecinos tendrían que estar a menos de 2}
+Elijamos cualquier $n>N$. Tanto $n$ como $n+1$ pasan el umbral. Por la desigualdad triangular,
+\[
+ |c_{n+1}-c_n|\le |c_{n+1}-L|+|c_n-L|<1+1=2.
+\]
+\vfill
+\paso{Pero siempre están a más de 2}
+Como los signos son opuestos, la distancia entre los dos términos es la suma de sus valores absolutos.
+\[
+ |c_{n+1}-c_n|=|c_{n+1}|+|c_n|=2+\frac1{n+1}+\frac1n>2 .
+\]
+Esto contradice la cota anterior para cualquier $L$ y cualquier umbral. Una sola tolerancia bastó para descartar todos los posibles límites.\par
+\respuesta{\text{La sucesión }(c_n)\text{ no tiene límite.}}
+\newpage
+
+\reto{¿Qué se pierde al tomar valor absoluto?}{a_n\longrightarrow L\quad\Longrightarrow\quad |a_n|\longrightarrow |L|\ \text{?}}
+\paso{Una desigualdad para comparar las distancias}
+Para dos números reales $x$ e $y$, la desigualdad triangular da
+\[
+ |x|=|(x-y)+y|\le |x-y|+|y|.
+\]
+Por lo tanto, $|x|-|y|\le |x-y|$. Al intercambiar los papeles de $x$ e $y$ obtenemos también $|y|-|x|\le |x-y|$. Juntas, las dos desigualdades dicen que
+\[
+ \bigl||x|-|y|\bigr|\le |x-y| .
+\]
+\vfill
+\paso{Sirve el mismo umbral}
+Si $a_n\to L$, para cada $\varepsilon>0$ hay un $N$ tal que $|a_n-L|<\varepsilon$ cuando $n>N$. Con ese mismo $N$, para todo $n>N$,
+\[
+ \bigl||a_n|-|L|\bigr|\le |a_n-L|<\varepsilon .
+\]
+Por eso $|a_n|\to |L|$.\par
+\vfill
+\paso{¿Y al revés?}
+Volvamos al ejercicio 3. Al tomar valores absolutos desaparecen los signos que separaban a los términos pares de los impares.
+\[
+ c_n=(-1)^n\left(1+\frac1n\right),
+ \qquad |c_n|=1+\frac1n .
+\]
+La distancia de $|c_n|$ a $1$ es $1/n$. Dado $\varepsilon>0$, basta elegir $N\ge1/\varepsilon$ para que esa distancia sea menor que $\varepsilon$ cuando $n>N$. Así, $|c_n|\to1$, aunque $(c_n)$ no tiene límite.\par
+\vfill
+\paso{Un caso en que sí se puede volver}
+Si $|a_n|\to0$, entonces $a_n\to0$. En efecto, la distancia al cero es exactamente la misma antes y después de tomar el valor absoluto.
+\[
+ |a_n-0|=|a_n|=\bigl||a_n|-0\bigr|.
+\]
+\respuesta{a_n\to L\ \Longrightarrow\ |a_n|\to|L|,\qquad
+ |a_n|\to1\ \not\Longrightarrow\ (a_n)\text{ converge.}}
+\vfill
+{\color{linea}\hrule height .5pt}\vspace{10pt}
+\rotulo{LECTURA COMPLEMENTARIA}\vspace{3pt}
+\href{https://matematicaabierta.cl/libros/capitulos/sucesiones-y-la-primera-nocion-rigurosa-de-limite.html}{\color{petroleo}\textit{Cálculo para matemáticos}, capítulo 3, «Sucesiones y la primera noción rigurosa de límite».}\par
+\end{document}

@@ -35,6 +35,8 @@ La ficha se publica antes que el video. Así la descripción sale con un enlace 
 <!-- indice:inicio -->
 | Publicado | Video | Duración | Ficha | Subtítulos |
 |---|---|---|---|---|
+| Preparado | [El límite de una sucesión – Cálculo I · Ejercicios resueltos 10](videos/calculo-i-ejercicios-10-limite-de-una-sucesion/video.json) | 7:32 | [PDF](../../cursos/calculo-i/fichas/limite-de-una-sucesion.pdf) | propios |
+| Preparado | [Sucesiones por recurrencia – Cálculo I · Ejercicios resueltos 11](videos/calculo-i-ejercicios-11-sucesiones-por-recurrencia/video.json) | 8:41 | [PDF](../../cursos/calculo-i/fichas/sucesiones-por-recurrencia.pdf) | propios |
 | 2026-12-28 | [Interior, frontera y puntos de acumulación – Cálculo I · Ejercicios resueltos 09](videos/calculo-i-ejercicios-09-interior-frontera-acumulacion/video.json) | 9:08 | [PDF](../../cursos/calculo-i/fichas/interior-frontera-acumulacion.pdf) | propios |
 | 2026-12-28 | [Tres desigualdades con una sola idea – Cálculo I · Ejercicios resueltos 08](videos/calculo-i-ejercicios-08-tres-desigualdades/video.json) | 8:49 | [PDF](../../cursos/calculo-i/fichas/tres-desigualdades.pdf) | propios |
 | 2026-12-27 | [Prueba de números reales resuelta: 3 preguntas, 60 puntos – Cálculo I · Prueba 01](videos/calculo-i-prueba-01-numeros-reales/video.json) | 5:29 | [PDF](../../cursos/calculo-i/fichas/prueba-numeros-reales.pdf) | propios |
