@@ -1,0 +1,190 @@
+% !TeX program = xelatex
+% Compilar con XeLaTeX. Las tipografías están en la carpeta fuentes/.
+\RequirePackage{fix-cm}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=19mm,right=19mm,top=25mm,bottom=24mm,
+  headheight=24pt,headsep=13pt,footskip=31pt]{geometry}
+\usepackage[no-math]{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{fancyhdr}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Tres desigualdades con una sola idea},
+  pdfsubject={Cálculo I. Ejercicios resueltos 08. Números reales},
+  pdfkeywords={Matemática Abierta, desigualdades, factorización, suma por recíproco, fracción mediana, reordenamiento}}
+\setmainfont[Path=fuentes/,Extension=.ttf,UprightFont=Lora_400Regular,BoldFont=Lora_700Bold,ItalicFont=Lora_400Regular,ItalicFeatures={FakeSlant=0.2}]{Lora_400Regular}
+\setsansfont[Path=fuentes/,Extension=.ttf,UprightFont=DMSans_400Regular,BoldFont=DMSans_700Bold]{DMSans_400Regular}
+\definecolor{tinta}{HTML}{142831}
+\definecolor{petroleo}{HTML}{00635F}
+\definecolor{ocre}{HTML}{965819}
+\definecolor{gris}{HTML}{4B626C}
+\definecolor{linea}{HTML}{AFC2C3}
+\definecolor{cuadro}{HTML}{D4DFE1}
+\definecolor{eje}{HTML}{789399}
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1em}
+\raggedright
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{petroleo}\sffamily\bfseries\fontsize{12}{14}\selectfont Matemática Abierta}
+\fancyhead[R]{\color{gris}\sffamily\bfseries\fontsize{9}{11}\selectfont
+  CÁLCULO I\hspace{9pt}\textcolor{ocre}{/}\hspace{9pt}EJERCICIOS RESUELTOS\hspace{6pt}\textcolor{ocre}{08}}
+\fancyfoot[L]{\color{gris}\sffamily\fontsize{9.5}{11}\selectfont
+  Números reales\hspace{8pt}\textcolor{ocre}{·}\hspace{8pt}Desigualdades}
+\fancyfoot[R]{\color{petroleo}\sffamily\bfseries\fontsize{10}{11}\selectfont
+  \thepage\hspace{5pt}\textcolor{gris}{/}\hspace{5pt}5}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{petroleo}\leaders\hrule height .7pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{linea}\leaders\hrule height .5pt\hfill}}
+\renewcommand{\footruleskip}{7pt}
+
+\newcommand{\rotulo}[1]{{\sffamily\bfseries\fontsize{9.3}{11}\selectfont\color{ocre}#1\par}}
+\newcommand{\titulo}[1]{{\fontsize{22.8}{27}\selectfont\bfseries#1\par}}
+\newcommand{\paso}[1]{{\sffamily\bfseries\color{petroleo}\fontsize{12.5}{15}\selectfont#1\par}\nobreak\vspace{3pt}}
+\newcommand{\formula}[1]{{\centering\fontsize{14}{17}\selectfont\color{petroleo}$\displaystyle #1$\par}}
+\newcommand{\cabecera}[3]{%
+  \pdfbookmark[1]{#1. #2}{sol#1}\rotulo{SOLUCIÓN\enspace #1}\vspace{4pt}
+  \titulo{#2}\vspace{12pt}\formula{#3}\vspace{13pt}
+  {\color{linea}\hrule height .5pt}\vspace{12pt}}
+\newcommand{\respuesta}[1]{%
+  \vfill
+  {\color{linea}\hrule height .5pt}\vspace{10pt}
+  \rotulo{CONCLUSIÓN}\vspace{3pt}\formula{#1}\vspace{6pt}}
+\newcommand{\ejercicio}[2]{%
+  \begin{minipage}{\linewidth}
+    \begin{minipage}[c]{.12\linewidth}{\sffamily\bfseries\color{ocre}\fontsize{16}{18}\selectfont #1}\end{minipage}%
+    \begin{minipage}[c]{.88\linewidth}#2\end{minipage}\par\vspace{7pt}
+    \begin{tikzpicture}[x=\linewidth,y=1pt]
+      \foreach \k in {0,...,35} {\draw[cuadro,line width=.32pt] ({\k/35},0)--({\k/35},101.5);}
+      \foreach \k in {0,...,7} {\draw[cuadro,line width=.32pt] (0,{\k*14.5})--(1,{\k*14.5});}
+    \end{tikzpicture}
+  \end{minipage}\par}
+% Cada recta usa una escala lineal. Los segmentos verdes son los valores admitidos.
+\tikzset{
+  base/.style={eje,line width=.8pt,{Stealth[length=5pt]}-{Stealth[length=5pt]}},
+  tramo/.style={petroleo,line width=2.4pt},
+  punto/.style={circle,minimum size=6.4pt,inner sep=0pt,fill=petroleo},
+  hueco/.style={circle,minimum size=6.5pt,inner sep=0pt,draw=ocre,line width=1.4pt,fill=white},
+  cifra/.style={font=\normalsize,text=tinta,inner sep=2pt},
+  marca/.style={line width=.8pt,eje}}
+
+\begin{document}
+\color{tinta}
+\fontsize{11}{15.6}\selectfont
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}\setlength{\abovedisplayshortskip}{5pt}\setlength{\belowdisplayshortskip}{6pt}
+\pdfbookmark[1]{Ejercicios}{ej}\rotulo{ANTES DE VER EL VIDEO}\vspace{4pt}
+\titulo{Tres desigualdades con una sola idea}\vspace{7pt}
+Para saber cuál de dos números es mayor podemos restarlos y mirar el signo del resultado. Si además escribimos la diferencia como un producto, su signo se lee en los factores.\par
+\vfill
+\ejercicio{01}{Sean $a,b,c,d$ números reales, con $a<b$ y $c<d$. Demuestra que $ad+bc<ac+bd$.}
+\vfill
+\ejercicio{02}{Sean $a,b,c,d$ números reales, con $b>0$, $d>0$ y $\tfrac ab<\tfrac cd$. Demuestra que $\tfrac ab<\tfrac{a+c}{b+d}<\tfrac cd$.}
+\vfill
+\ejercicio{03}{Sea $x>0$. Demuestra que $x^2+\tfrac1{x^2}\ge x+\tfrac1x$. ¿Cuándo son iguales?}
+\vfill
+\rotulo{DESAFÍO}\vspace{2pt}
+Sea $x>0$. ¿Es cierto que $x^3+\tfrac1{x^3}\ge x^2+\tfrac1{x^2}$? ¿Y que $x^{n+1}+\tfrac1{x^{n+1}}\ge x^n+\tfrac1{x^n}$ para todo natural $n\ge1$?\par
+\newpage
+
+\cabecera{01}{Parejas ordenadas y cruzadas}{ad+bc<ac+bd}
+\paso{Restar}
+No sabemos qué signo tienen los números, así que no conviene multiplicar las hipótesis entre sí. Por ejemplo, $-3<-2$ y $-5<-1$, pero $(-3)(-5)=15$ es mayor que $(-2)(-1)=2$. Restemos, en cambio, el lado izquierdo del derecho:
+\[ (ac+bd)-(ad+bc)=ac+bd-ad-bc . \]
+\vfill
+\paso{Agrupar y factorizar}
+Dos términos llevan el factor $b$, y los otros dos, el factor $a$. Al agruparlos aparece dos veces la diferencia $d-c$:
+\[ ac+bd-ad-bc=b(d-c)-a(d-c)=(b-a)(d-c). \]
+\vfill
+\paso{Mirar los signos}
+Como $a<b$ y $c<d$, los dos factores son positivos. Su producto también lo es, y la desigualdad queda demostrada.\par
+\vfill
+\paso{Las monedas del video}
+Con $a=3$, $b=5$, $c=10$ y $d=50$, las parejas ordenadas suman $5\cdot50+3\cdot10=280$, y las cruzadas, $5\cdot10+3\cdot50=200$. La diferencia es $(5-3)(50-10)=2\cdot40=80$, el área del rectángulo del dibujo.\par
+\respuesta{(ac+bd)-(ad+bc)=(b-a)(d-c)>0}
+\begin{center}\begin{tikzpicture}[x=.105cm,y=.5cm]
+  \draw[eje,line width=.8pt,-{Stealth[length=5pt]}] (0,0)--(58,0);\draw[eje,line width=.8pt,-{Stealth[length=5pt]}] (0,0)--(0,5.9);
+  \draw[eje,dashed,line width=.7pt] (10,0)--(10,5) (50,0)--(50,5) (0,3)--(50,3) (0,5)--(50,5);
+  \fill[petroleo,opacity=.16] (10,3) rectangle (50,5);\draw[tramo,line width=1.4pt] (10,3) rectangle (50,5);
+  \node[cifra,text=petroleo] at (30,4) {$(b-a)(d-c)$};
+  \node[cifra,below=3pt] at (10,0) {$c$};\node[cifra,below=3pt] at (50,0) {$d$};\node[cifra,left=3pt] at (0,3) {$a$};\node[cifra,left=3pt] at (0,5) {$b$};
+\end{tikzpicture}\end{center}
+\newpage
+
+\cabecera{02}{La fracción del medio}{\frac ab<\frac{a+c}{b+d}<\frac cd}
+\paso{La hipótesis, sin denominadores}
+Como $b$ y $d$ son positivos, también lo es $bd$. Al multiplicar por $bd$ los dos lados de $\tfrac ab<\tfrac cd$, el orden se conserva y resulta $ad<bc$. Es decir, $bc-ad>0$.\par
+\vfill
+\paso{Comparar con la fracción de la izquierda}
+Los términos $ab$ se cancelan:
+\[ \frac{a+c}{b+d}-\frac ab=\frac{b(a+c)-a(b+d)}{b(b+d)}=\frac{bc-ad}{b(b+d)}>0 . \]
+\vfill
+\paso{Comparar con la fracción de la derecha}
+Ahora se cancelan los términos $cd$, y en el numerador reaparece el mismo número positivo:
+\[ \frac cd-\frac{a+c}{b+d}=\frac{c(b+d)-d(a+c)}{d(b+d)}=\frac{bc-ad}{d(b+d)}>0 . \]
+\vfill
+\paso{Dos advertencias}
+Esto no es sumar fracciones: $\tfrac35+\tfrac7{10}=\tfrac{13}{10}$, y no $\tfrac{10}{15}$. Además, la fracción del medio depende de cómo se escriban las otras dos. Aunque $\tfrac35=\tfrac6{10}$, con $\tfrac6{10}$ y $\tfrac7{10}$ se obtiene $\tfrac{13}{20}$. También queda entre ambas, pero es otro número.\par
+\respuesta{\frac ab<\frac{a+c}{b+d}<\frac cd}
+\begin{center}\begin{tikzpicture}[x=.62cm,y=.33cm]
+  \draw[eje,line width=.8pt,-{Stealth[length=5pt]}] (0,0)--(13.6,0);\draw[eje,line width=.8pt,-{Stealth[length=5pt]}] (0,0)--(0,9.6);
+  \fill[petroleo,opacity=.1] (0,0)--(7,2)--(12,9)--(5,7)--cycle;
+  \draw[eje,dashed,line width=.8pt] (7,2)--(12,9)--(5,7);
+  \draw[gris,line width=1.2pt,-{Stealth[length=5pt]}] (0,0)--(7,2);\draw[ocre,line width=1.2pt,-{Stealth[length=5pt]}] (0,0)--(5,7);
+  \draw[petroleo,line width=1.8pt,-{Stealth[length=6pt]}] (0,0)--(12,9);
+  \node[cifra,right=3pt,text=gris] at (7,1.7) {$(b,a)$};\node[cifra,above=2pt,text=ocre] at (4.7,7) {$(d,c)$};\node[cifra,right=4pt,text=petroleo] at (12,9) {$(b+d,\,a+c)$};
+\end{tikzpicture}\end{center}
+\newpage
+
+\cabecera{03}{Un número y su recíproco}{x^2+\frac1{x^2}\ge x+\frac1x,\qquad x>0}
+\paso{Restar y agrupar}
+Con denominador común $x^2$,
+\[ x^2+\frac1{x^2}-x-\frac1x=\frac{x^4-x^3-x+1}{x^2} . \]
+El denominador es positivo. En el numerador agrupamos los términos de dos en dos:
+\[ x^4-x^3-x+1=x^3(x-1)-(x-1)=(x-1)(x^3-1). \]
+\vfill
+\paso{Mirar los signos}
+Si $x>1$, también $x^3>1$, y los dos factores son positivos. Si $0<x<1$, también $x^3<1$, y los dos son negativos. En ambos casos el producto es positivo. Si $x=1$, vale cero.\par
+\vfill
+\paso{El caso de igualdad}
+El producto solo se anula cuando uno de los factores es cero, y eso ocurre únicamente en $x=1$. Las dos curvas se tocan en el punto $(1,2)$ y en ningún otro.\par
+\vfill
+\paso{Es el ejercicio 01 con otra ropa}
+Para $x>1$, tomemos $a=1$, $b=x$, $c=1$ y $d=x^3$. La desigualdad $ad+bc<ac+bd$ dice que $x^3+x<1+x^4$. Al dividir por $x^2$ queda $x+\tfrac1x<x^2+\tfrac1{x^2}$. Para $0<x<1$ basta intercambiar los papeles: $a=x$, $b=1$, $c=x^3$ y $d=1$.\par
+\respuesta{x^2+\frac1{x^2}\ge x+\frac1x,\quad\text{con igualdad solo en }x=1}
+\begin{center}\begin{tikzpicture}[x=1.9cm,y=.62cm]
+  \draw[eje,line width=.8pt,-{Stealth[length=5pt]}] (0,0)--(3.2,0);\draw[eje,line width=.8pt,-{Stealth[length=5pt]}] (0,0)--(0,5.1);
+  \draw[ocre,line width=1.3pt,domain=.475:2.12,samples=80] plot (\x,{\x*\x+1/(\x*\x)});
+  \draw[petroleo,line width=1.3pt,domain=.219:3,samples=90] plot (\x,{\x+1/\x});
+  \draw[eje,dashed,line width=.7pt] (1,0)--(1,2)--(0,2);
+  \node[punto] at (1,2) {};\node[cifra,below=3pt] at (1,0) {$1$};\node[cifra,left=3pt] at (0,2) {$2$};
+  \node[cifra,right=3pt,text=ocre] at (2.1,4.6) {$x^2+\frac1{x^2}$};\node[cifra,right=3pt,text=petroleo] at (3,3.3) {$x+\frac1x$};
+\end{tikzpicture}\end{center}
+\newpage
+
+\pdfbookmark[1]{Desafío}{des}\rotulo{DESAFÍO}\vspace{4pt}
+\titulo{Dos potencias seguidas}\vspace{12pt}\formula{x^{n+1}+\frac1{x^{n+1}}\ge x^n+\frac1{x^n}\,?}\vspace{13pt}
+{\color{linea}\hrule height .5pt}\vspace{12pt}
+\paso{Sí, para todo $x>0$ y todo $n\ge1$}
+La primera pregunta es el caso $n=2$ de la segunda, así que basta responder esta última.\par\vspace{12pt}
+\paso{Restar}
+Con denominador común $x^{n+1}$,
+\[ x^{n+1}+\frac1{x^{n+1}}-x^n-\frac1{x^n}=\frac{x^{2n+2}-x^{2n+1}-x+1}{x^{n+1}} . \]
+\par\vspace{8pt}
+\paso{Factorizar}
+Los dos primeros términos comparten el factor $x^{2n+1}$, y al sacarlo reaparece $x-1$:
+\[ x^{2n+2}-x^{2n+1}-x+1=x^{2n+1}(x-1)-(x-1)=(x-1)(x^{2n+1}-1). \]
+\par\vspace{8pt}
+\paso{Mirar los signos}
+Si $x>1$, todas sus potencias son mayores que $1$; si $0<x<1$, todas son menores que $1$. Por eso $x-1$ y $x^{2n+1}-1$ tienen siempre el mismo signo, y su producto nunca es negativo. Se anula solo en $x=1$.\par\vspace{12pt}
+\paso{Una cadena}
+La cuenta también vale para $n=0$, y dice entonces que $x+\tfrac1x\ge2$. Al reunir todos los casos resulta
+\[ 2\;\le\;x+\frac1x\;\le\;x^2+\frac1{x^2}\;\le\;x^3+\frac1{x^3}\;\le\;\cdots \]
+Si $x\ne1$, todas las desigualdades son estrictas.\par
+\vfill
+{\color{linea}\hrule height .5pt}\vspace{10pt}
+\rotulo{LECTURA COMPLEMENTARIA}\vspace{3pt}
+\textit{Cálculo para matemáticos}, sección 1.1, «Axiomas de cuerpo y estructura de orden».\par
+\href{https://matematicaabierta.cl/libros/capitulos/cpm-c01-01.html}{\color{petroleo}matematicaabierta.cl/libros/capitulos/cpm-c01-01.html}\par\vspace{7pt}
+{\color{gris}\fontsize{9.5}{13}\selectfont Ejercicios inspirados en el curso de Cálculo I del profesor Gustavo Labbé Morales, Universidad de La Serena.\par}
+\end{document}

@@ -1,0 +1,181 @@
+% !TeX program = xelatex
+% Compilar con XeLaTeX. Las tipografías están en la carpeta fuentes/.
+\RequirePackage{fix-cm}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=19mm,right=19mm,top=25mm,bottom=24mm,
+  headheight=24pt,headsep=13pt,footskip=31pt]{geometry}
+\usepackage[no-math]{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{fancyhdr}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Interior, frontera y puntos de acumulación},
+  pdfsubject={Cálculo I. Ejercicios resueltos 09. Números reales},
+  pdfkeywords={Matemática Abierta, interior, frontera, puntos de acumulación, puntos aislados, entorno, clausura}}
+\setmainfont[Path=fuentes/,Extension=.ttf,UprightFont=Lora_400Regular,BoldFont=Lora_700Bold,ItalicFont=Lora_400Regular,ItalicFeatures={FakeSlant=0.2}]{Lora_400Regular}
+\setsansfont[Path=fuentes/,Extension=.ttf,UprightFont=DMSans_400Regular,BoldFont=DMSans_700Bold]{DMSans_400Regular}
+\definecolor{tinta}{HTML}{142831}
+\definecolor{petroleo}{HTML}{00635F}
+\definecolor{ocre}{HTML}{965819}
+\definecolor{gris}{HTML}{4B626C}
+\definecolor{linea}{HTML}{AFC2C3}
+\definecolor{cuadro}{HTML}{D4DFE1}
+\definecolor{eje}{HTML}{789399}
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1em}
+\raggedright
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{petroleo}\sffamily\bfseries\fontsize{12}{14}\selectfont Matemática Abierta}
+\fancyhead[R]{\color{gris}\sffamily\bfseries\fontsize{9}{11}\selectfont
+  CÁLCULO I\hspace{9pt}\textcolor{ocre}{/}\hspace{9pt}EJERCICIOS RESUELTOS\hspace{6pt}\textcolor{ocre}{09}}
+\fancyfoot[L]{\color{gris}\sffamily\fontsize{9.5}{11}\selectfont
+  Números reales\hspace{8pt}\textcolor{ocre}{·}\hspace{8pt}Interior, frontera y puntos de acumulación}
+\fancyfoot[R]{\color{petroleo}\sffamily\bfseries\fontsize{10}{11}\selectfont
+  \thepage\hspace{5pt}\textcolor{gris}{/}\hspace{5pt}5}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{petroleo}\leaders\hrule height .7pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{linea}\leaders\hrule height .5pt\hfill}}
+\renewcommand{\footruleskip}{7pt}
+
+\newcommand{\rotulo}[1]{{\sffamily\bfseries\fontsize{9.3}{11}\selectfont\color{ocre}#1\par}}
+\newcommand{\titulo}[1]{{\fontsize{22.8}{27}\selectfont\bfseries#1\par}}
+\newcommand{\paso}[1]{{\sffamily\bfseries\color{petroleo}\fontsize{12.5}{15}\selectfont#1\par}\nobreak\vspace{3pt}}
+\newcommand{\formula}[1]{{\centering\fontsize{14}{17}\selectfont\color{petroleo}$\displaystyle #1$\par}}
+\newcommand{\cabecera}[3]{%
+  \pdfbookmark[1]{#1. #2}{sol#1}\rotulo{SOLUCIÓN\enspace #1}\vspace{4pt}
+  \titulo{#2}\vspace{12pt}\formula{#3}\vspace{13pt}
+  {\color{linea}\hrule height .5pt}\vspace{12pt}}
+\newcommand{\respuesta}[1]{%
+  \vfill
+  {\color{linea}\hrule height .5pt}\vspace{10pt}
+  \rotulo{CONCLUSIÓN}\vspace{3pt}\formula{#1}\vspace{6pt}}
+\newcommand{\ejercicio}[2]{%
+  \begin{minipage}{\linewidth}
+    \begin{minipage}[c]{.12\linewidth}{\sffamily\bfseries\color{ocre}\fontsize{16}{18}\selectfont #1}\end{minipage}%
+    \begin{minipage}[c]{.88\linewidth}#2\end{minipage}\par\vspace{7pt}
+    \begin{tikzpicture}[x=\linewidth,y=1pt]
+      \foreach \k in {0,...,35} {\draw[cuadro,line width=.32pt] ({\k/35},0)--({\k/35},101.5);}
+      \foreach \k in {0,...,7} {\draw[cuadro,line width=.32pt] (0,{\k*14.5})--(1,{\k*14.5});}
+    \end{tikzpicture}
+  \end{minipage}\par}
+% Cada recta usa una escala lineal. Los segmentos verdes son los valores admitidos.
+\tikzset{
+  base/.style={eje,line width=.8pt,{Stealth[length=5pt]}-{Stealth[length=5pt]}},
+  tramo/.style={petroleo,line width=2.4pt},
+  punto/.style={circle,minimum size=6.4pt,inner sep=0pt,fill=petroleo},
+  hueco/.style={circle,minimum size=6.5pt,inner sep=0pt,draw=ocre,line width=1.4pt,fill=white},
+  cifra/.style={font=\normalsize,text=tinta,inner sep=2pt},
+  marca/.style={line width=.8pt,eje}}
+
+\begin{document}
+\color{tinta}
+\fontsize{11}{15.6}\selectfont
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}\setlength{\abovedisplayshortskip}{5pt}\setlength{\belowdisplayshortskip}{6pt}
+\pdfbookmark[1]{Ejercicios}{ej}\rotulo{ANTES DE VER EL VIDEO}\vspace{4pt}
+\titulo{Interior, frontera y puntos de acumulación}\vspace{7pt}
+El entorno de centro $p$ y radio $\delta>0$ es el intervalo $(p-\delta,p+\delta)$. Un punto $p$ es \textbf{interior} a $A$ si algún entorno suyo está contenido en $A$. Es \textbf{de acumulación} si todo entorno suyo tiene un punto de $A$ distinto de $p$. Es \textbf{de frontera} si todo entorno suyo tiene puntos de $A$ y puntos que no son de $A$. Es \textbf{aislado} si pertenece a $A$ y algún entorno suyo no tiene otros puntos de $A$. Escribimos $A^\circ$, $A'$ y $\partial A$ para el interior, los puntos de acumulación y la frontera.\par
+\vfill
+\ejercicio{01}{Sea $A=(0,1]\cup\bigl\{2-\tfrac1n:n\ge1\bigr\}\cup\{4\}$. Halla $A^\circ$, $A'$, $\partial A$ y los puntos aislados de $A$.}
+\vfill
+\ejercicio{02}{Demuestra que un conjunto finito de números reales no tiene puntos de acumulación.}
+\vfill
+\ejercicio{03}{Sean $A,B\subset\mathbb R$. Demuestra que $(A\cap B)'\subset A'\cap B'$. ¿Son siempre iguales?}
+\vfill
+\rotulo{DESAFÍO}\vspace{2pt}
+Supón que $A$ y $B$ no tienen puntos en común. ¿Es cierto que $\partial(A\cup B)=\partial A\cup\partial B$?\par
+\newpage
+
+\cabecera{01}{La recta con lupa}{A=(0,1]\cup\bigl\{2-\tfrac1n:n\ge1\bigr\}\cup\{4\}}
+\paso{El intervalo y sus extremos}
+Si $0<p<1$, un entorno pequeño de $p$ queda dentro de $(0,1)$: el punto es interior y de acumulación. Todo entorno del $0$ tiene puntos de $A$ a la derecha y números negativos, que no son de $A$, a la izquierda. El $0$ es de acumulación y de frontera, aunque no pertenece a $A$. El $1$ está en la misma situación, con los lados cambiados: a su izquierda está el intervalo y a su derecha, un hueco hasta $\tfrac32$. No es aislado.\par
+\vfill
+\paso{Los puntos de la lista}
+Sea $a_n=2-\tfrac1n$, con $n\ge2$. El vecino más próximo de $a_n$ es $a_{n+1}$, a distancia
+\[ \frac1n-\frac1{n+1}=\frac1{n(n+1)} . \]
+El entorno de $a_n$ con ese radio no tiene otros puntos de $A$. Por lo tanto, $a_n$ es aislado. También es de frontera, porque el entorno tiene puntos que no son de $A$, por pequeño que sea.\par
+\vfill
+\paso{El $2$ y el $4$}
+Dado $\delta>0$, hay un $n$ con $\tfrac1n<\delta$, y entonces $2-\tfrac1n$ está en el entorno del $2$. A la derecha del $2$ no hay puntos de $A$ hasta el $4$. El $2$ es de acumulación y de frontera, y no pertenece a $A$. El entorno del $4$ de radio $1$ no tiene otros puntos de $A$: el $4$ es aislado y de frontera.\par
+\vfill
+\paso{No falta ninguno}
+Los demás números están antes del $0$, después del $4$, entre $2$ y $4$, o en un hueco entre dos puntos seguidos de la lista. Todos tienen un entorno sin puntos de $A$.\par
+\respuesta{A^\circ=(0,1),\quad A'=[0,1]\cup\{2\},\quad \partial A=\{0,1,2,4\}\cup\bigl\{2-\tfrac1n:n\ge2\bigr\}}
+Los puntos aislados son el $4$ y los números $2-\tfrac1n$ con $n\ge2$. La clausura es $\overline A=A\cup A'=A\cup\{0,2\}$.\par
+\begin{center}\begin{tikzpicture}[x=3.1cm,y=1cm]
+  \draw[base] (-.35,0)--(4.4,0);\draw[tramo] (0,0)--(1,0);\node[hueco] at (0,0) {};\node[punto] at (1,0) {};\node[punto] at (4,0) {};
+  \foreach \n/\r in {2/6,3/5,4/3.6,5/2.7,6/2.1,7/1.7,8/1.4,9/1.2,10/1,12/.9,14/.8,17/.8,21/.7,28/.7,40/.7}{\node[circle,minimum size=\r pt,inner sep=0pt,fill=petroleo] at ({2-1/\n},0) {};}
+  \foreach \k in {0,1,2,4}{\node[cifra,below=5pt] at (\k,0) {$\k$};}\node[cifra,below=4pt] at (1.5,0) {$\frac32$};\node[cifra,below=4pt] at (1.667,0) {$\frac53$};
+\end{tikzpicture}\end{center}
+\newpage
+
+\cabecera{02}{La distancia más corta}{F\ \text{finito}\ \Longrightarrow\ F'=\varnothing}
+\paso{Elegir el radio}
+Sea $F$ un conjunto finito y sea $p$ un número real cualquiera, esté o no en $F$. Si $F$ tiene puntos distintos de $p$, sus distancias a $p$ forman un conjunto finito de números positivos, y una de ellas es la menor:
+\[ \delta=\mathop{\text{mín}}\{\,|x-p|:x\in F,\ x\ne p\,\}>0 . \]
+\vfill
+\paso{Mirar dentro del entorno}
+Si $x\in F$ y $x\ne p$, entonces $|x-p|\ge\delta$, y $x$ no está en $(p-\delta,p+\delta)$. Ese entorno no tiene puntos de $F$ distintos de $p$. Por lo tanto, $p$ no es punto de acumulación de $F$.\par
+\vfill
+\paso{El caso que faltaba}
+Si $F$ no tiene puntos distintos de $p$, es decir, si $F=\varnothing$ o $F=\{p\}$, sirve un entorno de cualquier radio.\par
+\vfill
+\paso{Dónde se usó que $F$ es finito}
+Se usó al afirmar que una de las distancias es la menor. Con infinitos puntos puede no haberla. Los números $\tfrac1n$, con $n\ge1$, están a distancias positivas del $0$, pero ninguna es la menor, y el $0$ sí es punto de acumulación del conjunto que forman.\par
+\vfill
+\paso{Una consecuencia}
+Si $p$ es punto de acumulación de $A$, todo entorno de $p$ tiene infinitos puntos de $A$. Si alguno tuviera solo una cantidad finita, el argumento anterior daría un entorno más pequeño sin puntos de $A$ distintos de $p$.\par
+\respuesta{F'=\varnothing}
+\begin{center}\begin{tikzpicture}[x=1.05cm,y=1cm]
+  \draw[base] (-6,0)--(6.2,0);\foreach \x in {-5.2,-3.1,-1.9,1.35,2.6,5.3}{\node[punto] at (\x,0) {};}
+  \draw[ocre,line width=5pt,opacity=.3] (-1.9,0)--(1.2,0);\node[punto] at (-1.9,0) {};\node[hueco] at (-.35,0) {};
+  \node[ocre,font=\large] at (-1.9,0) {$($};\node[ocre,font=\large] at (1.2,0) {$)$};
+  \node[cifra,above=5pt] at (-.35,0) {$p$};\draw[ocre,line width=.8pt,{Stealth[length=4pt]}-{Stealth[length=4pt]}] (-1.9,-.35)--(-.35,-.35);\node[cifra,below=2pt,text=ocre] at (-1.12,-.35) {$\delta$};
+\end{tikzpicture}\end{center}
+\newpage
+
+\cabecera{03}{Dos conjuntos a la vez}{(A\cap B)'\subset A'\cap B'}
+\paso{La inclusión}
+Sea $p\in(A\cap B)'$, y tomemos un entorno cualquiera de $p$. En él hay un punto $q\ne p$ con $q\in A\cap B$. Como $q\in A$, el entorno tiene un punto de $A$ distinto de $p$. Como $q\in B$, también tiene uno de $B$. Esto ocurre en todo entorno, y entonces $p\in A'$ y $p\in B'$.\par
+\vfill
+\paso{No siempre son iguales}
+Tomemos $A=(0,1)$ y $B=(1,2)$. El $1$ es punto de acumulación de los dos: $A$ se le acerca por la izquierda, y $B$, por la derecha. De hecho, $A'=[0,1]$ y $B'=[1,2]$, de modo que $A'\cap B'=\{1\}$. En cambio, $A\cap B=\varnothing$, y el conjunto vacío no tiene puntos de acumulación.\par
+\vfill
+\paso{Dónde está la diferencia}
+Que $p\in A'\cap B'$ significa que en cada entorno hay un punto de $A$ y un punto de $B$, distintos de $p$. Que $p\in(A\cap B)'$ pide más: tiene que haber un mismo punto que pertenezca a los dos conjuntos.\par
+\vfill
+\paso{Con la unión sí hay igualdad}
+Se cumple $(A\cup B)'=A'\cup B'$. Si $p$ no es de acumulación de $A$ ni de $B$, hay un entorno sin otros puntos de $A$ y otro sin otros puntos de $B$. El menor de los dos no tiene puntos de $A\cup B$ distintos de $p$. La inclusión contraria es inmediata, porque $A$ y $B$ están contenidos en $A\cup B$.\par
+\respuesta{(A\cap B)'\subset A'\cap B',\quad\text{y la inclusión puede ser estricta}}
+\begin{center}\begin{tikzpicture}[x=4cm,y=1cm]
+  \draw[base] (-.25,0)--(2.25,0);\draw[tramo] (0,0)--(1,0);\draw[ocre,line width=2.4pt] (1,0)--(2,0);
+  \foreach \k in {0,1,2}{\node[hueco,draw=tinta] at (\k,0) {};\node[cifra,below=5pt] at (\k,0) {$\k$};}
+  \node[cifra,above=4pt,text=petroleo] at (.5,0) {$A$};\node[cifra,above=4pt,text=ocre] at (1.5,0) {$B$};
+\end{tikzpicture}\end{center}
+\newpage
+
+\pdfbookmark[1]{Desafío}{des}\rotulo{DESAFÍO}\vspace{4pt}
+\titulo{Dos fronteras que se tocan}\vspace{12pt}\formula{\partial(A\cup B)=\partial A\cup\partial B\,?}\vspace{13pt}
+{\color{linea}\hrule height .5pt}\vspace{12pt}
+\paso{No siempre, aunque los conjuntos no tengan puntos en común}
+Tomemos $A=[0,1)$ y $B=[1,2]$. No comparten ningún punto. Sus fronteras son $\partial A=\{0,1\}$ y $\partial B=\{1,2\}$, y la unión de las dos es $\{0,1,2\}$. Pero $A\cup B=[0,2]$, y su frontera es $\{0,2\}$. Al juntar los conjuntos, el $1$ pasó a ser un punto interior.\par
+\vspace{4pt}
+\begin{center}\begin{tikzpicture}[x=4cm,y=1cm]
+  \draw[base] (-.25,0)--(2.25,0);\draw[tramo] (0,0)--(1,0);\draw[ocre,line width=2.4pt] (1,0)--(2,0);
+  \node[punto] at (0,0) {};\node[punto,fill=ocre] at (1,0) {};\node[punto,fill=ocre] at (2,0) {};
+  \foreach \k in {0,1,2}{\node[cifra,below=5pt] at (\k,0) {$\k$};}
+  \node[cifra,above=4pt,text=petroleo] at (.5,0) {$A$};\node[cifra,above=4pt,text=ocre] at (1.5,0) {$B$};
+\end{tikzpicture}\end{center}
+\paso{Una inclusión que vale siempre}
+Se cumple $\partial(A\cup B)\subset\partial A\cup\partial B$, sean cuales sean $A$ y $B$. Tomemos $p\in\partial(A\cup B)$ y supongamos que no está en $\partial A$ ni en $\partial B$. Todo entorno de $p$ tiene puntos que no son de $A\cup B$, y por lo tanto no son de $A$ ni de $B$. Como $p\notin\partial A$, algún entorno de $p$ no tiene puntos de $A$. Como $p\notin\partial B$, algún entorno no tiene puntos de $B$. El menor de los dos no tiene puntos de $A\cup B$, y eso contradice que $p\in\partial(A\cup B)$.\par\vspace{12pt}
+\paso{Cuándo hay igualdad}
+Basta que las clausuras $\overline A$ y $\overline B$ no tengan puntos en común. Si $p\in\partial A$, entonces $p\in\overline A$, de modo que $p\notin\overline B$, y algún entorno de $p$ no tiene puntos de $B$. En los entornos más pequeños, $A\cup B$ y $A$ tienen los mismos puntos, y por eso $p\in\partial(A\cup B)$. Con $\partial B$ el razonamiento es igual.\par\vspace{12pt}
+En el contraejemplo, $\overline A=[0,1]$ y $\overline B=[1,2]$ comparten el $1$, justamente el punto que se pierde.\par
+\vfill
+{\color{linea}\hrule height .5pt}\vspace{10pt}
+\rotulo{LECTURA COMPLEMENTARIA}\vspace{3pt}
+\textit{Tratado de análisis}, capítulo 15, «Topología de la recta real».\par
+\href{https://matematicaabierta.cl/libros/capitulos/tratado-de-analisis-capitulo-15-topologia-de-la-recta-real.html}{\color{petroleo}matematicaabierta.cl/libros/capitulos/tratado-de-analisis-capitulo-15-topologia-de-la-recta-real.html}\par\vspace{7pt}
+{\color{gris}\fontsize{9.5}{13}\selectfont Ejercicios inspirados en el curso de Cálculo I del profesor Gustavo Labbé Morales, Universidad de La Serena.\par}
+\end{document}
