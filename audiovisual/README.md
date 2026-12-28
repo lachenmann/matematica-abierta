@@ -18,6 +18,8 @@ El formato describe cómo se presenta el argumento. Los tres niveles anteriores 
 
 El caso de referencia es la proposición 4.2 de *Análisis in extenso*, volumen I, «Cortaduras racionales». Para preparar otra lectura, usa la [plantilla de guion y revisión](lectura-animada-de-demostraciones/PLANTILLA.md).
 
+**[Ejercicios resueltos](ejercicios-resueltos/README.md)** · Forma canónica de los guiones de ejercicios. Un texto corrido desarrolla una sola idea a través de tres ejercicios, desde una situación concreta hasta un desafío.
+
 ## Publicación
 
 El [registro de videos](publicaciones/README.md) guarda los metadatos de cada video publicado y describe el procedimiento, desde la ficha en PDF hasta el comentario fijado. Los MP4 no se guardan en el repositorio.
