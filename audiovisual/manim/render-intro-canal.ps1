@@ -21,3 +21,9 @@ uv run manim -p -r 1920,1080 --fps 60 --disable_caching `
 if ($LASTEXITCODE -ne 0) {
     throw "El render de IntroCanal termino con codigo $LASTEXITCODE."
 }
+
+$Intro = Join-Path $Root "media/videos/intro_canal/1080p60/IntroCanalConMusica.mp4"
+uv run python "./escenas/comunes/apertura_ma.py" $Intro --fps 60 --verificar
+if ($LASTEXITCODE -ne 0) {
+    throw "La apertura difiere de Sucesiones por recurrencia."
+}

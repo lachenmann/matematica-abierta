@@ -56,6 +56,11 @@ if (-not $Rendered) {
     throw "El render termino, pero no se encontro CPMYTC01V01Production.mp4."
 }
 
+uv run python "./escenas/comunes/apertura_ma.py" $Rendered.FullName --fps 60 --verificar
+if ($LASTEXITCODE -ne 0) {
+    throw "La apertura difiere de Sucesiones por recurrencia."
+}
+
 $ExportDir = Join-Path $Root "exports"
 $Export = Join-Path $ExportDir "CPM-YT-C01-V01-production.mp4"
 New-Item -ItemType Directory -Force -Path $ExportDir | Out-Null
