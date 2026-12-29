@@ -97,7 +97,9 @@ El texto aprobado se divide en tomas, sin cambiar sus palabras.
 - Pausas orientativas: de 0,5 a 1 segundo entre tomas, de 1 a 1,5 al cerrar un paso, cerca de 2 al cambiar de parte y algo más de 3 después de un enunciado.
 - La voz es el perfil sintético aprobado MA-VOICE-v1.0.
 
-La imagen sigue el principio MA-M01: cada fórmula aparece cuando la voz la nombra, y el movimiento muestra una relación matemática.
+La imagen sigue el principio MA-M01: cada fórmula entra cuando la voz la nombra, y el movimiento muestra una relación matemática.
+
+Las expresiones matemáticas se dibujan en pantalla, trazo a trazo, con `Write` en Manim. No aparecen de golpe ni con un fundido (`FadeIn`). Cuando una expresión nace de otra, se transforma a partir de ella, y se dibuja solo lo nuevo.
 
 ## Revisión antes de pedir la aprobación
 
