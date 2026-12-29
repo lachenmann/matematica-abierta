@@ -10,6 +10,12 @@ Rama: `<rama>`
 - Protocolo: `AUDIOVISUAL_PRODUCTION_PROTOCOL.md`
 - Renders iterativos: <n>
 
+## Apertura
+
+- Referencia [Sucesiones por recurrencia](escenas/comunes/APERTURA.md)
+- Resultado de `apertura_ma.py --verificar` sobre el MP4 final, fps y cuadros examinados
+- Revisión del fondo matemático móvil, de la cortina única y del corte a la primera escena
+
 ## Hallazgos y correcciones
 
 | Severidad | Tramo | Problema | Corrección |

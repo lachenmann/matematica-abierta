@@ -7,6 +7,10 @@
 
 ---
 
+### Apertura canónica del canal
+
+Se usa la [apertura animada de Sucesiones por recurrencia](escenas/comunes/APERTURA.md) desde su máster común. Antes de entregar, cotejar los siete segundos del MP4 final con `apertura_ma.py --verificar` y registrar el resultado en el informe. Una discrepancia, una apertura estática o una duplicación de la cortina bloquean la entrega.
+
 ## 1. Estados del video
 
 Cada video avanza por estos estados:

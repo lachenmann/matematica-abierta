@@ -2,6 +2,10 @@
 
 Este directorio contiene la capa audiovisual canónica de Matemática Abierta.
 
+## Apertura del canal
+
+La [intro animada de Sucesiones por recurrencia](manim/escenas/comunes/APERTURA.md) es la única apertura aprobada para los vídeos del canal. Usar el máster compartido y verificar los siete segundos en el MP4 final. Las fórmulas, el radio, la tangente y el triángulo deben moverse.
+
 ## Tres niveles
 
 - **MA-VIZ**: visualización breve de una relación matemática concreta.
