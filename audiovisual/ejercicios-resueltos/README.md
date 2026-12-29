@@ -16,9 +16,9 @@ Cada video desarrolla una sola idea a través de tres ejercicios. En el 08 es re
 
 | Parte | Qué hace | Ejemplo |
 | --- | --- | --- |
-| **Apertura** | Parte de una situación concreta que ya contiene la idea. Plantea una duda y dice qué se hará hoy. | Dos montones de monedas (08); una lupa sobre la recta (09); un juego de exigencias (10); una calculadora (11) |
-| **Repaso** | Da nombre a lo que apareció en la apertura y reúne solo lo que los ejercicios van a usar. | «La distancia que tú me pides se llama tolerancia» (10) |
-| **Ejercicio 1** | Aplica la idea de la forma más directa y retoma la situación de la apertura. | La lista del comienzo resulta ser (3n + 1)/(n + 2) (10) |
+| **Apertura** | Explica por qué el tema importa en matemáticas y qué permite hacer. Dice qué se hará hoy. Sin ejemplos prácticos, salvo que el tema los pida. | El límite, la continuidad y el supremo se definen con desigualdades: sin ellas no hay cálculo (maratón de desigualdades) |
+| **Repaso** | Fija los nombres y la notación, y reúne solo lo que los ejercicios van a usar. | «La distancia que tú me pides se llama tolerancia» (10) |
+| **Ejercicio 1** | Aplica la idea de la forma más directa. | La lista del comienzo resulta ser (3n + 1)/(n + 2) (10) |
 | **Ejercicio 2** | Lleva la misma idea a un caso que no se le parece, y la muestra también en un dibujo. | El cuadrado de lado n + 3 al que le falta la esquina (10) |
 | **Ejercicio 3** | Pone la idea a prueba: un contraejemplo, un error frecuente o un caso en que falla. | Un límite que nunca existió (11) |
 | **Cierre** | Dice en dos o tres frases qué tenían en común los ejercicios. | «Nos bastó una sola tolerancia que nadie pudiera cumplir» (10) |
@@ -39,7 +39,7 @@ El orden es estable. La cantidad de ejercicios puede cambiar si el tema lo pide.
 - Frases completas, unidas entre sí. Un párrafo por cada paso del razonamiento, sin viñetas ni rótulos leídos.
 - Trato de tú y primera persona del plural: «detén el video e inténtalo», «ahora lo demostramos».
 - Palabras corrientes junto a las técnicas. El término exacto llega después de la imagen que lo explica: un techo y luego una cota superior; una lupa y luego un entorno.
-- Una sola imagen conductora por video. Vuelve cuando ayuda a pensar y se abandona cuando deja de servir.
+- Las imágenes son matemáticas: la recta, un gráfico, una figura, una distancia. Se evitan las historias y los objetos cotidianos.
 - Las preguntas son reales: el guion las responde, o las deja como desafío.
 - Sin elogios al espectador, promesas de facilidad ni frases de relleno.
 - Las palabras y la notación son las del libro del curso. Si el video usa otra convención, por ejemplo n ≥ 1, se indica en el enunciado.
@@ -69,7 +69,7 @@ Alevi aprueba este documento antes de producir la voz o la animación. Después 
 Título: Tema – Cálculo I · Ejercicios resueltos NN
 
 ### Apertura
-[Situación concreta, duda y propósito.]
+[Por qué importa el tema en matemáticas, qué permite hacer y qué se hará hoy.]
 *En pantalla: …*
 
 ### Repaso
@@ -97,13 +97,15 @@ El texto aprobado se divide en tomas, sin cambiar sus palabras.
 - Pausas orientativas: de 0,5 a 1 segundo entre tomas, de 1 a 1,5 al cerrar un paso, cerca de 2 al cambiar de parte y algo más de 3 después de un enunciado.
 - La voz es el perfil sintético aprobado MA-VOICE-v1.0.
 
-La imagen sigue el principio MA-M01: cada fórmula aparece cuando la voz la nombra, y el movimiento muestra una relación matemática.
+La imagen sigue el principio MA-M01: cada fórmula entra cuando la voz la nombra, y el movimiento muestra una relación matemática.
+
+Las expresiones matemáticas se dibujan en pantalla, trazo a trazo, con `Write` en Manim. No aparecen de golpe ni con un fundido (`FadeIn`). Cuando una expresión nace de otra, se transforma a partir de ella, y se dibuja solo lo nuevo.
 
 ## Revisión antes de pedir la aprobación
 
 - [ ] El texto se entiende leído en voz alta, sin mirar la pantalla.
 - [ ] Se puede decir en una frase cuál es la idea del video, y los tres ejercicios la usan.
-- [ ] La situación de la apertura vuelve al menos una vez.
+- [ ] La apertura da un motivo matemático y no recurre a ejemplos prácticos.
 - [ ] Cada paso tiene su motivo, y cada hipótesis se nombra donde se usa.
 - [ ] El tercer ejercicio muestra un límite de la idea, un error o una excepción.
 - [ ] La matemática está comprobada, con los casos de borde y el desafío.
