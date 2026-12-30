@@ -133,6 +133,8 @@ $$
 
 Los dos primeros designan una definición y un teorema. El tercero designa una prueba. La concordancia que acompaña al volumen permite pasar del número de una entrada a las declaraciones de Lean relacionadas con ella y recorrer el camino inverso. Para comparar una demostración con su versión formal, busquemos primero dónde se introduce cada hipótesis. Una afirmación sobre un intervalo puede exigir extremos distintos. Una construcción que asigna un objeto a cada índice puede requerir una regla de elección. En ambos casos, omitir una condición cambia lo que se ha demostrado.
 
+En varios argumentos una distinción de casos se apoya en el principio del tercero excluido. Lean lo recibe como hipótesis explícita en esas pruebas. Conviene distinguirlo de la elección numerable de reales, que se supone de modo condicional en seis demostraciones de los capítulos 15 a 18.
+
 Una sola línea puede reunir la existencia de una función, su unicidad y la regla que da sus valores. En Lean cada afirmación puede requerir un lema distinto. También hay pruebas que siguen caminos diferentes. Compárense las dos que identifican la raíz positiva de dos en el capítulo 7.
 
 En el capítulo 10 importa distinguir qué datos tenemos. Para calcular el límite con un error prefijado necesitamos saber cómo aproximar cada término y desde qué índice se cumple la cota de Cauchy que pidamos.

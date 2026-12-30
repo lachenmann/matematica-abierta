@@ -94,6 +94,8 @@ Si $a$ es un mínimo local, [Proposición 20.1.3](tratado-de-analisis-capitulo-2
 
 Si $a$ es un máximo local, las desigualdades de la misma proposición se invierten: $f'_-(a)\ge0\ge f'_+(a)$. La igualdad común vuelve a dar $f'(a)=0$. La prueba sólo utiliza el criterio bilateral-lateral cerrado en el capítulo 19 y las desigualdades locales anteriores: no invoca el teorema del valor extremo, Rolle, valor medio ni Taylor. $\square$
 
+En un mínimo interior la pendiente que se obtiene por la izquierda es no positiva y la de la derecha es no negativa. En un máximo se invierten los signos. Las pruebas formales de estas cotas pasan el tercero excluido a los lemas sobre límites y orden. Una vez obtenidas ambas cotas, la antisimetría basta para concluir.
+
 **Lectura deductiva.** La interioridad garantiza dos direcciones disponibles; la derivabilidad exige que las dos pendientes límite coincidan; la condición de extremo obliga a esas pendientes a quedar en lados opuestos de cero. El único valor compatible con las tres afirmaciones es cero. Sin interioridad desaparece una de las restricciones de signo y el argumento deja de imponer la conclusión.
 
 ### Corolario 20.1.5 — Fermat en puntos interiores de un intervalo cerrado {#ta-i-20-1-5}
@@ -103,6 +105,8 @@ Sean $a,b\in\mathbb R$ con $a<b$ y $f:[a,b]\to\mathbb R$. Si $c\in(a,b)$ es un p
 **Demostración.**
 
 Como $a<c<b$, el número $\rho:=\frac12\min\{c-a,b-c\}$ es positivo y satisface $B_\rho(c)\subseteq[a,b]$ por las desigualdades que definen el intervalo. En consecuencia, $c$ es interior al dominio $[a,b]$. La desigualdad de máximo o mínimo global vale para todos los puntos del intervalo, de modo que también vale en esa bola y constituye un extremo local conforme a [Definición 20.1.1](tratado-de-analisis-capitulo-20-teoremas-fundamentales-del-calculo-diferencial.md#ta-i-20-1-1). La derivabilidad está dada. Aplicamos [Teorema 20.1.4](tratado-de-analisis-capitulo-20-teoremas-fundamentales-del-calculo-diferencial.md#ta-i-20-1-4) a la función tipada $f:[a,b]\to\mathbb R$ y obtenemos $f'(c)=0$. No se necesita continuidad sobre todo $[a,b]$ para este corolario: sólo se han utilizado las hipótesis declaradas en el punto $c$. $\square$
+
+La inclusión de $c$ en el interior del segmento permite aplicar §20.1.4 sin añadir una hipótesis sobre el comportamiento en los extremos. La versión formal usa el mismo principio de tercero excluido que el teorema anterior.
 
 ### Proposición 20.1.6 — Dos límites de alcance: frontera y recíproca falsa {#ta-i-20-1-6}
 
@@ -128,6 +132,8 @@ v(x_-)<v(0)=0<v(x_+),
 $$
 
 por las reglas de signo del cuerpo ordenado. Ningún radio puede entonces justificar un máximo o mínimo local en $0$. Así, $f'(a)=0$ es necesaria bajo las hipótesis de Fermat, pero no suficiente por sí sola. $\square$
+
+Para el cubo, la formalización multiplica la función cuadrática por la identidad y aplica la regla del producto. El cálculo hereda la construcción de §19.2. Para excluir un extremo en cero basta después comparar el signo del cubo en puntos de uno y otro lado.
 
 El máximo y el mínimo existen por Weierstrass. Si ambos se alcanzaran solo en los extremos del intervalo, no podríamos aplicar el teorema de Fermat. Supongamos ahora que la función toma el mismo valor en los dos extremos. ¿Qué posibilidades quedan?
 

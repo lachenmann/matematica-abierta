@@ -44,6 +44,8 @@ Por [Proposición 19.1.6](tratado-de-analisis-capitulo-19-diferenciacion.md#ta-i
 
 Finalmente, si $c\in(a,b)$, el intervalo $I$ acumula en $c$ por [Corolario 19.8.5](tratado-de-analisis-capitulo-19-diferenciacion.md#ta-i-19-8-5). La regla de restricción de derivadas [Proposición 19.5.2](tratado-de-analisis-capitulo-19-diferenciacion.md#ta-i-19-5-2) se aplica a $A$ y a $I$ y da $\ell'(c)=A'(c)=m$. Puesto que $f$ es derivable en $c$ por hipótesis, [Corolario 19.4.2](tratado-de-analisis-capitulo-19-diferenciacion.md#ta-i-19-4-2), aplicado a dos funciones de dominio exactamente $I$, demuestra que $h$ es derivable allí y que $h'(c)=f'(c)-\ell'(c)=f'(c)-m$. No se ha usado Rolle ni se han elegido representantes o argumentos para una familia infinita. $\square$
 
+Para comprobar la fórmula de la derivada podemos escribir la secante como suma de una constante y de un múltiplo de $x-a$. La prueba formal de la derivación por diferencia y por multiplicación escalar recibe el tercero excluido. Las identidades de los valores extremos se comprueban directamente por sustitución.
+
 **Lectura de la construcción.** La constante $f(a)-ma$ sitúa correctamente la recta; el cociente que define $m$ fija su pendiente. La función $h$ mide la diferencia vertical entre $f$ y esa recta. Lo que se anula en los extremos son los *valores de $h$*, no los de $f$.
 
 ### Teorema 20.3.2 — Teorema del valor medio de Lagrange {#ta-i-20-3-2}

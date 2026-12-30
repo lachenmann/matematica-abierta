@@ -55,6 +55,8 @@ $$
 
 Los coeficientes se fijaron antes de derivar: dependen de los valores de borde, no del argumento variable $x$. Se han definido objetos mediante fórmulas unívocas, sin escoger testigos de una familia. $\square$
 
+En la combinación cruzada, los incrementos entre los extremos son escalares fijos cuando varía el punto de derivación. Las dos reglas que se aplican son la multiplicación por un escalar y la derivación de una diferencia. Ambas reciben el tercero excluido en la versión formal.
+
 **Lectura de la construcción.** Los dos incrementos cumplen el papel de coeficientes cruzados: al evaluar la diferencia de los valores de $H$ en los extremos, los productos se cancelan exactamente. Esta es la reducción a Rolle que se necesita, sin dividir por un incremento ni por una derivada.
 
 ### Teorema 20.4.2 — Teorema del valor medio de Cauchy, forma sin cocientes {#ta-i-20-4-2}

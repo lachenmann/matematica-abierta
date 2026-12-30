@@ -112,6 +112,8 @@ $$
 
 Sea $\varepsilon>0$. El Lema 16.4.2, aplicado a las hipótesis exteriores y a $g(b)=M$, proporciona $\eta>0$ tal que todo $y\in E$ con $|y-b|<\eta$ verifica $|g(y)-M|<\varepsilon$, incluido el eventual valor $y=b$. Por el límite de $f_T$ existe $\delta>0$ tal que, para $x\in T$ con $0<|x-a|<\delta$, se cumple $|f_T(x)-b|<\eta$. Como $f_T(x)\in E$, podemos sustituir $y=f_T(x)$ en la estimación inclusiva: $|h(x)-M|<\varepsilon$. No se ha supuesto ni deducido que $f_T(x)\ne b$. ∎
 
+La hipótesis $g(b)=M$ permite incluir el centro en la estimación exterior. En la versión formal se distingue clásicamente si el argumento de $g$ coincide con $b$. En caso afirmativo el error es cero. En el otro caso se aplica la estimación del límite perforado.
+
 ### Teorema 16.4.5 — Necesidad de evitar el centro cuando el valor exterior difiere {#ta-i-16-4-5}
 
 Supongamos las hipótesis comunes y que $b\in E$ pero $g(b)\ne M$. Entonces las condiciones siguientes son equivalentes:
@@ -137,6 +139,8 @@ x\in T,\quad0<|x-a|<r
 $$
 
 Ninguno de esos puntos puede satisfacer $f_T(x)=b$, pues entonces la última desigualdad sería $d=|g(b)-M|<d/2$, imposible. Así, el mismo radio $r$ asegura la segunda condición. La necesidad se prueba examinando un punto arbitrario de la vecindad, sin elegir una sucesión de puntos infractores. ∎
+
+En el contraejemplo, el tercero excluido interviene en la construcción por casos de la función exterior y en la prueba formal de unicidad del límite. La condición que falla se refiere al valor de la función exterior en el centro.
 
 **Contraejemplo a la regla sin hipótesis.** Pongamos $D=E=\mathbb R$, $a=b=M=0$, $f(x)=0$ para todo $x$, y
 

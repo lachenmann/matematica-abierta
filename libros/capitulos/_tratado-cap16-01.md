@@ -127,6 +127,8 @@ $$
 
 Esto demuestra que $g$ tiene límite $L$. La implicación inversa se obtiene con idéntico argumento intercambiando $f$ y $g$, ya que la igualdad puntual es simétrica. Si ambas funciones difieren a lo sumo en $a$, coinciden automáticamente para todo $x\in D$ con $x\ne a$ y, en particular, cumplen la hipótesis con cualquier $r>0$. ∎
 
+Consideremos la función que vale $1$ en cero y $0$ en los demás puntos. En su definición por casos, la versión formal usa el tercero excluido para distinguir $x=0$ de $x\ne0$. Una vez dada la función, la prueba del límite solo compara sus valores con los de la función nula en el dominio perforado.
+
 **Ejemplo de lectura.** Sea $D=\mathbb R$ y definamos $g:D\to\mathbb R$ por $g(0)=1$ y $g(x)=0$ para $x\ne0$. La función está bien definida por una regla funcional por casos, y $0\in\operatorname{Acc}(\mathbb R)$: dado $r>0$, el punto $r/(1+1)$ es real, distinto de cero y de valor absoluto menor que $r$. Para cualquier $\varepsilon>0$, podemos tomar $\delta=1$, pues $0<|x|<\delta$ implica $|g(x)-0|=0<\varepsilon$. Por consiguiente,
 
 $$

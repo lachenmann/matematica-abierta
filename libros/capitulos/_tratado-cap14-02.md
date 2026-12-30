@@ -158,6 +158,8 @@ Si $a_n$ no converge a cero, entonces la serie $\sum_{k=0}^{\infty}a_k$ diverge.
 
 Si la serie convergiera, [Teorema 14.2.4](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-2-4) implicaría $a_n\to0$, en contradicción con la hipótesis. Para la segunda afirmación, si además $a_n\to\ell$ y la serie convergiera, la unicidad del límite [Teorema 13.3.5](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-3-5) produciría $\ell=0$, contra $\ell\ne0$. ∎
 
+Si sabemos que los términos convergen a $L\ne0$, la unicidad del límite excluye que converjan también a cero. Esta segunda aplicación del criterio hereda la hipótesis de tercero excluido de la prueba de unicidad usada en Lean. La primera aplicación, por contraposición de la condición necesaria, prescinde de ella.
+
 Por ejemplo, recuperamos inmediatamente la divergencia de la serie de términos constantes iguales a $1_{\mathbb R}$, ya mostrada en §14.1. El corolario permite detectarla mirando los términos. No debemos, sin embargo, invertir esta regla lógica: para decidir si una sucesión de términos que sí tiende a cero genera una serie convergente, necesitamos información adicional.
 
 ### Lema 14.2.6 — Cota inferior para un bloque de términos acotados inferiormente {#ta-i-14-2-6}

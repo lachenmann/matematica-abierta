@@ -141,6 +141,8 @@ En efecto, un real está fuera de $[a,b]$ precisamente cuando es menor que $a$ o
 
 De modo idéntico, $\mathbb R\setminus\{a\}=L_a\cup R_a$, abierto, luego $\{a\}$ es cerrado. Su falta de apertura ya fue demostrada en [Proposición 15.2.9](tratado-de-analisis-capitulo-15-topologia-de-la-recta-real.md#ta-i-15-2-9). Por último, $\varnothing$ y $\mathbb R$ son abiertos por [Teorema 15.2.7](tratado-de-analisis-capitulo-15-topologia-de-la-recta-real.md#ta-i-15-2-7) y cerrados por [Teorema 15.3.7](tratado-de-analisis-capitulo-15-topologia-de-la-recta-real.md#ta-i-15-3-7). ∎
 
+Para un punto $z$ del complemento de $[a,b]$, la prueba formal distingue clásicamente si $z<a$. De no ser así, $a\le z$ y la exclusión de $z$ obliga a que $b<z$. En cada caso la distancia al extremo correspondiente da un radio positivo que mantiene la bola en el complemento. Al tomar $a=b$ obtenemos la cerradura de un conjunto de un punto.
+
 > **Advertencia terminológica.** No hay contradicción en que un conjunto sea abierto y cerrado a la vez. Tampoco hay contradicción en que no sea ninguno de los dos: las definiciones se aplican independientemente al conjunto y a su complemento.
 
 ### Proposición 15.3.10 — Un conjunto que no es ni abierto ni cerrado {#ta-i-15-3-10}

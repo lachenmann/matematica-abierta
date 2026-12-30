@@ -42,6 +42,8 @@ $$
 
 El principio de inducción concluye también este segundo aserto. ∎
 
+En sentido inverso, si $0\le y$ y $x^{k+1}\le y^{k+1}$, no puede ocurrir $y<x$, pues la monotonía estricta daría la desigualdad contraria. Al pasar de la exclusión de $y<x$ a $x\le y$, la demostración formal usa el tercero excluido. La cota de variación y la monotonía estricta se obtienen antes de ese paso.
+
 > **Uso de la cota.** La desigualdad (14.9.1) controla una potencia al modificar ligeramente su base. No presupone continuidad de funciones, derivadas, un binomio general ni raíces previamente definidas. El exponente se escribe $k+1$ para no utilizar una resta natural que no hemos introducido como operación total.
 
 ### Teorema 14.9.2 — Existencia y unicidad de la raíz no negativa de índice positivo {#ta-i-14-9-2}

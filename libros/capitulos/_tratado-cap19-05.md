@@ -133,6 +133,8 @@ $$
 
 Cada división está legitimada por $g(a)\ne0$, que también implica $g(a)^2\ne0$. No se han identificado $f$ y $F$, cuyos dominios son distintos cuando $D_g\ne D$; se utilizan únicamente sus valores y derivadas coincidentes en $a$. No hemos empleado la regla de la cadena ni el teorema del valor medio. $\square$
 
+Con las prolongaciones $u$ y $v$ de §19.4, el factor de $x-a$ en el incremento del cociente es $(g(a)u(x)-f(a)v(x))/(g(x)g(a))$. La igualdad vale en el dominio donde $g$ no se anula, y el factor es continuo en $a$. En la formalización se obtiene así primero el cociente. El recíproco sale al tomar $f$ constantemente igual a uno. Las fracciones afines se obtienen por sustitución y conservan la misma restricción de dominio.
+
 ### Corolario 19.5.5 — Funciones fraccionarias afines y ceros excluidos {#ta-i-19-5-5}
 
 Sean $m,b,c,d\in\mathbb R$ y definamos $f,g:\mathbb R\to\mathbb R$ por $f(x)=mx+b$ y $g(x)=cx+d$. En el dominio efectivo $D_g:=\{x\in\mathbb R:cx+d\ne0\}$, la función $h=f/g:D_g\to\mathbb R$ es derivable en cada punto $a\in D_g$ y

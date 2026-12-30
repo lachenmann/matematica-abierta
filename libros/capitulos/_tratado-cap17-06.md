@@ -23,6 +23,8 @@ Si $f:D\to\mathbb R$ es uniformemente continua, entonces es continua en cada $a\
 
 Fijemos $a\in D$ y $\varepsilon>0$. Sea $\delta>0$ el radio uniforme. Si $x\in D$ y $|x-a|<\delta$, aplicamos la implicación a la pareja $(x,a)$ y obtenemos $|f(x)-f(a)|<\varepsilon$. Esto es exactamente continuidad en $a$. Si $A\subseteq D$, las parejas de $A\times A$ están también en $D\times D$, de modo que el mismo radio uniforme acredita la condición para la restricción, cuyo grafo y codominio se conservan conforme a §0.6 y §17.4. Cuando $D$ o $A$ es vacío no hay centros ni parejas que verificar. ∎
 
+Se siguen otras tres consecuencias. La función es secuencialmente continua en cada punto. Las preimágenes de abiertos son abiertas en el dominio y las de cerrados son cerradas en él. Para la tercera afirmación se pasa a complementos mediante el criterio clásico de cerradura. De ahí el tercero excluido en la formulación conjunta de Lean.
+
 La recíproca no es válida en dominios arbitrarios, como se demostrará explícitamente en §17.6.7. Tampoco se ha invocado aquí el criterio secuencial condicional de §17.2.
 
 ### Proposición 17.6.3 — Una cota de tipo Lipschitz proporciona un radio uniforme {#ta-i-17-6-3}

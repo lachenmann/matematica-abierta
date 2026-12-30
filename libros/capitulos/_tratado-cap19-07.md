@@ -93,6 +93,8 @@ $$
 
 Hemos encontrado un único $\eta>0$ para todos los $y\in E$ con $0<|y-b|<\eta$; así $q_{g,b}$ tiene límite $1/L$ y la definición [Definición 19.1.3](tratado-de-analisis-capitulo-19-diferenciacion.md#ta-i-19-1-3), junto con la unicidad, concluye $g'(b)=1/L$. La prueba emplea dos radios de derivabilidad y uno de continuidad para una tolerancia fijada; no requiere elección ni teoremas globales del capítulo 20. $\square$
 
+También aquí podemos usar la factorización del incremento. Si $y=f(x)$ y $u$ es el factor de §19.2, el cociente incremental de la inversa fuera del centro vale $1/u(x)$. Como $u(a)=f'(a)\ne0$, el recíproco es continuo cerca del centro. Para pasar de $y$ a $x$ en esta estimación se usa justamente la continuidad de la inversa.
+
 **Interpretación.** La pendiente de una secante inversa es el recíproco de la pendiente original sólo cuando ambos incrementos son no nulos. La inyectividad asegura esta condición para argumentos distintos del centro; la continuidad de la inversa aproxima el argumento recuperado $g(y)$ al punto $a$, y $f'(a)\ne0$ permite mantener las pendientes originales alejadas de cero.
 
 ### Proposición 19.7.3 — Una biyección continua desde un compacto tiene inversa continua {#ta-i-19-7-3}
@@ -117,6 +119,8 @@ $$
 $$
 
 Si $y\in E$ satisface $|y-b|<\eta$, entonces $x:=g(y)\in K$ y $f(x)=y$. No puede ocurrir $x\in F$, pues ello implicaría $y\in f[F]\cap B_{\eta}(b)$. En consecuencia $|g(y)-g(b)|=|x-a|<\varepsilon$, que es la continuidad de $g$ en $b$ relativamente a $E$. Se utiliza un solo conjunto $F$ asociado a la tolerancia y no se eligen preimágenes: la inyectividad ya determina cada una de ellas de forma única. $\square$
+
+La prueba formal emplea el criterio de continuidad por preimágenes de cerrados. La preimagen por la inversa es una imagen por la función original. Si el conjunto es cerrado en el compacto, esa imagen es compacta y por tanto cerrada. El uso clásico del criterio se transmite al corolario siguiente junto con las hipótesis de la derivación de la inversa.
 
 ### Corolario 19.7.4 — Derivada de la inversa sobre un compacto {#ta-i-19-7-4}
 
