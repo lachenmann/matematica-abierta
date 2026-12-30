@@ -397,6 +397,7 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#ta-conjunto-transitivo" id="toc-ta-conjunto-transitivo" class="nav-link" data-scroll-target="#ta-conjunto-transitivo">Definición 1.2.1 — Conjunto transitivo</a></li>
   <li><a href="#ta-transitividad-irreflexividad-naturales" id="toc-ta-transitividad-irreflexividad-naturales" class="nav-link" data-scroll-target="#ta-transitividad-irreflexividad-naturales">Proposición 1.2.2 — Transitividad e irreflexividad</a></li>
+  <li><a href="#ta-elementos-de-un-natural" id="toc-ta-elementos-de-un-natural" class="nav-link" data-scroll-target="#ta-elementos-de-un-natural">Proposición 1.2.2 bis — Los elementos de un natural son naturales</a></li>
   <li><a href="#ta-clausura-sucesor" id="toc-ta-clausura-sucesor" class="nav-link" data-scroll-target="#ta-clausura-sucesor">Proposición 1.2.3 — Clausura por sucesor</a></li>
   <li><a href="#ta-cero-no-sucesor" id="toc-ta-cero-no-sucesor" class="nav-link" data-scroll-target="#ta-cero-no-sucesor">Proposición 1.2.4 — El cero no es sucesor</a></li>
   <li><a href="#ta-inyectividad-sucesor" id="toc-ta-inyectividad-sucesor" class="nav-link" data-scroll-target="#ta-inyectividad-sucesor">Teorema 1.2.5 — Inyectividad del sucesor</a></li>
@@ -414,6 +415,7 @@ window.Quarto = {
   <li><a href="#ta-coherencia-aproximaciones" id="toc-ta-coherencia-aproximaciones" class="nav-link" data-scroll-target="#ta-coherencia-aproximaciones">Lema 1.3.6 — Coherencia de las aproximaciones</a></li>
   <li><a href="#ta-teorema-recursion-naturales" id="toc-ta-teorema-recursion-naturales" class="nav-link" data-scroll-target="#ta-teorema-recursion-naturales">Teorema 1.3.7 — Teorema de recursión sobre <span class="math inline">\(\mathbb N\)</span></a></li>
   <li><a href="#ta-recursion-parametros" id="toc-ta-recursion-parametros" class="nav-link" data-scroll-target="#ta-recursion-parametros">Corolario 1.3.8 — Recursión con parámetros</a></li>
+  <li><a href="#ta-recursion-con-indice" id="toc-ta-recursion-con-indice" class="nav-link" data-scroll-target="#ta-recursion-con-indice">Corolario 1.3.9 — Recursión con dependencia del índice</a></li>
   </ul></li>
   <li><a href="#sec-ta-1-4" id="toc-sec-ta-1-4" class="nav-link" data-scroll-target="#sec-ta-1-4">1.4. Suma de números naturales</a>
   <ul class="collapse">
@@ -490,7 +492,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Fecha de última modificación</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">19 de septiembre de 2026</p>
+      <p class="date-modified">30 de diciembre de 2026</p>
     </div>
   </div>
     
@@ -506,81 +508,85 @@ window.Quarto = {
 <hr>
 <section id="sec-ta-1-0" class="level2">
 <h2 class="anchored" data-anchor-id="sec-ta-1-0">1.0. Propósito y posición deductiva</h2>
-<p>Este capítulo construye el primer sistema numérico del tratado. No se presupone la existencia de los números naturales: partimos del axioma de infinito, construimos un conjunto canónico <span class="math inline">\(\omega\)</span>, adoptamos <span class="math inline">\(\mathbb N:=\omega\)</span>, demostramos en él las propiedades de Peano y establecemos el teorema de recursión antes de definir suma y producto.</p>
-<p>La cadena principal es</p>
+<p>Tomemos el vacío y formemos su sucesor. Al repetir la operación unas cuantas veces obtenemos los primeros naturales. Por muchas veces que la repitamos, queda pendiente una pregunta. ¿Qué nos permite reunir en un conjunto todas las etapas y excluir de él cuanto sea ajeno a la construcción?</p>
+<p>El axioma de infinito nos dará un conjunto de partida. Veremos cómo obtener de él el menor conjunto inductivo y cómo la minimalidad se traduce en el principio de inducción. Las propiedades de Peano y el teorema de recursión nos permitirán pasar de la construcción conjuntista a la aritmética.</p>
 <p><span class="math display">\[
 \text{infinito}\to\omega\to\text{inducción}\to\text{Peano}\to\text{recursión}\to +\to\cdot\to\leq.
 \]</span></p>
-<p>Las leyes conmutativas y asociativas serán teoremas. No se utiliza ninguna forma del axioma de elección.</p>
-<hr>
+<p>Definiremos la suma y el producto por recursión y demostraremos sus leyes asociativas y conmutativas. Para introducir el orden bastará la suma. En ninguna de estas construcciones se usará el axioma de elección.</p>
 </section>
 <section id="sec-ta-1-1" class="level2">
 <h2 class="anchored" data-anchor-id="sec-ta-1-1">1.1. Conjuntos inductivos y construcción de <span class="math inline">\(\omega\)</span></h2>
-<p>La intuición habitual presenta los naturales como una sucesión que comienza en cero y avanza, paso a paso, mediante la operación de tomar el siguiente número. Aquí esa sucesión todavía no existe: debemos producirla usando únicamente conjuntos.</p>
-<p>La idea de von Neumann consiste en comenzar con el vacío y hacer que cada nuevo número contenga a todos sus predecesores. Para formalizar el paso de un estadio al siguiente introduciremos enseguida una operación de sucesor.</p>
-<p>El <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-axioma-infinito">axioma de infinito</a> nos garantizará que existe al menos un conjunto cerrado bajo este proceso. Sin embargo, no queremos declarar natural a cualquier elemento de cualquier conjunto semejante: un conjunto inductivo puede contener objetos adicionales que nada tienen que ver con la sucesión generada desde el cero. Por eso el verdadero problema será aislar la parte forzada por dos exigencias: contener el cero y permanecer cerrada al tomar sucesores.</p>
+<p>La dificultad de comenzar por la sucesión de los naturales se advierte en cuanto preguntamos por sus índices. Si para enumerar los naturales recurriéramos a los propios naturales, habríamos dado por construido el conjunto que buscamos.</p>
+<p>La representación de von Neumann permite dar el primer paso sin recurrir a índices. Tomamos el conjunto vacío como cero. Para formar el sucesor de un conjunto conservamos todos sus elementos y añadimos el propio conjunto como elemento.</p>
+<p>Queda por determinar qué conjuntos han de contar como números naturales. Para ello precisaremos qué significa que un conjunto contenga al cero y sea cerrado bajo el sucesor.</p>
 <section id="ta-cero" class="level3">
 <h3 class="anchored" data-anchor-id="ta-cero">Notación 1.1.1 — Cero</h3>
-<p><em>Glosario: <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-cero">cero</a></em></p>
-<p>Definimos</p>
+<p>Con la notación del conjunto vacío introducida en §0.2.6, escribimos</p>
 <p><span class="math display">\[
 \boxed{0:=\varnothing.}
 \]</span></p>
-<hr>
 </section>
 <section id="ta-sucesor" class="level3">
 <h3 class="anchored" data-anchor-id="ta-sucesor">Definición 1.1.2 — Sucesor</h3>
-<p><em>Glosario: <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-sucesor">sucesor</a></em></p>
-<p>Para cualquier conjunto <span class="math inline">\(x\)</span>,</p>
+<p>Para cualquier conjunto <span class="math inline">\(x\)</span> definimos su sucesor por</p>
 <p><span class="math display">\[
 \boxed{S(x):=x\cup\{x\}.}
 \]</span></p>
-<p>En particular, <span class="math inline">\(x\in S(x)\)</span>.</p>
-<hr>
+<p>Por la ley de pertenencia de la unión y la definición del conjunto unitario, para todo <span class="math inline">\(z\)</span> se cumple</p>
+<p><span class="math display">\[
+z\in S(x)\iff (z\in x\lor z=x).
+\]</span></p>
+<p>En particular, <span class="math inline">\(x\subseteq S(x)\)</span> y <span class="math inline">\(x\in S(x)\)</span>. La primera afirmación se refiere a los elementos de <span class="math inline">\(x\)</span>. La segunda se refiere al propio <span class="math inline">\(x\)</span>.</p>
 </section>
 <section id="ta-conjunto-inductivo" class="level3">
 <h3 class="anchored" data-anchor-id="ta-conjunto-inductivo">Definición 1.1.3 — Conjunto inductivo</h3>
-<p><em>Glosario: <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-conjunto-inductivo">conjunto inductivo</a></em></p>
-<p>Un conjunto <span class="math inline">\(I\)</span> es inductivo si</p>
+<p>Un conjunto <span class="math inline">\(I\)</span> es <strong>inductivo</strong> si cumple las dos condiciones siguientes.</p>
 <ol type="1">
-<li><span class="math inline">\(0\in I\)</span>;</li>
-<li><span class="math inline">\(x\in I\Rightarrow S(x)\in I\)</span>.</li>
+<li><span class="math inline">\(0\in I\)</span>.</li>
+<li>Para todo <span class="math inline">\(x\)</span>, si <span class="math inline">\(x\in I\)</span>, entonces <span class="math inline">\(S(x)\in I\)</span>.</li>
 </ol>
-<hr>
 </section>
 <section id="ta-existencia-conjunto-inductivo" class="level3">
 <h3 class="anchored" data-anchor-id="ta-existencia-conjunto-inductivo">Proposición 1.1.4 — Existencia de un conjunto inductivo</h3>
 <p>Existe al menos un conjunto inductivo.</p>
 <p><strong>Demostración.</strong></p>
-<p>Es el contenido del axioma de infinito, en la forma admitida en el <a href="../../libros/capitulos/tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.html#ta-zf">inventario axiomático del Capítulo 0</a>, una vez introducidas las notaciones <span class="math inline">\(0\)</span> y <span class="math inline">\(S\)</span>. ∎</p>
-<p>La existencia de algún conjunto inductivo resuelve sólo la mitad del problema. Falta extraer de él el menor núcleo que no contenga nada salvo lo que todas las construcciones inductivas están obligadas a contener. La definición siguiente realiza precisamente esa intersección de manera interna, por separación, sin formar una colección ilegítima de «todos los conjuntos inductivos».</p>
-<hr>
+<p>Sea <span class="math inline">\(I\)</span> un conjunto cuya existencia garantiza el axioma de infinito, en la forma fijada en el contrato fundacional (TA-0001) y recogida en §0.1. Según la primera cláusula del axioma, <span class="math inline">\(I\)</span> contiene un conjunto <span class="math inline">\(e\)</span> sin elementos. Por la unicidad del conjunto vacío, <span class="math inline">\(e=0\)</span>.</p>
+<p>La segunda cláusula afirma que para cada <span class="math inline">\(x\in I\)</span> existe un <span class="math inline">\(y\in I\)</span> tal que, para todo <span class="math inline">\(z\)</span>,</p>
+<p><span class="math display">\[
+z\in y\iff (z\in x\lor z=x).
+\]</span></p>
+<p>Por §1.1.2 y extensionalidad, <span class="math inline">\(y=S(x)\)</span>. Así, <span class="math inline">\(I\)</span> contiene al cero y es cerrado bajo la operación de sucesor. ∎</p>
+<p>El axioma deja abierta la posibilidad de que <span class="math inline">\(I\)</span> contenga elementos que podamos suprimir sin perder ninguna de las dos condiciones. Para saber cuáles son indispensables, consideremos los subconjuntos inductivos de <span class="math inline">\(I\)</span>. El propio <span class="math inline">\(I\)</span> figura entre esos subconjuntos. Conservaremos los elementos comunes a todos ellos.</p>
 </section>
 <section id="ta-nucleo-inductivo" class="level3">
 <h3 class="anchored" data-anchor-id="ta-nucleo-inductivo">Definición 1.1.5 — Núcleo inductivo</h3>
-<p><em>Glosario: <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-nucleo-inductivo">núcleo inductivo</a></em></p>
-<p>Sea <span class="math inline">\(I\)</span> inductivo. Definimos</p>
+<p>Sea <span class="math inline">\(I\)</span> un conjunto inductivo. Llamamos <strong>núcleo inductivo</strong> de <span class="math inline">\(I\)</span> al conjunto</p>
 <p><span class="math display">\[
 \omega_I:=\{x\in I:\forall J\,[(J\subseteq I\text{ y }J\text{ inductivo})\Rightarrow x\in J]\}.
 \]</span></p>
-<p>Su existencia se obtiene por separación sobre <span class="math inline">\(I\)</span>; no se forma «el conjunto de todos los conjuntos inductivos».</p>
-<hr>
+<p>El esquema de separación se aplica aquí a <span class="math inline">\(I\)</span>. La fórmula que caracteriza a sus elementos cuantifica sobre conjuntos <span class="math inline">\(J\)</span> y solo impone una condición cuando <span class="math inline">\(J\)</span> es un subconjunto inductivo de <span class="math inline">\(I\)</span>. Así podemos formar el núcleo sin reunir en un conjunto todos los conjuntos inductivos.</p>
 </section>
 <section id="ta-omega-i-inductivo" class="level3">
 <h3 class="anchored" data-anchor-id="ta-omega-i-inductivo">Proposición 1.1.6 — <span class="math inline">\(\omega_I\)</span> es inductivo</h3>
+<p>Si <span class="math inline">\(I\)</span> es inductivo, entonces <span class="math inline">\(\omega_I\)</span> es inductivo y <span class="math inline">\(\omega_I\subseteq I\)</span>.</p>
 <p><strong>Demostración.</strong></p>
-<p>Todo subconjunto inductivo de <span class="math inline">\(I\)</span> contiene <span class="math inline">\(0\)</span>, luego <span class="math inline">\(0\in\omega_I\)</span>. Si <span class="math inline">\(x\in\omega_I\)</span>, entonces <span class="math inline">\(x\in I\)</span> y por inductividad <span class="math inline">\(S(x)\in I\)</span>; además, cada subconjunto inductivo <span class="math inline">\(J\subseteq I\)</span> que contiene <span class="math inline">\(x\)</span> contiene también <span class="math inline">\(S(x)\)</span>. Por tanto <span class="math inline">\(S(x)\in\omega_I\)</span>. ∎</p>
-<hr>
+<p>Por construcción, <span class="math inline">\(\omega_I\subseteq I\)</span>. Como <span class="math inline">\(0\)</span> pertenece a <span class="math inline">\(I\)</span> y también a cada subconjunto inductivo de <span class="math inline">\(I\)</span>, se cumple <span class="math inline">\(0\in\omega_I\)</span>.</p>
+<p>Sea ahora <span class="math inline">\(x\in\omega_I\)</span>. En primer lugar, <span class="math inline">\(x\in I\)</span>, de modo que <span class="math inline">\(S(x)\in I\)</span>. En segundo lugar, si <span class="math inline">\(J\)</span> es un subconjunto inductivo cualquiera de <span class="math inline">\(I\)</span>, la definición del núcleo da <span class="math inline">\(x\in J\)</span>. Por la clausura de <span class="math inline">\(J\)</span> se tiene <span class="math inline">\(S(x)\in J\)</span>. Así, <span class="math inline">\(S(x)\)</span> satisface las dos condiciones de pertenencia a <span class="math inline">\(\omega_I\)</span>. ∎</p>
+<p>La definición del núcleo nos permite compararlo de inmediato con los subconjuntos inductivos de <span class="math inline">\(I\)</span>. Para compararlo con un conjunto inductivo arbitrario bastará intersecar este último con <span class="math inline">\(I\)</span>.</p>
 </section>
 <section id="ta-minimalidad-omega" class="level3">
 <h3 class="anchored" data-anchor-id="ta-minimalidad-omega">Teorema 1.1.7 — Minimalidad</h3>
-<p>Si <span class="math inline">\(I\)</span> es inductivo y <span class="math inline">\(J\)</span> es cualquier conjunto inductivo, entonces</p>
+<p>Si <span class="math inline">\(I\)</span> y <span class="math inline">\(J\)</span> son conjuntos inductivos, entonces</p>
 <p><span class="math display">\[
 \omega_I\subseteq J.
 \]</span></p>
 <p><strong>Demostración.</strong></p>
-<p><span class="math inline">\(I\cap J\)</span> es un subconjunto inductivo de <span class="math inline">\(I\)</span>. Por definición de <span class="math inline">\(\omega_I\)</span>, todo elemento de <span class="math inline">\(\omega_I\)</span> pertenece a <span class="math inline">\(I\cap J\)</span>, y por tanto a <span class="math inline">\(J\)</span>. ∎</p>
-<hr>
+<p>El cero pertenece a <span class="math inline">\(I\)</span> y a <span class="math inline">\(J\)</span>, luego pertenece a <span class="math inline">\(I\cap J\)</span>. Si <span class="math inline">\(x\in I\cap J\)</span>, entonces <span class="math inline">\(S(x)\in I\)</span> y <span class="math inline">\(S(x)\in J\)</span>, de modo que <span class="math inline">\(S(x)\in I\cap J\)</span>. Por tanto, <span class="math inline">\(I\cap J\)</span> es un subconjunto inductivo de <span class="math inline">\(I\)</span>. Aplicando la definición de <span class="math inline">\(\omega_I\)</span> a ese subconjunto, obtenemos</p>
+<p><span class="math display">\[
+\omega_I\subseteq I\cap J\subseteq J.
+\]</span></p>
+<p>La conclusión vale aunque <span class="math inline">\(J\)</span> no esté contenido en <span class="math inline">\(I\)</span>. ∎</p>
 </section>
 <section id="ta-independencia-omega" class="level3">
 <h3 class="anchored" data-anchor-id="ta-independencia-omega">Teorema 1.1.8 — Independencia del conjunto inductivo inicial</h3>
@@ -589,170 +595,202 @@ window.Quarto = {
 \omega_I=\omega_J.
 \]</span></p>
 <p><strong>Demostración.</strong></p>
-<p>Como <span class="math inline">\(\omega_J\)</span> es inductivo, la minimalidad da <span class="math inline">\(\omega_I\subseteq\omega_J\)</span>; intercambiando <span class="math inline">\(I\)</span> y <span class="math inline">\(J\)</span>, <span class="math inline">\(\omega_J\subseteq\omega_I\)</span>. Aplicamos doble inclusión. ∎</p>
-<p>La minimalidad muestra que <span class="math inline">\(\omega_I\)</span> está contenido en todo conjunto inductivo; la independencia demuestra algo todavía más importante: el resultado no depende del conjunto <span class="math inline">\(I\)</span> que usamos como ambiente inicial. Hemos obtenido, por tanto, un objeto canónico. Ya podemos retirar el subíndice auxiliar y reconocer en este conjunto el sistema de los naturales.</p>
-<hr>
+<p>Por la proposición 1.1.6, <span class="math inline">\(\omega_J\)</span> es inductivo. Podemos, pues, aplicar el teorema 1.1.7 a <span class="math inline">\(I\)</span> y <span class="math inline">\(\omega_J\)</span> para obtener <span class="math inline">\(\omega_I\subseteq\omega_J\)</span>. Intercambiando los papeles de <span class="math inline">\(I\)</span> y <span class="math inline">\(J\)</span> obtenemos <span class="math inline">\(\omega_J\subseteq\omega_I\)</span>. La doble inclusión prueba la igualdad. ∎</p>
+<p>El papel de <span class="math inline">\(I\)</span> ha sido proporcionar un conjunto en el cual efectuar la separación. Puesto que cualquier conjunto inductivo conduce al mismo núcleo, podemos suprimir el subíndice.</p>
 </section>
 <section id="ta-omega-naturales" class="level3">
 <h3 class="anchored" data-anchor-id="ta-omega-naturales">Notación 1.1.9 — <span class="math inline">\(\omega\)</span> y <span class="math inline">\(\mathbb N\)</span></h3>
-<p><em>Glosario: <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-omega"><span class="math inline">\(\omega\)</span></a> · <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-numeros-naturales">números naturales</a></em></p>
-<p>Denotamos por <span class="math inline">\(\omega\)</span> el conjunto común <span class="math inline">\(\omega_I\)</span> y definimos</p>
+<p>Denotamos por <span class="math inline">\(\omega\)</span> el núcleo común a todos los conjuntos inductivos. Definimos el conjunto de los <strong>números naturales</strong> por</p>
 <p><span class="math display">\[
 \boxed{\mathbb N:=\omega.}
 \]</span></p>
-<p>Así <span class="math inline">\(0\in\mathbb N\)</span>, <span class="math inline">\(\mathbb N\)</span> es inductivo y está contenido en todo conjunto inductivo.</p>
-<hr>
+<p>Así, <span class="math inline">\(\mathbb N\)</span> contiene al cero, es cerrado bajo el sucesor y está contenido en todo conjunto inductivo. Esta última propiedad da un método para probar que una afirmación vale para todos los naturales.</p>
 </section>
 <section id="ta-principio-induccion" class="level3">
 <h3 class="anchored" data-anchor-id="ta-principio-induccion">Teorema 1.1.10 — Principio de inducción</h3>
-<p><em>Glosario: <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-principio-induccion">principio de inducción</a></em></p>
-<p>Sea <span class="math inline">\(A\subseteq\mathbb N\)</span>. Si <span class="math inline">\(0\in A\)</span> y <span class="math inline">\(n\in A\Rightarrow S(n)\in A\)</span>, entonces</p>
+<p>Sea <span class="math inline">\(A\subseteq\mathbb N\)</span>. Si <span class="math inline">\(0\in A\)</span> y para todo <span class="math inline">\(n\in A\)</span> se cumple <span class="math inline">\(S(n)\in A\)</span>, entonces</p>
 <p><span class="math display">\[
 A=\mathbb N.
 \]</span></p>
-<p>Equivalentemente, si una propiedad <span class="math inline">\(P\)</span> satisface <span class="math inline">\(P(0)\)</span> y <span class="math inline">\(P(n)\Rightarrow P(S(n))\)</span>, entonces vale para todo <span class="math inline">\(n\in\mathbb N\)</span>.</p>
+<p>Equivalentemente, sea <span class="math inline">\(P(n)\)</span> una fórmula del lenguaje conjuntista que puede contener parámetros. Si se cumple <span class="math inline">\(P(0)\)</span> y para cada <span class="math inline">\(n\in\mathbb N\)</span> se tiene <span class="math inline">\(P(n)\Rightarrow P(S(n))\)</span>, entonces <span class="math inline">\(P(n)\)</span> vale para todo <span class="math inline">\(n\in\mathbb N\)</span>.</p>
 <p><strong>Demostración.</strong></p>
-<p>Las hipótesis hacen de <span class="math inline">\(A\)</span> un conjunto inductivo. Por minimalidad <span class="math inline">\(\mathbb N\subseteq A\)</span>; junto con <span class="math inline">\(A\subseteq\mathbb N\)</span>, obtenemos igualdad. La versión para <span class="math inline">\(P\)</span> se aplica a <span class="math inline">\(\{n\in\mathbb N:P(n)\}\)</span>. ∎</p>
+<p>Por hipótesis, <span class="math inline">\(A\)</span> es inductivo. La minimalidad de <span class="math inline">\(\mathbb N\)</span> da <span class="math inline">\(\mathbb N\subseteq A\)</span>. Junto con la inclusión inicial <span class="math inline">\(A\subseteq\mathbb N\)</span>, esto prueba que <span class="math inline">\(A=\mathbb N\)</span>.</p>
+<p>Para deducir la segunda formulación, separamos en <span class="math inline">\(\mathbb N\)</span> el conjunto</p>
+<p><span class="math display">\[
+A_P:=\{n\in\mathbb N:P(n)\}.
+\]</span></p>
+<p>Por el caso inicial, <span class="math inline">\(0\in A_P\)</span>. Si <span class="math inline">\(n\in A_P\)</span>, entonces <span class="math inline">\(n\in\mathbb N\)</span> y se cumple <span class="math inline">\(P(n)\)</span>. Por la clausura de <span class="math inline">\(\mathbb N\)</span> tenemos <span class="math inline">\(S(n)\in\mathbb N\)</span> y, por la hipótesis del paso inductivo, se cumple <span class="math inline">\(P(S(n))\)</span>. Luego <span class="math inline">\(S(n)\in A_P\)</span>. La primera formulación da <span class="math inline">\(A_P=\mathbb N\)</span>.</p>
+<p>Recíprocamente, basta aplicar la segunda formulación a la condición <span class="math inline">\(n\in A\)</span> para recuperar la primera. ∎</p>
+<p><em>Consulta</em> · <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-cero">cero</a> · <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-sucesor">sucesor</a> · <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-conjunto-inductivo">conjunto inductivo</a> · <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-axioma-infinito">axioma de infinito</a> · <a href="../../libros/capitulos/tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.html#ta-zf">inventario axiomático del capítulo 0</a> · <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-nucleo-inductivo">núcleo inductivo</a> · <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-numeros-naturales">números naturales</a> · <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-principio-induccion">principio de inducción</a></p>
 </section>
 </section>
 <section id="sec-ta-1-2" class="level2">
 <h2 class="anchored" data-anchor-id="sec-ta-1-2">1.2. Estructura de los naturales y Peano</h2>
-<p>Hemos construido un conjunto; todavía debemos demostrar que se comporta como los números naturales. Ésta es una diferencia metodológica importante: las propiedades de Peano no se postulan aquí como axiomas de un sistema numérico abstracto, sino que deberán aparecer como teoremas de la construcción <span class="math inline">\(\mathbb N=\omega\)</span>.</p>
-<p>Antes de reunir esas propiedades necesitamos comprender mejor la forma conjuntista de cada natural. En la representación de von Neumann, un natural contiene precisamente a sus predecesores; la noción de conjunto transitivo captura la estabilidad que hace posible esa interpretación.</p>
+<p>El principio de inducción se sigue de la minimalidad de <span class="math inline">\(\mathbb N\)</span>. Para entender las demás propiedades de Peano tendremos que examinar con más detalle qué sucede al pasar de un natural a su sucesor. En particular, ¿podrían dos naturales distintos tener el mismo sucesor?</p>
+<p>Probaremos primero que todo elemento de un natural es a su vez un subconjunto de ese natural y que ningún natural se pertenece a sí mismo.</p>
 <section id="ta-conjunto-transitivo" class="level3">
 <h3 class="anchored" data-anchor-id="ta-conjunto-transitivo">Definición 1.2.1 — Conjunto transitivo</h3>
-<p><em>Glosario: <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-conjunto-transitivo">conjunto transitivo</a></em></p>
-<p>Un conjunto <span class="math inline">\(T\)</span> es transitivo si</p>
+<p>Decimos que un conjunto <span class="math inline">\(T\)</span> es <strong>transitivo</strong> si para todo conjunto <span class="math inline">\(x\)</span> se cumple</p>
 <p><span class="math display">\[
 x\in T\Rightarrow x\subseteq T.
 \]</span></p>
 </section>
 <section id="ta-transitividad-irreflexividad-naturales" class="level3">
 <h3 class="anchored" data-anchor-id="ta-transitividad-irreflexividad-naturales">Proposición 1.2.2 — Transitividad e irreflexividad</h3>
-<p>Para todo <span class="math inline">\(n\in\mathbb N\)</span>, <span class="math inline">\(n\)</span> es transitivo y <span class="math inline">\(n\notin n\)</span>.</p>
+<p>Todo <span class="math inline">\(n\in\mathbb N\)</span> es transitivo y satisface <span class="math inline">\(n\notin n\)</span>.</p>
 <p><strong>Demostración.</strong></p>
-<p>Inducimos sobre <span class="math inline">\(n\)</span>. El vacío es transitivo y <span class="math inline">\(0\notin0\)</span>. Supongamos <span class="math inline">\(n\)</span> transitivo y <span class="math inline">\(n\notin n\)</span>. Si <span class="math inline">\(x\in S(n)\)</span>, entonces <span class="math inline">\(x\in n\)</span> o <span class="math inline">\(x=n\)</span>; en ambos casos <span class="math inline">\(x\subseteq S(n)\)</span>, luego <span class="math inline">\(S(n)\)</span> es transitivo. Si <span class="math inline">\(S(n)\in S(n)\)</span>, entonces <span class="math inline">\(S(n)=n\)</span> o <span class="math inline">\(S(n)\in n\)</span>; en el primer caso <span class="math inline">\(n\in n\)</span>, y en el segundo la transitividad de <span class="math inline">\(n\)</span> y <span class="math inline">\(n\in S(n)\)</span> vuelven a dar <span class="math inline">\(n\in n\)</span>. Contradicción. ∎</p>
+<p>Procedemos por inducción sobre <span class="math inline">\(n\)</span>. Como <span class="math inline">\(0\)</span> carece de elementos, cumple la condición de transitividad y <span class="math inline">\(0\notin 0\)</span>.</p>
+<p>Supongamos que <span class="math inline">\(n\)</span> es transitivo y <span class="math inline">\(n\notin n\)</span>. Para probar que <span class="math inline">\(S(n)\)</span> es transitivo, sea <span class="math inline">\(x\in S(n)\)</span>. Si <span class="math inline">\(x\in n\)</span>, la transitividad de <span class="math inline">\(n\)</span> da <span class="math inline">\(x\subseteq n\subseteq S(n)\)</span>. Si <span class="math inline">\(x=n\)</span>, basta la inclusión <span class="math inline">\(n\subseteq S(n)\)</span>.</p>
+<p>Probemos ahora que <span class="math inline">\(S(n)\notin S(n)\)</span>. Si <span class="math inline">\(S(n)\)</span> se perteneciera a sí mismo, por §1.1.2 tendríamos <span class="math inline">\(S(n)\in n\)</span> o <span class="math inline">\(S(n)=n\)</span>.</p>
+<ul>
+<li>Si <span class="math inline">\(S(n)\in n\)</span>, la transitividad de <span class="math inline">\(n\)</span> daría <span class="math inline">\(S(n)\subseteq n\)</span>. Como <span class="math inline">\(n\in S(n)\)</span>, resultaría <span class="math inline">\(n\in n\)</span>.</li>
+<li>Si <span class="math inline">\(S(n)=n\)</span>, de <span class="math inline">\(n\in S(n)\)</span> se seguiría también <span class="math inline">\(n\in n\)</span>.</li>
+</ul>
+<p>Las dos posibilidades contradicen la hipótesis de inducción. ∎</p>
+<p>Hemos probado la transitividad de cada natural. La transitividad del conjunto de <strong>todos</strong> los naturales es otra afirmación, que necesitaremos al construir las primeras funciones por recursión.</p>
+</section>
+<section id="ta-elementos-de-un-natural" class="level3">
+<h3 class="anchored" data-anchor-id="ta-elementos-de-un-natural">Proposición 1.2.2 bis — Los elementos de un natural son naturales</h3>
+<p>Para cada <span class="math inline">\(n\in\mathbb N\)</span> se cumplen las dos afirmaciones siguientes.</p>
+<ol type="1">
+<li><span class="math inline">\(n\subseteq\mathbb N\)</span>. En otros términos, <span class="math inline">\(\mathbb N\)</span> es transitivo en el sentido de <a href="../../libros/capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.html#ta-conjunto-transitivo">Definición 1.2.1</a>.</li>
+<li><span class="math inline">\(0\in S(n)\)</span>.</li>
+</ol>
+<p><strong>Demostración.</strong></p>
+<p>Aplicamos el principio de inducción (<a href="../../libros/capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.html#ta-principio-induccion">Teorema 1.1.10</a>) a cada afirmación por separado.</p>
+<p><em>1.</em> Para <span class="math inline">\(n=0\)</span> basta observar que <span class="math inline">\(\varnothing\subseteq\mathbb N\)</span> (<a href="../../libros/capitulos/tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.html#ta-i-0-2-7">Proposición 0.2.7</a>). Sea <span class="math inline">\(n\in\mathbb N\)</span> y supongamos que <span class="math inline">\(n\subseteq\mathbb N\)</span>. Si <span class="math inline">\(x\in S(n)=n\cup\{n\}\)</span>, por <a href="../../libros/capitulos/tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.html#ta-i-0-2-13">Proposición 0.2.13</a> se tiene <span class="math inline">\(x\in n\)</span> o <span class="math inline">\(x=n\)</span>. En el primer caso, <span class="math inline">\(x\in\mathbb N\)</span> por la hipótesis de inducción. En el segundo, <span class="math inline">\(x\in\mathbb N\)</span> porque <span class="math inline">\(n\)</span> es natural. Queda probado que <span class="math inline">\(S(n)\subseteq\mathbb N\)</span>.</p>
+<p><em>2.</em> El caso inicial es <span class="math inline">\(0\in S(0)\)</span>, pues todo conjunto pertenece a su sucesor. Si <span class="math inline">\(0\in S(n)\)</span>, la inclusión <span class="math inline">\(S(n)\subseteq S(S(n))\)</span> da <span class="math inline">\(0\in S(S(n))\)</span>. ∎</p>
+<p>Como <span class="math inline">\(S(n)\)</span> es natural por la inductividad de <span class="math inline">\(\mathbb N\)</span>, la primera afirmación se aplica también a <span class="math inline">\(S(n)\)</span>. En consecuencia, <span class="math inline">\(S(n)\)</span> es un subconjunto de <span class="math inline">\(\mathbb N\)</span> que contiene al cero. Por eso, cuando en la definición 1.3.3 tomemos <span class="math inline">\(S(n)\)</span> como dominio de una aproximación finita, podremos evaluar esa aproximación en <span class="math inline">\(0\)</span>.</p>
 </section>
 <section id="ta-clausura-sucesor" class="level3">
 <h3 class="anchored" data-anchor-id="ta-clausura-sucesor">Proposición 1.2.3 — Clausura por sucesor</h3>
 <p>Si <span class="math inline">\(n\in\mathbb N\)</span>, entonces <span class="math inline">\(S(n)\in\mathbb N\)</span>.</p>
 <p><strong>Demostración.</strong></p>
-<p>Es la clausura del conjunto inductivo <span class="math inline">\(\mathbb N\)</span>. ∎</p>
+<p>Por §1.1.9, <span class="math inline">\(\mathbb N\)</span> es inductivo. La segunda condición de §1.1.3 da la conclusión. ∎</p>
+<p>Hasta aquí <span class="math inline">\(S(x)\)</span> ha designado una operación definida para cualquier conjunto <span class="math inline">\(x\)</span>. Ahora, para cada <span class="math inline">\(n\in\mathbb N\)</span>, la ecuación <span class="math inline">\(y=n\cup\{n\}\)</span> determina un único <span class="math inline">\(y\in\mathbb N\)</span>. Por la proposición 0.6.3 bis, esta regla define una función <span class="math inline">\(S:\mathbb N\to\mathbb N\)</span>. Conservaremos la letra <span class="math inline">\(S\)</span> para la función así obtenida.</p>
 </section>
 <section id="ta-cero-no-sucesor" class="level3">
 <h3 class="anchored" data-anchor-id="ta-cero-no-sucesor">Proposición 1.2.4 — El cero no es sucesor</h3>
 <p>Para todo <span class="math inline">\(n\in\mathbb N\)</span>, <span class="math inline">\(S(n)\neq0\)</span>.</p>
 <p><strong>Demostración.</strong></p>
-<p><span class="math inline">\(n\in S(n)\)</span>, mientras que <span class="math inline">\(0=\varnothing\)</span> no tiene elementos. ∎</p>
+<p>El conjunto <span class="math inline">\(S(n)\)</span> contiene a <span class="math inline">\(n\)</span> y <span class="math inline">\(0=\varnothing\)</span> carece de elementos. Por tanto, <span class="math inline">\(S(n)\ne 0\)</span>. ∎</p>
 </section>
 <section id="ta-inyectividad-sucesor" class="level3">
 <h3 class="anchored" data-anchor-id="ta-inyectividad-sucesor">Teorema 1.2.5 — Inyectividad del sucesor</h3>
-<p><em>Glosario: <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-inyectividad">inyectividad</a></em></p>
 <p>Para <span class="math inline">\(m,n\in\mathbb N\)</span>,</p>
 <p><span class="math display">\[
 S(m)=S(n)\Rightarrow m=n.
 \]</span></p>
 <p><strong>Demostración.</strong></p>
-<p>De <span class="math inline">\(m\in S(m)=S(n)\)</span> se sigue <span class="math inline">\(m\in n\)</span> o <span class="math inline">\(m=n\)</span>; simétricamente, <span class="math inline">\(n\in m\)</span> o <span class="math inline">\(n=m\)</span>. Si <span class="math inline">\(m\neq n\)</span>, tendríamos <span class="math inline">\(m\in n\)</span> y <span class="math inline">\(n\in m\)</span>. Como <span class="math inline">\(n\)</span> es transitivo, <span class="math inline">\(m\subseteq n\)</span>, y entonces <span class="math inline">\(n\in m\)</span> implica <span class="math inline">\(n\in n\)</span>, contradicción. ∎</p>
-<p>Con la clausura por sucesor, la exclusión del cero como sucesor, la inyectividad de <span class="math inline">\(S\)</span> y el principio de inducción ya podemos reunir el resultado estructural buscado. Lo que en una presentación axiomática sería el punto de partida aparece aquí como consecuencia de la construcción.</p>
+<p>Supongamos <span class="math inline">\(S(m)=S(n)\)</span>. Como <span class="math inline">\(m\in S(m)\)</span>, también <span class="math inline">\(m\in S(n)\)</span>, de donde <span class="math inline">\(m=n\)</span> o <span class="math inline">\(m\in n\)</span>. En el primer caso ya tenemos la conclusión.</p>
+<p>En el segundo caso, la transitividad de <span class="math inline">\(n\)</span> da <span class="math inline">\(m\subseteq n\)</span>. Ahora bien, <span class="math inline">\(n\in S(n)=S(m)\)</span>, así que <span class="math inline">\(n=m\)</span> o <span class="math inline">\(n\in m\)</span>. Esta última alternativa daría <span class="math inline">\(n\in n\)</span>, en contradicción con la proposición 1.2.2. Queda, pues, <span class="math inline">\(n=m\)</span>. ∎</p>
+<p>Podemos ahora reunir las propiedades del cero y de la función sucesor con el principio de inducción.</p>
 </section>
 <section id="ta-propiedades-peano" class="level3">
 <h3 class="anchored" data-anchor-id="ta-propiedades-peano">Teorema 1.2.6 — Propiedades de Peano</h3>
-<p><em>Glosario: <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-propiedades-peano">propiedades de Peano</a></em></p>
-<p>El sistema <span class="math inline">\((\mathbb N,0,S)\)</span> satisface: <span class="math inline">\(0\in\mathbb N\)</span>; clausura por sucesor; cero no es sucesor; el sucesor es inyectivo; y el principio de inducción.</p>
+<p>El sistema <span class="math inline">\(\langle\mathbb N,0,S\rangle\)</span> satisface las siguientes propiedades de Peano.</p>
+<ol type="1">
+<li><span class="math inline">\(0\in\mathbb N\)</span>.</li>
+<li>Si <span class="math inline">\(n\in\mathbb N\)</span>, entonces <span class="math inline">\(S(n)\in\mathbb N\)</span>.</li>
+<li>Para todo <span class="math inline">\(n\in\mathbb N\)</span>, <span class="math inline">\(S(n)\ne 0\)</span>.</li>
+<li>Si <span class="math inline">\(m,n\in\mathbb N\)</span> y <span class="math inline">\(S(m)=S(n)\)</span>, entonces <span class="math inline">\(m=n\)</span>.</li>
+<li>Todo subconjunto de <span class="math inline">\(\mathbb N\)</span> que contiene al cero y es cerrado bajo el sucesor coincide con <span class="math inline">\(\mathbb N\)</span>.</li>
+</ol>
 <p><strong>Demostración.</strong></p>
-<p>Cada una de las cinco afirmaciones ha sido demostrada en los resultados anteriores. ∎</p>
+<p>La primera afirmación se sigue de §1.1.9. Las dos siguientes son las proposiciones 1.2.3 y 1.2.4. La cuarta es el teorema 1.2.5 y la última es el principio de inducción demostrado en el teorema 1.1.10. ∎</p>
 </section>
 <section id="ta-predecesor-natural" class="level3">
 <h3 class="anchored" data-anchor-id="ta-predecesor-natural">Teorema 1.2.7 — Predecesor de todo natural no nulo</h3>
-<p><em>Glosario: <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-predecesor">predecesor</a></em></p>
-<p>Para todo <span class="math inline">\(n\in\mathbb N\)</span>, o <span class="math inline">\(n=0\)</span>, o existe un único <span class="math inline">\(m\in\mathbb N\)</span> tal que <span class="math inline">\(n=S(m)\)</span>.</p>
+<p>Para cada <span class="math inline">\(n\in\mathbb N\)</span>, o bien <span class="math inline">\(n=0\)</span>, o bien existe un único <span class="math inline">\(m\in\mathbb N\)</span> tal que <span class="math inline">\(n=S(m)\)</span>. En este último caso llamamos a <span class="math inline">\(m\)</span> el <strong>predecesor</strong> de <span class="math inline">\(n\)</span>.</p>
 <p><strong>Demostración.</strong></p>
-<p>La propiedad «<span class="math inline">\(n=0\)</span> o <span class="math inline">\(n\)</span> es sucesor de algún natural» es inductiva: vale en <span class="math inline">\(0\)</span> y el sucesor de cualquier natural tiene como predecesor a ese natural. La unicidad se sigue de la inyectividad de <span class="math inline">\(S\)</span>. ∎</p>
+<p>Probemos por inducción que cada natural es cero o es sucesor de algún natural. El caso inicial se cumple porque <span class="math inline">\(0=0\)</span>. En el paso inductivo, dado <span class="math inline">\(n\in\mathbb N\)</span>, el propio <span class="math inline">\(n\)</span> atestigua que <span class="math inline">\(S(n)\)</span> es sucesor de un natural. Por tanto, la disyunción vale para todo natural.</p>
+<p>Si <span class="math inline">\(n=S(m)\)</span> y <span class="math inline">\(n=S(k)\)</span> con <span class="math inline">\(m,k\in\mathbb N\)</span>, la inyectividad de <span class="math inline">\(S\)</span> da <span class="math inline">\(m=k\)</span>. Las dos alternativas se excluyen porque el cero no es sucesor. ∎</p>
 </section>
 <section id="ta-unidad-natural" class="level3">
 <h3 class="anchored" data-anchor-id="ta-unidad-natural">Notación 1.2.8 — Unidad natural</h3>
-<p><em>Glosario: <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-uno">uno</a></em></p>
 <p>Definimos</p>
 <p><span class="math display">\[
 \boxed{1:=S(0).}
 \]</span></p>
+<p>Como <span class="math inline">\(0\)</span> carece de elementos, <span class="math inline">\(1=0\cup\{0\}=\{0\}\)</span>. El predecesor de <span class="math inline">\(1\)</span> es <span class="math inline">\(0\)</span>.</p>
+<p><em>Consulta</em> · <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-conjunto-transitivo">conjunto transitivo</a> · <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-inyectividad">inyectividad</a> · <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-propiedades-peano">propiedades de Peano</a> · <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-predecesor">predecesor</a> · <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-uno">uno</a></p>
 </section>
 </section>
 <section id="sec-ta-1-3" class="level2">
 <h2 class="anchored" data-anchor-id="sec-ta-1-3">1.3. Teorema de recursión</h2>
-<p>La inducción permite demostrar propiedades de todos los naturales a partir de un caso inicial y un paso sucesor. La recursión cumple una función distinta y complementaria: permite definir objetos paso a paso a lo largo de <span class="math inline">\(\mathbb N\)</span>.</p>
-<p>Antes de introducir las ecuaciones recursivas de la suma debemos justificar que una regla de ese tipo determina realmente una función sobre todos los naturales y que la determina de manera única. No basta, por tanto, con anunciar una receta iterativa.</p>
-<p>La estrategia será finitaria en cada etapa:</p>
+<p>Fijemos un elemento <span class="math inline">\(x_0\)</span> de un conjunto <span class="math inline">\(X\)</span> y una función <span class="math inline">\(g:X\to X\)</span>. Si empezamos en <span class="math inline">\(x_0\)</span> y aplicamos <span class="math inline">\(g\)</span> una y otra vez, obtenemos</p>
 <p><span class="math display">\[
-\text{fragmentos finitos}
-\longrightarrow
-\text{extensión}
-\longrightarrow
-\text{coherencia}
-\longrightarrow
-\text{función global}.
+x_0,\quad g(x_0),\quad g(g(x_0)),\quad \ldots
 \]</span></p>
-<p>Primero construiremos soluciones sobre segmentos finitos <span class="math inline">\(S(n)\)</span>; después veremos que cada una se prolonga al paso siguiente; probaremos que dos aproximaciones coinciden donde sus dominios se solapan; finalmente reuniremos todos esos valores en un único grafo. Esta arquitectura hará visible, además, por qué no necesitamos escoger simultáneamente una aproximación para cada <span class="math inline">\(n\)</span> y, por tanto, por qué no interviene el axioma de elección.</p>
+<p>Los puntos suspensivos sugieren cómo continuar. ¿Cómo demostrar que esta regla determina una única función cuyo dominio es todo <span class="math inline">\(\mathbb N\)</span>?</p>
+<p>La inducción nos permitirá demostrar que, para cada <span class="math inline">\(n\)</span>, las ecuaciones determinan una única función en <span class="math inline">\(S(n)\)</span>. El paso decisivo consistirá en probar que dos de estas funciones coinciden en todos los índices que tienen en común. Podremos entonces reunir sus valores en un solo grafo y obtener así el teorema de recursión.</p>
 <section id="ta-restriccion-funcion" class="level3">
 <h3 class="anchored" data-anchor-id="ta-restriccion-funcion">Definición 1.3.1 — Restricción de una función</h3>
-<p><em>Glosario: <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-restriccion-funcion">restricción de una función</a></em></p>
-<p>Si <span class="math inline">\(f:A\to B\)</span> y <span class="math inline">\(C\subseteq A\)</span>, la restricción de <span class="math inline">\(f\)</span> a <span class="math inline">\(C\)</span> es la aplicación</p>
+<p>Sean <span class="math inline">\(f:A\to B\)</span> y <span class="math inline">\(C\subseteq A\)</span>. Llamamos <strong>restricción de <span class="math inline">\(f\)</span> a <span class="math inline">\(C\)</span></strong> a la función</p>
 <p><span class="math display">\[
 f\upharpoonright C:C\to B
 \]</span></p>
-<p>cuyo grafo es <span class="math inline">\(G_f\cap(C\times B)\)</span>.</p>
+<p>cuyo grafo es <span class="math inline">\(G_f\cap(C\times B)\)</span>. La restricción conserva el codominio de <span class="math inline">\(f\)</span>.</p>
 </section>
 <section id="ta-unicidad-restriccion" class="level3">
 <h3 class="anchored" data-anchor-id="ta-unicidad-restriccion">Proposición 1.3.2 — Existencia y unicidad de la restricción</h3>
 <p>La regla anterior determina una única función <span class="math inline">\(f\upharpoonright C:C\to B\)</span>.</p>
 <p><strong>Demostración.</strong></p>
-<p>Para cada <span class="math inline">\(c\in C\subseteq A\)</span>, el grafo de <span class="math inline">\(f\)</span> contiene un único par <span class="math inline">\(\langle c,b\rangle\)</span> con <span class="math inline">\(b\in B\)</span>; la intersección con <span class="math inline">\(C\times B\)</span> conserva exactamente esos pares. La definición de función y el criterio de igualdad de funciones dan existencia y unicidad. ∎</p>
-<p>La restricción nos permite comparar una solución más larga con sus etapas anteriores. Introducimos ahora los fragmentos finitos que servirán como piezas de la construcción global.</p>
+<p>El conjunto <span class="math inline">\(H:=G_f\cap(C\times B)\)</span> existe por separación. Para <span class="math inline">\(c\in C\)</span> y <span class="math inline">\(b\in B\)</span>,</p>
+<p><span class="math display">\[
+\langle c,b\rangle\in H
+\iff \langle c,b\rangle\in G_f
+\iff b=f(c).
+\]</span></p>
+<p>Como <span class="math inline">\(c\in A\)</span>, existe exactamente un valor <span class="math inline">\(f(c)\in B\)</span>. De ahí que <span class="math inline">\(\langle C,B,H\rangle\)</span> sea una función. El dominio, el codominio y el grafo están fijados, lo que prueba la unicidad. El argumento incluye el caso <span class="math inline">\(C=\varnothing\)</span>, en el que <span class="math inline">\(H=\varnothing\)</span>. ∎</p>
 </section>
 <section id="ta-aproximacion-finita-recursion" class="level3">
 <h3 class="anchored" data-anchor-id="ta-aproximacion-finita-recursion">Definición 1.3.3 — Aproximación finita de una recursión</h3>
-<p><em>Glosario: <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-aproximacion-finita-recursion">aproximación finita de una recursión</a></em></p>
-<p>Sean <span class="math inline">\(X\)</span> un conjunto, <span class="math inline">\(x_0\in X\)</span>, <span class="math inline">\(g:X\to X\)</span> y <span class="math inline">\(n\in\mathbb N\)</span>. Una <span class="math inline">\(n\)</span>-aproximación para <span class="math inline">\((X,x_0,g)\)</span> es una función</p>
+<p>Sean <span class="math inline">\(X\)</span> un conjunto, <span class="math inline">\(x_0\in X\)</span>, <span class="math inline">\(g:X\to X\)</span> y <span class="math inline">\(n\in\mathbb N\)</span>. Una <strong><span class="math inline">\(n\)</span>-aproximación</strong> para <span class="math inline">\((X,x_0,g)\)</span> es una función</p>
 <p><span class="math display">\[
 h:S(n)\to X
 \]</span></p>
-<p>tal que</p>
+<p>que satisface</p>
 <p><span class="math display">\[
 h(0)=x_0
 \]</span></p>
-<p>y, para todo <span class="math inline">\(k\in\mathbb N\)</span> con <span class="math inline">\(S(k)\in S(n)\)</span>,</p>
+<p>y, para todo <span class="math inline">\(k\in\mathbb N\)</span> tal que <span class="math inline">\(S(k)\in S(n)\)</span>,</p>
 <p><span class="math display">\[
 h(S(k))=g(h(k)).
 \]</span></p>
-<p>Si <span class="math inline">\(S(k)\in S(n)\)</span>, la transitividad de <span class="math inline">\(S(n)\)</span> y <span class="math inline">\(k\in S(k)\)</span> garantizan que <span class="math inline">\(k\in S(n)\)</span>, por lo que <span class="math inline">\(h(k)\)</span> está definido.</p>
+<p>La proposición 1.2.2 bis garantiza que <span class="math inline">\(0\in S(n)\)</span>. A su vez, si <span class="math inline">\(S(k)\in S(n)\)</span>, de <span class="math inline">\(k\in S(k)\)</span> y la transitividad de <span class="math inline">\(S(n)\)</span> se sigue que <span class="math inline">\(k\in S(n)\)</span>. Por tanto, todos los valores que figuran en las ecuaciones están definidos.</p>
+<p>La palabra «aproximación» se refiere aquí a la extensión del dominio. El valor inicial y cada paso que cabe dar dentro de <span class="math inline">\(S(n)\)</span> se determinan con exactitud.</p>
 </section>
 <section id="ta-extension-aproximacion" class="level3">
 <h3 class="anchored" data-anchor-id="ta-extension-aproximacion">Lema 1.3.4 — Extensión de una aproximación</h3>
-<p>Si <span class="math inline">\(h:S(n)\to X\)</span> es una <span class="math inline">\(n\)</span>-aproximación, existe una única <span class="math inline">\((S(n))\)</span>-aproximación</p>
+<p>Si <span class="math inline">\(h:S(n)\to X\)</span> es una <span class="math inline">\(n\)</span>-aproximación, existe una única aproximación de índice <span class="math inline">\(S(n)\)</span></p>
 <p><span class="math display">\[
 h^+:S(S(n))\to X
 \]</span></p>
-<p>que extiende a <span class="math inline">\(h\)</span>, y necesariamente</p>
+<p>que extiende a <span class="math inline">\(h\)</span>, es decir, que satisface <span class="math inline">\(h^+\upharpoonright S(n)=h\)</span>. Su valor en el nuevo índice es necesariamente</p>
 <p><span class="math display">\[
 h^+(S(n))=g(h(n)).
 \]</span></p>
 <p><strong>Demostración.</strong></p>
-<p>Por la Proposición 1.2.2, <span class="math inline">\(S(n)\notin S(n)\)</span>. Añadimos al grafo de <span class="math inline">\(h\)</span> el único par nuevo</p>
+<p>Tenemos <span class="math inline">\(S(S(n))=S(n)\cup\{S(n)\}\)</span>. El índice <span class="math inline">\(S(n)\)</span> es nuevo, pues <span class="math inline">\(S(n)\notin S(n)\)</span> por <a href="../../libros/capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.html#ta-transitividad-irreflexividad-naturales">Proposición 1.2.2</a>. En cambio, <span class="math inline">\(n\in S(n)\)</span>, de modo que <span class="math inline">\(h(n)\)</span> ya está definido y <span class="math inline">\(g(h(n))\in X\)</span>. Formemos el conjunto</p>
 <p><span class="math display">\[
-\langle S(n),g(h(n))\rangle.
+G^+:=G_h\cup\{\langle S(n),g(h(n))\rangle\}.
 \]</span></p>
-<p>El resultado es un grafo funcional sobre</p>
+<p>Para cada <span class="math inline">\(k\in S(n)\)</span>, el único par de <span class="math inline">\(G^+\)</span> con primera coordenada <span class="math inline">\(k\)</span> es <span class="math inline">\(\langle k,h(k)\rangle\)</span>. Para el argumento nuevo <span class="math inline">\(S(n)\)</span>, el único par es el que acabamos de añadir. Así, <span class="math inline">\(G^+\)</span> es el grafo de una función <span class="math inline">\(h^+:S(S(n))\to X\)</span> cuya restricción a <span class="math inline">\(S(n)\)</span> es <span class="math inline">\(h\)</span>.</p>
+<p>En particular, <span class="math inline">\(h^+(0)=h(0)=x_0\)</span>. Sea <span class="math inline">\(k\in\mathbb N\)</span> tal que <span class="math inline">\(S(k)\in S(S(n))\)</span>. Si <span class="math inline">\(S(k)\in S(n)\)</span>, también <span class="math inline">\(k\in S(n)\)</span> y, por tanto,</p>
 <p><span class="math display">\[
-S(S(n))=S(n)\cup\{S(n)\}.
+h^+(S(k))=h(S(k))=g(h(k))=g(h^+(k)).
 \]</span></p>
-<p>Si <span class="math inline">\(S(k)\in S(S(n))\)</span>, o bien <span class="math inline">\(S(k)\in S(n)\)</span> y rige la recursión anterior, o bien <span class="math inline">\(S(k)=S(n)\)</span>; por inyectividad del sucesor, <span class="math inline">\(k=n\)</span>, y rige la nueva igualdad. La unicidad queda forzada por la restricción previa y el valor en <span class="math inline">\(S(n)\)</span>. ∎</p>
+<p>Si <span class="math inline">\(S(k)=S(n)\)</span>, la inyectividad del sucesor da <span class="math inline">\(k=n\)</span>. En este caso la ecuación se cumple por el par que acabamos de añadir.</p>
+<p>Finalmente, toda aproximación que extienda a <span class="math inline">\(h\)</span> coincide con ella en <span class="math inline">\(S(n)\)</span> y la ecuación recursiva le impone el valor <span class="math inline">\(g(h(n))\)</span> en el único argumento restante. Esto prueba la unicidad. ∎</p>
 </section>
 <section id="ta-existencia-aproximaciones-finitas" class="level3">
 <h3 class="anchored" data-anchor-id="ta-existencia-aproximaciones-finitas">Teorema 1.3.5 — Existencia y unicidad de aproximaciones finitas</h3>
 <p>Para cada <span class="math inline">\(n\in\mathbb N\)</span> existe una única <span class="math inline">\(n\)</span>-aproximación para <span class="math inline">\((X,x_0,g)\)</span>.</p>
 <p><strong>Demostración.</strong></p>
-<p>Inducimos sobre <span class="math inline">\(n\)</span>. Para <span class="math inline">\(n=0\)</span>, <span class="math inline">\(S(0)=\{0\}\)</span> y existe una única función que envía <span class="math inline">\(0\)</span> a <span class="math inline">\(x_0\)</span>; la ecuación recursiva es vacía porque ningún sucesor es <span class="math inline">\(0\)</span>. En el paso inductivo, la existencia y unicidad de la extensión vienen del lema anterior. Cualquier otra aproximación en <span class="math inline">\(S(S(n))\)</span>, restringida a <span class="math inline">\(S(n)\)</span>, es la única <span class="math inline">\(n\)</span>-aproximación y su valor nuevo está forzado por la recursión. ∎</p>
+<p>Inducimos sobre <span class="math inline">\(n\)</span>. El dominio inicial es <span class="math inline">\(S(0)=\{0\}\)</span>. La condición <span class="math inline">\(h(0)=x_0\)</span> determina el grafo <span class="math inline">\(\{\langle 0,x_0\rangle\}\)</span>. Ningún sucesor pertenece a <span class="math inline">\(\{0\}\)</span>, de modo que el paso recursivo no impone otra condición.</p>
+<p>Supongamos que existe una única <span class="math inline">\(n\)</span>-aproximación <span class="math inline">\(h\)</span>. Por <a href="../../libros/capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.html#ta-extension-aproximacion">Lema 1.3.4</a>, <span class="math inline">\(h\)</span> se extiende a una aproximación de índice <span class="math inline">\(S(n)\)</span>.</p>
+<p>Para probar que esta es la única, sea <span class="math inline">\(q\)</span> cualquier aproximación de índice <span class="math inline">\(S(n)\)</span>. Su restricción a <span class="math inline">\(S(n)\)</span> conserva el valor inicial y todas las ecuaciones para las que <span class="math inline">\(S(k)\in S(n)\)</span>, pues también <span class="math inline">\(k\in S(n)\)</span>. Es, por tanto, una <span class="math inline">\(n\)</span>-aproximación. Por la hipótesis inductiva coincide con <span class="math inline">\(h\)</span>. Luego <span class="math inline">\(q\)</span> extiende a <span class="math inline">\(h\)</span> y la unicidad de la extensión concluye el paso inductivo. ∎</p>
 </section>
 <section id="ta-coherencia-aproximaciones" class="level3">
 <h3 class="anchored" data-anchor-id="ta-coherencia-aproximaciones">Lema 1.3.6 — Coherencia de las aproximaciones</h3>
@@ -762,16 +800,19 @@ k\in S(n)\cap S(m),
 \]</span></p>
 <p>entonces <span class="math inline">\(h(k)=q(k)\)</span>.</p>
 <p><strong>Demostración.</strong></p>
-<p>Inducimos sobre <span class="math inline">\(k\)</span> la afirmación de que cualesquiera dos aproximaciones cuyos dominios contienen a <span class="math inline">\(k\)</span> coinciden en <span class="math inline">\(k\)</span>. En <span class="math inline">\(0\)</span> ambas toman <span class="math inline">\(x_0\)</span>. Si coinciden en <span class="math inline">\(k\)</span> y ambos dominios contienen <span class="math inline">\(S(k)\)</span>, por transitividad contienen también a <span class="math inline">\(k\)</span>, y</p>
+<p>Fijemos <span class="math inline">\(h\)</span> y <span class="math inline">\(q\)</span> y escribamos <span class="math inline">\(D:=S(n)\cap S(m)\)</span>. Por la proposición 1.2.2 bis, <span class="math inline">\(D\subseteq\mathbb N\)</span>. Basta, pues, probar por inducción sobre <span class="math inline">\(k\in\mathbb N\)</span> la implicación</p>
+<p><span class="math display">\[
+k\in D\quad\Longrightarrow\quad h(k)=q(k).
+\]</span></p>
+<p>En <span class="math inline">\(0\)</span> ambas funciones toman el valor <span class="math inline">\(x_0\)</span>. Supongamos probada la implicación para <span class="math inline">\(k\)</span> y supongamos que <span class="math inline">\(S(k)\in D\)</span>. Como <span class="math inline">\(k\in S(k)\)</span> y ambos dominios son transitivos, <span class="math inline">\(k\in D\)</span>. Podemos aplicar la hipótesis inductiva y obtenemos</p>
 <p><span class="math display">\[
 h(S(k))=g(h(k))=g(q(k))=q(S(k)).
 \]</span></p>
-<p>∎</p>
-<p>Ya tenemos las dos propiedades necesarias para ensamblar una función global: para cada longitud existe una única aproximación y todas las aproximaciones son compatibles entre sí. El paso final consiste en reunir los valores que esas aproximaciones asignan a cada natural.</p>
+<p>Esto completa la inducción. ∎</p>
+<p>La coherencia permite leer el valor correspondiente a un índice en cualquier aproximación que lo contenga en su dominio. Ni siquiera hemos tenido que decidir cuál de dos dominios contiene al otro.</p>
 </section>
 <section id="ta-teorema-recursion-naturales" class="level3">
 <h3 class="anchored" data-anchor-id="ta-teorema-recursion-naturales">Teorema 1.3.7 — Teorema de recursión sobre <span class="math inline">\(\mathbb N\)</span></h3>
-<p><em>Glosario: <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-recursion">recursión</a></em></p>
 <p>Sean <span class="math inline">\(X\)</span> un conjunto, <span class="math inline">\(x_0\in X\)</span> y <span class="math inline">\(g:X\to X\)</span>. Existe una única función</p>
 <p><span class="math display">\[
 f:\mathbb N\to X
@@ -786,31 +827,35 @@ f:\mathbb N\to X
 \qquad(n\in\mathbb N).
 \]</span></p>
 <p><strong>Demostración.</strong></p>
-<p>Por existencia del producto cartesiano existe <span class="math inline">\(\mathbb N\times X\)</span>. Definimos por separación <span class="math inline">\(G\subseteq\mathbb N\times X\)</span> declarando que</p>
+<p><strong>Construcción del grafo.</strong> Por separación en <span class="math inline">\(\mathbb N\times X\)</span> formamos el conjunto <span class="math inline">\(G\)</span> de los pares <span class="math inline">\(\langle k,x\rangle\)</span> para los cuales existen un <span class="math inline">\(n\in\mathbb N\)</span> y una <span class="math inline">\(n\)</span>-aproximación <span class="math inline">\(h:S(n)\to X\)</span> tales que</p>
 <p><span class="math display">\[
-\langle k,x\rangle\in G
+k\in S(n)\qquad\text{y}\qquad h(k)=x.
 \]</span></p>
-<p>si existe un <span class="math inline">\(n\in\mathbb N\)</span> y una <span class="math inline">\(n\)</span>-aproximación <span class="math inline">\(h:S(n)\to X\)</span> con <span class="math inline">\(k\in S(n)\)</span> y <span class="math inline">\(h(k)=x\)</span>.</p>
-<p>Para cada <span class="math inline">\(k\)</span>, la <span class="math inline">\(k\)</span>-aproximación existe y su dominio <span class="math inline">\(S(k)\)</span> contiene a <span class="math inline">\(k\)</span>, de modo que existe un valor. La coherencia garantiza que dos aproximaciones cualesquiera que contengan a <span class="math inline">\(k\)</span> le asignan el mismo valor. Por tanto <span class="math inline">\(G\)</span> es el grafo de una función <span class="math inline">\(f:\mathbb N\to X\)</span>.</p>
-<p>Toda aproximación toma <span class="math inline">\(x_0\)</span> en <span class="math inline">\(0\)</span>, luego <span class="math inline">\(f(0)=x_0\)</span>. Para <span class="math inline">\(n\in\mathbb N\)</span>, la aproximación de índice <span class="math inline">\(S(n)\)</span> contiene a <span class="math inline">\(n\)</span> y a <span class="math inline">\(S(n)\)</span>, así que por coherencia y por su ecuación recursiva</p>
+<p>Para cada <span class="math inline">\(k\in\mathbb N\)</span> hay al menos un valor, pues existe una <span class="math inline">\(k\)</span>-aproximación y <span class="math inline">\(k\in S(k)\)</span>. Si dos aproximaciones aportan valores para el mismo <span class="math inline">\(k\)</span>, el lema de coherencia asegura que esos valores coinciden. Así, <span class="math inline">\(G\)</span> es el grafo de una función <span class="math inline">\(f:\mathbb N\to X\)</span>.</p>
+<p>Para que un par pertenezca a <span class="math inline">\(G\)</span> basta que figure en el grafo de alguna aproximación. Esta condición existencial nos permite formar <span class="math inline">\(G\)</span> sin tener que elegir simultáneamente una aproximación para cada índice.</p>
+<p><strong>Ecuaciones.</strong> Toda aproximación toma el valor <span class="math inline">\(x_0\)</span> en <span class="math inline">\(0\)</span>, luego <span class="math inline">\(f(0)=x_0\)</span>. Fijemos ahora <span class="math inline">\(n\in\mathbb N\)</span> y tomemos la aproximación <span class="math inline">\(h\)</span> de índice <span class="math inline">\(S(n)\)</span>. Su dominio <span class="math inline">\(S(S(n))\)</span> contiene tanto a <span class="math inline">\(n\)</span> como a <span class="math inline">\(S(n)\)</span>. Por la definición del grafo y la ecuación de <span class="math inline">\(h\)</span>,</p>
 <p><span class="math display">\[
-f(S(n))=g(f(n)).
+f(S(n))=h(S(n))=g(h(n))=g(f(n)).
 \]</span></p>
-<p>Si <span class="math inline">\(f,q:\mathbb N\to X\)</span> satisfacen ambas ecuaciones, el conjunto</p>
+<p><strong>Unicidad.</strong> Si <span class="math inline">\(q:\mathbb N\to X\)</span> satisface las mismas ecuaciones, el conjunto</p>
 <p><span class="math display">\[
-A=\{n\in\mathbb N:f(n)=q(n)\}
+A:=\{n\in\mathbb N:f(n)=q(n)\}
 \]</span></p>
-<p>contiene <span class="math inline">\(0\)</span> y es estable por sucesor; por inducción, <span class="math inline">\(A=\mathbb N\)</span>, y <span class="math inline">\(f=q\)</span>.</p>
-<p>La construcción de <span class="math inline">\(G\)</span> es definible por separación y no selecciona simultáneamente una aproximación para cada <span class="math inline">\(n\)</span>. No interviene elección. ∎</p>
+<p>contiene a <span class="math inline">\(0\)</span>. Si <span class="math inline">\(n\in A\)</span>, entonces</p>
+<p><span class="math display">\[
+f(S(n))=g(f(n))=g(q(n))=q(S(n)).
+\]</span></p>
+<p>Así, <span class="math inline">\(S(n)\in A\)</span>. Por inducción, <span class="math inline">\(A=\mathbb N\)</span>. Como <span class="math inline">\(f\)</span> y <span class="math inline">\(q\)</span> tienen el mismo dominio y codominio y coinciden en cada argumento, <span class="math inline">\(f=q\)</span>. ∎</p>
+<p>En la suma y el producto mantendremos fijo un argumento mientras hacemos variar el otro. Necesitamos, por tanto, reunir en una sola función las soluciones que corresponden a los distintos valores de un parámetro.</p>
+<p>Para una función <span class="math inline">\(H:A\times B\to C\)</span> escribiremos <span class="math inline">\(H(a,b)\)</span> en lugar de <span class="math inline">\(H(\langle a,b\rangle)\)</span>.</p>
 </section>
 <section id="ta-recursion-parametros" class="level3">
 <h3 class="anchored" data-anchor-id="ta-recursion-parametros">Corolario 1.3.8 — Recursión con parámetros</h3>
-<p><em>Glosario: <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-recursion-parametros">recursión con parámetros</a></em></p>
-<p>Sean <span class="math inline">\(P,X\)</span> conjuntos, <span class="math inline">\(b:P\to X\)</span> y <span class="math inline">\(r:P\times X\to X\)</span>. Existe una única función</p>
+<p>Sean <span class="math inline">\(P\)</span> y <span class="math inline">\(X\)</span> conjuntos, <span class="math inline">\(b:P\to X\)</span> y <span class="math inline">\(r:P\times X\to X\)</span>. Existe una única función</p>
 <p><span class="math display">\[
 F:P\times\mathbb N\to X
 \]</span></p>
-<p>tal que</p>
+<p>tal que, para todo <span class="math inline">\(p\in P\)</span> y todo <span class="math inline">\(n\in\mathbb N\)</span>,</p>
 <p><span class="math display">\[
 F(p,0)=b(p)
 \]</span></p>
@@ -819,29 +864,110 @@ F(p,0)=b(p)
 F(p,S(n))=r(p,F(p,n)).
 \]</span></p>
 <p><strong>Demostración.</strong></p>
-<p>Para cada parámetro <span class="math inline">\(p\)</span>, el Teorema 1.3.7 da una única función recursiva <span class="math inline">\(f_p\)</span>. El grafo de <span class="math inline">\(F\)</span> se define por separación en <span class="math inline">\((P\times\mathbb N)\times X\)</span> mediante la fórmula «<span class="math inline">\(x\)</span> es el valor en <span class="math inline">\(n\)</span> de la única función recursiva asociada a <span class="math inline">\(p\)</span>». La unicidad local garantiza funcionalidad y elimina cualquier necesidad de elección. ∎</p>
+<p>Fijemos <span class="math inline">\(p\in P\)</span>. La regla <span class="math inline">\(g_p(x):=r(p,x)\)</span> define una función <span class="math inline">\(g_p:X\to X\)</span> por la proposición 0.6.3 bis. Aplicando <a href="../../libros/capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.html#ta-teorema-recursion-naturales">Teorema 1.3.7</a> con valor inicial <span class="math inline">\(b(p)\)</span> y paso <span class="math inline">\(g_p\)</span>, obtenemos una única función <span class="math inline">\(f_p:\mathbb N\to X\)</span> que satisface</p>
+<p><span class="math display">\[
+f_p(0)=b(p),\qquad f_p(S(n))=r(p,f_p(n)).
+\]</span></p>
+<p>Para reunir estas soluciones, separamos en <span class="math inline">\((P\times\mathbb N)\times X\)</span> los pares <span class="math inline">\(\langle\langle p,n\rangle,x\rangle\)</span> para los que existe una función <span class="math inline">\(u:\mathbb N\to X\)</span> tal que</p>
+<p><span class="math display">\[
+\begin{aligned}
+u(0)&amp;=b(p),\\
+u(S(j))&amp;=r(p,u(j))\qquad (j\in\mathbb N),\\
+u(n)&amp;=x.
+\end{aligned}
+\]</span></p>
+<p>Aquí <span class="math inline">\(n\)</span> es el índice del valor que buscamos y <span class="math inline">\(j\)</span> recorre todos los naturales. La existencia y la unicidad ya probadas para cada <span class="math inline">\(p\)</span> garantizan que a cada par <span class="math inline">\(\langle p,n\rangle\)</span> le corresponde exactamente un valor, <span class="math inline">\(f_p(n)\)</span>. Este grafo define una función <span class="math inline">\(F\)</span> sin recurrir al axioma de elección. De <span class="math inline">\(F(p,n)=f_p(n)\)</span> se siguen las dos ecuaciones del enunciado.</p>
+<p>Si <span class="math inline">\(F'\)</span> también las cumple, para cada <span class="math inline">\(p\in P\)</span> la regla <span class="math inline">\(n\mapsto F'(p,n)\)</span> define, por la proposición 0.6.3 bis, una función de <span class="math inline">\(\mathbb N\)</span> en <span class="math inline">\(X\)</span>. Por la unicidad en <a href="../../libros/capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.html#ta-teorema-recursion-naturales">Teorema 1.3.7</a>, esta función es <span class="math inline">\(f_p\)</span>. En consecuencia, <span class="math inline">\(F'(p,n)=F(p,n)\)</span> para cada par del dominio y <span class="math inline">\(F'=F\)</span>.</p>
+<p>El argumento incluye el caso <span class="math inline">\(P=\varnothing\)</span>. Entonces el dominio es vacío y la única función con el codominio indicado tiene grafo vacío. Esto cubre también el caso <span class="math inline">\(X=\varnothing\)</span>, pues en tal caso la existencia de <span class="math inline">\(b:P\to X\)</span> obliga a que <span class="math inline">\(P=\varnothing\)</span>. ∎</p>
+<p>En el corolario anterior, <span class="math inline">\(p\)</span> permanece fijo durante toda la recursión. ¿Qué ocurre si para obtener el valor siguiente necesitamos conocer el índice actual? Podemos registrar en cada paso el par formado por el índice y el valor.</p>
+</section>
+<section id="ta-recursion-con-indice" class="level3">
+<h3 class="anchored" data-anchor-id="ta-recursion-con-indice">Corolario 1.3.9 — Recursión con dependencia del índice</h3>
+<p>Sean <span class="math inline">\(X\)</span> un conjunto, <span class="math inline">\(x_0\in X\)</span> y <span class="math inline">\(h:\mathbb N\times X\to X\)</span>. Existe una única función</p>
+<p><span class="math display">\[
+f:\mathbb N\to X
+\]</span></p>
+<p>tal que</p>
+<p><span class="math display">\[
+\boxed{f(0)=x_0}
+\qquad\text{y}\qquad
+\boxed{f(S(n))=h(n,f(n))}
+\qquad(n\in\mathbb N).
+\]</span></p>
+<p><strong>Demostración.</strong></p>
+<p><strong>Recursión sobre pares.</strong> La hipótesis <span class="math inline">\(x_0\in X\)</span> excluye el caso <span class="math inline">\(X=\varnothing\)</span>. Formemos <span class="math inline">\(Y:=\mathbb N\times X\)</span>, cuya existencia garantiza <a href="../../libros/capitulos/tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.html#ta-i-0-3-7">Proposición 0.3.7</a>. Definimos <span class="math inline">\(G:Y\to Y\)</span> mediante la regla</p>
+<p><span class="math display">\[
+G(\langle n,x\rangle):=\langle S(n),h(n,x)\rangle.
+\]</span></p>
+<p>Cada elemento de <span class="math inline">\(Y\)</span> tiene una única descomposición como par <span class="math inline">\(\langle n,x\rangle\)</span> con <span class="math inline">\(n\in\mathbb N\)</span> y <span class="math inline">\(x\in X\)</span>. Como <span class="math inline">\(S(n)\in\mathbb N\)</span> y <span class="math inline">\(h(n,x)\in X\)</span>, la regla determina un único elemento de <span class="math inline">\(Y\)</span>. Su grafo se obtiene por separación en <span class="math inline">\(Y\times Y\)</span>.</p>
+<p>Aplicamos <a href="../../libros/capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.html#ta-teorema-recursion-naturales">Teorema 1.3.7</a> con valor inicial <span class="math inline">\(\langle0,x_0\rangle\)</span> y paso <span class="math inline">\(G\)</span>. Obtenemos una única función <span class="math inline">\(u:\mathbb N\to Y\)</span> tal que</p>
+<p><span class="math display">\[
+u(0)=\langle0,x_0\rangle,
+\qquad
+u(S(n))=G(u(n)).
+\]</span></p>
+<p><strong>El índice y el valor.</strong> Probemos por inducción (<a href="../../libros/capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.html#ta-principio-induccion">Teorema 1.1.10</a>) que, para cada <span class="math inline">\(n\in\mathbb N\)</span>, existe <span class="math inline">\(x\in X\)</span> tal que <span class="math inline">\(u(n)=\langle n,x\rangle\)</span>. Para <span class="math inline">\(n=0\)</span> sirve <span class="math inline">\(x_0\)</span>. Si <span class="math inline">\(u(n)=\langle n,x\rangle\)</span>, entonces</p>
+<p><span class="math display">\[
+u(S(n))=G(\langle n,x\rangle)=\langle S(n),h(n,x)\rangle,
+\]</span></p>
+<p>y <span class="math inline">\(h(n,x)\in X\)</span>. Queda probada la afirmación.</p>
+<p>Por la definición del par ordenado (<a href="../../libros/capitulos/tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.html#ta-par-ordenado-kuratowski">Definición 0.3.1</a>) y su criterio de igualdad (<a href="../../libros/capitulos/tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.html#ta-i-0-3-4">Teorema 0.3.4</a>), el valor de la segunda coordenada es único. Aplicamos <a href="../../libros/capitulos/tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.html#ta-regla-univoca">Proposición 0.6.3 bis</a> con dominio <span class="math inline">\(\mathbb N\)</span>, codominio <span class="math inline">\(X\)</span> y regla <span class="math inline">\(u(n)=\langle n,x\rangle\)</span>. Obtenemos así una función <span class="math inline">\(f:\mathbb N\to X\)</span> cuyo grafo es</p>
+<p><span class="math display">\[
+\{\langle n,x\rangle\in\mathbb N\times X:u(n)=\langle n,x\rangle\}.
+\]</span></p>
+<p>En particular, <span class="math inline">\(u(n)=\langle n,f(n)\rangle\)</span> para todo <span class="math inline">\(n\)</span>. Al comparar las segundas coordenadas en las igualdades</p>
+<p><span class="math display">\[
+\begin{aligned}
+\langle0,f(0)\rangle
+  &amp;=u(0)=\langle0,x_0\rangle,\\
+\langle S(n),f(S(n))\rangle
+  &amp;=u(S(n))\\
+  &amp;=G(\langle n,f(n)\rangle)\\
+  &amp;=\langle S(n),h(n,f(n))\rangle,
+\end{aligned}
+\]</span></p>
+<p>obtenemos las dos ecuaciones requeridas.</p>
+<p><strong>Unicidad.</strong> Sea <span class="math inline">\(f':\mathbb N\to X\)</span> otra solución. Tenemos <span class="math inline">\(f(0)=x_0=f'(0)\)</span>. Si <span class="math inline">\(f(n)=f'(n)\)</span>, entonces</p>
+<p><span class="math display">\[
+f(S(n))=h(n,f(n))=h(n,f'(n))=f'(S(n)).
+\]</span></p>
+<p>Por inducción, ambas funciones coinciden en cada argumento. Sus grafos son, pues, iguales y <a href="../../libros/capitulos/tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.html#ta-igualdad-funciones">Proposición 0.6.3</a> da <span class="math inline">\(f=f'\)</span>. ∎</p>
+<p><strong>Ejemplo.</strong> Tomemos <span class="math inline">\(X=\mathbb N\)</span>, <span class="math inline">\(x_0=0\)</span> y <span class="math inline">\(h(n,x)=n\)</span>. El paso devuelve el índice y prescinde del valor anterior. Las dos primeras aplicaciones de la regla dan</p>
+<p><span class="math display">\[
+f(0)=0,\qquad f(1)=h(0,0)=0,\qquad f(S(1))=h(1,0)=1.
+\]</span></p>
+<p>En ambos pasos el valor anterior es <span class="math inline">\(0\)</span>. Una función del valor anterior por sí solo tendría que asignar a <span class="math inline">\(0\)</span> dos imágenes distintas. Al incorporar el índice distinguimos los pares <span class="math inline">\(\langle 0,0\rangle\)</span> y <span class="math inline">\(\langle 1,0\rangle\)</span>.</p>
+<p>Volveremos a usar la recursión con dependencia del índice en §§13.10.3, 13.11.5 y 14.1.1.</p>
+<p><em>Consulta</em> · <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-restriccion-funcion">restricción de una función</a> · <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-aproximacion-finita-recursion">aproximación finita de una recursión</a> · <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-recursion">recursión</a> · <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-recursion-parametros">recursión con parámetros</a></p>
 </section>
 </section>
 <section id="sec-ta-1-4" class="level2">
 <h2 class="anchored" data-anchor-id="sec-ta-1-4">1.4. Suma de números naturales</h2>
-<p>Estamos finalmente en condiciones de definir una operación aritmética. Para un natural fijo <span class="math inline">\(m\)</span>, queremos comenzar en <span class="math inline">\(m\)</span> y aplicar el sucesor tantas veces como indique el segundo argumento. La recursión produce exactamente esa función.</p>
-<p>La definición será deliberadamente asimétrica: recursaremos sobre el segundo argumento. Nada nos autoriza todavía a intercambiar los dos argumentos. La futura conmutatividad será un teorema y no una propiedad introducida de contrabando en la definición.</p>
+<p>Fijemos un natural <span class="math inline">\(m\)</span>. Si partimos de él y aplicamos sucesivamente la operación de sucesor, obtenemos</p>
+<p><span class="math display">\[
+m,\quad S(m),\quad S(S(m)),\quad\ldots
+\]</span></p>
+<p>Queremos llamar suma de <span class="math inline">\(m\)</span> y <span class="math inline">\(n\)</span> al término de índice <span class="math inline">\(n\)</span> de esta sucesión, cuyo término inicial tiene índice <span class="math inline">\(0\)</span>. Los dos argumentos desempeñan papeles distintos. El primero indica el punto de partida y el segundo, el número de pasos. ¿Por qué habríamos de llegar al mismo resultado al intercambiarlos? La respuesta exigirá una demostración.</p>
 <section id="ta-adicion-naturales" class="level3">
 <h3 class="anchored" data-anchor-id="ta-adicion-naturales">Definición 1.4.1 — Adición</h3>
-<p><em>Glosario: <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-adicion-natural">adición natural</a></em></p>
-<p>Por recursión con parámetros existe una única función</p>
+<p>Apliquemos la recursión con parámetros (<a href="../../libros/capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.html#ta-recursion-parametros">Corolario 1.3.8</a>) con <span class="math inline">\(P=X=\mathbb N\)</span>. Tomamos como función inicial la identidad <span class="math inline">\(b=\operatorname{id}_{\mathbb N}\)</span> de <a href="../../libros/capitulos/tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.html#ta-identidad-composicion-funciones">Definición 0.6.4</a> y como función de paso</p>
 <p><span class="math display">\[
-+:\mathbb N\times\mathbb N\to\mathbb N.
+r:\mathbb N\times\mathbb N\longrightarrow\mathbb N,
+\qquad r(m,x)=S(x).
 \]</span></p>
-<p>Escribimos su valor como <span class="math inline">\(m+n\)</span> y la caracterizamos por</p>
+<p>En efecto, <span class="math inline">\(S(x)\)</span> es un natural por <a href="../../libros/capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.html#ta-clausura-sucesor">Proposición 1.2.3</a> y queda determinado por <span class="math inline">\(x\)</span>. La proposición 0.6.3 bis garantiza, pues, que esta regla define una función sobre el producto.</p>
+<p>Existe así una única función</p>
 <p><span class="math display">\[
-\boxed{m+0=m}
++ : \mathbb N\times\mathbb N\longrightarrow\mathbb N
 \]</span></p>
-<p>y</p>
+<p>cuyo valor en el par <span class="math inline">\(\langle m,n\rangle\)</span>, escrito <span class="math inline">\(m+n\)</span>, satisface las ecuaciones</p>
 <p><span class="math display">\[
-\boxed{m+S(n)=S(m+n).}
+\boxed{m+0=m},
+\qquad
+\boxed{m+S(n)=S(m+n)}.
 \]</span></p>
-<p>La recursión se realiza en el segundo argumento.</p>
+<p>Llamamos <strong>adición</strong> a esta función y <strong>suma</strong> de <span class="math inline">\(m\)</span> y <span class="math inline">\(n\)</span> a su valor <span class="math inline">\(m+n\)</span>.</p>
+<p>La primera ecuación dice que sumar cero por la derecha deja fijo cualquier natural. Veamos qué sucede cuando el cero ocupa el primer lugar.</p>
 </section>
 <section id="ta-cero-neutro-izquierda-suma" class="level3">
 <h3 class="anchored" data-anchor-id="ta-cero-neutro-izquierda-suma">Proposición 1.4.2 — Cero neutro por la izquierda</h3>
@@ -849,8 +975,12 @@ F(p,S(n))=r(p,F(p,n)).
 <p><span class="math display">\[
 0+n=n.
 \]</span></p>
-<p><strong>Demostración.</strong><br>
-Inducción: <span class="math inline">\(0+0=0\)</span>; si <span class="math inline">\(0+n=n\)</span>, entonces <span class="math inline">\(0+S(n)=S(0+n)=S(n)\)</span>. ∎</p>
+<p><strong>Demostración.</strong></p>
+<p>Procedemos por inducción sobre <span class="math inline">\(n\)</span>. La ecuación inicial de la suma, aplicada a <span class="math inline">\(m=0\)</span>, da <span class="math inline">\(0+0=0\)</span>. Supongamos que <span class="math inline">\(0+n=n\)</span>. Por la segunda ecuación obtenemos</p>
+<p><span class="math display">\[
+0+S(n)=S(0+n)=S(n).
+\]</span></p>
+<p>Por inducción, la igualdad vale para todo natural. ∎</p>
 </section>
 <section id="ta-sucesor-primer-argumento-suma" class="level3">
 <h3 class="anchored" data-anchor-id="ta-sucesor-primer-argumento-suma">Lema 1.4.3 — Sucesor en el primer argumento</h3>
@@ -858,83 +988,119 @@ Inducción: <span class="math inline">\(0+0=0\)</span>; si <span class="math inl
 <p><span class="math display">\[
 S(m)+n=S(m+n).
 \]</span></p>
-<p><strong>Demostración.</strong><br>
-Inducimos sobre <span class="math inline">\(n\)</span>. Para <span class="math inline">\(n=0\)</span>, <span class="math inline">\(S(m)+0=S(m)=S(m+0)\)</span>. Si <span class="math inline">\(S(m)+n=S(m+n)\)</span>, entonces</p>
+<p><strong>Demostración.</strong></p>
+<p>Fijemos <span class="math inline">\(m\)</span>. Aunque el sucesor aparece en el primer sumando, haremos la inducción sobre <span class="math inline">\(n\)</span>, pues en ese argumento se aplica la recursión.</p>
+<p>Para <span class="math inline">\(n=0\)</span> tenemos</p>
 <p><span class="math display">\[
-S(m)+S(n)=S(S(m)+n)=S(S(m+n))=S(m+S(n)).
+S(m)+0=S(m)=S(m+0).
 \]</span></p>
-<p>∎</p>
+<p>Supongamos que <span class="math inline">\(S(m)+n=S(m+n)\)</span>. Entonces</p>
+<p><span class="math display">\[
+\begin{aligned}
+S(m)+S(n)
+&amp;=S\bigl(S(m)+n\bigr)\\
+&amp;=S\bigl(S(m+n)\bigr)\\
+&amp;=S\bigl(m+S(n)\bigr).
+\end{aligned}
+\]</span></p>
+<p>La primera y la última igualdad se siguen de la definición de la suma. En la intermedia hemos aplicado la hipótesis de inducción. ∎</p>
 </section>
 <section id="ta-asociatividad-suma" class="level3">
 <h3 class="anchored" data-anchor-id="ta-asociatividad-suma">Teorema 1.4.4 — Asociatividad de la suma</h3>
-<p><em>Glosario: <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-asociatividad-suma">asociatividad de la suma</a></em></p>
 <p>Para <span class="math inline">\(a,b,c\in\mathbb N\)</span>,</p>
 <p><span class="math display">\[
 (a+b)+c=a+(b+c).
 \]</span></p>
-<p><strong>Demostración.</strong><br>
-Inducción sobre <span class="math inline">\(c\)</span>. El caso <span class="math inline">\(0\)</span> es la ecuación inicial. Si vale para <span class="math inline">\(c\)</span>,</p>
+<p><strong>Demostración.</strong></p>
+<p>Fijemos <span class="math inline">\(a\)</span> y <span class="math inline">\(b\)</span> y procedamos por inducción sobre <span class="math inline">\(c\)</span>. Para <span class="math inline">\(c=0\)</span>,</p>
 <p><span class="math display">\[
-(a+b)+S(c)=S((a+b)+c)=S(a+(b+c))=a+S(b+c)=a+(b+S(c)).
+(a+b)+0=a+b=a+(b+0).
 \]</span></p>
-<p>∎</p>
+<p>Supongamos que <span class="math inline">\((a+b)+c=a+(b+c)\)</span>. Por la ecuación recursiva y la hipótesis de inducción,</p>
+<p><span class="math display">\[
+\begin{aligned}
+(a+b)+S(c)
+&amp;=S\bigl((a+b)+c\bigr)\\
+&amp;=S\bigl(a+(b+c)\bigr)\\
+&amp;=a+S(b+c)\\
+&amp;=a+\bigl(b+S(c)\bigr).
+\end{aligned}
+\]</span></p>
+<p>En las dos últimas igualdades hemos leído la ecuación recursiva de derecha a izquierda. ∎</p>
 </section>
 <section id="ta-conmutatividad-suma" class="level3">
 <h3 class="anchored" data-anchor-id="ta-conmutatividad-suma">Teorema 1.4.5 — Conmutatividad de la suma</h3>
-<p><em>Glosario: <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-conmutatividad-suma">conmutatividad de la suma</a></em></p>
 <p>Para <span class="math inline">\(a,b\in\mathbb N\)</span>,</p>
 <p><span class="math display">\[
 a+b=b+a.
 \]</span></p>
-<p><strong>Demostración.</strong><br>
-Fijamos <span class="math inline">\(a\)</span> e inducimos sobre <span class="math inline">\(b\)</span>. Para <span class="math inline">\(b=0\)</span>, <span class="math inline">\(a+0=a=0+a\)</span>. Si <span class="math inline">\(a+b=b+a\)</span>,</p>
+<p><strong>Demostración.</strong></p>
+<p>Fijemos <span class="math inline">\(a\)</span> y procedamos por inducción sobre <span class="math inline">\(b\)</span>. La ecuación inicial y la proposición 1.4.2 dan</p>
 <p><span class="math display">\[
-a+S(b)=S(a+b)=S(b+a)=S(b)+a,
+a+0=a=0+a.
 \]</span></p>
-<p>por el Lema 1.4.3. ∎</p>
+<p>Supongamos ahora que <span class="math inline">\(a+b=b+a\)</span>. Al aplicar primero la ecuación recursiva y luego la hipótesis de inducción, obtenemos</p>
+<p><span class="math display">\[
+a+S(b)=S(a+b)=S(b+a).
+\]</span></p>
+<p>Por <a href="../../libros/capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.html#ta-sucesor-primer-argumento-suma">Lema 1.4.3</a>, el último término es <span class="math inline">\(S(b)+a\)</span>. Esto prueba la igualdad para <span class="math inline">\(S(b)\)</span> y completa la inducción. ∎</p>
 </section>
 <section id="ta-cancelacion-aditiva" class="level3">
 <h3 class="anchored" data-anchor-id="ta-cancelacion-aditiva">Proposición 1.4.6 — Cancelación aditiva</h3>
-<p><em>Glosario: <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-cancelacion-aditiva">cancelación aditiva</a></em></p>
-<p>Si</p>
+<p>Sean <span class="math inline">\(a,b,c\in\mathbb N\)</span>. Si <span class="math inline">\(a+c=b+c\)</span>, entonces <span class="math inline">\(a=b\)</span>.</p>
+<p><strong>Demostración.</strong></p>
+<p>Fijemos <span class="math inline">\(a\)</span> y <span class="math inline">\(b\)</span>. Demostraremos por inducción sobre <span class="math inline">\(c\)</span> la implicación del enunciado.</p>
+<p>Si <span class="math inline">\(c=0\)</span>, la igualdad <span class="math inline">\(a+0=b+0\)</span> se reduce a <span class="math inline">\(a=b\)</span>. Supongamos que ya sabemos cancelar <span class="math inline">\(c\)</span> y que</p>
 <p><span class="math display">\[
-a+c=b+c,
+a+S(c)=b+S(c).
 \]</span></p>
-<p>entonces <span class="math inline">\(a=b\)</span>.</p>
-<p><strong>Demostración.</strong><br>
-Inducción sobre <span class="math inline">\(c\)</span>. Para <span class="math inline">\(c=0\)</span>, <span class="math inline">\(a+0=b+0\)</span> es exactamente <span class="math inline">\(a=b\)</span>. Para <span class="math inline">\(S(c)\)</span>, la igualdad se convierte en <span class="math inline">\(S(a+c)=S(b+c)\)</span>; la inyectividad del sucesor reduce al caso inductivo. ∎</p>
+<p>La ecuación recursiva da <span class="math inline">\(S(a+c)=S(b+c)\)</span>. Por la inyectividad del sucesor se sigue <span class="math inline">\(a+c=b+c\)</span>, de donde <span class="math inline">\(a=b\)</span> por la hipótesis de inducción. ∎</p>
+<p>La conmutatividad permite también cancelar un sumando común por la izquierda. En efecto, <span class="math inline">\(c+a=c+b\)</span> implica <span class="math inline">\(a+c=b+c\)</span>.</p>
 </section>
 <section id="ta-suma-nula" class="level3">
 <h3 class="anchored" data-anchor-id="ta-suma-nula">Proposición 1.4.7 — Suma nula</h3>
-<p><em>Glosario: <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-suma-nula">suma nula</a></em></p>
 <p>Para <span class="math inline">\(a,b\in\mathbb N\)</span>,</p>
 <p><span class="math display">\[
 a+b=0\iff a=0\text{ y }b=0.
 \]</span></p>
-<p><strong>Demostración.</strong><br>
-Si <span class="math inline">\(b=S(k)\)</span>, entonces <span class="math inline">\(a+b=S(a+k)\neq0\)</span>. Luego <span class="math inline">\(b=0\)</span>; entonces <span class="math inline">\(a=a+b=0\)</span>. La recíproca es inmediata. ∎</p>
+<p><strong>Demostración.</strong></p>
+<p>Supongamos que <span class="math inline">\(a+b=0\)</span>. Por el teorema 1.2.7, o bien <span class="math inline">\(b=0\)</span>, o bien <span class="math inline">\(b=S(k)\)</span> para algún natural <span class="math inline">\(k\)</span>. En el segundo caso tendríamos</p>
+<p><span class="math display">\[
+0=a+S(k)=S(a+k),
+\]</span></p>
+<p>lo que contradice la proposición 1.2.4. Luego <span class="math inline">\(b=0\)</span> y, por la ecuación inicial, <span class="math inline">\(a=a+0=a+b=0\)</span>.</p>
+<p>Recíprocamente, si <span class="math inline">\(a=b=0\)</span>, entonces <span class="math inline">\(a+b=0+0=0\)</span>. ∎</p>
+<p><em>Consulta</em> · <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-adicion-natural">adición natural</a> · <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-asociatividad-suma">asociatividad de la suma</a> · <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-conmutatividad-suma">conmutatividad de la suma</a> · <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-cancelacion-aditiva">cancelación aditiva</a> · <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-suma-nula">suma nula</a></p>
 </section>
 </section>
 <section id="sec-ta-1-5" class="level2">
 <h2 class="anchored" data-anchor-id="sec-ta-1-5">1.5. Producto de números naturales</h2>
-<p>La multiplicación se construye con el mismo principio, pero ahora la etapa sucesora no aplica <span class="math inline">\(S\)</span> directamente: añade una copia más del primer factor. Así, para <span class="math inline">\(m\)</span> fijo, el producto por <span class="math inline">\(n\)</span> se obtiene acumulando <span class="math inline">\(m\)</span> mediante la suma ya construida.</p>
-<p>De nuevo la definición recursiva distingue los dos argumentos. Las leyes de unidad, distributividad, asociatividad y conmutatividad deberán surgir después como consecuencias.</p>
+<p>Para sumar <span class="math inline">\(n\)</span> a <span class="math inline">\(m\)</span> partíamos de <span class="math inline">\(m\)</span> y en cada paso tomábamos el sucesor. Cambiemos ahora tanto el punto de partida como la regla de paso. Partamos de <span class="math inline">\(0\)</span> y sumemos <span class="math inline">\(m\)</span> en cada paso. Obtenemos</p>
+<p><span class="math display">\[
+0,\quad 0+m,\quad (0+m)+m,\quad\ldots
+\]</span></p>
+<p>El término de índice <span class="math inline">\(n\)</span> será el producto de <span class="math inline">\(m\)</span> por <span class="math inline">\(n\)</span>. La recursión con parámetros permite reunir estas sucesiones, una por cada <span class="math inline">\(m\)</span>, en una sola función de dos argumentos.</p>
 <section id="ta-multiplicacion-naturales" class="level3">
 <h3 class="anchored" data-anchor-id="ta-multiplicacion-naturales">Definición 1.5.1 — Multiplicación</h3>
-<p><em>Glosario: <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-multiplicacion-natural">multiplicación natural</a></em></p>
-<p>Por recursión con parámetros existe una única función</p>
+<p>En la recursión con parámetros (<a href="../../libros/capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.html#ta-recursion-parametros">Corolario 1.3.8</a>) tomemos <span class="math inline">\(P=X=\mathbb N\)</span> y pongamos</p>
 <p><span class="math display">\[
-\cdot:\mathbb N\times\mathbb N\to\mathbb N.
+b(m)=0,
+\qquad
+r(m,x)=x+m.
 \]</span></p>
-<p>Escribimos <span class="math inline">\(m\cdot n\)</span> o, cuando no haya ambigüedad, <span class="math inline">\(mn\)</span>, y fijamos</p>
+<p>El cero pertenece a <span class="math inline">\(\mathbb N\)</span> y la suma de dos naturales es un natural. En ambos casos el valor está determinado de manera única. Por la proposición 0.6.3 bis, estas reglas definen funciones <span class="math inline">\(b:\mathbb N\to\mathbb N\)</span> y <span class="math inline">\(r:\mathbb N\times\mathbb N\to\mathbb N\)</span>.</p>
+<p>Existe así una única función</p>
 <p><span class="math display">\[
-\boxed{m\cdot0=0}
+\cdot : \mathbb N\times\mathbb N\longrightarrow\mathbb N
 \]</span></p>
-<p>y</p>
+<p>cuyo valor en <span class="math inline">\(\langle m,n\rangle\)</span>, escrito <span class="math inline">\(m\cdot n\)</span>, satisface las ecuaciones</p>
 <p><span class="math display">\[
-\boxed{m\cdot S(n)=m\cdot n+m.}
+\boxed{m\cdot 0=0},
+\qquad
+\boxed{m\cdot S(n)=m\cdot n+m}.
 \]</span></p>
-<p>La recursión se realiza en el segundo argumento.</p>
+<p>Llamamos <strong>multiplicación</strong> a esta función y <strong>producto</strong> de <span class="math inline">\(m\)</span> y <span class="math inline">\(n\)</span> a su valor <span class="math inline">\(m\cdot n\)</span>. Cuando no haya ambigüedad escribiremos también <span class="math inline">\(mn\)</span>.</p>
+<p>La primera ecuación determina el producto cuando el segundo factor es cero. Para tratar el primer factor volveremos a usar la inducción.</p>
 </section>
 <section id="ta-cero-absorbe-izquierda-producto" class="level3">
 <h3 class="anchored" data-anchor-id="ta-cero-absorbe-izquierda-producto">Proposición 1.5.2 — El cero absorbe por la izquierda</h3>
@@ -942,8 +1108,12 @@ Si <span class="math inline">\(b=S(k)\)</span>, entonces <span class="math inlin
 <p><span class="math display">\[
 0\cdot n=0.
 \]</span></p>
-<p><strong>Demostración.</strong><br>
-Inducción: <span class="math inline">\(0\cdot0=0\)</span>; si <span class="math inline">\(0\cdot n=0\)</span>, entonces <span class="math inline">\(0\cdot S(n)=0\cdot n+0=0\)</span>. ∎</p>
+<p><strong>Demostración.</strong></p>
+<p>La ecuación inicial da <span class="math inline">\(0\cdot 0=0\)</span>. Si <span class="math inline">\(0\cdot n=0\)</span>, al dar un paso más obtenemos</p>
+<p><span class="math display">\[
+0\cdot S(n)=0\cdot n+0=0+0=0.
+\]</span></p>
+<p>La conclusión se sigue por inducción sobre <span class="math inline">\(n\)</span>. ∎</p>
 </section>
 <section id="ta-sucesor-primer-argumento-producto" class="level3">
 <h3 class="anchored" data-anchor-id="ta-sucesor-primer-argumento-producto">Lema 1.5.3 — Sucesor en el primer argumento del producto</h3>
@@ -951,40 +1121,49 @@ Inducción: <span class="math inline">\(0\cdot0=0\)</span>; si <span class="math
 <p><span class="math display">\[
 S(m)\cdot n=m\cdot n+n.
 \]</span></p>
-<p><strong>Demostración.</strong><br>
-Inducimos sobre <span class="math inline">\(n\)</span>. Para <span class="math inline">\(0\)</span> ambos lados son <span class="math inline">\(0\)</span>. Supongamos la igualdad para <span class="math inline">\(n\)</span>. Entonces</p>
+<p><strong>Demostración.</strong></p>
+<p>Fijemos <span class="math inline">\(m\)</span> y procedamos por inducción sobre <span class="math inline">\(n\)</span>. Para <span class="math inline">\(n=0\)</span>,</p>
 <p><span class="math display">\[
-S(m)\cdot S(n)=(m\cdot n+n)+S(m).
+S(m)\cdot0=0=0+0=m\cdot0+0.
 \]</span></p>
-<p>Por asociatividad y conmutatividad de la suma,</p>
+<p>Supongamos que <span class="math inline">\(S(m)\cdot n=m\cdot n+n\)</span>. La ecuación recursiva y la hipótesis de inducción dan</p>
 <p><span class="math display">\[
-(m\cdot n+n)+S(m)=m\cdot n+(n+S(m)).
+\begin{aligned}
+S(m)\cdot S(n)
+&amp;=S(m)\cdot n+S(m)\\
+&amp;=(m\cdot n+n)+S(m).
+\end{aligned}
 \]</span></p>
-<p>Además</p>
+<p>Para agrupar <span class="math inline">\(m\cdot n\)</span> con <span class="math inline">\(m\)</span>, reescribamos la suma de los dos últimos términos. Por la conmutatividad de la suma, el lema 1.4.3 y la definición de la adición,</p>
 <p><span class="math display">\[
-n+S(m)=S(n+m)=S(m+n)=m+S(n).
+n+S(m)=S(m)+n=S(m+n)=m+S(n).
 \]</span></p>
-<p>Luego</p>
+<p>Al aplicar dos veces la asociatividad de la suma obtenemos</p>
 <p><span class="math display">\[
-S(m)\cdot S(n)=m\cdot n+(m+S(n))=(m\cdot n+m)+S(n)=m\cdot S(n)+S(n).
+\begin{aligned}
+S(m)\cdot S(n)
+&amp;=m\cdot n+\bigl(n+S(m)\bigr)\\
+&amp;=m\cdot n+\bigl(m+S(n)\bigr)\\
+&amp;=(m\cdot n+m)+S(n)\\
+&amp;=m\cdot S(n)+S(n).
+\end{aligned}
 \]</span></p>
-<p>∎</p>
+<p>Queda probado el paso inductivo. ∎</p>
 </section>
 <section id="ta-unidad-producto" class="level3">
 <h3 class="anchored" data-anchor-id="ta-unidad-producto">Proposición 1.5.4 — Leyes de la unidad</h3>
-<p><em>Glosario: <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-unidad-multiplicativa">unidad multiplicativa</a></em></p>
 <p>Para todo <span class="math inline">\(m\in\mathbb N\)</span>,</p>
 <p><span class="math display">\[
 m\cdot1=m,
 \qquad
 1\cdot m=m.
 \]</span></p>
-<p><strong>Demostración.</strong><br>
-Como <span class="math inline">\(1=S(0)\)</span>,</p>
+<p><strong>Demostración.</strong></p>
+<p>Recordemos que <span class="math inline">\(1=S(0)\)</span>. Cuando la unidad es el segundo factor, la definición del producto y la neutralidad del cero por la izquierda dan</p>
 <p><span class="math display">\[
-m\cdot1=m\cdot0+m=0+m=m.
+m\cdot1=m\cdot S(0)=m\cdot0+m=0+m=m.
 \]</span></p>
-<p>Y, por el Lema 1.5.3,</p>
+<p>Cuando la unidad es el primer factor, aplicamos <a href="../../libros/capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.html#ta-sucesor-primer-argumento-producto">Lema 1.5.3</a> y la proposición 1.5.2. Así,</p>
 <p><span class="math display">\[
 1\cdot m=S(0)\cdot m=0\cdot m+m=0+m=m.
 \]</span></p>
@@ -992,52 +1171,68 @@ m\cdot1=m\cdot0+m=0+m=m.
 </section>
 <section id="ta-distributividad-producto-segundo-factor" class="level3">
 <h3 class="anchored" data-anchor-id="ta-distributividad-producto-segundo-factor">Teorema 1.5.5 — Distributividad en el segundo factor</h3>
-<p><em>Glosario: <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-distributividad-producto">distributividad</a></em></p>
 <p>Para <span class="math inline">\(m,n,p\in\mathbb N\)</span>,</p>
 <p><span class="math display">\[
 m(n+p)=mn+mp.
 \]</span></p>
-<p><strong>Demostración.</strong><br>
-Inducimos sobre <span class="math inline">\(p\)</span>. Para <span class="math inline">\(p=0\)</span>, <span class="math inline">\(m(n+0)=mn=mn+0\)</span>. Si vale para <span class="math inline">\(p\)</span>,</p>
+<p><strong>Demostración.</strong></p>
+<p>Fijemos <span class="math inline">\(m\)</span> y <span class="math inline">\(n\)</span>. La inducción sobre <span class="math inline">\(p\)</span> permite aplicar las ecuaciones recursivas tanto a la suma como al producto.</p>
+<p>Para <span class="math inline">\(p=0\)</span> tenemos</p>
+<p><span class="math display">\[
+m(n+0)=mn=mn+0=mn+m\cdot0.
+\]</span></p>
+<p>Supongamos ahora que <span class="math inline">\(m(n+p)=mn+mp\)</span>. Entonces</p>
 <p><span class="math display">\[
 \begin{aligned}
-m(n+S(p))
-&amp;=mS(n+p)\\
+m\bigl(n+S(p)\bigr)
+&amp;=m\cdot S(n+p)\\
 &amp;=m(n+p)+m\\
 &amp;=(mn+mp)+m\\
 &amp;=mn+(mp+m)\\
-&amp;=mn+mS(p).
+&amp;=mn+m\cdot S(p).
 \end{aligned}
 \]</span></p>
-<p>∎</p>
+<p>El paso de <span class="math inline">\((mn+mp)+m\)</span> a <span class="math inline">\(mn+(mp+m)\)</span> usa únicamente la asociatividad de la suma. Con ello queda probada la distributividad en el segundo factor. ∎</p>
 </section>
 <section id="ta-asociatividad-producto" class="level3">
 <h3 class="anchored" data-anchor-id="ta-asociatividad-producto">Teorema 1.5.6 — Asociatividad del producto</h3>
-<p><em>Glosario: <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-asociatividad-producto">asociatividad del producto</a></em></p>
 <p>Para <span class="math inline">\(a,b,c\in\mathbb N\)</span>,</p>
 <p><span class="math display">\[
 (ab)c=a(bc).
 \]</span></p>
-<p><strong>Demostración.</strong><br>
-Inducción sobre <span class="math inline">\(c\)</span>. Para <span class="math inline">\(0\)</span> ambos lados son <span class="math inline">\(0\)</span>. Si vale para <span class="math inline">\(c\)</span>,</p>
+<p><strong>Demostración.</strong></p>
+<p>Fijemos <span class="math inline">\(a\)</span> y <span class="math inline">\(b\)</span>. Para <span class="math inline">\(c=0\)</span>, la ecuación inicial del producto da</p>
 <p><span class="math display">\[
-(ab)S(c)=(ab)c+ab=a(bc)+ab=a(bc+b)=a(bS(c)),
+(ab)\cdot0=0=a\cdot0=a(b\cdot0).
 \]</span></p>
-<p>usando el Teorema 1.5.5. ∎</p>
+<p>Supongamos que <span class="math inline">\((ab)c=a(bc)\)</span>. Al pasar al sucesor de <span class="math inline">\(c\)</span>, obtenemos</p>
+<p><span class="math display">\[
+\begin{aligned}
+(ab)\cdot S(c)
+&amp;=(ab)c+ab\\
+&amp;=a(bc)+ab\\
+&amp;=a(bc+b)\\
+&amp;=a\bigl(b\cdot S(c)\bigr).
+\end{aligned}
+\]</span></p>
+<p>La tercera igualdad se obtiene al aplicar <a href="../../libros/capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.html#ta-distributividad-producto-segundo-factor">Teorema 1.5.5</a> de derecha a izquierda, con primer factor <span class="math inline">\(a\)</span> y sumandos <span class="math inline">\(bc\)</span> y <span class="math inline">\(b\)</span>. Así se completa la inducción. ∎</p>
 </section>
 <section id="ta-conmutatividad-producto" class="level3">
 <h3 class="anchored" data-anchor-id="ta-conmutatividad-producto">Teorema 1.5.7 — Conmutatividad del producto</h3>
-<p><em>Glosario: <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-conmutatividad-producto">conmutatividad del producto</a></em></p>
 <p>Para <span class="math inline">\(a,b\in\mathbb N\)</span>,</p>
 <p><span class="math display">\[
 ab=ba.
 \]</span></p>
-<p><strong>Demostración.</strong><br>
-Inducimos sobre <span class="math inline">\(b\)</span>. Para <span class="math inline">\(0\)</span>, <span class="math inline">\(a0=0=0a\)</span>. Si <span class="math inline">\(ab=ba\)</span>,</p>
+<p><strong>Demostración.</strong></p>
+<p>Fijemos <span class="math inline">\(a\)</span> y procedamos por inducción sobre <span class="math inline">\(b\)</span>. Para <span class="math inline">\(b=0\)</span>, de la ecuación inicial y la proposición 1.5.2 obtenemos</p>
 <p><span class="math display">\[
-aS(b)=ab+a=ba+a=S(b)a,
+a\cdot0=0=0\cdot a.
 \]</span></p>
-<p>por el Lema 1.5.3. ∎</p>
+<p>Si <span class="math inline">\(ab=ba\)</span>, entonces</p>
+<p><span class="math display">\[
+a\cdot S(b)=ab+a=ba+a=S(b)\cdot a.
+\]</span></p>
+<p>En la primera igualdad el sucesor aparece en el segundo factor y se aplica la definición. En la última aparece en el primero y se aplica <a href="../../libros/capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.html#ta-sucesor-primer-argumento-producto">Lema 1.5.3</a>. ∎</p>
 </section>
 <section id="ta-distributividad-ambos-lados" class="level3">
 <h3 class="anchored" data-anchor-id="ta-distributividad-ambos-lados">Corolario 1.5.8 — Distributividad en ambos lados</h3>
@@ -1047,8 +1242,8 @@ a(b+c)=ab+ac,
 \qquad
 (a+b)c=ac+bc.
 \]</span></p>
-<p><strong>Demostración.</strong><br>
-La primera es el Teorema 1.5.5; para la segunda,</p>
+<p><strong>Demostración.</strong></p>
+<p>La primera igualdad se demostró en <a href="../../libros/capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.html#ta-distributividad-producto-segundo-factor">Teorema 1.5.5</a>. Para obtener la segunda, usamos la conmutatividad antes y después de distribuir. Así,</p>
 <p><span class="math display">\[
 (a+b)c=c(a+b)=ca+cb=ac+bc.
 \]</span></p>
@@ -1056,32 +1251,32 @@ La primera es el Teorema 1.5.5; para la segunda,</p>
 </section>
 <section id="ta-producto-nulo" class="level3">
 <h3 class="anchored" data-anchor-id="ta-producto-nulo">Proposición 1.5.9 — Producto nulo</h3>
-<p><em>Glosario: <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-producto-nulo">producto nulo</a></em></p>
 <p>Para <span class="math inline">\(a,b\in\mathbb N\)</span>,</p>
 <p><span class="math display">\[
 ab=0\iff a=0\text{ o }b=0.
 \]</span></p>
-<p><strong>Demostración.</strong><br>
-Supongamos <span class="math inline">\(ab=0\)</span>. Si <span class="math inline">\(b=0\)</span>, terminamos. Si <span class="math inline">\(b=S(k)\)</span>, entonces</p>
+<p><strong>Demostración.</strong></p>
+<p>Supongamos que <span class="math inline">\(ab=0\)</span>. Por el teorema 1.2.7, o bien <span class="math inline">\(b=0\)</span>, en cuyo caso ya tenemos la conclusión, o bien <span class="math inline">\(b=S(k)\)</span> para algún natural <span class="math inline">\(k\)</span>. En este último caso,</p>
 <p><span class="math display">\[
-0=ab=ak+a,
+0=ab=a\cdot S(k)=ak+a.
 \]</span></p>
-<p>por lo que la Proposición 1.4.7 — Suma nula da <span class="math inline">\(a=0\)</span>. La recíproca se sigue de las dos leyes absorbentes del cero. ∎</p>
-<hr>
+<p>Por <a href="../../libros/capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.html#ta-suma-nula">Proposición 1.4.7</a>, los dos sumandos son cero. En particular, <span class="math inline">\(a=0\)</span>.</p>
+<p>Recíprocamente, si <span class="math inline">\(a=0\)</span>, la proposición 1.5.2 da <span class="math inline">\(ab=0\cdot b=0\)</span>. Si <span class="math inline">\(b=0\)</span>, la ecuación inicial da <span class="math inline">\(ab=a\cdot0=0\)</span>. ∎</p>
+<p>En esta prueba basta distinguir entre el cero y los sucesores. Así hemos obtenido el criterio del producto nulo antes de introducir el orden natural.</p>
+<p><em>Consulta</em> · <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-multiplicacion-natural">multiplicación natural</a> · <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-unidad-multiplicativa">unidad multiplicativa</a> · <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-distributividad-producto">distributividad</a> · <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-asociatividad-producto">asociatividad del producto</a> · <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-conmutatividad-producto">conmutatividad del producto</a> · <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-producto-nulo">producto nulo</a></p>
 </section>
 </section>
 <section id="sec-ta-1-6" class="level2">
 <h2 class="anchored" data-anchor-id="sec-ta-1-6">1.6. Orden natural</h2>
-<p>Una vez disponible la suma podemos expresar aritméticamente la idea de que un natural no supera a otro: <span class="math inline">\(m\)</span> está antes que <span class="math inline">\(n\)</span> si a <span class="math inline">\(m\)</span> puede añadírsele algún natural para llegar a <span class="math inline">\(n\)</span>. Esta caracterización tiene la ventaja de no presuponer ningún orden previo sobre <span class="math inline">\(\mathbb N\)</span>.</p>
-<p>Definiremos, pues, el orden mediante alcanzabilidad aditiva. Después habrá que demostrar que la relación obtenida es realmente un orden total y, sólo entonces, compararla con la estructura conjuntista de los ordinales de von Neumann.</p>
+<p>¿Qué significa que un natural <span class="math inline">\(m\)</span> sea menor o igual que otro natural <span class="math inline">\(n\)</span>? La suma permite dar una primera respuesta. Si a <span class="math inline">\(m\)</span> podemos sumarle un natural y obtener <span class="math inline">\(n\)</span>, diremos que <span class="math inline">\(m\leq n\)</span>. Al admitir el cero como sumando queda incluido el caso de igualdad.</p>
+<p>Cada natural es también un conjunto. Podríamos, por tanto, comparar <span class="math inline">\(m\)</span> y <span class="math inline">\(n\)</span> preguntando si <span class="math inline">\(m\subseteq n\)</span>. ¿Darán siempre la misma respuesta las dos comparaciones? Empezaremos por estudiar la relación definida mediante la suma. Solo después de probar que es un orden total la compararemos con la inclusión.</p>
 <section id="ta-orden-natural" class="level3">
 <h3 class="anchored" data-anchor-id="ta-orden-natural">Definición 1.6.1 — Orden aritmético</h3>
-<p><em>Glosario: <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-orden-natural">orden natural</a> · <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-alcanzabilidad-aditiva">alcanzabilidad aditiva</a></em></p>
 <p>Para <span class="math inline">\(m,n\in\mathbb N\)</span>, definimos</p>
 <p><span class="math display">\[
 \boxed{m\leq n\iff\exists k\in\mathbb N\;(n=m+k).}
 \]</span></p>
-<p>El orden estricto conserva la convención global</p>
+<p>Esta condición determina una relación por separación en <span class="math inline">\(\mathbb N\times\mathbb N\)</span>. Para la comparación estricta adoptamos la convención de §0.7.2 y escribimos</p>
 <p><span class="math display">\[
 m&lt;n\iff(m\leq n\text{ y }m\neq n).
 \]</span></p>
@@ -1089,114 +1284,96 @@ m&lt;n\iff(m\leq n\text{ y }m\neq n).
 <section id="ta-orden-natural-reflexividad-transitividad" class="level3">
 <h3 class="anchored" data-anchor-id="ta-orden-natural-reflexividad-transitividad">Proposición 1.6.2 — Reflexividad y transitividad</h3>
 <p>La relación <span class="math inline">\(\leq\)</span> es reflexiva y transitiva.</p>
-<p><strong>Demostración.</strong><br>
-<span class="math inline">\(m=m+0\)</span>, luego <span class="math inline">\(m\leq m\)</span>. Si <span class="math inline">\(n=m+a\)</span> y <span class="math inline">\(p=n+b\)</span>, entonces</p>
+<p><strong>Demostración.</strong></p>
+<p>Para cada <span class="math inline">\(m\in\mathbb N\)</span>, la igualdad <span class="math inline">\(m=m+0\)</span> prueba que <span class="math inline">\(m\leq m\)</span>.</p>
+<p>Supongamos que <span class="math inline">\(m\leq n\)</span> y <span class="math inline">\(n\leq p\)</span>. Existen <span class="math inline">\(a,b\in\mathbb N\)</span> tales que <span class="math inline">\(n=m+a\)</span> y <span class="math inline">\(p=n+b\)</span>. Por asociatividad,</p>
 <p><span class="math display">\[
-p=(m+a)+b=m+(a+b),
+p=(m+a)+b=m+(a+b).
 \]</span></p>
-<p>así que <span class="math inline">\(m\leq p\)</span>. ∎</p>
+<p>El sumando <span class="math inline">\(a+b\)</span> es un natural. Luego <span class="math inline">\(m\leq p\)</span>. ∎</p>
 </section>
 <section id="ta-orden-natural-antisimetria" class="level3">
 <h3 class="anchored" data-anchor-id="ta-orden-natural-antisimetria">Proposición 1.6.3 — Antisimetría</h3>
 <p>Si <span class="math inline">\(m\leq n\)</span> y <span class="math inline">\(n\leq m\)</span>, entonces <span class="math inline">\(m=n\)</span>.</p>
-<p><strong>Demostración.</strong><br>
-Sean <span class="math inline">\(n=m+a\)</span> y <span class="math inline">\(m=n+b\)</span>. Entonces</p>
+<p><strong>Demostración.</strong></p>
+<p>Tomemos <span class="math inline">\(a,b\in\mathbb N\)</span> tales que <span class="math inline">\(n=m+a\)</span> y <span class="math inline">\(m=n+b\)</span>. Al sustituir la primera igualdad en la segunda obtenemos</p>
 <p><span class="math display">\[
-m=m+(a+b)=m+0.
+m+0=m=(m+a)+b=m+(a+b).
 \]</span></p>
-<p>Por conmutatividad y cancelación, <span class="math inline">\(a+b=0\)</span>; por la Proposición 1.4.7 — Suma nula, <span class="math inline">\(a=b=0\)</span>, y <span class="math inline">\(n=m\)</span>. ∎</p>
+<p>Por conmutatividad, <span class="math inline">\(0+m=(a+b)+m\)</span>. Ahora podemos cancelar el sumando común de la derecha y concluir que <span class="math inline">\(a+b=0\)</span>. Por <a href="../../libros/capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.html#ta-suma-nula">Proposición 1.4.7</a>, <span class="math inline">\(a=b=0\)</span>. En particular, <span class="math inline">\(n=m+0=m\)</span>. ∎</p>
 </section>
 <section id="ta-totalidad-orden-natural" class="level3">
 <h3 class="anchored" data-anchor-id="ta-totalidad-orden-natural">Teorema 1.6.4 — Totalidad</h3>
-<p><em>Glosario: <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-totalidad">totalidad (conexidad)</a></em></p>
 <p>Para cualesquiera <span class="math inline">\(m,n\in\mathbb N\)</span>,</p>
 <p><span class="math display">\[
 m\leq n\quad\text{o}\quad n\leq m.
 \]</span></p>
-<p><strong>Demostración.</strong><br>
-Demostramos por inducción sobre <span class="math inline">\(m\)</span> que todo <span class="math inline">\(n\)</span> es comparable con <span class="math inline">\(m\)</span>.</p>
-<p>Para <span class="math inline">\(m=0\)</span>, tenemos <span class="math inline">\(n=0+n\)</span>, luego <span class="math inline">\(0\leq n\)</span>.</p>
-<p>Supongamos que todo <span class="math inline">\(n\)</span> es comparable con <span class="math inline">\(m\)</span> y fijemos <span class="math inline">\(n\)</span>. Hacemos una segunda inducción sobre <span class="math inline">\(n\)</span>.</p>
-<p>Si <span class="math inline">\(n=0\)</span>, entonces <span class="math inline">\(0\leq S(m)\)</span>.</p>
-<p>Supongamos ahora la comparación decidida para <span class="math inline">\(n\)</span> y consideremos <span class="math inline">\(S(n)\)</span>. Por la hipótesis exterior aplicada a <span class="math inline">\(n\)</span>, tenemos</p>
-<p><span class="math display">\[
-m\leq n
-\quad\text{o}\quad
-n\leq m.
-\]</span></p>
-<p>En el primer caso, existe <span class="math inline">\(k\)</span> con <span class="math inline">\(n=m+k\)</span>, y por el Lema 1.4.3,</p>
+<p><strong>Demostración.</strong></p>
+<p>Procedemos por inducción sobre <span class="math inline">\(m\)</span>. La afirmación que probaremos en cada paso es que <span class="math inline">\(m\)</span> es comparable con <em>todo</em> natural <span class="math inline">\(n\)</span>.</p>
+<p>El caso inicial se sigue de <span class="math inline">\(n=0+n\)</span>, que da <span class="math inline">\(0\leq n\)</span> para todo <span class="math inline">\(n\)</span>.</p>
+<p>Supongamos que <span class="math inline">\(m\)</span> es comparable con todo natural. Para probar lo mismo de <span class="math inline">\(S(m)\)</span> distinguimos el cero de los sucesores. El cero satisface <span class="math inline">\(0\leq S(m)\)</span>. Para tratar un sucesor <span class="math inline">\(S(n)\)</span>, apliquemos la hipótesis de inducción a <span class="math inline">\(n\)</span>.</p>
+<p>Si <span class="math inline">\(m\leq n\)</span>, existe <span class="math inline">\(k\in\mathbb N\)</span> con <span class="math inline">\(n=m+k\)</span>. Por <a href="../../libros/capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.html#ta-sucesor-primer-argumento-suma">Lema 1.4.3</a>,</p>
 <p><span class="math display">\[
 S(n)=S(m+k)=S(m)+k,
 \]</span></p>
-<p>así que <span class="math inline">\(S(m)\leq S(n)\)</span>.</p>
-<p>En el segundo caso existe <span class="math inline">\(k\)</span> con <span class="math inline">\(m=n+k\)</span>, y nuevamente</p>
+<p>de donde <span class="math inline">\(S(m)\leq S(n)\)</span>. Si <span class="math inline">\(n\leq m\)</span>, existe <span class="math inline">\(k\in\mathbb N\)</span> con <span class="math inline">\(m=n+k\)</span>. El mismo lema da</p>
 <p><span class="math display">\[
 S(m)=S(n+k)=S(n)+k,
 \]</span></p>
-<p>por lo que <span class="math inline">\(S(n)\leq S(m)\)</span>.</p>
-<p>Así todo <span class="math inline">\(S(n)\)</span> es comparable con <span class="math inline">\(S(m)\)</span>. La inducción interior prueba que todo natural es comparable con <span class="math inline">\(S(m)\)</span>; la inducción exterior concluye la totalidad para todos <span class="math inline">\(m,n\)</span>. ∎</p>
+<p>de donde <span class="math inline">\(S(n)\leq S(m)\)</span>.</p>
+<p>Hemos probado que <span class="math inline">\(S(m)\)</span> es comparable con el cero y con todo sucesor. La disyunción del teorema 1.2.7 agota los casos posibles para el segundo argumento. Esto completa el paso de <span class="math inline">\(m\)</span> a <span class="math inline">\(S(m)\)</span>. ∎</p>
 </section>
 <section id="ta-orden-natural-total" class="level3">
 <h3 class="anchored" data-anchor-id="ta-orden-natural-total">Teorema 1.6.5 — Orden total</h3>
-<p><em>Glosario: <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-orden-total">orden total</a></em></p>
 <p>La relación <span class="math inline">\(\leq\)</span> es un orden total sobre <span class="math inline">\(\mathbb N\)</span>.</p>
-<p><strong>Demostración.</strong><br>
-La reflexividad y la transitividad son la Proposición 1.6.2; la antisimetría es la Proposición 1.6.3; la totalidad es el Teorema 1.6.4. Son exactamente las condiciones de la definición de orden total establecida en el Capítulo 0. ∎</p>
+<p><strong>Demostración.</strong></p>
+<p>Por <a href="../../libros/capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.html#ta-orden-natural-reflexividad-transitividad">Proposición 1.6.2</a>, la relación es reflexiva y transitiva. Por <a href="../../libros/capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.html#ta-orden-natural-antisimetria">Proposición 1.6.3</a> es también antisimétrica. Tenemos, pues, un orden parcial. La comparabilidad de dos naturales cualesquiera, demostrada en <a href="../../libros/capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.html#ta-totalidad-orden-natural">Teorema 1.6.4</a>, lo hace total en el sentido de <a href="../../libros/capitulos/tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.html#ta-preorden-orden-parcial-total">Definición 0.7.1</a>. ∎</p>
 </section>
 <section id="ta-orden-natural-compatible-suma" class="level3">
 <h3 class="anchored" data-anchor-id="ta-orden-natural-compatible-suma">Proposición 1.6.6 — Compatibilidad con la suma</h3>
-<p>Si <span class="math inline">\(a\leq b\)</span>, entonces <span class="math inline">\(a+c\leq b+c\)</span>. Si <span class="math inline">\(a&lt;b\)</span>, entonces <span class="math inline">\(a+c&lt;b+c\)</span>.</p>
-<p><strong>Demostración.</strong><br>
-Si <span class="math inline">\(b=a+k\)</span>, entonces</p>
+<p>Sean <span class="math inline">\(a,b,c\in\mathbb N\)</span>. Si <span class="math inline">\(a\leq b\)</span>, entonces <span class="math inline">\(a+c\leq b+c\)</span>. Si <span class="math inline">\(a&lt;b\)</span>, entonces <span class="math inline">\(a+c&lt;b+c\)</span>.</p>
+<p><strong>Demostración.</strong></p>
+<p>Si <span class="math inline">\(a\leq b\)</span>, tomemos <span class="math inline">\(k\in\mathbb N\)</span> tal que <span class="math inline">\(b=a+k\)</span>. Por asociatividad y conmutatividad de la suma,</p>
 <p><span class="math display">\[
-b+c=(a+k)+c=(a+c)+k.
+b+c=(a+k)+c=a+(c+k)=(a+c)+k.
 \]</span></p>
-<p>Si además <span class="math inline">\(a&lt;b\)</span> y <span class="math inline">\(a+c=b+c\)</span>, la cancelación aditiva daría <span class="math inline">\(a=b\)</span>. ∎</p>
+<p>El mismo <span class="math inline">\(k\)</span> que permite pasar de <span class="math inline">\(a\)</span> a <span class="math inline">\(b\)</span> permite pasar de <span class="math inline">\(a+c\)</span> a <span class="math inline">\(b+c\)</span>. Así, <span class="math inline">\(a+c\leq b+c\)</span>. Si además <span class="math inline">\(a&lt;b\)</span>, la igualdad <span class="math inline">\(a+c=b+c\)</span> es imposible, pues la cancelación daría <span class="math inline">\(a=b\)</span>. Por tanto, <span class="math inline">\(a+c&lt;b+c\)</span>. ∎</p>
 </section>
 <section id="ta-tricotomia-decidible-naturales" class="level3">
 <h3 class="anchored" data-anchor-id="ta-tricotomia-decidible-naturales">Proposición 1.6.7 — Tricotomía decidible de los naturales</h3>
-<p><em>Glosario: <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-tricotomia">tricotomía</a></em></p>
-<p>Para cualesquiera <span class="math inline">\(m,n\in\mathbb N\)</span>, exactamente una de las relaciones</p>
+<p>Para cualesquiera <span class="math inline">\(m,n\in\mathbb N\)</span> se cumple exactamente una de las tres relaciones</p>
 <p><span class="math display">\[
 m&lt;n,
 \qquad
 m=n,
 \qquad
-n&lt;m
+n&lt;m.
 \]</span></p>
-<p>se cumple. Además, la alternativa correcta se determina mediante un procedimiento recursivo finito sobre los dos naturales.</p>
-<p><strong>Demostración.</strong><br>
-Procedemos por inducción exterior sobre <span class="math inline">\(m\)</span> y, en el paso sucesor, por inducción interior sobre <span class="math inline">\(n\)</span>.</p>
-<p>Si <span class="math inline">\(m=0\)</span>, inducimos sobre <span class="math inline">\(n\)</span>. Para <span class="math inline">\(n=0\)</span> vale la igualdad. En el paso <span class="math inline">\(n=S(k)\)</span>, tenemos <span class="math inline">\(0\leq S(k)\)</span> y <span class="math inline">\(0\neq S(k)\)</span> porque el cero no es sucesor; por la definición del orden estricto, <span class="math inline">\(0&lt;S(k)\)</span>. Así la clasificación está decidida para todo <span class="math inline">\(n\)</span>.</p>
-<p>Supongamos ahora que la tricotomía está decidida para <span class="math inline">\(m\)</span> frente a todo natural y consideremos <span class="math inline">\(S(m)\)</span>. Inducimos nuevamente sobre <span class="math inline">\(n\)</span>. Para <span class="math inline">\(n=0\)</span>, el argumento anterior da <span class="math inline">\(0&lt;S(m)\)</span>, es decir, <span class="math inline">\(n&lt;S(m)\)</span>.</p>
-<p>En el paso <span class="math inline">\(n=S(k)\)</span>, por la hipótesis exterior exactamente una de</p>
-<p><span class="math display">\[
-m&lt;k,
-\qquad
-m=k,
-\qquad
-k&lt;m
-\]</span></p>
-<p>se cumple. Si <span class="math inline">\(m=k\)</span>, la inyectividad del sucesor da <span class="math inline">\(S(m)=S(k)\)</span>. Si <span class="math inline">\(m&lt;k\)</span>, la compatibilidad estricta de la suma aplicada a <span class="math inline">\(1\)</span> da</p>
+<p>Dados ambos naturales en forma de sucesores iterados de cero, un procedimiento recursivo finito determina cuál de las tres se cumple.</p>
+<p><strong>Demostración.</strong></p>
+<p>Las tres alternativas se excluyen entre sí. Cada desigualdad estricta excluye la igualdad, y si se dieran las dos desigualdades estrictas, la antisimetría de <a href="../../libros/capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.html#ta-orden-natural-antisimetria">Proposición 1.6.3</a> impondría <span class="math inline">\(m=n\)</span>.</p>
+<p>Para determinar la alternativa que se cumple, empecemos por el caso en que uno de los dos naturales sea cero. Dos ceros son iguales. Para cualquier natural <span class="math inline">\(k\)</span>, la igualdad <span class="math inline">\(0+S(k)=S(k)\)</span> da <span class="math inline">\(0\leq S(k)\)</span> y <a href="../../libros/capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.html#ta-cero-no-sucesor">Proposición 1.2.4</a> da <span class="math inline">\(0\neq S(k)\)</span>. En consecuencia, <span class="math inline">\(0&lt;S(k)\)</span>. Así quedan resueltos los casos en que solo uno de los argumentos es cero, cualquiera que sea su posición.</p>
+<p>Cuando ambos argumentos son sucesores, basta comparar sus predecesores. En efecto, <span class="math inline">\(t+1=t+S(0)=S(t+0)=S(t)\)</span> para todo natural <span class="math inline">\(t\)</span>. Si <span class="math inline">\(m&lt;k\)</span>, al sumar <span class="math inline">\(1\)</span> a ambos miembros obtenemos por <a href="../../libros/capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.html#ta-orden-natural-compatible-suma">Proposición 1.6.6</a></p>
 <p><span class="math display">\[
 S(m)=m+1&lt;k+1=S(k).
 \]</span></p>
-<p>El caso <span class="math inline">\(k&lt;m\)</span> es simétrico. La exclusión mutua se preserva por la inyectividad del sucesor y por la antisimetría de <span class="math inline">\(\leq\)</span> junto con la definición del orden estricto.</p>
-<p>El argumento describe simultáneamente un procedimiento recursivo: se eliminan sucesores de ambos datos hasta alcanzar uno de los casos base. Por tanto igualdad y orden en <span class="math inline">\(\mathbb N\)</span> son decidibles. ∎</p>
+<p>Si <span class="math inline">\(k&lt;m\)</span>, el mismo argumento da <span class="math inline">\(S(k)&lt;S(m)\)</span>. Si <span class="math inline">\(m=k\)</span>, los dos sucesores son iguales. Recíprocamente, la inyectividad de <span class="math inline">\(S\)</span> impide que dos predecesores distintos tengan el mismo sucesor.</p>
+<p>Queda por justificar que el procedimiento termina. Inducimos sobre el primer argumento, dejando libre el segundo. Con el primero igual a cero, la comparación se resuelve directamente. Si sabemos comparar <span class="math inline">\(m\)</span> con cualquier natural en un número finito de pasos, podemos comparar <span class="math inline">\(S(m)\)</span> con cero de inmediato y con cada <span class="math inline">\(S(k)\)</span> mediante la comparación de <span class="math inline">\(m\)</span> con <span class="math inline">\(k\)</span>. El caso del cero y el de los sucesores agotan los naturales por inducción. Esto demuestra a la vez la terminación y la corrección del procedimiento. ∎</p>
 <blockquote class="blockquote">
-<p><strong>Nota fundacional.</strong> La totalidad del Teorema 1.6.4 es un enunciado de comparabilidad. Esta proposición registra algo más fuerte para la presentación concreta de von Neumann: la comparación puede decidirse por recursión finita.</p>
+<p><strong>Nota fundacional.</strong> La totalidad demostrada en <a href="../../libros/capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.html#ta-totalidad-orden-natural">Teorema 1.6.4</a> garantiza que dos naturales son comparables. Aquí hemos descrito además cómo decidir la comparación cuando los dos datos se presentan mediante el cero y el sucesor. El procedimiento no presupone que podamos reconocer, a partir de una descripción conjuntista arbitraria, si un conjunto es un natural.</p>
 </blockquote>
 </section>
 <section id="ta-orden-natural-compatible-producto" class="level3">
 <h3 class="anchored" data-anchor-id="ta-orden-natural-compatible-producto">Proposición 1.6.8 — Compatibilidad con el producto</h3>
-<p>Si <span class="math inline">\(a\leq b\)</span>, entonces <span class="math inline">\(ac\leq bc\)</span> para todo <span class="math inline">\(c\)</span>. Si <span class="math inline">\(a&lt;b\)</span> y <span class="math inline">\(c\neq0\)</span>, entonces <span class="math inline">\(ac&lt;bc\)</span>.</p>
-<p><strong>Demostración.</strong><br>
-Si <span class="math inline">\(b=a+k\)</span>, entonces</p>
+<p>Sean <span class="math inline">\(a,b,c\in\mathbb N\)</span>. Si <span class="math inline">\(a\leq b\)</span>, entonces <span class="math inline">\(ac\leq bc\)</span>. Si <span class="math inline">\(a&lt;b\)</span> y <span class="math inline">\(c\neq0\)</span>, entonces <span class="math inline">\(ac&lt;bc\)</span>.</p>
+<p><strong>Demostración.</strong></p>
+<p>Si <span class="math inline">\(a\leq b\)</span>, existe <span class="math inline">\(k\in\mathbb N\)</span> tal que <span class="math inline">\(b=a+k\)</span>. La distributividad da</p>
 <p><span class="math display">\[
 bc=(a+k)c=ac+kc,
 \]</span></p>
-<p>luego <span class="math inline">\(ac\leq bc\)</span>. Si <span class="math inline">\(a&lt;b\)</span>, el testigo <span class="math inline">\(k\)</span> no es <span class="math inline">\(0\)</span>; si además <span class="math inline">\(c\neq0\)</span>, la Proposición 1.5.9 — Producto nulo garantiza <span class="math inline">\(kc\neq0\)</span>. La igualdad <span class="math inline">\(ac=bc=ac+kc\)</span> contradice la cancelación aditiva. ∎</p>
-<p>Hasta aquí el orden ha sido puramente aritmético: se definió en términos de suma. Pero cada natural es también un conjunto. Podemos preguntar ahora si ambas estructuras —la aritmética y la conjuntista— están relacionadas. La respuesta será más fuerte que una mera compatibilidad: son dos expresiones del mismo orden.</p>
+<p>de modo que <span class="math inline">\(ac\leq bc\)</span>.</p>
+<p>Supongamos además que <span class="math inline">\(a&lt;b\)</span> y <span class="math inline">\(c\neq0\)</span>. Debe ser <span class="math inline">\(k\neq0\)</span>, pues <span class="math inline">\(k=0\)</span> daría <span class="math inline">\(b=a\)</span>. Por la propiedad del producto nulo, <span class="math inline">\(kc\neq0\)</span>. Si <span class="math inline">\(ac=bc\)</span>, tendríamos <span class="math inline">\(ac+0=ac+kc\)</span> y, por conmutatividad y cancelación de la suma, <span class="math inline">\(0=kc\)</span>. Esta contradicción prueba que <span class="math inline">\(ac&lt;bc\)</span>. ∎</p>
+<p>Volvamos a la pregunta inicial. Si podemos llegar de <span class="math inline">\(m\)</span> a <span class="math inline">\(n\)</span> sumando un natural, ¿por qué ha de estar contenido <span class="math inline">\(m\)</span> en <span class="math inline">\(n\)</span>? La respuesta está en la definición del sucesor. Cada paso conserva todos los elementos del conjunto anterior.</p>
 </section>
 <section id="ta-orden-natural-inclusion" class="level3">
 <h3 class="anchored" data-anchor-id="ta-orden-natural-inclusion">Proposición 1.6.9 — El orden coincide con la inclusión</h3>
@@ -1204,12 +1381,13 @@ bc=(a+k)c=ac+kc,
 <p><span class="math display">\[
 \boxed{m\leq n\iff m\subseteq n.}
 \]</span></p>
-<p><strong>Demostración.</strong><br>
-Si <span class="math inline">\(m\leq n\)</span>, escribimos <span class="math inline">\(n=m+k\)</span> e inducimos sobre <span class="math inline">\(k\)</span> para demostrar <span class="math inline">\(m\subseteq m+k\)</span>: el caso <span class="math inline">\(0\)</span> es igualdad y, si <span class="math inline">\(m\subseteq m+k\)</span>, entonces</p>
+<p><strong>Demostración.</strong></p>
+<p>Fijemos <span class="math inline">\(m\)</span> y probemos por inducción sobre <span class="math inline">\(k\)</span> que <span class="math inline">\(m\subseteq m+k\)</span>. Para <span class="math inline">\(k=0\)</span> basta la igualdad <span class="math inline">\(m+0=m\)</span>. Si <span class="math inline">\(m\subseteq m+k\)</span>, la definición del sucesor y la ecuación recursiva de la suma dan</p>
 <p><span class="math display">\[
 m\subseteq m+k\subseteq S(m+k)=m+S(k).
 \]</span></p>
-<p>Recíprocamente, supongamos <span class="math inline">\(m\subseteq n\)</span>. Por totalidad, <span class="math inline">\(m\leq n\)</span> o <span class="math inline">\(n\leq m\)</span>. En el segundo caso, la implicación ya demostrada da <span class="math inline">\(n\subseteq m\)</span>; por doble inclusión <span class="math inline">\(m=n\)</span>, y entonces <span class="math inline">\(m\leq n\)</span>. ∎</p>
+<p>Por ello, si <span class="math inline">\(m\leq n\)</span>, al escribir <span class="math inline">\(n=m+k\)</span> obtenemos <span class="math inline">\(m\subseteq n\)</span>.</p>
+<p>Recíprocamente, supongamos que <span class="math inline">\(m\subseteq n\)</span>. Por totalidad, <span class="math inline">\(m\leq n\)</span> o <span class="math inline">\(n\leq m\)</span>. En el primer caso ya tenemos lo que buscábamos. En el segundo, la implicación que acabamos de probar da <span class="math inline">\(n\subseteq m\)</span>. Por doble inclusión, <span class="math inline">\(m=n\)</span>, de modo que <span class="math inline">\(n=m+0\)</span> y también en este caso <span class="math inline">\(m\leq n\)</span>. ∎</p>
 </section>
 <section id="ta-orden-estricto-inclusion-propia" class="level3">
 <h3 class="anchored" data-anchor-id="ta-orden-estricto-inclusion-propia">Corolario 1.6.10 — Inclusión propia y orden estricto</h3>
@@ -1217,8 +1395,8 @@ m\subseteq m+k\subseteq S(m+k)=m+S(k).
 <p><span class="math display">\[
 m&lt;n\iff m\subsetneq n.
 \]</span></p>
-<p><strong>Demostración.</strong><br>
-Se combinan la definición de <span class="math inline">\(&lt;\)</span> con la Proposición 1.6.9. ∎</p>
+<p><strong>Demostración.</strong></p>
+<p>Por <a href="../../libros/capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.html#ta-orden-natural-inclusion">Proposición 1.6.9</a>, las condiciones <span class="math inline">\(m\leq n\)</span> y <span class="math inline">\(m\subseteq n\)</span> son equivalentes. Al añadir a cada una la condición <span class="math inline">\(m\neq n\)</span> obtenemos, respectivamente, <span class="math inline">\(m&lt;n\)</span> y <span class="math inline">\(m\subsetneq n\)</span>. ∎</p>
 </section>
 <section id="ta-incremento-positivo" class="level3">
 <h3 class="anchored" data-anchor-id="ta-incremento-positivo">Lema 1.6.11 — Incremento positivo</h3>
@@ -1226,148 +1404,154 @@ Se combinan la definición de <span class="math inline">\(&lt;\)</span> con la P
 <p><span class="math display">\[
 m\in m+S(k).
 \]</span></p>
-<p><strong>Demostración.</strong><br>
-Inducción sobre <span class="math inline">\(k\)</span>. Para <span class="math inline">\(0\)</span>, <span class="math inline">\(m+S(0)=S(m)\)</span> contiene a <span class="math inline">\(m\)</span>. Si <span class="math inline">\(m\in m+S(k)\)</span>, entonces también</p>
+<p><strong>Demostración.</strong></p>
+<p>Fijemos <span class="math inline">\(m\)</span> e induzcamos sobre <span class="math inline">\(k\)</span>. Para <span class="math inline">\(k=0\)</span>, tenemos <span class="math inline">\(m+S(0)=S(m)=m\cup\{m\}\)</span>, conjunto al que pertenece <span class="math inline">\(m\)</span>.</p>
+<p>Supongamos que <span class="math inline">\(m\in m+S(k)\)</span>. Todo elemento de un conjunto pertenece también a su sucesor. Por tanto,</p>
 <p><span class="math display">\[
 m\in S(m+S(k))=m+S(S(k)).
 \]</span></p>
-<p>∎</p>
-<p>La inclusión propia traduce ya el orden estricto. En los naturales de von Neumann podemos afinar todavía más: como cada natural es el conjunto de sus predecesores, «ser estrictamente menor» deberá equivaler a pertenecer al otro natural.</p>
+<p>Con esto queda probado el paso inductivo. ∎</p>
+<p>La inclusión propia ya caracteriza el orden estricto. El lema permite ahora reemplazar, en el caso de los naturales, la inclusión propia por la pertenencia.</p>
 </section>
 <section id="ta-orden-estricto-pertenencia" class="level3">
 <h3 class="anchored" data-anchor-id="ta-orden-estricto-pertenencia">Teorema 1.6.12 — Orden estricto y pertenencia</h3>
-<p><em>Glosario: <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-orden-estricto">orden estricto</a></em></p>
 <p>Para <span class="math inline">\(m,n\in\mathbb N\)</span>,</p>
 <p><span class="math display">\[
 \boxed{m&lt;n\iff m\in n.}
 \]</span></p>
-<p><strong>Demostración.</strong><br>
-Si <span class="math inline">\(m\in n\)</span>, la transitividad de <span class="math inline">\(n\)</span> da <span class="math inline">\(m\subseteq n\)</span>, y <span class="math inline">\(m\neq n\)</span> porque <span class="math inline">\(n\notin n\)</span>; luego <span class="math inline">\(m\subsetneq n\)</span> y el Corolario 1.6.10 da <span class="math inline">\(m&lt;n\)</span>.</p>
-<p>Si <span class="math inline">\(m&lt;n\)</span>, escribimos <span class="math inline">\(n=m+k\)</span>. Como <span class="math inline">\(m\neq n\)</span>, <span class="math inline">\(k\neq0\)</span>, y por el Teorema 1.2.7 — Predecesor de todo natural no nulo, <span class="math inline">\(k=S(r)\)</span>. Entonces</p>
+<p><strong>Demostración.</strong></p>
+<p>Supongamos que <span class="math inline">\(m\in n\)</span>. Como <span class="math inline">\(n\)</span> es transitivo, <span class="math inline">\(m\subseteq n\)</span>. La igualdad <span class="math inline">\(m=n\)</span> implicaría <span class="math inline">\(n\in n\)</span>, lo cual es imposible por la irreflexividad de la pertenencia en los naturales. Tenemos, pues, <span class="math inline">\(m\subsetneq n\)</span> y por <a href="../../libros/capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.html#ta-orden-estricto-inclusion-propia">Corolario 1.6.10</a> se sigue <span class="math inline">\(m&lt;n\)</span>.</p>
+<p>Supongamos ahora que <span class="math inline">\(m&lt;n\)</span>. Existe <span class="math inline">\(k\in\mathbb N\)</span> tal que <span class="math inline">\(n=m+k\)</span>. Como <span class="math inline">\(m\neq n\)</span>, el sumando <span class="math inline">\(k\)</span> no puede ser cero. Por el teorema del predecesor, <span class="math inline">\(k=S(r)\)</span> para algún <span class="math inline">\(r\in\mathbb N\)</span>. Así,</p>
 <p><span class="math display">\[
 n=m+S(r),
 \]</span></p>
-<p>y el Lema 1.6.11 da <span class="math inline">\(m\in n\)</span>. ∎</p>
-<p><strong>Interpretación estructural.</strong> Hemos llegado a una coincidencia característica de la representación de von Neumann:</p>
+<p>y por <a href="../../libros/capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.html#ta-incremento-positivo">Lema 1.6.11</a> tenemos <span class="math inline">\(m\in n\)</span>. ∎</p>
+<p><strong>Interpretación estructural.</strong> La construcción de von Neumann da, para cualesquiera naturales <span class="math inline">\(m\)</span> y <span class="math inline">\(n\)</span>,</p>
 <p><span class="math display">\[
 m&lt;n\iff m\in n,
 \qquad
 m\leq n\iff m\subseteq n.
 \]</span></p>
-<p>El orden que construimos aritméticamente mediante la suma estaba ya inscrito en la arquitectura conjuntista de <span class="math inline">\(\omega\)</span>. No son dos órdenes diferentes que casualmente sean compatibles: sobre <span class="math inline">\(\mathbb N\)</span> son la misma estructura vista desde dos lenguajes.</p>
+<p>Por la proposición 1.2.2 bis, todo elemento de <span class="math inline">\(n\)</span> es un natural. Podemos afirmar, por tanto, que <span class="math inline">\(n\)</span> es precisamente el conjunto de los naturales estrictamente menores que él. Al pasar de <span class="math inline">\(n\)</span> a <span class="math inline">\(S(n)\)</span> se agrega el propio <span class="math inline">\(n\)</span>. Esta descripción permitirá buscar el mínimo de un conjunto de naturales dentro de un segmento inicial.</p>
 </section>
 <section id="ta-principio-buen-orden-naturales" class="level3">
 <h3 class="anchored" data-anchor-id="ta-principio-buen-orden-naturales">Teorema 1.6.13 — Principio de buen orden</h3>
-<p><em>Glosario: <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-buen-orden">buen orden</a></em></p>
 <p>Todo subconjunto no vacío <span class="math inline">\(A\subseteq\mathbb N\)</span> tiene un elemento mínimo.</p>
-<p><strong>Demostración.</strong><br>
-Primero inducimos sobre <span class="math inline">\(n\)</span> la afirmación: «todo subconjunto no vacío de <span class="math inline">\(S(n)\)</span> tiene mínimo».</p>
-<p>Para <span class="math inline">\(n=0\)</span>, <span class="math inline">\(S(0)=\{0\}\)</span>; su único subconjunto no vacío es <span class="math inline">\(\{0\}\)</span>, cuyo mínimo es <span class="math inline">\(0\)</span>. Supongamos el resultado para <span class="math inline">\(S(n)\)</span> y sea <span class="math inline">\(B\subseteq S(S(n))\)</span> no vacío. Por lógica clásica, <span class="math inline">\(B\cap S(n)\)</span> es no vacío o es vacío. En el primer caso tiene mínimo <span class="math inline">\(b\)</span> por hipótesis inductiva; cualquier elemento adicional de <span class="math inline">\(B\)</span> sólo puede ser <span class="math inline">\(S(n)\)</span>, y como <span class="math inline">\(b\in S(n)\)</span>, el Teorema 1.6.12 da <span class="math inline">\(b&lt;S(n)\)</span>. En el segundo caso, la no vaciedad de <span class="math inline">\(B\)</span> y la descripción <span class="math inline">\(S(S(n))=S(n)\cup\{S(n)\}\)</span> fuerzan <span class="math inline">\(B=\{S(n)\}\)</span>.</p>
-<p>Sea ahora <span class="math inline">\(A\subseteq\mathbb N\)</span> no vacío. Bajo la lógica clásica del tratado, <span class="math inline">\(A\neq\varnothing\)</span> permite obtener un testigo <span class="math inline">\(n\in A\)</span>. El conjunto <span class="math inline">\(A\cap S(n)\)</span> es no vacío porque <span class="math inline">\(n\in S(n)\)</span>, y por lo anterior tiene mínimo <span class="math inline">\(b\)</span>. Para <span class="math inline">\(x\in A\)</span>, la totalidad da <span class="math inline">\(x\leq n\)</span> o <span class="math inline">\(n\leq x\)</span>. En el primer caso <span class="math inline">\(x\in S(n)\)</span>, así <span class="math inline">\(b\leq x\)</span>; en el segundo, <span class="math inline">\(b\leq n\leq x\)</span>. Por tanto <span class="math inline">\(b\)</span> es mínimo de <span class="math inline">\(A\)</span>. ∎</p>
+<p><strong>Demostración.</strong></p>
+<p>En esta demostración usaremos la siguiente consecuencia de la lógica clásica. Si <span class="math inline">\(E\neq\varnothing\)</span>, existe un <span class="math inline">\(x\in E\)</span>. En efecto, si no hubiera tal elemento, por extensionalidad tendríamos <span class="math inline">\(E=\varnothing\)</span>. La conclusión se sigue por reducción clásica al absurdo.</p>
+<p>Para <span class="math inline">\(x,n\in\mathbb N\)</span>, la definición de sucesor y <a href="../../libros/capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.html#ta-orden-estricto-pertenencia">Teorema 1.6.12</a> dan</p>
+<p><span class="math display">\[
+x\in S(n)
+\iff (x\in n\ \text{o}\ x=n)
+\iff (x&lt;n\ \text{o}\ x=n)
+\iff x\leq n.
+\]</span></p>
+<p>En la última equivalencia, si <span class="math inline">\(x\leq n\)</span>, la tricotomía de la proposición 1.6.7 permite distinguir los casos <span class="math inline">\(x=n\)</span> y <span class="math inline">\(x&lt;n\)</span>. Cada elemento de <span class="math inline">\(S(n)\)</span> es natural por la proposición 1.2.2 bis. Así, <span class="math inline">\(S(n)\)</span> es el segmento inicial que termina en <span class="math inline">\(n\)</span> y lo incluye.</p>
+<p>Probemos por inducción sobre <span class="math inline">\(n\)</span> que todo subconjunto no vacío de <span class="math inline">\(S(n)\)</span> tiene mínimo. Si <span class="math inline">\(B\)</span> es un subconjunto no vacío de <span class="math inline">\(S(0)=\{0\}\)</span>, tiene algún elemento por la observación inicial. Este solo puede ser <span class="math inline">\(0\)</span>. Por tanto, <span class="math inline">\(B=\{0\}\)</span> y su mínimo es <span class="math inline">\(0\)</span>.</p>
+<p>Supongamos demostrado el resultado para <span class="math inline">\(S(n)\)</span> y tomemos un subconjunto no vacío <span class="math inline">\(B\)</span> de</p>
+<p><span class="math display">\[
+S(S(n))=S(n)\cup\{S(n)\}.
+\]</span></p>
+<p>Por el tercero excluido, <span class="math inline">\(B\cap S(n)\)</span> es vacío o no lo es. Si es vacío, el único elemento posible de <span class="math inline">\(B\)</span> es <span class="math inline">\(S(n)\)</span>. La observación inicial garantiza que <span class="math inline">\(B\)</span> tiene algún elemento. Luego <span class="math inline">\(B=\{S(n)\}\)</span> y su mínimo es <span class="math inline">\(S(n)\)</span>.</p>
+<p>Si <span class="math inline">\(B\cap S(n)\)</span> no es vacío, por la hipótesis de inducción tiene un mínimo <span class="math inline">\(b\)</span>. En particular, <span class="math inline">\(b\in B\)</span>. Para cualquier <span class="math inline">\(x\in B\)</span> hay dos posibilidades. Si <span class="math inline">\(x\in S(n)\)</span>, entonces <span class="math inline">\(x\in B\cap S(n)\)</span> y <span class="math inline">\(b\leq x\)</span>. Si <span class="math inline">\(x=S(n)\)</span>, de <span class="math inline">\(b\in S(n)\)</span> se sigue <span class="math inline">\(b&lt;S(n)=x\)</span>. Así, <span class="math inline">\(b\)</span> es mínimo de <span class="math inline">\(B\)</span>. Queda completa la inducción.</p>
+<p>Consideremos por fin <span class="math inline">\(A\subseteq\mathbb N\)</span> con <span class="math inline">\(A\neq\varnothing\)</span>. Por la misma observación inicial, podemos fijar un <span class="math inline">\(n\in A\)</span>. El conjunto <span class="math inline">\(A\cap S(n)\)</span> contiene a <span class="math inline">\(n\)</span> y, por lo que acabamos de probar, tiene un mínimo <span class="math inline">\(b\)</span>.</p>
+<p>Se tiene <span class="math inline">\(b\in A\)</span> y <span class="math inline">\(b\leq n\)</span>. Sea <span class="math inline">\(x\in A\)</span>. Por totalidad, <span class="math inline">\(x\leq n\)</span> o <span class="math inline">\(n\leq x\)</span>. En el primer caso, <span class="math inline">\(x\in A\cap S(n)\)</span> y <span class="math inline">\(b\leq x\)</span> por la minimalidad de <span class="math inline">\(b\)</span> en ese conjunto. En el segundo, <span class="math inline">\(b\leq n\leq x\)</span>. Por tanto, <span class="math inline">\(b\)</span> es mínimo de <span class="math inline">\(A\)</span>. ∎</p>
 <blockquote class="blockquote">
-<p><strong>Nota fundacional.</strong> El teorema es correcto en la base clásica del tratado y no utiliza Choice. Sin embargo, su formulación parte sólo de <span class="math inline">\(A\neq\varnothing\)</span> y la prueba decide además si ciertos subconjuntos finitos son vacíos. La variante siguiente separa el núcleo constructivo: un testigo de habitabilidad y membresía decidible bastan para efectuar una búsqueda acotada.</p>
+<p><strong>Nota fundacional.</strong> La prueba usa la lógica clásica tanto para pasar de <span class="math inline">\(E\neq\varnothing\)</span> a la existencia de un elemento de <span class="math inline">\(E\)</span> como para distinguir los dos casos relativos a <span class="math inline">\(B\cap S(n)\)</span>. Fijar un testigo para un solo conjunto en el curso de la demostración no requiere el axioma de elección. La finitud de un segmento inicial tampoco proporciona por sí sola una prueba efectiva de pertenencia a un subconjunto arbitrario.</p>
 </blockquote>
 </section>
 <section id="ta-buen-orden-constructivo-decidible" class="level3">
 <h3 class="anchored" data-anchor-id="ta-buen-orden-constructivo-decidible">Proposición 1.6.14 — Buen orden constructivo bajo membresía decidible</h3>
-<p>Sea <span class="math inline">\(A\subseteq\mathbb N\)</span>. Supongamos que:</p>
-<ol type="1">
-<li><span class="math inline">\(A\)</span> está habitado, es decir, se dispone de un testigo <span class="math inline">\(a\in A\)</span>;</li>
-<li>la membresía es decidible: <span class="math display">\[
-\forall n\in\mathbb N,
-\qquad
-n\in A\;\lor\;n\notin A.
-\]</span></li>
-</ol>
-<p>Entonces <span class="math inline">\(A\)</span> posee un elemento mínimo. Además, a partir del testigo <span class="math inline">\(a\)</span> y del procedimiento de decisión de membresía, ese mínimo se obtiene mediante búsqueda finita en <span class="math inline">\(S(a)\)</span>.</p>
-<p><strong>Demostración.</strong><br>
-Como <span class="math inline">\(a\in A\)</span> y <span class="math inline">\(a\in S(a)\)</span>, el conjunto <span class="math inline">\(A\cap S(a)\)</span> está habitado. Recorremos los elementos de <span class="math inline">\(S(a)\)</span> en el orden natural</p>
+<p>Sea <span class="math inline">\(A\subseteq\mathbb N\)</span>. Supongamos que se dispone de un testigo <span class="math inline">\(a\in A\)</span> y que, para cada natural, se puede decidir su pertenencia a <span class="math inline">\(A\)</span>. La hipótesis lógica es</p>
 <p><span class="math display">\[
-0,1,\ldots,a.
+\forall n\in\mathbb N,\qquad n\in A\;\lor\;n\notin A.
 \]</span></p>
-<p>La membresía decidible permite comprobar sucesivamente si cada candidato pertenece a <span class="math inline">\(A\)</span>. Como <span class="math inline">\(a\)</span> pertenece, el proceso termina. Sea <span class="math inline">\(b\)</span> el primer candidato que pertenece a <span class="math inline">\(A\)</span>.</p>
-<p>Por construcción, <span class="math inline">\(b\in A\)</span>. Si <span class="math inline">\(x\in A\)</span> y <span class="math inline">\(x&lt;b\)</span>, entonces el Teorema 1.6.12 da <span class="math inline">\(x\in b\)</span>; en particular <span class="math inline">\(x\)</span> aparece antes que <span class="math inline">\(b\)</span> en la búsqueda, contradiciendo la elección de <span class="math inline">\(b\)</span> como primer miembro encontrado. Por tanto ningún elemento de <span class="math inline">\(A\)</span> es estrictamente menor que <span class="math inline">\(b\)</span>. La tricotomía decidible de la Proposición 1.6.7 da entonces <span class="math inline">\(b\leq x\)</span> para todo <span class="math inline">\(x\in A\)</span>, de modo que <span class="math inline">\(b\)</span> es mínimo. ∎</p>
+<p>Entonces <span class="math inline">\(A\)</span> posee un elemento mínimo. Si se suministran una representación de <span class="math inline">\(a\)</span> mediante el cero y el sucesor y un procedimiento efectivo de decisión de pertenencia, el mínimo se obtiene mediante una búsqueda finita en <span class="math inline">\(S(a)\)</span>.</p>
+<p><strong>Demostración.</strong></p>
+<p>Por la proposición 1.2.2 bis, todo elemento de <span class="math inline">\(S(n)\)</span> es un natural. Podemos, pues, aplicarle la hipótesis de pertenencia decidible. Mostraremos por inducción sobre <span class="math inline">\(n\)</span> que, al examinar los elementos de <span class="math inline">\(S(n)\)</span> en orden creciente, podemos establecer una de estas dos conclusiones.</p>
+<ol type="1">
+<li>Ningún elemento de <span class="math inline">\(S(n)\)</span> pertenece a <span class="math inline">\(A\)</span>.</li>
+<li>Hemos encontrado un <span class="math inline">\(b\in S(n)\)</span> tal que <span class="math inline">\(b\in A\)</span> y ningún elemento de <span class="math inline">\(b\)</span> pertenece a <span class="math inline">\(A\)</span>.</li>
+</ol>
+<p>Para <span class="math inline">\(n=0\)</span> solo hay que examinar <span class="math inline">\(0\)</span>. Si <span class="math inline">\(0\notin A\)</span>, se cumple la primera conclusión. Si <span class="math inline">\(0\in A\)</span>, se cumple la segunda con <span class="math inline">\(b=0\)</span>, pues <span class="math inline">\(0\)</span> es el conjunto vacío.</p>
+<p>Supongamos resuelto el examen de <span class="math inline">\(S(n)\)</span>. El segmento siguiente es <span class="math inline">\(S(S(n))=S(n)\cup\{S(n)\}\)</span>. Si ya encontramos un <span class="math inline">\(b\)</span> como en la segunda conclusión, el mismo <span class="math inline">\(b\)</span> sigue sirviendo. En caso contrario, ningún elemento de <span class="math inline">\(S(n)\)</span> pertenece a <span class="math inline">\(A\)</span> y solo queda por examinar el nuevo candidato <span class="math inline">\(S(n)\)</span>. Si <span class="math inline">\(S(n)\notin A\)</span>, se mantiene la primera conclusión. Si <span class="math inline">\(S(n)\in A\)</span>, ponemos <span class="math inline">\(b=S(n)\)</span>. Sabemos que ningún elemento de <span class="math inline">\(b\)</span> pertenece a <span class="math inline">\(A\)</span>, precisamente porque todos fueron examinados en el paso anterior. Esto completa la inducción.</p>
+<p>Apliquemos el resultado a <span class="math inline">\(n=a\)</span>. Como <span class="math inline">\(a\in S(a)\)</span> y <span class="math inline">\(a\in A\)</span>, queda excluida la primera conclusión. Obtenemos, pues, un <span class="math inline">\(b\in A\)</span> tal que ningún elemento de <span class="math inline">\(b\)</span> pertenece a <span class="math inline">\(A\)</span>. Si <span class="math inline">\(x\in A\)</span>, no puede ocurrir que <span class="math inline">\(x&lt;b\)</span>, pues entonces <span class="math inline">\(x\in b\)</span> por <a href="../../libros/capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.html#ta-orden-estricto-pertenencia">Teorema 1.6.12</a>. La tricotomía de <a href="../../libros/capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.html#ta-tricotomia-decidible-naturales">Proposición 1.6.7</a> da <span class="math inline">\(x=b\)</span> o <span class="math inline">\(b&lt;x\)</span>. En ambos casos <span class="math inline">\(b\leq x\)</span>, de modo que <span class="math inline">\(b\)</span> es mínimo de <span class="math inline">\(A\)</span>.</p>
+<p>Con los datos efectivos indicados, el procedimiento examina</p>
+<p><span class="math display">\[
+0,1,\ldots,a
+\]</span></p>
+<p>y se detiene en el primer acierto. El testigo <span class="math inline">\(a\)</span> garantiza que habrá un acierto, a más tardar en el último paso. ∎</p>
+<p>Para la demostración de existencia basta la disyunción de pertenencia en cada paso. Para ejecutar la búsqueda se necesita además un procedimiento que dé la respuesta a cada consulta. La mera validez de la disyunción en lógica clásica no proporciona ese procedimiento.</p>
 </section>
 <section id="ta-induccion-fuerte" class="level3">
 <h3 class="anchored" data-anchor-id="ta-induccion-fuerte">Corolario 1.6.15 — Inducción fuerte</h3>
-<p><em>Glosario: <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-induccion-fuerte">inducción fuerte</a></em></p>
-<p>Si para todo <span class="math inline">\(n\in\mathbb N\)</span></p>
+<p>Sea <span class="math inline">\(P\)</span> una propiedad de los naturales. Supongamos que para cada <span class="math inline">\(n\in\mathbb N\)</span> se cumple</p>
 <p><span class="math display">\[
 [\forall m&lt;n,\ P(m)]\Rightarrow P(n),
 \]</span></p>
-<p>entonces <span class="math inline">\(P(n)\)</span> vale para todo <span class="math inline">\(n\in\mathbb N\)</span>.</p>
-<p><strong>Demostración.</strong><br>
-Definamos</p>
+<p>donde <span class="math inline">\(m\)</span> recorre los naturales. Entonces <span class="math inline">\(P(n)\)</span> vale para todo <span class="math inline">\(n\in\mathbb N\)</span>.</p>
+<p><strong>Demostración.</strong></p>
+<p>Queremos aplicar la inducción ordinaria de <a href="../../libros/capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.html#ta-principio-induccion">Teorema 1.1.10</a>. Para ello, reunimos en una sola afirmación todas las premisas que necesitamos en el paso <span class="math inline">\(n\)</span>. Escribimos</p>
 <p><span class="math display">\[
 Q(n)
 \quad\Longleftrightarrow\quad
 \forall m&lt;n,\ P(m).
 \]</span></p>
-<p>Probaremos <span class="math inline">\(Q(n)\)</span> para todo <span class="math inline">\(n\)</span> por inducción ordinaria.</p>
-<p>Para <span class="math inline">\(n=0\)</span>, no existe <span class="math inline">\(m&lt;0\)</span>, de modo que <span class="math inline">\(Q(0)\)</span> vale vacíamente.</p>
-<p>Supongamos <span class="math inline">\(Q(n)\)</span>. La hipótesis de inducción fuerte aplicada a <span class="math inline">\(n\)</span> da entonces <span class="math inline">\(P(n)\)</span>. Queremos probar <span class="math inline">\(Q(S(n))\)</span>. Sea <span class="math inline">\(m&lt;S(n)\)</span>. Por el Teorema 1.6.12, <span class="math inline">\(m\in S(n)=n\cup\{n\}\)</span>. Si <span class="math inline">\(m\in n\)</span>, nuevamente el Teorema 1.6.12 da <span class="math inline">\(m&lt;n\)</span>, y <span class="math inline">\(Q(n)\)</span> implica <span class="math inline">\(P(m)\)</span>. Si <span class="math inline">\(m=n\)</span>, acabamos de obtener <span class="math inline">\(P(n)\)</span>. Así todo <span class="math inline">\(m&lt;S(n)\)</span> satisface <span class="math inline">\(P(m)\)</span> y, por tanto, <span class="math inline">\(Q(S(n))\)</span>.</p>
-<p>La inducción ordinaria da <span class="math inline">\(Q(n)\)</span> para todo <span class="math inline">\(n\)</span>. Aplicando una vez más la hipótesis fuerte a cada <span class="math inline">\(n\)</span>, concluimos <span class="math inline">\(P(n)\)</span> para todo natural. ∎</p>
+<p>Como <span class="math inline">\(0=\varnothing\)</span>, por <a href="../../libros/capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.html#ta-orden-estricto-pertenencia">Teorema 1.6.12</a> no hay ningún natural <span class="math inline">\(m&lt;0\)</span>. Por tanto, <span class="math inline">\(Q(0)\)</span> se cumple.</p>
+<p>Supongamos que vale <span class="math inline">\(Q(n)\)</span>. La hipótesis del enunciado da <span class="math inline">\(P(n)\)</span>. Para probar <span class="math inline">\(Q(S(n))\)</span>, sea <span class="math inline">\(m&lt;S(n)\)</span>. Por <a href="../../libros/capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.html#ta-orden-estricto-pertenencia">Teorema 1.6.12</a>,</p>
+<p><span class="math display">\[
+m\in S(n)=n\cup\{n\}.
+\]</span></p>
+<p>Si <span class="math inline">\(m\in n\)</span>, entonces <span class="math inline">\(m&lt;n\)</span> y de <span class="math inline">\(Q(n)\)</span> obtenemos <span class="math inline">\(P(m)\)</span>. Si <span class="math inline">\(m=n\)</span>, basta la afirmación <span class="math inline">\(P(n)\)</span> que acabamos de deducir. Así, <span class="math inline">\(P(m)\)</span> vale para todo <span class="math inline">\(m&lt;S(n)\)</span>, es decir, se cumple <span class="math inline">\(Q(S(n))\)</span>.</p>
+<p>La inducción ordinaria prueba <span class="math inline">\(Q(n)\)</span> para todo <span class="math inline">\(n\)</span>. Aplicando a cada <span class="math inline">\(n\)</span> la implicación del enunciado, concluimos que <span class="math inline">\(P(n)\)</span> vale para todo natural. ∎</p>
 <blockquote class="blockquote">
-<p><strong>Nota fundacional.</strong> Esta prueba no usa mínimo contraejemplo ni el principio de buen orden; por ello no hereda la dependencia clásica del Teorema 1.6.13.</p>
+<p><strong>Nota fundacional.</strong> La prueba se apoya directamente en la inducción ordinaria. Prescinde del principio de buen orden de <a href="../../libros/capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.html#ta-principio-buen-orden-naturales">Teorema 1.6.13</a> y del argumento clásico que consistiría en buscar un contraejemplo mínimo.</p>
 </blockquote>
+<p><em>Consulta</em> · <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-orden-natural">orden natural</a> · <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-alcanzabilidad-aditiva">alcanzabilidad aditiva</a> · <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-totalidad">totalidad (conexidad)</a> · <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-orden-total">orden total</a> · <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-tricotomia">tricotomía</a> · <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-orden-estricto">orden estricto</a> · <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-buen-orden">buen orden</a> · <a href="../../libros/otros/tratado-de-analisis-glosario.html#gl-induccion-fuerte">inducción fuerte</a></p>
 </section>
 </section>
 <section id="sec-ta-1-7" class="level2">
 <h2 class="anchored" data-anchor-id="sec-ta-1-7">1.7. Balance estructural</h2>
-<p>Quedan construidos y demostrados:</p>
+<p>Partimos de un conjunto inductivo y aislamos en él el menor conjunto inductivo. La independencia respecto del conjunto de partida nos permitió definir</p>
 <p><span class="math display">\[
-\boxed{\mathbb N=\omega},
+\mathbb N=\omega.
 \]</span></p>
-<p>junto con los objetos <span class="math inline">\(0\)</span>, <span class="math inline">\(1\)</span>, el sucesor <span class="math inline">\(S\)</span>, la suma, el producto y el orden total bien ordenado de los naturales.</p>
-<p>Las operaciones satisfacen las leyes algebraicas fundamentales ya establecidas. En particular,</p>
+<p>En este conjunto, el cero y el sucesor satisfacen las propiedades de Peano. La inducción permite demostrar una propiedad de todos los naturales. La recursión permite definir una función en todos ellos a partir de un valor inicial y de una regla de paso. Por recursión en el segundo argumento definimos la suma y el producto. Por inducción demostramos sus leyes.</p>
+<p>La suma tiene por elemento neutro al <span class="math inline">\(0\)</span> y el producto al <span class="math inline">\(1=S(0)\)</span>. Ambas operaciones son asociativas y conmutativas. Para cualesquiera <span class="math inline">\(a,b,c\in\mathbb N\)</span> se cumple</p>
 <p><span class="math display">\[
-(a+b)+c=a+(b+c),
-\qquad
-a+b=b+a,
+(a+b)+c=a+(b+c),\qquad a+b=b+a,
 \]</span></p>
 <p><span class="math display">\[
-(ab)c=a(bc),
-\qquad
-ab=ba,
+(ab)c=a(bc),\qquad ab=ba.
 \]</span></p>
-<p>y</p>
+<p>La distributividad enlaza ambas operaciones mediante la igualdad</p>
 <p><span class="math display">\[
 a(b+c)=ab+ac.
 \]</span></p>
-<p>El orden, construido aritméticamente mediante la suma, admite además las caracterizaciones</p>
+<p>La suma nos dio también un orden total en el que todo subconjunto no vacío tiene mínimo. Para <span class="math inline">\(m,n\in\mathbb N\)</span>,</p>
 <p><span class="math display">\[
-\boxed{
-m\leq n
-\iff
-\exists k\in\mathbb N\;(n=m+k)
-\iff
-m\subseteq n
-}
+m\leq n\iff\bigl(\exists k\in\mathbb N\;(n=m+k)\bigr)\iff m\subseteq n,
 \]</span></p>
-<p>mientras que el orden estricto coincide con la pertenencia:</p>
+<p>mientras que</p>
 <p><span class="math display">\[
-\boxed{m&lt;n\iff m\in n.}
+m&lt;n\iff m\in n.
 \]</span></p>
-<p>La construcción concreta y su estructura aritmética han quedado separadas con claridad: primero se obtiene el objeto conjuntista; después se demuestran las leyes que permiten tratarlo como sistema numérico.</p>
-<p>Este orden de exposición será importante en lo que sigue. Al construir <span class="math inline">\(\mathbb Z\)</span> ya no podremos identificar sin más un nuevo sistema numérico con un subconjunto previamente disponible. Tendremos que producirlo mediante clases de equivalencia y demostrar otra vez que las operaciones y el orden descienden correctamente al nuevo conjunto. El Capítulo 1 proporciona exactamente la aritmética natural que esa construcción necesitará.</p>
-<hr>
+<p>Las leyes de la suma y del producto permiten calcular sin volver a la definición conjuntista de cada número. La representación de von Neumann deja ver, en cambio, por qué el segmento de los naturales estrictamente menores que <span class="math inline">\(n\)</span> es el propio <span class="math inline">\(n\)</span>.</p>
 </section>
 <section id="sec-ta-1-8" class="level2">
 <h2 class="anchored" data-anchor-id="sec-ta-1-8">1.8. Notas bibliográficas</h2>
-<p>Este capítulo no importa ningún teorema externo. Las demostraciones son propias.</p>
+<p>Las demostraciones del capítulo parten de los fundamentos expuestos en el capítulo 0. Las tres obras siguientes ofrecen puntos de comparación para el desarrollo de la aritmética.</p>
 <ul>
-<li>Landau funciona como referencia de disciplina deductiva para la aritmética elemental.</li>
-<li>Tao sirve como contraste para Peano, inducción, recursión y el paso de la recursión a suma y producto.</li>
-<li>Garling permanece como referencia de continuidad entre fundamentos y análisis real.</li>
+<li>Edmund Landau, <em>Foundations of Analysis</em>. Su exposición permite seguir con especial atención qué leyes aritméticas se necesitan en cada demostración.</li>
+<li>Terence Tao, <em>Analysis I</em>. El paso de las propiedades de Peano a la suma y al producto permite comparar dos maneras de iniciar la aritmética. Tao parte de los axiomas de Peano. Aquí construimos primero <span class="math inline">\(\omega\)</span> en ZF, demostramos en él esas propiedades y justificamos la recursión antes de definir las operaciones.</li>
+<li>D. J. H. Garling, <em>A Course in Mathematical Analysis</em>, vol.&nbsp;I, <em>Foundations and Elementary Real Analysis</em>. El volumen sitúa la construcción de los sistemas numéricos en el desarrollo del análisis real.</li>
 </ul>
-<p>El tratamiento de Tao explicita que las definiciones recursivas preceden a suma y multiplicación y que las leyes algebraicas deben demostrarse después; nuestro tratado adopta esa disciplina, pero reemplaza su punto de partida axiomático en <span class="math inline">\(\mathbb N\)</span> por la construcción concreta <span class="math inline">\(\mathbb N=\omega\)</span> dentro de ZF y desarrolla formalmente la existencia de la recursión.</p>
-<hr>
 </section>
 <section id="sec-ta-1-9" class="level2">
 <h2 class="anchored" data-anchor-id="sec-ta-1-9">1.9. Hacia los números enteros</h2>
-<p>Los naturales ya proporcionan un sistema aritmético suficiente para contar, sumar y multiplicar, pero todavía existe una operación elemental que no siempre puede realizarse dentro de <span class="math inline">\(\mathbb N\)</span>: la sustracción.</p>
-<p>El capítulo siguiente resolverá esa limitación sin introducir números negativos por decreto. Representaremos diferencias mediante pares de naturales, identificaremos los pares que expresan una misma diferencia y formaremos el cociente correspondiente. De este modo aparecerá <span class="math inline">\(\mathbb Z\)</span> como una construcción nueva, junto con una incrustación canónica de <span class="math inline">\(\mathbb N\)</span> que permitirá reconocer dentro de los enteros la aritmética ya construida.</p>
-<p>La transición será, por tanto,</p>
+<p>La pregunta con la que comenzamos el estudio del orden admite otra lectura. Dados <span class="math inline">\(a,b\in\mathbb N\)</span>, ¿cuándo tiene solución en <span class="math inline">\(\mathbb N\)</span> la ecuación <span class="math inline">\(a+x=b\)</span>?</p>
+<p>Por la definición del orden, la condición necesaria y suficiente es <span class="math inline">\(a\leq b\)</span>. Si <span class="math inline">\(a+x=a+y\)</span>, la conmutatividad y la cancelación aditiva dan <span class="math inline">\(x=y\)</span>. La solución, cuando existe, es única. Pero la ecuación <span class="math inline">\(1+x=0\)</span> carece de solución natural. En efecto, la igualdad <span class="math inline">\(1+x=0\)</span> implicaría <span class="math inline">\(1=0\)</span> por la propiedad de la suma nula, y <span class="math inline">\(1=S(0)\)</span> es distinto de cero.</p>
+<p>En el capítulo siguiente representaremos las diferencias mediante pares de naturales. Para reconocer cuándo dos pares representan la misma diferencia tendremos que recurrir a la suma, pues la sustracción general es justamente la operación que queremos hacer posible. Las clases de equivalencia de esos pares formarán el conjunto de los enteros.</p>
 <p><span class="math display">\[
 \mathbb N
 \longrightarrow
@@ -1377,20 +1561,6 @@ m\subseteq n
 \longrightarrow
 \mathbb Z.
 \]</span></p>
-<hr>
-<div class="callout callout-style-default callout-tip callout-titled" title="Capítulo 1 completo">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Capítulo 1 completo
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Con §1.9 queda completo el Capítulo 1 — Los números naturales. El siguiente capítulo construirá <span class="math inline">\(\mathbb Z\)</span> a partir de pares de naturales y clases de equivalencia, sin presuponer una operación de resta que todavía no ha sido construida.</p>
-</div>
-</div>
 
 
 </section>
