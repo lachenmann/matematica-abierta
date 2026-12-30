@@ -125,3 +125,5 @@ contiene a $1$ y admite a $2$ como cota superior. Sin embargo, [Teorema 3.9.9](t
 La proposición 4.4.3 y el contraejemplo anterior muestran que la recíproca del teorema 4.6.3 es falsa. El cuerpo ordenado $\mathbb Q$ es arquimediano y carece de la propiedad del supremo.
 
 *Consulta* · [propiedad del supremo](../otros/tratado-de-analisis-glosario.md#gl-propiedad-supremo) · [cuerpo ordenado completo](../otros/tratado-de-analisis-glosario.md#gl-cuerpo-ordenado-completo) · [ínfimo](../otros/tratado-de-analisis-glosario.md#gl-infimo)
+
+[Demostraciones de §4.6 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C04.md#s4-6)

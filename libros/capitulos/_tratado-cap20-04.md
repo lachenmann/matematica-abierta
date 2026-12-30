@@ -129,3 +129,5 @@ La prueba emplea una instancia de Rolle para excluir un incremento nulo y una in
 **Por qué no debe confundirse el corolario con el teorema.** Si $g$ es constante, entonces $g(b)-g(a)=0$ y $g'(x)=0$ en los puntos interiores. La igualdad (20.4.1) conserva sentido y se cumple, pero ambos cocientes de (20.4.3) quedan sin definir. El requisito de no anulación de $g'$ pertenece únicamente a esta forma dividida.
 
 Volvamos al teorema de Lagrange. Si conocemos el signo de la derivada en todo el interior del intervalo, podremos comparar los valores de la función en dos puntos sin averiguar dónde se alcanza la pendiente de la secante.
+
+[Demostraciones de §20.4 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C20.md#s20-4)

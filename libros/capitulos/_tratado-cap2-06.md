@@ -136,3 +136,5 @@ Por [Proposición 2.6.1](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#t
 Queda por precisar en qué sentido la aritmética de los naturales se conserva al pasar a los enteros. Para ello construiremos una función que asigne a cada natural una clase entera y examinaremos su comportamiento respecto de la suma y el producto.
 
 *Consulta* · [grupo abeliano](../otros/tratado-de-analisis-glosario.md#gl-grupo-abeliano) · [anillo](../otros/tratado-de-analisis-glosario.md#gl-anillo) · [anillo conmutativo](../otros/tratado-de-analisis-glosario.md#gl-anillo-conmutativo) · [dominio de integridad](../otros/tratado-de-analisis-glosario.md#gl-dominio-integridad)
+
+[Demostraciones de §2.6 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C02.md#s2-6)

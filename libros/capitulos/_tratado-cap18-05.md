@@ -147,3 +147,5 @@ $$
 Finalmente, [Corolario 18.5.2](tratado-de-analisis-capitulo-18-compacidad-y-conexidad-en-la-recta.md#ta-i-18-5-2) aplicado a $g$ proporciona una cota $H>0$ con $|g(x)|\le H$ para todo $x\in K$ (si las dos cotas de la imagen son $L_0,H_0$, basta tomar $H=|L_0|+|H_0|+1$). Entonces $|g(x)/f(x)|\le H/m$ para todo $x\in K$, y el cociente es acotado. Si $f>0$, su valor absoluto coincide con $f$, lo que da la formulación final. $\square$
 
 Ya tenemos un máximo y un mínimo. Para probar la continuidad uniforme necesitamos extraer de las vecindades de todos los puntos un solo radio. Una subcubierta finita volverá a servirnos, esta vez para tomar el menor de varios radios positivos.
+
+[Demostraciones de §18.5 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C18.md#s18-5)

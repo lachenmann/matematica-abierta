@@ -141,3 +141,5 @@ $$
 Por [Definición 0.5.7](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-conjunto-cociente), $A/{\sim}$ se obtiene por separación dentro de $\mathcal P(A)$. ∎
 
 *Consulta* · [clase de equivalencia](../otros/tratado-de-analisis-glosario.md#gl-clase-equivalencia) · [representante](../otros/tratado-de-analisis-glosario.md#gl-representante) · [igualdad de clases](../otros/tratado-de-analisis-glosario.md#gl-igualdad-clases) · [partición](../otros/tratado-de-analisis-glosario.md#gl-particion) · [conjunto cociente](../otros/tratado-de-analisis-glosario.md#gl-conjunto-cociente)
+
+[Demostraciones de §0.5 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C00.md#s0-5)

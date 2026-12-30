@@ -127,3 +127,5 @@ El mismo $\delta$ funciona para todas las parejas $x,y\in E$, exactamente como e
 **Interpretación.** La continuidad ordinaria se transmite punto por punto mediante [Teorema 23.3.1](tratado-de-analisis-capitulo-23-sucesiones-y-series-de-funciones.md#ta-i-23-3-1); la continuidad uniforme exige un único radio para cualquier pareja del dominio. El nuevo teorema conserva también esa exigencia porque el término elegido $f_N$ tiene un radio que no depende de la pareja. La convergencia simplemente puntual no proporciona el primer control uniforme y no autoriza la conclusión, como ilustra [Proposición 23.1.7](tratado-de-analisis-capitulo-23-sucesiones-y-series-de-funciones.md#ta-i-23-1-7).
 
 Para probar continuidad bastaba controlar los valores cerca de un punto. Al integrar habrá que estimar el error acumulado a lo largo de todo un intervalo.
+
+[Demostraciones de §23.3 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C23.md#s23-3)

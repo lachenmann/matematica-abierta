@@ -206,3 +206,5 @@ Así $\bigcup_{r\in I}F_r=\mathbb R\setminus\{a\}$. Esta unión no es cerrada: s
 > **Balance conceptual.** La dualidad entre abiertos y cerrados fija exactamente la forma de sus leyes: uniones arbitrarias e intersecciones finitas para abiertos; intersecciones arbitrarias y uniones finitas para cerrados. Ni la palabra «abierto» ni la palabra «cerrado» se deducen de incluir o excluir individualmente un punto.
 
 El siguiente paso consistirá en estudiar los puntos cuya toda vecindad encuentra al conjunto. Esa condición —distinta de ser interior o exterior— permitirá introducir la adherencia y construir la clausura sin circularidad en §15.4.
+
+[Demostraciones de §15.3 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C15.md#s15-3)

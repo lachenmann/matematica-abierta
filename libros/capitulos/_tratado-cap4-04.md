@@ -106,4 +106,8 @@ $$
 
 Esta es precisamente la condición de [Definición 4.4.1](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-cuerpo-ordenado-arquimediano). ∎
 
+La imagen de los numerales está contenida en el cuerpo, contiene el cero y, con cada elemento $u$, contiene $u+1$. Adelantemos el argumento de §4.6.3. Si esa imagen tuviera supremo $s$, algún numeral superaría $s-1$ y el siguiente superaría $s$. En un cuerpo con la propiedad del supremo este argumento descarta toda cota superior de los numerales.
+
 *Consulta* · [propiedad arquimediana](../otros/tratado-de-analisis-glosario.md#gl-propiedad-arquimediana)
+
+[Demostraciones de §4.4 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C04.md#s4-4)

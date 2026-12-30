@@ -211,3 +211,5 @@ $$
 pues $m_n$ es una constante fija al derivar cada término. Por definición, $f_n'(0)=1$ para todo $n$, mientras que $f'(0)=0$ porque $f$ es constante. La sucesión numérica de derivadas en $0$ es constantemente igual a $1$ y no converge a $0$. En particular, no existe convergencia uniforme de $d_n$ a $f'\upharpoonright(-1,1)$. Este contraejemplo no contradice el teorema anterior: precisamente falta la hipótesis de convergencia uniforme de las derivadas hacia una función. $\square$
 
 Las derivadas controlan la variación y el valor fijado en un punto determina la constante que la derivación pierde. Apliquemos lo aprendido a las sumas parciales de una serie de funciones. El criterio $M$ de Weierstrass nos permitirá estudiar su convergencia uniforme a partir de cada sumando.
+
+[Demostraciones de §23.5 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C23.md#s23-5)

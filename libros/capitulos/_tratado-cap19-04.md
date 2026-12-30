@@ -113,3 +113,5 @@ $$
 La constante $2$ es aquí la suma de dos unidades reales. No hemos supuesto ni construido una regla para potencias arbitrarias a partir de este caso particular. $\square$
 
 La suma y el producto se definían en todo $D$. En cuanto aparece un denominador, hace falta saber dónde se anula y si podemos mantenernos lejos de cero en una vecindad del punto.
+
+[Demostraciones de §19.4 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C19.md#s19-4)

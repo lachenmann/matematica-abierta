@@ -116,3 +116,5 @@ Luego el límite existe y vale $2a$, como se afirma. La cancelación $x-a$ se ef
 **Lectura conceptual.** El límite de pendientes secantes aporta un número —cuando existe— que resume el comportamiento de primer orden de la función alrededor de $a$. En el caso afín no cambia con el punto; para $x^2$ depende de $a$. La caracterización mediante el error $f(x)-f(a)-L(x-a)$ anuncia la aproximación lineal que estudiaremos después, pero todavía no la empleamos como definición alternativa sin prueba.
 
 Si conocemos el límite del cociente incremental, podemos recuperar el incremento de la función multiplicando por el del argumento. ¿Qué nos dice ese producto sobre la continuidad?
+
+[Demostraciones de §19.1 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C19.md#s19-1)

@@ -228,3 +228,5 @@ Fijemos $M\in\mathbb R$ y tomemos $\delta:=(|M|+1)^{-1}>0$. Para $x>0$ con $x<\d
 Finalmente, dada $\varepsilon>0$, tomemos $R:=\varepsilon^{-1}>0$. Si $x>R$, entonces $|p(x)-0|=x^{-1}<\varepsilon$. Si $x<-R$, entonces $|n(x)-0|=(-x)^{-1}<\varepsilon$. Son las dos relaciones definitorias de límite finito con argumentos no acotados. En todas estas expresiones se divide exclusivamente por reales no nulos. ∎
 
 Al calcular un límite en un punto hemos dejado de lado el valor de la función en él. Si el punto pertenece al dominio, podemos volver a colocar ese valor. ¿Qué condiciones hacen que encaje con los valores vecinos?
+
+[Demostraciones de §16.6 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C16.md#s16-6)

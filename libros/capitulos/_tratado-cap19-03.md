@@ -22,6 +22,8 @@ $$
 
 La definición es enteramente cuantificada: no presupone ni define un símbolo $o(\cdot)$, ni requiere que $D$ contenga un intervalo. En el centro, el error es exactamente cero, pero el factor $|x-a|$ impide dividir allí; la condición compara sólo los demás puntos del dominio.
 
+En el punto de partida el incremento de la función y el término lineal valen cero. Por ello el residuo se anula allí cualquiera que sea el coeficiente propuesto. Para distinguir dos coeficientes hay que estudiar el error en puntos distintos del centro.
+
 ### Proposición 19.3.2 — Unicidad del coeficiente de primer orden {#ta-i-19-3-2}
 
 Sean $a\in D\cap\operatorname{Acc}(D)$ y $f:D\to\mathbb R$. Existe a lo sumo un coeficiente $L\in\mathbb R$ para el cual el error de $\ell_{f,a,L}$ es despreciable respecto de $|x-a|$.
@@ -109,3 +111,5 @@ $$
 Dada una tolerancia $\varepsilon>0$, el radio $\delta=\varepsilon$ hace que este cociente sea menor que $\varepsilon$ para todo $0<|x-a|<\delta$; en $x=a$ el error es cero. Así, la caracterización anterior vuelve a dar $g'(a)=2a$, en concordancia con el cálculo directo de [Proposición 19.1.6](tratado-de-analisis-capitulo-19-diferenciacion.md#ta-i-19-1-6). El término $(x-a)^2$ es un error exactamente identificado: no se infiere de aquí ninguna fórmula general de Taylor. $\square$
 
 Disponemos de dos maneras de reconocer una derivada. Para sumar funciones conviene sumar sus aproximaciones lineales. Al multiplicarlas habrá que seguir también el producto de los errores.
+
+[Demostraciones de §19.3 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C19.md#s19-3)

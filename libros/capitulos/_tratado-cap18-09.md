@@ -99,3 +99,5 @@ Para la inclusión contraria fijemos un $y\in[m,M]$. Los puntos $x_-,x_+$ perten
 **Por qué importan las hipótesis.** La continuidad es indispensable para garantizar que no haya saltos de valores: en $[-1,1]$, la función que vale $-1$ para $x<0$ y $1$ para $x\ge0$ toma valores de ambos signos pero no toma el valor cero; no es continua en $0$. También importa el carácter intervalar del dominio: la restricción de la identidad al conjunto $\{-1,1\}$ es continua en su dominio relativo y alcanza $-1$ y $1$, pero no alcanza $0$, porque el dominio no contiene los puntos intermedios. Estos casos delimitan el teorema sin imponer hipótesis de monotonía.
 
 La imagen continua de $[a,b]$ es exactamente $[m,M]$. Para incluir los extremos usamos la compacidad y para llenar el intervalo usamos la conexidad. El argumento por cubiertas permite mantener la distinción de §18.4, donde la implicación recíproca del criterio secuencial lleva la hipótesis adicional $\mathrm{CC}(\mathbb R)$.
+
+[Demostraciones de §18.9 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C18.md#s18-9)

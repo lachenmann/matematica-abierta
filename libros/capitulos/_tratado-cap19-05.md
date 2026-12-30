@@ -155,3 +155,5 @@ $$
 La arbitrariedad de $a$ establece la afirmación en todo el dominio, incluido el caso $D_g=\varnothing$, para el cual no se asevera derivada en ningún punto. Tomar $m=0,b=1,c=1,d=0$ da la fórmula de $1/x$ sobre $\mathbb R\setminus\{0\}$; tomar $m=c=1,b=d=0$ muestra que $x/x$ coincide punto a punto con la función constante $1$ restringida al mismo dominio perforado, pero difiere de la constante $1:\mathbb R\to\mathbb R$ como función tipada. En particular, $0\notin D_g$ y $h'(0)$ carece de significado. $\square$
 
 En una composición, el incremento de la primera función pasa a ser el incremento del argumento de la segunda. Puede anularse aun cuando hayamos cambiado el argumento inicial. Conviene tenerlo presente antes de cancelar factores.
+
+[Demostraciones de §19.5 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C19.md#s19-5)

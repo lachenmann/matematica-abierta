@@ -104,3 +104,5 @@ contradicción. Así, $g'(0)$ no está definido. Se han construido dos testigos 
 **Interpretación.** La continuidad permite cambios que se anulan al acercarnos al punto, pero no impone una única pendiente límite. En $g(x)=|x|$, las pendientes secantes calculadas desde argumentos positivos y negativos son incompatibles. La implicación demostrada en el teorema es estricta.
 
 La estimación de §19.1.4 permite separar el término lineal de un error que, dividido por $|x-a|$, tiende a cero. Veremos que esa descomposición determina la derivada de manera única.
+
+[Demostraciones de §19.2 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C19.md#s19-2)

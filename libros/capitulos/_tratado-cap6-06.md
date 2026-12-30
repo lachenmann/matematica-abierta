@@ -109,3 +109,5 @@ $$
 $$
 
 Por 6.6.3, el valor común es $\alpha$. ∎
+
+[Demostraciones de §6.6 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C06.md#s6-6)

@@ -67,6 +67,8 @@ En efecto, su grafo se obtiene por Separación dentro de $\mathbb R^{\mathbb N}\
 
 > **Hipótesis utilizadas.** No hemos escogido una suma para cada índice mediante Choice: la recursión construye una única función completa. Tampoco afirmamos que, para una sucesión arbitraria dada sólo extensionalmente, exista un procedimiento computable capaz de evaluar sus términos. La recursión proporciona una definición matemática, no un algoritmo uniforme sin datos efectivos de entrada.
 
+Si dos sucesiones de sumas parciales corresponden a los mismos términos, coinciden en el primer índice. La coincidencia en un índice pasa al siguiente porque se añade el mismo término. Por inducción coinciden en todos. Podemos así considerar la asignación de sumas parciales como una función de la sucesión de partida.
+
 ### Notación 14.1.2 — Suma finita de términos consecutivos {#ta-i-14-1-2}
 
 Para todo $n\in\mathbb N$ escribiremos
@@ -257,3 +259,5 @@ Por ejemplo, si $a_0=c$, $a_1=d$ y $a_n=0$ para todo $n\ge2$, entonces las sumas
 > **Dos controles cognitivos.** Una serie puede converger porque sus sumas parciales llegan a estabilizarse exactamente; también puede divergir aunque cada suma parcial sea un número real. En los siguientes apartados estudiaremos criterios que permitan decidir entre ambas situaciones sin calcular explícitamente todas las sumas parciales.
 
 La definición de suma de serie transforma el problema en uno secuencial. En §14.2 aplicaremos primero el criterio de Cauchy del Capítulo 13 a las sumas parciales y deduciremos de él la condición necesaria de que los términos tiendan a cero. Ninguno de esos resultados ha sido supuesto en la presente construcción.
+
+[Demostraciones de §14.1 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C14.md#s14-1)

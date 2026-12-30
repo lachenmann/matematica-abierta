@@ -28,6 +28,8 @@ Para la acumulación fijemos $\rho>0$. Por continuidad de $f$ en $a$ existe $\de
 
 **Precisión de tipos.** En el resto de la sección, «la inversa real» designa $g:E\to\mathbb R$, mientras que $f_E^{-1}:E\to D$ es la inversa propiamente dicha de la biyección $f_E:D\to E$. Sólo la primera tiene automáticamente el codominio exigido por nuestra definición de derivada real.
 
+Si dos inversas sobre la imagen asignan a $y$ los puntos $p$ y $q$, entonces $f(p)=y=f(q)$. La inyectividad da $p=q$. Esta prueba de unicidad solo usa la definición de inversa en la imagen.
+
 ### Teorema 19.7.2 — Derivación de la inversa bajo continuidad y derivada no nula {#ta-i-19-7-2}
 
 Sea $f:D\to\mathbb R$ inyectiva, con $D\subseteq\mathbb R$, y fijemos $a\in D\cap\operatorname{Acc}(D)$. Supongamos que $f$ es derivable en $a$ y que $L:=f'(a)\ne0$. Pongamos $E:=f[D]$, $b:=f(a)$ y sea $g:E\to\mathbb R$ la inversa real de la proposición anterior. Si $g$ es continua en $b$ relativamente a $E$, entonces $g$ es derivable en $b$ respecto de $E$ y
@@ -185,3 +187,5 @@ $$
 De aquí $|q_{g,0}(t^2)-M|\ge1/t-|M|>2$, contradicción. Luego $g$ es continua pero no derivable en $0$. La no nulidad de $f'(a)$ no es sólo una precaución para escribir el recíproco: constituye una condición sustantiva del teorema. $\square$
 
 Para derivar la inversa tuvimos que controlar su continuidad y exigir que la derivada original fuera distinta de cero. Queda por precisar qué información aporta cada lado del dominio cuando calculamos una derivada.
+
+[Demostraciones de §19.7 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C19.md#s19-7)

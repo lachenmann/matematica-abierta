@@ -271,3 +271,5 @@ $$
 > **Elección.** El paso del orden estricto al no estricto solo usa una separación finita de casos y la totalidad de los órdenes ya construidos. No se introduce ningún testigo ni selección adicional.
 
 La equivalencia que acabamos de probar permite recuperar también la igualdad.
+
+[Demostraciones de §11.5 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C11.md#s11-5)

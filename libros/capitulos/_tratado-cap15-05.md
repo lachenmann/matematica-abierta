@@ -208,3 +208,5 @@ $$
 Pero $\bigcup_{t\in I}F_t=(0,1)$, cuyo conjunto derivado es $[0,1]$ por la tercera identidad (entendiendo ahora $0,1$ como elementos del cuerpo real). En particular, $0$ pertenece al derivado de la unión y no a la unión de los derivados. La inclusión indexada de [Teorema 15.5.8](tratado-de-analisis-capitulo-15-topologia-de-la-recta-real.md#ta-i-15-5-8) puede ser estricta. ∎
 
 Los ejemplos fijan el alcance de la noción: una pertenencia solitaria no produce acumulación, mientras que los extremos de un intervalo pueden acumular puntos aun sin pertenecer al intervalo. El próximo paso será estudiar los puntos de frontera mediante la relación simultánea con un conjunto y su complemento, sin confundir frontera con conjunto derivado.
+
+[Demostraciones de §15.5 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C15.md#s15-5)

@@ -172,3 +172,5 @@ La transitividad del orden real da (21.2.10). El punto importante es que no comp
 **Ejemplo de control.** Si $f(t)=c$ para todo $t\in[a,b]$, su imagen sobre cada subintervalo es el singleton $\{c\}$. En consecuencia, $m_k(P)=M_k(P)=c$ y ambas sumas valen $c\sum_{k<n}\Delta_k(P)=c(b-a)$. Para una función no constante, en cambio, la igualdad entre las dos sumas no se presume: su brecha está determinada por (21.2.7).
 
 Por (21.2.10), cada suma superior acota el conjunto entero de las sumas inferiores, incluso las calculadas con otras particiones. Análogamente, cada suma inferior acota por abajo todas las superiores. Una vez comprobada la no vaciedad de ambas familias, podemos tomar el supremo de las sumas inferiores y el ínfimo de las superiores.
+
+[Demostraciones de §21.2 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C21.md#s21-2)

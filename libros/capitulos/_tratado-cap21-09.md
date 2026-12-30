@@ -266,3 +266,5 @@ La deducción vale para cada $\varepsilon>0$, y por tanto para todo $\eta>0$. Si
 Para una función acotada $f$, el criterio exige que todas las elecciones de etiquetas conduzcan a la misma aproximación una vez fijada una malla suficientemente pequeña. Una elección afortunada puede ocultar la oscilación en cada celda. Por eso importa que el umbral de la malla sirva para todas las etiquetas.
 
 Fijemos el extremo inferior y dejemos variar el superior entre aquellos puntos para los que existe la integral. La unicidad del valor integral asigna a cada uno de esos puntos un solo número. Tenemos así una función. ¿Cómo cambia su valor al desplazar el extremo superior?
+
+[Demostraciones de §21.9 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C21.md#s21-9)

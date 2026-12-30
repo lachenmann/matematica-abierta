@@ -181,3 +181,5 @@ $$
 No se ha usado una regla genérica de potencias negativas ni una extensión de $1/y$ al cero; la prueba combina dos derivadas ya justificadas con una composición tipada. $\square$
 
 Al componer una función con su inversa obtenemos la identidad. La regla de la cadena sugiere la fórmula que buscamos, pero para dividir por $f'(a)$ habrá que probar que ese número es distinto de cero. También tendremos que justificar que el punto correspondiente es de acumulación en el dominio de la inversa.
+
+[Demostraciones de §19.6 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C19.md#s19-6)

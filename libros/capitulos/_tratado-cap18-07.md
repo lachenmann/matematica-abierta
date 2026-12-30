@@ -164,3 +164,5 @@ $$
 contra la definición de separación. Por tanto $H$ es conexo. Si $E$ y $F$ eran intervalos, son conexos por el Teorema 18.7.4; su unión es conexa y, por el Teorema 18.7.5, vuelve a ser intervalo. Ningún paso exige elección para una familia de componentes. $\square$
 
 En la recta, la conexidad equivale a contener con cada par de puntos todo el intervalo que los une. La definición por separaciones nos permitirá seguir esa propiedad a través de una función continua.
+
+[Demostraciones de §18.7 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C18.md#s18-7)

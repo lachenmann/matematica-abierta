@@ -690,3 +690,5 @@ $$
 $$
 
 Si una sucesión oscila entre dos valores, podemos seguir uno de ellos escogiendo solo una parte de los índices. Al hacer la selección conservaremos su orden. Así podremos estudiar los puntos límite de una sucesión incluso cuando la sucesión completa diverge.
+
+[Demostraciones de §13.8 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C13.md#s13-8)

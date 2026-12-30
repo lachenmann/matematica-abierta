@@ -595,3 +595,5 @@ $$
 $$
 
 Para acotar una sucesión convergente podemos fijar una sola tolerancia. Esto controla una cola entera. Quedan fuera de ella unos cuantos términos, y para esos podremos escoger una cota común.
+
+[Demostraciones de §13.3 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C13.md#s13-3)

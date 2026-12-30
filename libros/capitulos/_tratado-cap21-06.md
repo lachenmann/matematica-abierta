@@ -165,6 +165,8 @@ $$
 
 Si $a<c<b$, la integrabilidad de las restricciones y la igualdad son los teoremas 21.6.3–21.6.4. Si $c=a<b$, la restricción a $[a,a]$ tiene integral cero por (21.6.9), mientras que la otra tiene el mismo dominio, codominio y grafo que $f$ y, por igualdad de funciones tipadas, la misma integral. El caso $a<c=b$ es simétrico. Finalmente, si $a=b$, el único punto posible es $c=a=b$ y las tres integrales de (21.6.10) son cero. No se escriben sumas de Darboux para los casos degenerados. $\square$
 
+Fijemos ahora $f$ y el extremo izquierdo $a$. Podemos reunir todos los extremos $b$ para los cuales $f$ es integrable en $[a,b]$. En este dominio la unicidad de la integral hace del conjunto de pares $(b,\int_a^b f)$ el grafo de una función. Cuando se admite $b=a$, el valor correspondiente es cero. En §22.1 estudiaremos esta función sobre un intervalo fijo.
+
 ### Corolario 21.6.7 — Aditividad sobre una subdivisión finita {#ta-i-21-6-7}
 
 Sea $f:[a,b]\to\mathbb R$ integrable y $a<b$. Dada una lista real estrictamente creciente de nodos $a=x_0<x_1<\cdots<x_n=b$, con $n\ge1$, cada restricción $f_i:=f\upharpoonright[x_i,x_{i+1}]$ está definida e integrable, y
@@ -187,3 +189,5 @@ $$
 Aplicamos la hipótesis inductiva a la primera restricción y a la lista $x_0<\cdots<x_n$. La restricción de esta función a cada $[x_i,x_{i+1}]$ coincide, por igualdad de grafos y codominio $\mathbb R$, con la restricción de $f$ al mismo subintervalo. Sustituimos en la identidad anterior y anexamos el último sumando por la regla recursiva de la suma finita [Proposición 14.2.2](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-2-2). Esto prueba la fórmula para $n+1$. Los extremos $x_i$ son los de la lista suministrada; no se elige una partición nueva para cada subintervalo. $\square$
 
 La aditividad se extiende a las subdivisiones finitas y admite trozos reducidos a un punto. Seguimos escribiendo los límites de integración en orden creciente o igual. Busquemos ahora una partición que haga pequeña la brecha de Darboux de una función continua.
+
+[Demostraciones de §21.6 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C21.md#s21-6)

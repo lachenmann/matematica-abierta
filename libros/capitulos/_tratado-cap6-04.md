@@ -172,3 +172,5 @@ $$
 $$
 
 ∎
+
+[Demostraciones de §6.4 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C06.md#s6-4)

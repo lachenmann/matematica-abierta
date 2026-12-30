@@ -175,6 +175,8 @@ Así ninguna $\delta$ funciona para todas las parejas del dominio. En ambos cont
 
 > **Diagnóstico.** La función cuadrática falla al alejarse indefinidamente hacia valores grandes de $|x|$; el recíproco falla cerca de una frontera excluida de su dominio. «Ser continuo en todos los puntos» no contiene un control global uniforme.
 
+Para el recíproco basta comparar $1/n$ con $1/(n+1)$, para $n$ positivo. La distancia entre los argumentos es $1/(n(n+1))$ y la distancia entre las imágenes es siempre $1$. Ningún radio positivo sirve en todo el dominio para la tolerancia $1/2$.
+
 ### Corolario 17.6.8 — Polinomios y racionales sobre conjuntos acotados, con separación del denominador {#ta-i-17-6-8}
 
 Sea $D\subseteq\mathbb R$ acotado. Todo polinomio real $P:\mathbb R\to\mathbb R$ definido en §17.5 es uniformemente continuo al restringirse a $D$ y está acotado sobre $D$. Sean ahora $P,Q:\mathbb R\to\mathbb R$ polinomios y
@@ -201,3 +203,5 @@ Esta suma es finita y está definida en §14.1. Se concluye que $P\upharpoonrigh
 La condición $|Q|\ge m>0$ no se deduce de que $Q(x)\ne0$ para cada $x\in T$; el recíproco del ejemplo anterior muestra por qué hay que distinguir ambos enunciados. Tampoco hemos inferido tal cota mediante existencia de mínimos en compactos, que pertenece al capítulo siguiente.
 
 Para las raíces no negativas pudimos dar de antemano el radio $\delta=\varepsilon^n$. El cuadrado en la recta y el recíproco en $(0,1]$ mostraron dónde puede fracasar ese intento. Las restricciones, las sumas y las composiciones conservan la uniformidad, y las cotas que hemos indicado permiten extender la conclusión a productos y cocientes. Queda por averiguar si el propio dominio puede obligar a toda función continua a ser uniformemente continua.
+
+[Demostraciones de §17.6 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C17.md#s17-6)

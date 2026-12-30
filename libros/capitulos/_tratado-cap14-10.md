@@ -171,6 +171,8 @@ Repetimos el argumento ya demostrado con la sucesión de términos $x_k:=|a_k|$.
 
 > La absoluta convergencia garantiza una cota para la *masa completa* de cualquier cola. La biyección sólo asegura que cada prefijo finito acaba apareciendo. Al combinar ambos hechos, el nuevo orden se vuelve irrelevante para el límite.
 
+Una permutación dada por su grafo permite hacer la misma estimación. Cada índice del prefijo tiene una única preimagen. Como estas preimágenes son finitas en número, algún prefijo de la serie reordenada las contiene todas. En adelante, los términos que sobran están controlados por la cola de la serie de valores absolutos.
+
 ### Proposición 14.10.5 — Una permutación de soporte finito preserva cualquier suma convergente {#ta-i-14-10-5}
 
 Sea $\pi$ una permutación para la que existe $N$ con $\pi(n)=n$ para todo $n\ge N$. Entonces, para cualquier serie convergente $\sum a_n$, la serie $\sum a_{\pi(n)}$ converge y tiene la misma suma, aunque no se presuponga convergencia absoluta.
@@ -254,3 +256,5 @@ Como $h_n\to0$, ambos términos añadidos tienden a cero. Todo índice $n\ge2$ e
 > **Advertencia conceptual.** Este ejemplo no cambia ni duplica términos: cambia únicamente el orden de aparición. La hipótesis de convergencia absoluta en [Teorema 14.10.4](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-10-4) no puede omitirse de una afirmación universal de invariancia. Eso no significa que *toda* permutación de *toda* serie condicional cambie su suma; las de soporte finito siguen sometidas a la proposición anterior.
 
 La convergencia absoluta garantiza invariancia frente a permutaciones; la convergencia ordinaria, por sí sola, no. En §14.11 estudiaremos un mecanismo diferente de convergencia basado precisamente en la alternancia de signos y el decrecimiento de las magnitudes: el criterio de Leibniz y su estimación del resto.
+
+[Demostraciones de §14.10 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C14.md#s14-10)

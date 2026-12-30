@@ -70,6 +70,8 @@ La definición es enteramente interna al cuerpo ordenado $\mathbb R_C$. En parti
 
 Conviene observar también que la tolerancia $\varepsilon$ pertenece aquí a $\mathbb R_C$. Todavía no hemos demostrado completitud ni densidad de la copia racional; por tanto, no sustituiremos esa cuantificación por una cuantificación racional sin una prueba previa.
 
+En $|x_m-x_n|$ se evalúa primero la sucesión en dos índices. Los valores pertenecen al cuerpo de Cauchy, donde la resta está definida. La regla del valor absoluto asigna a la diferencia un único elemento del mismo cuerpo. Esta composición da sentido a la comparación con una tolerancia de $\mathbb R_C$.
+
 ### Lema 10.1.2 — Escalas racionales positivas dentro de toda escala positiva de $\mathbb R_C$ {#ta-i-10-1-2}
 
 Para todo $\varepsilon\in\mathbb R_C$ con
@@ -315,3 +317,5 @@ Como $\varepsilon>_C0_C$ era arbitraria, [Definición 10.1.1](tratado-de-analisi
 > **Elección.** En la implicación recíproca, para una tolerancia $\varepsilon$ fija se usa un único racional $q$ cuya existencia garantiza [Lema 10.1.2](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-1-2). No se define todavía una función $\varepsilon\mapsto q$ ni se necesita elegir simultáneamente racionales para todas las tolerancias.
 
 La proposición permite trabajar desde ahora con tolerancias racionales positivas sin modificar la noción intrínseca de Cauchy en $\mathbb R_C$. Éste es el puente exacto que necesitaremos para la construcción de aproximantes racionales.
+
+[Demostraciones de §10.1 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C10.md#s10-1)

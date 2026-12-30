@@ -79,3 +79,5 @@ $$
 tiene a lo sumo dos elementos. Por consiguiente, ningún par ordenado es un racional de los que hemos construido. Tomemos ahora un representante $(a,b)$ de $q$. Este par pertenece a $q$, pero no puede pertenecer a $\delta_q$, cuyos elementos son todos racionales. Queda así probado que $q\neq\delta_q$.
 
 En §5.5 veremos que la asignación $q\mapsto\delta_q$ preserva y refleja el orden. Antes examinaremos si las secciones racionales agotan las cortaduras.
+
+[Demostraciones de §5.2 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C05.md#s5-2)

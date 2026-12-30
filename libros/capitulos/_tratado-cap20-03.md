@@ -105,3 +105,5 @@ El punto $c=(a+b)/2$ pertenece a $(a,b)$ y verifica el teorema; en este ejemplo 
 **Alcance de las hipótesis.** Los contraejemplos ya construidos en [Proposición 20.2.4](tratado-de-analisis-capitulo-20-teoremas-fundamentales-del-calculo-diferencial.md#ta-i-20-2-4) sirven también para comprobar que continuidad en todo el intervalo y derivabilidad en todo su interior no pueden omitirse del enunciado universal de Lagrange. En ambos, los valores extremos coinciden y la pendiente secante es cero, pero no aparece ninguna derivada interior nula. No se exige, en cambio, que los valores de borde coincidan: ésa era la condición especial de Rolle y precisamente la hemos eliminado mediante la función auxiliar. La desigualdad estricta $a<b$ evita una división por cero y asegura un intervalo interior no degenerado.
 
 En la fórmula de Lagrange comparamos el incremento de la función con el de la variable. ¿Qué obtenemos si comparamos los incrementos de dos funciones definidas en el mismo intervalo?
+
+[Demostraciones de §20.3 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C20.md#s20-3)

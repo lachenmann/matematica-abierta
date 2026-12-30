@@ -363,3 +363,5 @@ $$
 $$
 
 Al sumar sucesiones basta repartir la tolerancia entre los dos sumandos. Al multiplicar, una de las diferencias que tendremos que estimar quedará multiplicada por un término de la otra sucesión. Es ahí donde usaremos la acotación.
+
+[Demostraciones de §13.4 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C13.md#s13-4)

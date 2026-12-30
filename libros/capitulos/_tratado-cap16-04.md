@@ -167,3 +167,5 @@ Si se cumple la primera circunstancia, aplica [Teorema 16.4.3](tratado-de-analis
 > Una función exterior puede tener un límite perfectamente determinado y, aun así, asignar un valor diferente en el punto intermedio. La composición sólo falla por ese valor cuando la función interior lo alcanza arbitrariamente cerca del punto inicial. El criterio precedente identifica exactamente esa obstrucción, además de hacer explícito el dominio efectivo. No presupone continuidad ni usa la recíproca secuencial condicional.
 
 El dominio y el punto intermedio están ya controlados para la composición. Examinaremos ahora los límites laterales, para los que la procedencia izquierda o derecha de los argumentos debe incorporarse al dominio sin redefinir el orden real ni atribuir un límite a un conjunto sin puntos de acumulación en el lado elegido.
+
+[Demostraciones de §16.4 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C16.md#s16-4)

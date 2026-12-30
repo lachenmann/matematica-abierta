@@ -119,6 +119,8 @@ $$
 
 Así, $\mathbb N$ contiene al cero, es cerrado bajo el sucesor y está contenido en todo conjunto inductivo. Esta última propiedad da un método para probar que una afirmación vale para todos los naturales.
 
+Para comprobar que la intersección conserva la condición inductiva basta hacer dos comprobaciones. El cero pertenece a cada conjunto de la familia. Si $n$ pertenece a todos, su sucesor también pertenece a todos. Aplicado al núcleo inductivo, este argumento da las dos propiedades de $\omega$ que usaremos al definir operaciones.
+
 ### Teorema 1.1.10 — Principio de inducción {#ta-principio-induccion}
 
 Sea $A\subseteq\mathbb N$. Si $0\in A$ y para todo $n\in A$ se cumple $S(n)\in A$, entonces
@@ -144,3 +146,5 @@ Por el caso inicial, $0\in A_P$. Si $n\in A_P$, entonces $n\in\mathbb N$ y se cu
 Recíprocamente, basta aplicar la segunda formulación a la condición $n\in A$ para recuperar la primera. ∎
 
 *Consulta* · [cero](../otros/tratado-de-analisis-glosario.md#gl-cero) · [sucesor](../otros/tratado-de-analisis-glosario.md#gl-sucesor) · [conjunto inductivo](../otros/tratado-de-analisis-glosario.md#gl-conjunto-inductivo) · [axioma de infinito](../otros/tratado-de-analisis-glosario.md#gl-axioma-infinito) · [inventario axiomático del capítulo 0](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-zf) · [núcleo inductivo](../otros/tratado-de-analisis-glosario.md#gl-nucleo-inductivo) · [números naturales](../otros/tratado-de-analisis-glosario.md#gl-numeros-naturales) · [principio de inducción](../otros/tratado-de-analisis-glosario.md#gl-principio-induccion)
+
+[Demostraciones de §1.1 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C01.md#s1-1)

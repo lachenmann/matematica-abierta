@@ -109,3 +109,5 @@ $$
 Esto prueba a la vez que la imagen es un subconjunto propio del codominio y que la aplicación no es sobreyectiva. ∎
 
 La **copia racional** en el modelo de Dedekind es la imagen $\iota_D[\mathbb Q]$. En ella podemos recuperar todas las comparaciones entre racionales. La cortadura $\alpha_2$ muestra que, al pasar de esta copia al conjunto de todas las cortaduras, hemos ampliado estrictamente el sistema ordenado.
+
+[Demostraciones de §5.5 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C05.md#s5-5)

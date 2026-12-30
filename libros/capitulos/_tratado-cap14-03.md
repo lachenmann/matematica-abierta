@@ -381,3 +381,5 @@ Recíprocamente, supongamos que la serie converge. No puede cumplirse $|r|\ge1$,
 > **Interpretación.** La fórmula $1/(1-r)$ sólo representa la suma de la serie cuando $|r|<1$. Para $r=-1$, el denominador es no nulo y el cociente algebraico existe, pero la serie $1-1+1-1+\cdots$ diverge: no está permitido atribuirle ese cociente como suma ordinaria. Para $r=1$, además de divergir, el cociente ni siquiera está definido.
 
 La serie geométrica nos ha permitido distinguir una fórmula finita, una condición de convergencia y el valor de la suma. En §14.4 pasaremos a las series de términos no negativos, donde la monotonía de las sumas parciales conducirá al primer criterio estructural de convergencia para una clase amplia de series.
+
+[Demostraciones de §14.3 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C14.md#s14-3)

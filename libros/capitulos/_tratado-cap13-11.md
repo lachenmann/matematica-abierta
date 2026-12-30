@@ -367,3 +367,5 @@ $$
 $$
 
 Podemos precisar el resultado con las envolventes de §13.8. Las sucesiones $L_N(a)$ y $U_N(a)$ convergen por monotonía y completitud. La sección siguiente estudiará los límites inferior y superior, establecerá su relación exacta con $\operatorname{LimSub}(a)$ y fijará la notación $\liminf$ y $\limsup$ sólo después de justificar la existencia de los números que denotan.
+
+[Demostraciones de §13.11 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C13.md#s13-11)

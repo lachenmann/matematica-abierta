@@ -44,6 +44,8 @@ $P_0$ es constante, y por tanto continua. Supongamos continua $P_j$ para un $j<m
 
 **Ejemplo.** $P(x)=x^2-2$ es un polinomio real; su continuidad en todo $\mathbb R$ queda ahora justificada sin límites secuenciales ni derivadas. La constante $2$ se interpreta en el cuerpo real mediante el numeral correspondiente, no mediante una igualdad literal con el elemento racional $2_{\mathbb Q}$.
 
+Al restringir el dominio de un polinomio podemos conservar la lista de coeficientes. Cada potencia del argumento y cada suma parcial de la expresión tienen el mismo valor en los puntos que permanecen en el dominio.
+
 ### Corolario 17.5.4 — Continuidad de las funciones racionales en su dominio natural {#ta-i-17-5-4}
 
 Sean $P,Q:\mathbb R\to\mathbb R$ dos funciones polinomiales de la Definición 17.5.1, dadas posiblemente por listas de coeficientes de longitudes diferentes. Pongamos
@@ -134,3 +136,5 @@ Por Separación existe $T$. La restricción de $g$ a $T$ toma valores en $E:=\ma
 **Ejemplos.** $x\mapsto\sqrt{x}$ es continua en $[0,\infty)$, incluida la frontera $0$. También $x\mapsto\sqrt{1-x^2}$ es continua en $[-1,1]$ por continuidad polinomial y composición efectiva; no se le atribuye un valor real fuera de ese intervalo.
 
 En las pruebas anteriores elegíamos el radio después de fijar el punto. Probemos a invertir el orden. Dada la tolerancia, ¿podemos anunciar un radio antes de que nos digan dónde está el centro?
+
+[Demostraciones de §17.5 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C17.md#s17-5)

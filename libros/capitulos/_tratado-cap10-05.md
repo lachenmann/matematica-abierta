@@ -965,3 +965,5 @@ $$
 [Teorema 9.10.3](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-10-3) demuestra que $\mathbb R_C$ es un cuerpo ordenado. [Teorema 10.5.8](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-5-8) demuestra que todo subconjunto no vacío y acotado superiormente de $\mathbb R_C$ posee supremo. Ésta es exactamente la propiedad exigida por [Definición 4.6.1](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-propiedad-supremo-cuerpo-completo) para ser un cuerpo ordenado completo. ∎
 
 > La construcción por Cauchy ha alcanzado ahora la misma propiedad estructural que se exigió abstractamente en el capítulo 4: $\mathbb R_C$ no sólo absorbe todas sus sucesiones de Cauchy, sino que tampoco contiene huecos de orden. La prueba se obtuvo desde su propia completitud secuencial y su propia estructura ordenada, sin utilizar cortaduras de Dedekind.
+
+[Demostraciones de §10.5 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C10.md#s10-5)

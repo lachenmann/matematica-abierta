@@ -276,3 +276,5 @@ Las funciones constantes $\mathbf A$ y $\mathbf B$ son integrables y sus integra
 **Lectura estructural.** Las funciones integrables sobre $I$ están cerradas bajo suma y multiplicación por escalares y, con las operaciones puntuales ya construidas, forman un espacio vectorial real. La integral es un funcional lineal que preserva el orden. Esta conclusión resume los teoremas anteriores; no introduce un nuevo objeto ni importa resultados de teoría funcional. La igualdad de los extremos de Darboux se conserva porque las brechas se controlan cuantitativamente sobre un refinamiento común, no porque los extremos locales sean aditivos.
 
 Hasta aquí hemos mantenido fijo el intervalo $[a,b]$, con $a<b$. Para cortarlo en dos tendremos que relacionar las particiones del intervalo entero con las de cada trozo. Empecemos por averiguar qué sucede si añadimos el punto de corte a una partición que lo omite.
+
+[Demostraciones de §21.5 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C21.md#s21-5)

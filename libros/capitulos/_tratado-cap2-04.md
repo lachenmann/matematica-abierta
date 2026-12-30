@@ -167,3 +167,5 @@ $$
 Toda solución coincide, pues, con la que hemos encontrado. ∎
 
 *Consulta* · [cero entero](../otros/tratado-de-analisis-glosario.md#gl-cero-entero) · [opuesto entero](../otros/tratado-de-analisis-glosario.md#gl-opuesto-entero) · [grupo abeliano](../otros/tratado-de-analisis-glosario.md#gl-grupo-abeliano) · [sustracción entera](../otros/tratado-de-analisis-glosario.md#gl-sustraccion-entera)
+
+[Demostraciones de §2.4 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C02.md#s2-4)

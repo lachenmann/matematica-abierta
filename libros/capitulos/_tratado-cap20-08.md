@@ -252,3 +252,5 @@ Se trata exactamente de (20.8.17). El argumento es puntual en un par $a,x$ arbit
 El teorema del valor medio compara dos valores de una función. La fórmula de Taylor estima el error que cometemos al sustituirla por un polinomio. Ambos resultados se refieren a aproximaciones finitas.
 
 Supongamos ahora que dividimos un intervalo en muchos trozos y sumamos los incrementos de la función. Los valores de los puntos de división se cancelan. ¿Qué ocurrirá si, en cada trozo, sustituimos el incremento por una pendiente multiplicada por la longitud? Antes de responder necesitaremos estudiar las sumas que se forman de ese modo.
+
+[Demostraciones de §20.8 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C20.md#s20-8)

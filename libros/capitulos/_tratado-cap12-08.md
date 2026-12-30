@@ -203,3 +203,5 @@ $$
 El corolario cierra el círculo entre los dos niveles del tratado. El Capítulo 11 produjo un isomorfismo mediante las codificaciones concretas de Cauchy y Dedekind; el Capítulo 12 demuestra que, una vez olvidadas esas codificaciones, ese isomorfismo no podía ser otro.
 
 El problema de existencia y unicidad está, por tanto, resuelto. Podemos fijar ahora la convención estructural que cerrará la Parte I.
+
+[Demostraciones de §12.8 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C12.md#s12-8)

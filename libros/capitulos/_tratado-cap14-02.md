@@ -110,6 +110,8 @@ Recíprocamente, supongamos (2) y fijemos $\varepsilon>0$. Tomemos el umbral $N$
 
 > **Hipótesis utilizadas.** La implicación «serie convergente $\Rightarrow$ bloques pequeños» utiliza sólo «convergente $\Rightarrow$ Cauchy», sin completitud. Para la recíproca importamos la completitud de $\mathbb R$ ya encapsulada en [Corolario 13.8.8](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-8-8) y su lógica clásica declarada. No usamos Choice: el criterio afirma un umbral por tolerancia, no una selección global de umbrales. Tampoco obtenemos un módulo computable de convergencia.
 
+Para aplicar este criterio a una serie dada por su grafo, se evalúan las sumas parciales en dos índices. Al restar sus valores desaparece el prefijo común y queda exactamente el bloque de términos que controla el criterio.
+
 ### Teorema 14.2.4 — Condición necesaria de convergencia: el término general tiende a cero {#ta-i-14-2-4}
 
 Si la serie de términos $a=(a_n)$ converge, entonces
@@ -293,3 +295,5 @@ pues la suma del bloque es al menos $\eta>0$. Esto contradice la condición de C
 > **Alcance.** La prueba no usa logaritmos, potencias naturales generales, el criterio de comparación ni la condensación de Cauchy; todos ellos quedan fuera de esta unidad. Los recíprocos de numerales y la arquimedianidad se importan de [Lema 13.10.2](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-10-2). No se presupone una suma infinita real para la serie armónica: precisamente demostramos que no existe.
 
 La sección nos deja una distinción operacional: la convergencia de una serie es una propiedad de sus sumas parciales; el criterio de Cauchy la mide mediante bloques enteros; y la anulación del término general es sólo una consecuencia necesaria. El siguiente apartado podrá estudiar series geométricas a partir de identidades finitas, sin confundir una fórmula para sumas parciales con una suma infinita ya existente.
+
+[Demostraciones de §14.2 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C14.md#s14-2)

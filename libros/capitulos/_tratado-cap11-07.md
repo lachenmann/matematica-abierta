@@ -464,3 +464,5 @@ $$
 [Proposición 11.6.1](tratado-de-analisis-capitulo-11-dedekind-y-cauchy.md#ta-i-11-6-1) demuestra que $\Phi$ es inyectiva y [Teorema 11.7.6](tratado-de-analisis-capitulo-11-dedekind-y-cauchy.md#ta-i-11-7-6) demuestra que es sobreyectiva. Por [Definición 0.6.6](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-inyectiva-sobreyectiva-biyectiva), es biyectiva. ∎
 
 Ya sabemos que $\Phi$ es biyectiva y preserva la suma, el producto y el orden. Por [Teorema 0.6.7](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-funciones-invertibles) admite una función inversa. Antes de describirla conviene precisar qué ocurre con los racionales.
+
+[Demostraciones de §11.7 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C11.md#s11-7)

@@ -138,3 +138,5 @@ En §§21.7 y 22.2 partimos de la continuidad para probar la integrabilidad y co
 **Nota de fuentes.** Jacob y Evans, *A Course in Analysis*, vol. I, cap. 26, es una referencia de contraste para la articulación de las dos partes del teorema fundamental, conforme al cotejo bibliográfico registrado en §§22.1–22.2. La demostración de (22.3.4) es interna al tratado, por encierro Darboux–Lagrange, y no importa una prueba ajena.
 
 La derivada de un producto es una suma de dos términos. Si podemos integrar ambos, Newton–Leibniz nos dará el valor de su suma y podremos despejar la integral de cualquiera de ellos.
+
+[Demostraciones de §22.3 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C22.md#s22-3)

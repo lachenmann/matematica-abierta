@@ -58,6 +58,8 @@ Por el principio de buen orden (1.6.13), $A_\varepsilon$ tiene un menor elemento
 
 En este argumento usamos el buen orden clásico. Aun cuando sepamos calcular cada $q_n$, comprobar un número finito de términos no basta, en general, para certificar la condición sobre toda la cola. Llamaremos *efectivo* a un módulo si disponemos de un algoritmo que, dado un representante de cualquier racional positivo, calcule su valor con independencia del representante. En el caso de una sucesión constante y su propio valor, el módulo mínimo es efectivo, como veremos en 8.3.4.
 
+Supongamos que, además de la sucesión y el candidato a límite, se nos da una función que para cada precisión racional positiva proporciona un umbral válido. A esa función la llamamos módulo de convergencia. Evaluarla en la precisión solicitada da el testigo que pide la definición.
+
 ### Notación 8.3.2 — Flecha de convergencia racional {#ta-i-8-3-2}
 
 Cuando $q=(q_n)_{n\in\mathbb N}$ converge racionalmente a $\ell$, escribiremos
@@ -350,3 +352,5 @@ $$
 La unicidad justifica que hablemos del límite racional de una sucesión convergente.
 
 *Consulta* · [buen orden](../otros/tratado-de-analisis-glosario.md#gl-buen-orden)
+
+[Demostraciones de §8.3 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C08.md#s8-3)

@@ -263,3 +263,5 @@ $$
 como queríamos. Toda la familia está determinada por una fórmula, sin seleccionar radios ni usar un axioma de elección. ∎
 
 La clausura puede entenderse, por tanto, tanto mediante bolas como mediante cerrados: es el conjunto de los puntos cuya proximidad con $A$ resulta inevitable y, simultáneamente, el menor cerrado que contiene a $A$. Distinguiremos los puntos de acumulación de los meramente adherentes; en particular, deberá exigir que las bolas contengan puntos de $A$ *diferentes del propio centro*.
+
+[Demostraciones de §15.4 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C15.md#s15-4)

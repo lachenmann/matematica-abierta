@@ -359,3 +359,5 @@ $$
 $$
 
 La monotonía nos dijo dónde buscar el límite. Para una sucesión que cambia de dirección, intentemos comparar entre sí los términos de cada cola. Veremos que la completitud de $\mathbb R$ permite decidir así si la sucesión converge aun cuando desconozcamos el límite.
+
+[Demostraciones de §13.7 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C13.md#s13-7)

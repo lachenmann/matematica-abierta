@@ -136,3 +136,7 @@ $$
 La misma comprobación vale para la función constante cero: los valores cercanos, y no el valor en el centro, deciden el límite.
 
 Probemos a examinar el límite mediante sucesiones. La implicación «límite funcional $\Rightarrow$ mismo límite a lo largo de toda sucesión del dominio que tienda a $a$ sin alcanzarlo» se desprende de la definición. Para invertirla en un dominio arbitrario habrá que averiguar cómo escoger los términos de una sucesión. Mantendremos explícita cualquier hipótesis de elección numerable `CC(\mathbb R)`.
+
+La restricción conserva el valor en cada punto que permanece en el dominio. Si además conserva todos los puntos del dominio original en alguna vecindad perforada del punto de estudio, las desigualdades que definen el límite son las mismas en ambos problemas para radios suficientemente pequeños.
+
+[Demostraciones de §16.1 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C16.md#s16-1)

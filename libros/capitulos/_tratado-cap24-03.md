@@ -147,3 +147,5 @@ Para cualquier centro dado y cualquier radio positivo prescrito existen series q
 Por [Corolario 24.2.5](tratado-de-analisis-capitulo-24-series-de-potencias.md#ta-i-24-2-5), $C(a,c)=(c-R,c+R)\cup E_{a,c}$ y $E_{a,c}$ es un subconjunto del par $\{c-R,c+R\}$. La lógica clásica aplicada a la pertenencia de cada uno de sus dos elementos arroja únicamente las cuatro posibilidades de (24.3.10). Son distintas porque $R>0$ implica $c-R<c+R$. La proposición anterior construyó, para cualquier $c$ y $r>0$, una serie de cada tipo. $\square$
 
 El comportamiento en los extremos requiere estudiar dos series numéricas. Volvamos al interior. ¿Cómo se calcula el radio si solo conocemos los coeficientes?
+
+[Demostraciones de §24.3 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C24.md#s24-3)

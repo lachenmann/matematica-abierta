@@ -64,3 +64,5 @@ a\in U_P\quad\text{o bien}\quad b\notin U_P.
 $$
 
 En el primer caso, el miembro de la familia que contiene a $a$ no puede ser $\delta_a$, de modo que se cumple $P$. En el segundo caso se cumple $\neg P$, pues de $P$ se seguiría $\delta_c\in\mathcal A_P$ y, por tanto, $b\in U_P$. Así, la localización de todas estas uniones implicaría $P\lor\neg P$ para toda proposición $P$. La definición 5.1.1 no exige esta condición adicional.
+
+[Demostraciones de §7.3 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C07.md#s7-3)

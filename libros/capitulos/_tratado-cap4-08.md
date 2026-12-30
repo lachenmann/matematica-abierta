@@ -93,3 +93,5 @@ $$
 $$
 
 *Consulta* · [cuerpo ordenado completo](../otros/tratado-de-analisis-glosario.md#gl-cuerpo-ordenado-completo)
+
+[Demostraciones de §4.8 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C04.md#s4-8)

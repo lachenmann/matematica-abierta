@@ -252,3 +252,5 @@ Esta doble desigualdad equivale a $|h(x)-L|<\varepsilon$, exactamente la definic
 > **Ejercicio de control de hipótesis.** En la regla del producto no se exige $L$ ni $M$ distinto de cero. En el cociente sí se exige $M\ne0$; el dominio efectivo de la función cociente se reduce a $D_g$. En la preservación del orden, una desigualdad estricta de valores puede producir igualdad de límites. En el sándwich, las funciones extremas deben tener el mismo límite.
 
 Para estudiar el límite de $g\circ f$ tendremos que vigilar dos cosas. Los valores de la primera función deben pertenecer al dominio de la segunda y, aun cuando esto ocurra, puede que $f(x)$ coincida con el límite precisamente en el punto que la definición del límite exterior permite excluir.
+
+[Demostraciones de §16.3 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C16.md#s16-3)

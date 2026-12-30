@@ -132,3 +132,5 @@ $$
 El término general no tiende a cero, de modo que la serie diverge por [Teorema 14.2.4](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-2-4). En consecuencia $C(a,c)=\{c\}$, $D(a,c)=\{0\}$ y $R(a,c)=0$. Todos los coeficientes fueron definidos mediante operaciones únicas sobre objetos dados; no se invocó elección. $\square$
 
 Los puntos $x=c-R$ y $x=c+R$ están a la misma distancia del centro cuando $R$ es finito y positivo. Al pasar de uno a otro cambian de signo los términos de grado impar. ¿Basta la convergencia en uno de los dos para decidir qué sucede en el otro?
+
+[Demostraciones de §24.2 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C24.md#s24-2)

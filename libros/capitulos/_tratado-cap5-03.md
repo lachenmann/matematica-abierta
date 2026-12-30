@@ -149,3 +149,5 @@ Como $b>0$, resulta $b\notin\alpha_2$.
 En cada caso hemos exhibido un racional que distingue las dos cortaduras. Así, $\alpha_2\ne\delta_a$ para todo $a\in\mathbb Q$. ∎
 
 La prueba usa la inexistencia de un racional de cuadrado $2$ ([Teorema 3.9.5](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-no-raiz-racional-dos)). La ausencia de supremo racional de $S_2$ motivó la construcción, pero pudimos verificar las propiedades de $\alpha_2$ y distinguirla de cada sección racional sin recurrir a ese hecho.
+
+[Demostraciones de §5.3 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C05.md#s5-3)

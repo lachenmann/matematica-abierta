@@ -450,3 +450,5 @@ a-b\in\mathcal N_{\mathbb Q}.
 $$
 
 Ése será el contenido de §9.3. Todavía no formaremos el cociente hasta haber demostrado que $\sim_C$ es una relación de equivalencia.
+
+[Demostraciones de §9.2 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C09.md#s9-2)

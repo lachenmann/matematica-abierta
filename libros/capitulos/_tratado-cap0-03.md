@@ -187,3 +187,5 @@ $$
 que existe por separación. ∎
 
 *Consulta* · [par ordenado](../otros/tratado-de-analisis-glosario.md#gl-par-ordenado) · [par de Kuratowski](../otros/tratado-de-analisis-glosario.md#gl-par-kuratowski) · [tupla finita](../otros/tratado-de-analisis-glosario.md#gl-tupla-finita) · [producto cartesiano](../otros/tratado-de-analisis-glosario.md#gl-producto-cartesiano)
+
+[Demostraciones de §0.3 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C00.md#s0-3)

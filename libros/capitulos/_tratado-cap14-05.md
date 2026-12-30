@@ -166,3 +166,5 @@ $$
 Los primeros términos pueden alterar el valor total aunque no alteren la conclusión comparativa sobre convergencia. La prueba no ha necesitado definir sumas vacías, asignar un valor $+\infty$ a una serie divergente ni convertir una comparación eventual en una desigualdad global falsa.
 
 Las dos versiones del criterio permiten sustituir la búsqueda de una suma exacta por la comparación con una serie conocida. La serie geométrica del §14.3 proporciona ya una familia de referencia cuando su razón tiene módulo menor que uno; el criterio no autoriza, sin embargo, a inferir el resultado inverso a partir de una sola desigualdad. En §14.6 estudiaremos la comparación por límite, que exige precisar cómo una razón entre términos conserva —o deja de conservar— estas cotas.
+
+[Demostraciones de §14.5 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C14.md#s14-5)

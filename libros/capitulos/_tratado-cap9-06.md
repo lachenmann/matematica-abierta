@@ -391,6 +391,8 @@ $$
 
 No se introduce una nueva operación primitiva: la sustracción queda definida a partir de la suma y del opuesto, exactamente como en los sistemas numéricos anteriores.
 
+En los grafos de las cuatro operaciones sobre representantes, cada índice determina primero los valores de las sucesiones de partida. La operación racional correspondiente determina luego el único valor de la suma, el producto, el opuesto o la diferencia en ese índice. Para pasar al cociente hace falta además la compatibilidad con la equivalencia.
+
 ### Teorema 9.6.6 — $\mathbb R_C$ es un anillo conmutativo con identidad {#ta-i-9-6-6}
 
 Con las operaciones y elementos distinguidos ya definidos,
@@ -677,3 +679,5 @@ $$
 El único axioma algebraico de cuerpo que todavía falta es la existencia de inverso multiplicativo para todo elemento no nulo. Éste es el primer punto de la construcción de Cauchy en que no basta una operación término a término ingenua: un representante de una clase no nula puede contener ceros en posiciones finitas, y antes de tomar recíprocos debemos demostrar que toda clase no nula admite un control eventual que la separa de cero.
 
 Ese será el siguiente frente. Todavía no definiremos el inverso hasta haber demostrado esa separación eventual y construido, sin Choice, un representante recíproco legítimo.
+
+[Demostraciones de §9.6 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C09.md#s9-6)

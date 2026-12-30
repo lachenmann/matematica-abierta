@@ -66,6 +66,8 @@ $$
 
 Así, $a\sim_C b$ significa exactamente que ambas sucesiones se hacen mutuamente arbitrariamente próximas en sentido racional.
 
+Los extremos izquierdos y derechos de la bisección de §8.7 dan un ejemplo en que la desigualdad es estricta en cada índice y, sin embargo, las sucesiones son equivalentes. Su diferencia en valor absoluto es la anchura, que tiende a cero.
+
 ### Proposición 9.3.2 — $\sim_C$ es una relación de equivalencia {#ta-i-9-3-2}
 
 La relación $\sim_C$ es reflexiva, simétrica y transitiva sobre $\mathcal C_{\mathbb Q}$. En consecuencia, es una relación de equivalencia.
@@ -211,6 +213,8 @@ Hemos verificado reflexividad, simetría y transitividad. Por [Definición 0.4.7
 
 > **Hipótesis utilizadas.** La prueba no selecciona representantes ni índices dependientes de infinitas precisiones. Utiliza únicamente identidades algebraicas término a término y la estabilidad de $\mathcal N_{\mathbb Q}$ ya demostrada. `choice-use: none`.
 
+En el otro extremo están dos sucesiones que coinciden a partir de cierto índice. Su diferencia se anula en esa cola. Por tanto, cualquier modificación de un número finito de términos conserva la clase.
+
 ### Lo que hemos ganado
 
 Ya no tenemos solamente una colección de sucesiones de Cauchy, sino una noción rigurosa de cuándo dos de ellas describen la misma posición asintótica:
@@ -230,3 +234,5 @@ $$
 $$
 
 Sólo en §9.4 daremos a ese cociente el nombre $\mathbb R_C$; hasta entonces no identificamos ninguna sucesión con su futura clase de equivalencia.
+
+[Demostraciones de §9.3 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C09.md#s9-3)

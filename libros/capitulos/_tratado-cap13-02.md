@@ -449,3 +449,5 @@ La proposición expresa con exactitud la intuición que necesitábamos: dos suce
 > «Eventualmente» no significa «para muchos índices», «para infinitos índices» ni «cada vez con mayor frecuencia». Significa que existe un único umbral tras el cual ya no aparecen excepciones. Esta diferencia será decisiva cuando cuantifiquemos sobre tolerancias en la definición de convergencia.
 
 Una vez fijada una tolerancia, podemos preguntar si todos los términos de alguna cola distan del candidato a límite menos que esa tolerancia. ¿Qué cambia si pedimos que una misma cola sirva para todas las tolerancias?
+
+[Demostraciones de §13.2 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C13.md#s13-2)

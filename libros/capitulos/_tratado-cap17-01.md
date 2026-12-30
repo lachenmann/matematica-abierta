@@ -85,3 +85,5 @@ Para una función $f:D\to\mathbb R$ y un punto $a\in D$, la continuidad en $a$ s
 Por la lógica clásica del contrato fundacional, $a$ pertenece a $\operatorname{Acc}(D)$ o no pertenece. En el primer caso aplicamos las dos implicaciones del Teorema 17.1.4; en el segundo, la Proposición 17.1.3. No se escribe ningún límite fuera de la rama en que la acumulación lo hace legítimo. ∎
 
 En un punto de acumulación podemos comparar el límite con $f(a)$. En un punto aislado basta escoger, para cada $\varepsilon$, un $\delta$ que deje al centro solo en su vecindad relativa. ¿Qué ocurre entonces con una sucesión del dominio que converge a $a$? La respuesta nos servirá para distinguir las dos implicaciones del criterio secuencial y las hipótesis de su recíproca.
+
+[Demostraciones de §17.1 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C17.md#s17-1)

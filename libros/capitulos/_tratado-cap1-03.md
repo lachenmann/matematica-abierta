@@ -20,6 +20,8 @@ $$
 
 cuyo grafo es $G_f\cap(C\times B)$. La restricción conserva el codominio de $f$.
 
+En el grafo, restringir el dominio a $B$ significa conservar precisamente los pares $(x,y)$ con $x\in B$. Para cada $x\in B$ sobrevive el único par que tenía primera coordenada $x$. Esta observación explica por qué el valor de la función restringida coincide con el de la original.
+
 ### Proposición 1.3.2 — Existencia y unicidad de la restricción {#ta-unicidad-restriccion}
 
 La regla anterior determina una única función $f\upharpoonright C:C\to B$.
@@ -320,3 +322,5 @@ En ambos pasos el valor anterior es $0$. Una función del valor anterior por sí
 Volveremos a usar la recursión con dependencia del índice en §§13.10.3, 13.11.5 y 14.1.1.
 
 *Consulta* · [restricción de una función](../otros/tratado-de-analisis-glosario.md#gl-restriccion-funcion) · [aproximación finita de una recursión](../otros/tratado-de-analisis-glosario.md#gl-aproximacion-finita-recursion) · [recursión](../otros/tratado-de-analisis-glosario.md#gl-recursion) · [recursión con parámetros](../otros/tratado-de-analisis-glosario.md#gl-recursion-parametros)
+
+[Demostraciones de §1.3 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C01.md#s1-3)

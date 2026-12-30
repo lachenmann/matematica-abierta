@@ -10,6 +10,8 @@ Sea $\mathcal A\subseteq\mathbb R_D$ con $\mathcal A\ne\varnothing$ y sea $\lamb
 
 Para aplicar [Proposición 4.6.2](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-supremo-implica-infimo) a $\mathcal A$ basta comprobar que el cuerpo ordenado en que tomamos las cotas es completo. Así lo garantiza [Teorema 7.4.2](tratado-de-analisis-capitulo-7-completitud-de-los-reales-de-dedekind.md#ta-i-7-4-2) para $\mathbb R_D$. Obtenemos una cota inferior $\gamma\in\mathbb R_D$ de $\mathcal A$ tal que $\mu\leq_D\gamma$ para toda cota inferior $\mu$ de $\mathcal A$ en $\mathbb R_D$. Por tanto, $\gamma=\inf_D\mathcal A$. ∎
 
+El criterio de cota superior tiene una lectura inmediata en términos de conjuntos. Una cortadura contiene a todos los miembros de una familia si y solo si contiene su unión. Al pasar a los opuestos se invierte el orden, lo que convierte la búsqueda de un ínfimo en la de un supremo.
+
 ### Corolario 7.5.2 — El cuerpo de Dedekind es arquimediano {#ta-i-7-5-2}
 
 El cuerpo ordenado $\mathbb R_D$ es arquimediano.
@@ -113,6 +115,8 @@ $$
 $$
 
 Por el lema, $\alpha$ y $\beta$ tienen entonces los mismos elementos. La extensionalidad da $\alpha=\beta$.
+
+La desigualdad entre secciones permite recuperar la cortadura a partir del orden. Reunamos los racionales cuya sección está estrictamente por debajo de $\alpha$. Obtenemos exactamente $\alpha$. Así, dos cortaduras que tienen las mismas secciones racionales estrictamente por debajo son iguales.
 
 ### Teorema 7.5.6 — Existencia y unicidad de la raíz cuadrada positiva de $2$ {#ta-i-7-5-6}
 
@@ -316,4 +320,8 @@ Al sustituir $\rho$ por $\alpha_2$ obtenemos $0_D<_D\alpha_2$ y $\alpha_2^2=\iot
 
 Por el teorema [3.9.5](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-no-raiz-racional-dos), ningún racional tiene cuadrado igual a dos. La cortadura definida en el capítulo 5 mediante comparaciones racionales es precisamente el supremo de $E_2$ y su cuadrado es la imagen de dos en $\mathbb R_D$.
 
+En la construcción mediante los pares de Pell, la positividad de cada denominador permite pasar del par a un único cociente racional. Las estimaciones por debajo y por encima de la frontera se traducen en las dos inclusiones entre el cuadrado de la cortadura y la sección de $2$. La unicidad de la raíz positiva identifica la cortadura una vez probadas ambas inclusiones.
+
 *Consulta* · [ínfimo](../otros/tratado-de-analisis-glosario.md#gl-infimo) · [propiedad arquimediana](../otros/tratado-de-analisis-glosario.md#gl-propiedad-arquimediana)
+
+[Demostraciones de §7.5 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C07.md#s7-5)

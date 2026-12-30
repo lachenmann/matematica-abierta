@@ -144,3 +144,5 @@ $$
 Para formar el cuadrado de $x$ basta multiplicar $x$ por sí mismo. Definiremos las potencias de exponente natural más adelante.
 
 *Consulta* · [cancelación multiplicativa](../otros/tratado-de-analisis-glosario.md#gl-cancelacion-multiplicativa) · [enteros no nulos](../otros/tratado-de-analisis-glosario.md#gl-enteros-no-nulos) · [conjunto de representantes racionales](../otros/tratado-de-analisis-glosario.md#gl-conjunto-representantes-racionales) · [representante fraccionario](../otros/tratado-de-analisis-glosario.md#gl-representante-fraccionario)
+
+[Demostraciones de §3.1 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C03.md#s3-1)

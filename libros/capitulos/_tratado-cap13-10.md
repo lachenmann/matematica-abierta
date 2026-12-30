@@ -198,6 +198,8 @@ $$
 
 > **Notación.** $\operatorname{LimSub}(a)$ no redefine las envolventes $L_N(a),U_N(a)$ de §13.8 ni introduce todavía $\liminf$ o $\limsup$, que serán números determinados por otras definiciones cuando corresponda.
 
+La sucesión de los numerales no tiene punto límite secuencial. Para cada candidato $x$ existe un numeral mayor que $x+1$. A partir de ese índice todos los valores quedan fuera de $(x-1,x+1)$. En cambio, en la sucesión que alterna entre $0$ y $1$, toda cola contiene ambos valores y ningún otro. Un punto distinto de esos dos tiene una vecindad que no contiene a ninguno de ellos.
+
 ### Proposición 13.10.5 — Puntos límite de una sucesión convergente {#ta-i-13-10-5}
 
 Si $a_n\to\ell$, entonces
@@ -276,3 +278,5 @@ $$
 $$
 
 La respuesta exigirá construir una extracción convergente usando la completitud de la recta; será el teorema de Bolzano--Weierstrass de §13.11. Hasta entonces no debemos invocarlo, ni utilizar formulaciones generales de compacidad o topología aún no desarrolladas.
+
+[Demostraciones de §13.10 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C13.md#s13-10)

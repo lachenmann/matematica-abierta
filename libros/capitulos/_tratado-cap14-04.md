@@ -73,3 +73,7 @@ Por la definición de convergencia de una serie, ésta converge; la unicidad del
 > **Dependencias y fundamento.** La monotonía se deduce de la recursión y del orden, sin completitud. La implicación de convergencia a acotación usa sólo la acotación de sucesiones convergentes. La recíproca y la identificación con el supremo importan exactamente la completitud y la lógica clásica documentadas en [Teorema 13.7.3](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-7-3). No se seleccionan elementos, cotas o índices mediante Choice ni se afirma computabilidad del supremo.
 
 La convergencia queda así reducida, para términos no negativos, a una pregunta de orden. En §14.5 estudiaremos cómo usar cotas entre términos de dos series distintas para trasladar conclusiones de convergencia o divergencia: será el punto de partida de los criterios de comparación.
+
+El supremo de las sumas parciales, cuando existe, da la suma de la serie de términos no negativos. En efecto, alguna suma parcial supera el supremo menos la tolerancia pedida y todas las posteriores permanecen entre esa suma parcial y el supremo.
+
+[Demostraciones de §14.4 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C14.md#s14-4)

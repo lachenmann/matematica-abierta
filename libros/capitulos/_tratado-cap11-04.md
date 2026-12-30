@@ -652,3 +652,5 @@ Los casos son exhaustivos por la totalidad del orden de $\mathbb R_C$. Queda dem
 ∎
 
 > **Elección.** Una vez demostrado el caso positivo, basta distinguir los signos de los dos factores. El análisis de estos casos es finito y no requiere seleccionar representantes ni invocar el axioma de elección.
+
+[Demostraciones de §11.4 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C11.md#s11-4)

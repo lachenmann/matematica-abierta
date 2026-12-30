@@ -167,3 +167,5 @@ $$
 > **Elección.** En la implicación recíproca se fija primero un elemento arbitrario $x$ y se usa después un representante cuya existencia local garantiza [Proposición 9.4.4](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-4-4). No se construye una función $x\mapsto a_x$ ni se seleccionan representantes simultáneamente para todas las clases. Así se prescinde del axioma de elección.
 
 Queda así determinada $\Phi$ por sus valores sobre las clases de las sucesiones racionales de Cauchy.
+
+[Demostraciones de §11.3 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C11.md#s11-3)

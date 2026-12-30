@@ -135,6 +135,8 @@ Ambos grafos están contenidos en $A\times B$, de modo que son iguales por exten
 
 La segunda parte de la demostración proporciona un criterio que usaremos a menudo. **Dos funciones con el mismo dominio y el mismo codominio son iguales si coinciden en cada punto de su dominio.**
 
+Una operación binaria en $A$ cabe en la misma construcción. El argumento es ahora un par $(x,y)\in A\times A$. Si a cada par le corresponde un único $z\in A$, los pares $((x,y),z)$ forman el grafo de una función de $A\times A$ en $A$.
+
 ### Definición 0.6.4 — Identidad y composición de funciones {#ta-identidad-composicion-funciones}
 
 Para un conjunto $A$, la proposición 0.6.3 bis, aplicada a la fórmula $y=x$, define la función identidad
@@ -328,6 +330,8 @@ f^{-1}[Y]
 $$
 
 Ambos conjuntos existen por separación. Escribimos $f[X]$ para la imagen del subconjunto $X$ y $f(a)$ para el valor en el punto $a$. La preimagen $f^{-1}[Y]$ está definida para **toda** función $f:A\to B$, incluso cuando $f$ carece de inversa. Si $f$ es biyectiva, la preimagen de $Y$ coincide con la imagen directa de $Y$ por la función inversa, pues $f(a)=b$ equivale entonces a $a=f^{-1}(b)$.
+
+Sea $G$ el grafo de $f$. Para hallar $f[S]$ nos quedamos con los pares de $G$ cuya primera coordenada pertenece a $S$ y reunimos las segundas coordenadas. Para hallar $f^{-1}[T]$ imponemos la condición sobre la segunda coordenada y reunimos las primeras. En este último cálculo un mismo valor puede tener varias preimágenes.
 
 ### Proposición 0.6.10 — Leyes elementales de preimagen {#ta-leyes-preimagen}
 
@@ -623,4 +627,8 @@ $$
 
 Por esta razón, al hablar de la intersección de una familia vacía de conjuntos especificaremos siempre el conjunto ambiente.
 
+El recorrido de la familia se obtiene olvidando el índice en cada par de su grafo. Cada índice aporta un único valor, pero dos índices pueden aportar el mismo. Así, una familia constante sobre un conjunto de índices no vacío tiene recorrido unitario.
+
 *Consulta* · [función](../otros/tratado-de-analisis-glosario.md#gl-funcion) · [dominio de una función](../otros/tratado-de-analisis-glosario.md#gl-dominio-funcion) · [codominio](../otros/tratado-de-analisis-glosario.md#gl-codominio) · [grafo de una función](../otros/tratado-de-analisis-glosario.md#gl-grafo-funcion) · [función identidad](../otros/tratado-de-analisis-glosario.md#gl-funcion-identidad) · [composición de funciones](../otros/tratado-de-analisis-glosario.md#gl-composicion-funciones) · [inyectividad](../otros/tratado-de-analisis-glosario.md#gl-inyectividad) · [sobreyectividad](../otros/tratado-de-analisis-glosario.md#gl-sobreyectividad) · [biyectividad](../otros/tratado-de-analisis-glosario.md#gl-biyectividad) · [función inversa](../otros/tratado-de-analisis-glosario.md#gl-funcion-inversa) · [imagen directa](../otros/tratado-de-analisis-glosario.md#gl-imagen-directa) · [preimagen](../otros/tratado-de-analisis-glosario.md#gl-preimagen) · [conjunto de funciones](../otros/tratado-de-analisis-glosario.md#gl-conjunto-funciones) · [proyección canónica](../otros/tratado-de-analisis-glosario.md#gl-proyeccion-canonica) · [principio de definición sobre clases](../otros/tratado-de-analisis-glosario.md#gl-definicion-sobre-clases) · [familia indexada](../otros/tratado-de-analisis-glosario.md#gl-familia-indexada)
+
+[Demostraciones de §0.6 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C00.md#s0-6)

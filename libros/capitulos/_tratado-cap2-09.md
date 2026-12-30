@@ -236,3 +236,5 @@ Las sumas son ahora $3+9=12$ y $7+8=15$. Como $12<15$, volvemos a obtener $x<_{\
 La distinción entre existencia y cálculo es importante aquí. En la demostración de la tricotomía usamos la existencia de representantes de las dos clases dadas. Para ejecutar la comparación debemos disponer de los dos pares de naturales en forma efectiva. La prueba no proporciona un algoritmo que extraiga un representante de una descripción conjuntista arbitraria de una clase.
 
 *Consulta* · [orden entero](../otros/tratado-de-analisis-glosario.md#gl-orden-entero) · [orden total](../otros/tratado-de-analisis-glosario.md#gl-orden-total) · [orden estricto asociado](../otros/tratado-de-analisis-glosario.md#gl-orden-estricto) · [tricotomía](../otros/tratado-de-analisis-glosario.md#gl-tricotomia)
+
+[Demostraciones de §2.9 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C02.md#s2-9)

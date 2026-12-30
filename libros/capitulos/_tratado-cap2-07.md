@@ -81,3 +81,5 @@ Quedan probadas las cinco afirmaciones. ∎
 La imagen $\iota[\mathbb N]$ es un subconjunto de $\mathbb Z$ cerrado bajo la suma y el producto. Cada uno de sus elementos proviene de un único natural. Conviene distinguir el natural $n$ de su imagen $[(n,0)]$ mientras estudiamos qué enteros quedan fuera de esa imagen.
 
 *Consulta* · [incrustación canónica](../otros/tratado-de-analisis-glosario.md#gl-incrustacion-canonica)
+
+[Demostraciones de §2.7 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C02.md#s2-7)

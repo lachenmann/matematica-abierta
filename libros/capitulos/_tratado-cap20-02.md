@@ -91,3 +91,5 @@ En el punto $m:=1/2$, los cocientes de $v$ respecto del dominio $[0,1]$ son exac
 En los tres casos los grafos están determinados unívocamente por las fórmulas indicadas; las pruebas usan radios explícitos y ninguna selección infinita. La independencia de las hipótesis significa que ninguna de las tres puede eliminarse sin sustitución alguna del enunciado general; no excluye que puedan encontrarse otras condiciones suficientes. $\square$
 
 Cuando los valores de los extremos difieren, podemos restar a la función la recta que une los dos puntos de su gráfica. La diferencia se anula en ambos extremos. Al aplicar Rolle a esa diferencia reaparecerá la pendiente de la secante.
+
+[Demostraciones de §20.2 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C20.md#s20-2)

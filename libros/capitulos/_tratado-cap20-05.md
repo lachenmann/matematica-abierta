@@ -140,3 +140,5 @@ $$
 El último numerador es positivo porque $(v-u)^2>0$ y los otros sumandos son no negativos; el denominador $4$ es positivo en el cuerpo real. Se deduce $p(u)<p(v)$ para todo $u<v$, aunque la derivada se anule en $0$. Esto separa una condición suficiente de una caracterización necesaria y suficiente.
 
 Si además del signo conocemos una cota para $|f'|$, la fórmula de Lagrange permite estimar cuánto pueden separarse los valores de la función a partir de la distancia entre sus argumentos.
+
+[Demostraciones de §20.5 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C20.md#s20-5)

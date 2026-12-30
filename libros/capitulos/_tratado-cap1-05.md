@@ -38,6 +38,8 @@ Llamamos **multiplicación** a esta función y **producto** de $m$ y $n$ a su va
 
 La primera ecuación determina el producto cuando el segundo factor es cero. Para tratar el primer factor volveremos a usar la inducción.
 
+En el grafo del producto el punto de partida es $((a,0),0)$. Del par $((a,n),b)$ se pasa a $((a,S(n)),b+a)$. La suma del paso recursivo ya está definida para cualesquiera dos naturales.
+
 ### Proposición 1.5.2 — El cero absorbe por la izquierda {#ta-cero-absorbe-izquierda-producto}
 
 Para todo $n\in\mathbb N$,
@@ -258,3 +260,5 @@ Recíprocamente, si $a=0$, la proposición 1.5.2 da $ab=0\cdot b=0$. Si $b=0$, l
 En esta prueba basta distinguir entre el cero y los sucesores. Así hemos obtenido el criterio del producto nulo antes de introducir el orden natural.
 
 *Consulta* · [multiplicación natural](../otros/tratado-de-analisis-glosario.md#gl-multiplicacion-natural) · [unidad multiplicativa](../otros/tratado-de-analisis-glosario.md#gl-unidad-multiplicativa) · [distributividad](../otros/tratado-de-analisis-glosario.md#gl-distributividad-producto) · [asociatividad del producto](../otros/tratado-de-analisis-glosario.md#gl-asociatividad-producto) · [conmutatividad del producto](../otros/tratado-de-analisis-glosario.md#gl-conmutatividad-producto) · [producto nulo](../otros/tratado-de-analisis-glosario.md#gl-producto-nulo)
+
+[Demostraciones de §1.5 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C01.md#s1-5)

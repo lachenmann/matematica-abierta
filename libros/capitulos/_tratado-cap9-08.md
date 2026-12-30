@@ -959,3 +959,5 @@ $$
 La dicotomía eventual de signo muestra además por qué el orden es total: una sucesión de Cauchy no nula no puede oscilar indefinidamente entre ambos lados de cero.
 
 Todavía falta demostrar que este orden es compatible con la estructura de cuerpo. Antes de hacerlo construiremos, en §9.9, la incrustación canónica de $\mathbb Q$ mediante sucesiones constantes y verificaremos que preserva tanto la aritmética como el orden. Después, en §9.10, podremos cerrar la estructura de cuerpo ordenado.
+
+[Demostraciones de §9.8 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C09.md#s9-8)

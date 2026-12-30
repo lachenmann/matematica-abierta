@@ -225,3 +225,5 @@ Así, los conjuntos de sumas de [Definición 21.3.1](tratado-de-analisis-capitul
 **Interpretación.** Los dos conjuntos densos obligan a que cada subintervalo de anchura positiva contenga las dos alturas. Ningún refinamiento reduce la brecha: $U(\chi_D,P)-L(\chi_D,P)=b-a$ para todas las particiones. El ejemplo muestra que la hipótesis «acotada» es necesaria para construir las sumas finitas, pero insuficiente para garantizar su convergencia al mismo valor.
 
 El criterio de Darboux nos permite probar la integrabilidad trabajando con una sola partición cada vez. Al sumar dos funciones podremos reunir los puntos de dos particiones, una para cada sumando.
+
+[Demostraciones de §21.4 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C21.md#s21-4)

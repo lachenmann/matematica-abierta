@@ -377,3 +377,5 @@ Podemos aplicar los resultados del capítulo 4 a $\mathbb R_C$: reglas de signos
 No hemos usado para ello ningún hecho de completitud de $\mathbb R_D$, ni hemos identificado los racionales con un subconjunto literal de $\mathbb R_C$, ni hemos recurrido a Choice.
 
 ¿Resolvimos el problema que nos llevó a abandonar los racionales? Para tener una completación ordenada de $\mathbb Q$ en el sentido de [Definición 4.8.2](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-completacion-ordenada-q) nos falta demostrar la completitud del cuerpo de Cauchy.
+
+[Demostraciones de §9.10 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C09.md#s9-10)

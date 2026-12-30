@@ -239,3 +239,5 @@ $$
 y la convergencia es absoluta en cada punto de ese intervalo. En efecto, $c-d<x<c+d$ equivale a $|x-c|<d$; aplicamos el teorema. La conclusión es puntual, todavía no una afirmación de uniformidad en todo ese intervalo abierto ni sobre sus extremos.
 
 Si conocemos un punto de convergencia, conocemos también el comportamiento de la serie en todos los puntos más próximos al centro. Reunamos las distancias admitidas. Si están acotadas, su supremo nos dará el radio. Si no lo están, la serie convergerá en toda la recta. Antes de estudiar la continuidad de $F_{a,c}$ tendremos que averiguar qué nos dice el radio sobre los puntos que quedan justo a esa distancia.
+
+[Demostraciones de §24.1 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C24.md#s24-1)

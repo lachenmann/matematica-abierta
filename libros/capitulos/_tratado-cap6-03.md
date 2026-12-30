@@ -274,6 +274,8 @@ $$
 \langle\mathbb R_D\times\mathbb R_D,\langle\mathbb R_D,G_{\mathrm{resta},D}\rangle\rangle.
 $$
 
+Para formar el grafo de la resta tomamos los pares $((\alpha,\beta),\gamma)$ que cumplen $\gamma=\alpha+(-\beta)$. La unicidad del opuesto y la de la suma fijan una sola salida. La clausura de ambas operaciones asegura que esa salida es una cortadura.
+
 ### Corolario 6.3.13 — La sustracción prolonga la sustracción racional {#ta-i-6-3-13}
 
 Para $p,q\in\mathbb Q$,
@@ -296,3 +298,5 @@ $$
 $$
 
 ∎
+
+[Demostraciones de §6.3 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C06.md#s6-3)

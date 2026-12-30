@@ -19,6 +19,8 @@ Un corchete indica que la desigualdad correspondiente es débil y un paréntesis
 
 Las cuatro definiciones tienen sentido para cualesquiera extremos. Si $b<a$, los cuatro intervalos son vacíos, pues la existencia de un punto en cualquiera de ellos implicaría $a\leq b$ por transitividad. Si $a=b$, la antisimetría da $[a,a]=\{a\}$ y una desigualdad estricta en cualquiera de los extremos excluye ese único punto.
 
+Si $a=b$, los intervalos $[a,b)$ y $(a,b]$ son vacíos. En el primero haría falta $a\le x<a$ y en el segundo $a<x\le a$. Permitir la igualdad en un solo extremo no basta para que sobreviva un punto.
+
 ### Proposición 4.3.2 — Habitabilidad y no vaciedad de intervalos {#ta-habitabilidad-intervalos}
 
 Decimos que un intervalo está **habitado** si existe un punto que le pertenece. Para $a,b\in F$ se cumplen las equivalencias
@@ -96,3 +98,5 @@ La traslación se deshace sumando $a$, de modo que ambas condiciones son equival
 Si $r=0$, el intervalo se reduce a $\{a\}$. En efecto, la condición $|x-a|\leq0$ exige $|x-a|=0$, es decir, $x=a$.
 
 *Consulta* · [intervalos acotados](../otros/tratado-de-analisis-glosario.md#gl-intervalos-acotados) · [intervalos centrados](../otros/tratado-de-analisis-glosario.md#gl-intervalos-centrados)
+
+[Demostraciones de §4.3 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C04.md#s4-3)

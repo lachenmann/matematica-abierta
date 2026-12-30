@@ -177,3 +177,5 @@ contradicción. La derivada en $c$ no existe. El fracaso no contradice el teorem
 **Nota de contraste bibliográfico.** Jacob y Evans, *A Course in Analysis*, vol. I, cap. 26, teorema 26.1, p. 369, presentan el vínculo para integrandas continuas sobre el intervalo. Nuestra formulación puntual separa la hipótesis necesaria para cada punto de derivación de la hipótesis global más fuerte del corolario. El ejemplar y la localización ya fueron cotejados y registrados en el control de §22.1; esta unidad no importa ni reproduce una demostración externa.
 
 La acumulada nos ha dado una primitiva cuando la integranda es continua. ¿Qué podemos hacer si ya conocemos una primitiva y solo sabemos que la integranda es integrable?
+
+[Demostraciones de §22.2 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C22.md#s22-2)

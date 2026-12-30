@@ -603,6 +603,8 @@ La primera afirmación es la implicación directa de [Proposición 6.8.1](tratad
 
 Si uno de ellos es nulo, el producto es $0_D$ por la definición 6.5.4. Si ambos son positivos, [Proposición 6.5.5](tratado-de-analisis-capitulo-6-aritmetica-de-las-cortaduras.md#ta-i-6-5-5) da $0_D<_D\alpha\cdot_D\beta$. En los dos casos se cumple $0_D\leq_D\alpha\cdot_D\beta$. ∎
 
+Las dos reglas pueden usarse por la izquierda. De $\alpha\le\beta$ se sigue $\gamma+\alpha\le\gamma+\beta$ y, para $\gamma>0$, también $\gamma\alpha\le\gamma\beta$. Basta conmutar los operandos antes y después de aplicar las reglas por la derecha.
+
 ### Teorema 6.8.14 — El modelo de Dedekind es un cuerpo ordenado {#ta-i-6-8-14}
 
 La estructura
@@ -712,4 +714,8 @@ $$
 
 La única restricción recae sobre el divisor. La igualdad vale también cuando $p=0_{\mathbb Q}$. ∎
 
+Hay otra manera de reconocer el cociente. Si el divisor es distinto de cero, multiplicar por él es inyectivo. Basta entonces comprobar que el producto de la imagen del cociente por la imagen del divisor da la imagen del dividendo. La unicidad identifica los dos resultados de dividir.
+
 *Consulta* · [cuerpo ordenado](../otros/tratado-de-analisis-glosario.md#gl-cuerpo-ordenado)
+
+[Demostraciones de §6.8 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C06.md#s6-8)

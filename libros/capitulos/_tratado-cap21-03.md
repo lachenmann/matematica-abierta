@@ -131,3 +131,5 @@ de donde se sigue (21.3.6). La existencia de $P$ y $Q$ para una precisión fijad
 **Ejemplo de control.** Si $f(t)=c$ en todo $[a,b]$, §21.2 mostró que $L(f,P)=U(f,P)=c(b-a)$ para cada partición. Ambos conjuntos de (21.3.1) son entonces el singleton $\{c(b-a)\}$ y, por (21.3.3), las dos integrales extremas valen $c(b-a)$. Esto sólo utiliza las definiciones disponibles; la futura expresión de integral sin barras todavía no está habilitada.
 
 La diferencia entre las dos integrales es el ínfimo de las brechas que obtenemos con una sola partición. Para que sea nula, ¿hará falta que alguna partición dé la igualdad exacta? Veremos que basta conseguir $U(f,P)-L(f,P)<\varepsilon$ para cada tolerancia positiva.
+
+[Demostraciones de §21.3 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C21.md#s21-3)

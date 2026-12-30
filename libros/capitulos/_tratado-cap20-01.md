@@ -130,3 +130,5 @@ $$
 por las reglas de signo del cuerpo ordenado. Ningún radio puede entonces justificar un máximo o mínimo local en $0$. Así, $f'(a)=0$ es necesaria bajo las hipótesis de Fermat, pero no suficiente por sí sola. $\square$
 
 El máximo y el mínimo existen por Weierstrass. Si ambos se alcanzaran solo en los extremos del intervalo, no podríamos aplicar el teorema de Fermat. Supongamos ahora que la función toma el mismo valor en los dos extremos. ¿Qué posibilidades quedan?
+
+[Demostraciones de §20.1 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C20.md#s20-1)

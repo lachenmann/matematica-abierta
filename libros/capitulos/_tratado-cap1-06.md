@@ -341,3 +341,5 @@ La inducción ordinaria prueba $Q(n)$ para todo $n$. Aplicando a cada $n$ la imp
 > **Nota fundacional.** La prueba se apoya directamente en la inducción ordinaria. Prescinde del principio de buen orden de [Teorema 1.6.13](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-principio-buen-orden-naturales) y del argumento clásico que consistiría en buscar un contraejemplo mínimo.
 
 *Consulta* · [orden natural](../otros/tratado-de-analisis-glosario.md#gl-orden-natural) · [alcanzabilidad aditiva](../otros/tratado-de-analisis-glosario.md#gl-alcanzabilidad-aditiva) · [totalidad (conexidad)](../otros/tratado-de-analisis-glosario.md#gl-totalidad) · [orden total](../otros/tratado-de-analisis-glosario.md#gl-orden-total) · [tricotomía](../otros/tratado-de-analisis-glosario.md#gl-tricotomia) · [orden estricto](../otros/tratado-de-analisis-glosario.md#gl-orden-estricto) · [buen orden](../otros/tratado-de-analisis-glosario.md#gl-buen-orden) · [inducción fuerte](../otros/tratado-de-analisis-glosario.md#gl-induccion-fuerte)
+
+[Demostraciones de §1.6 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C01.md#s1-6)

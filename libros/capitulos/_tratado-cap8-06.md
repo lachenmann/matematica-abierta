@@ -281,3 +281,5 @@ $$
 Cuando $N=0$, la fórmula da $1+|q_0|$. Esto explica por qué necesitamos conocer los términos. Todas las sucesiones constantes admiten el mismo módulo $\mu_C(\varepsilon)=0$. Si a partir de ese único dato se obtuviera una cota común $B\geq0$, la sucesión constante de valor $B+1$ la excedería en cada índice.
 
 *Consulta* · [principio de inducción](../otros/tratado-de-analisis-glosario.md#gl-principio-induccion)
+
+[Demostraciones de §8.6 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C08.md#s8-6)

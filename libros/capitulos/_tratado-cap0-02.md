@@ -205,3 +205,5 @@ A\cap B=\varnothing.
 $$
 
 *Consulta* · [subconjunto](../otros/tratado-de-analisis-glosario.md#gl-subconjunto) · [conjunto vacío](../otros/tratado-de-analisis-glosario.md#gl-conjunto-vacio) · [par no ordenado](../otros/tratado-de-analisis-glosario.md#gl-par-no-ordenado) · [singleton](../otros/tratado-de-analisis-glosario.md#gl-singleton) · [unión](../otros/tratado-de-analisis-glosario.md#gl-union) · [intersección](../otros/tratado-de-analisis-glosario.md#gl-interseccion) · [diferencia conjuntista](../otros/tratado-de-analisis-glosario.md#gl-diferencia-conjuntista) · [conjunto potencia](../otros/tratado-de-analisis-glosario.md#gl-conjunto-potencia) · [conjuntos disjuntos](../otros/tratado-de-analisis-glosario.md#gl-conjuntos-disjuntos)
+
+[Demostraciones de §0.2 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C00.md#s0-2)

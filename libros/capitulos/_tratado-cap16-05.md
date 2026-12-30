@@ -196,3 +196,5 @@ $$
 Como $0\ne2$, el límite bilateral no existe. Modificar $f(0)$ no puede resolverlo: el obstáculo está en las dos ramas perforadas y no en el valor central. No hemos definido todavía «continuidad» ni una clasificación general de sus discontinuidades; esas nociones quedan para el Capítulo 17.
 
 Hemos distinguido formalmente las dos direcciones del orden, exigido acumulación antes de definir cada límite lateral y determinado cómo recomponer el límite sobre cualquier dominio. La siguiente sección, §16.6, tratará límites infinitos y límites cuando el argumento crece sin cota, mediante relaciones cuantificadas y conjuntos de aproximación explícitos, sin añadir $+\infty$ ni $-\infty$ como elementos ordinarios de $\mathbb R$ ni anticipar continuidad.
+
+[Demostraciones de §16.5 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C16.md#s16-5)

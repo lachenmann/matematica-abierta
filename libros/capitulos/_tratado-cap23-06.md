@@ -200,3 +200,5 @@ $$
 pero no converge uniformemente en $[0,1]$, y que $F$ no es continua en el extremo $1$. Por (23.6.15) y la Definición 23.6.2, la serie de términos $f_n$ tiene exactamente la misma función suma puntual $F$, sin convergencia uniforme. $\square$
 
 Una suma parcial puede ser pequeña por la cancelación de términos grandes. Hay una situación en la que podemos prescindir de las cancelaciones. Para aplicar el criterio $M$ buscaremos una cota para el valor absoluto de cada término que sirva en todo el dominio y que sea el término de una serie numérica convergente.
+
+[Demostraciones de §23.6 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C23.md#s23-6)
