@@ -126,7 +126,7 @@ $$
 \frac{\Delta_f}{\Delta_g}=\frac{f'(c)}{g'(c)}.
 $$
 
-La prueba emplea una instancia de Rolle para excluir un incremento nulo y una instancia de Cauchy para obtener el punto requerido. Son dos testigos existenciales para un par de funciones ya fijado; no aparece Choice ni se atribuye al teorema principal una condición adicional que no necesita. $\square$
+El punto de Rolle solo interviene bajo la hipótesis de contradicción. El punto de Cauchy da la igualdad buscada. $\square$
 
 **Por qué no debe confundirse el corolario con el teorema.** Si $g$ es constante, entonces $g(b)-g(a)=0$ y $g'(x)=0$ en los puntos interiores. La igualdad (20.4.1) conserva sentido y se cumple, pero ambos cocientes de (20.4.3) quedan sin definir. El requisito de no anulación de $g'$ pertenece únicamente a esta forma dividida.
 

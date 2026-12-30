@@ -64,7 +64,7 @@ r\in\Phi(\iota_C(q))
 \iota_C(r)<_C\iota_C(q).
 $$
 
-Como $\iota_C$ preserva y refleja el orden racional ([Proposición 9.9.5](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-9-5)), esta condición equivale a
+Como $\iota_C$ preserva y refleja el orden racional ([Proposición 9.9.5](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-9-5)), tenemos
 
 $$
 \iota_C(r)<_C\iota_C(q)

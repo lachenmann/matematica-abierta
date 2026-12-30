@@ -33,11 +33,11 @@ Para cualquier $m\in\mathbb N$ y cualquier función de coeficientes $c:I_m\to\ma
 
 **Demostración.**
 
-Fijemos $m$ y $c$ y, para cada $j\in I_m$, definamos la función prefijo $P_j:\mathbb R\to\mathbb R$ tomando la suma inicial de la sucesión $a^x$ hasta $j$. Es una función tipada por el mismo argumento de Separación de la definición; las expresiones dependen de modo unívoco de $j,x,c$, sin seleccionar datos. La recursión de sumas parciales ([Definición 14.1.1](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-1-1) y [Notación 14.1.2](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-1-2)) proporciona, para $j<m$,
+Fijemos $m$ y $c$ y, para cada $j\in I_m$, definamos la función prefijo $P_j:\mathbb R\to\mathbb R$ tomando la suma inicial de la sucesión $a^x$ hasta $j$. Es una función tipada por el mismo argumento de Separación de la definición; las expresiones dependen de modo unívoco de $j,x,c$, sin seleccionar datos. La recursión de sumas parciales ([Definición 14.1.1](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-1-1) y [Notación 14.1.2](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-1-2)) proporciona
 
 $$
 P_0(x)=c(0)x^0=c(0),\qquad
-P_{j+1}(x)=P_j(x)+c(j+1)x^{j+1}.
+P_{j+1}(x)=P_j(x)+c(j+1)x^{j+1}\quad(j<m).
 $$
 
 $P_0$ es constante, y por tanto continua. Supongamos continua $P_j$ para un $j<m$. Por la Proposición 17.5.2, $p_{j+1}$ es continua; por la regla escalar y la suma del Teorema 17.4.3, también lo es $P_j+c(j+1)p_{j+1}=P_{j+1}$. La inducción finita se efectúa exclusivamente sobre el segmento $I_m$: parte de $j=0$ y, para cada $j<m$, establece el paso de $P_j$ a $P_{j+1}$. Al llegar a $j=m$ concluye que $P_m=P_c$ es continua. No se enuncia ni se evalúa $P_j$ para $j\notin I_m$. Si $m=0$, ya se resolvió el caso en el paso inicial. ∎

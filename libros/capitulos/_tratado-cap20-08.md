@@ -42,6 +42,8 @@ En particular, todos los denominadores $\eta_k$ que utilizaremos son no nulos, i
 
 Procedemos por inducción. En $k=0$, la definición da $0!=1_{\mathbb N}>0_{\mathbb N}$. Si $k!>0_{\mathbb N}$, el sucesor $S(k)$ es un natural positivo y el producto de dos naturales positivos es positivo por las reglas aritméticas y de orden cerradas. Así, $(S(k))!=S(k)\,k!>0_{\mathbb N}$. La inducción [Teorema 1.1.10](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-principio-induccion) concluye la primera afirmación para todos los índices. Por [Proposición 4.1.6](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-aritmetica-orden-numerales), la incrustación de numerales reales preserva el orden positivo, la unidad y la multiplicación; aplicar $\nu_{\mathbb R}$ a (20.8.1) obtiene precisamente (20.8.3). No identificamos $\mathbb N$ y $\mathbb R$. $\square$
 
+Al invertir la recurrencia y multiplicar por $\nu_{\mathbb R}(S(k))$ se obtiene $\nu_{\mathbb R}(S(k))/\eta_{S(k)}=1/\eta_k$. La positividad recién probada justifica ambas divisiones.
+
 ### Definición 20.8.4 — Cadena diferencial finita sobre un intervalo cerrado {#ta-i-20-8-4}
 
 Fijemos $A<B$, $I:=[A,B]$ y $n\in\mathbb N$. Una cadena diferencial finita de orden $n$ sobre $I$ es una familia *dada* $\mathbf f:J_n\to\mathbb R^I$, donde $J_n:=\{k\in\mathbb N:k\le n\}$, cuyas funciones $f_k:=\mathbf f(k):I\to\mathbb R$ cumplen:

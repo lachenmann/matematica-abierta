@@ -36,13 +36,13 @@ $$
 
 De nuevo $m,M\in f[J]$ y $m\le M$. Al ser $f[J]$ un intervalo, su definición implica $[m,M]\subseteq f[J]$. La hipótesis $m\le y\le M$ muestra que $y\in f[J]$.
 
-Por la definición de imagen directa, esta última pertenencia equivale a que exista un $c\in J$ con $f(c)=y$. Fijamos ese único testigo existencial y obtenemos $c\in[a,b]\subseteq I$, como se quería. Si $u=v$, entonces $a=b=u$, $m=M=f(u)$ y necesariamente $y=f(u)$; sirve $c=u$. Si $I=\varnothing$, no pueden darse las hipótesis $u,v\in I$ y el enunciado universal es vacuo. No se ha elegido un punto para cada $y$ ni se ha supuesto una función inversa. $\square$
+Por la definición de imagen directa, esta última pertenencia equivale a que exista un $c\in J$ con $f(c)=y$. Fijamos un testigo de esta existencia y obtenemos $c\in[a,b]\subseteq I$, como se quería. Si $u=v$, entonces $a=b=u$, $m=M=f(u)$ y necesariamente $y=f(u)$; sirve $c=u$. Si $I=\varnothing$, no pueden darse las hipótesis $u,v\in I$ y el enunciado universal es vacuo. No se ha elegido un punto para cada $y$ ni se ha supuesto una función inversa. $\square$
 
 **Interpretación.** El teorema afirma existencia, no unicidad: una función puede alcanzar el mismo valor varias veces, y no se presupone monotonía. La fortaleza de la conclusión $c\in[a,b]$ procede de aplicar la preservación de intervalos al segmento comprendido entre los argumentos, en lugar de aplicarla sólo al intervalo posiblemente mayor $I$.
 
 ### Corolario 18.9.2 — Formulación clásica sobre un intervalo cerrado {#ta-i-18-9-2}
 
-Sean $a,b\in\mathbb R$ con $a\le b$ y $f:[a,b]\to\mathbb R$ continua en su dominio. Para todo $y\in\mathbb R$ comprendido entre $f(a)$ y $f(b)$, incluidos ambos extremos, existe $c\in[a,b]$ tal que $f(c)=y$. Si $a<b$ y la desigualdad entre $y$ y ambos valores extremos es estricta, puede exigirse $c\in(a,b)$.
+Sean $a,b\in\mathbb R$ con $a\le b$ y $f:[a,b]\to\mathbb R$ continua en su dominio. Para todo $y\in\mathbb R$ comprendido entre $f(a)$ y $f(b)$, incluidos ambos extremos, existe $c\in[a,b]$ tal que $f(c)=y$. Si $a<b$ y $y$ está estrictamente entre $f(a)$ y $f(b)$, puede exigirse $c\in(a,b)$.
 
 **Demostración.**
 
@@ -68,7 +68,7 @@ entonces existe $c\in(a,b)$ tal que $f(c)=0$.
 
 **Demostración.**
 
-En cualquiera de los dos casos, el cero real se encuentra estrictamente entre $f(a)$ y $f(b)$. El apartado estricto de [Corolario 18.9.2](tratado-de-analisis-capitulo-18-compacidad-y-conexidad-en-la-recta.md#ta-i-18-9-2), aplicado a $y=0$, proporciona $c\in(a,b)$ con $f(c)=0$. El punto es interior porque ninguno de los valores extremos es cero. Si sólo se conoce $f(a)\le0\le f(b)$, o la desigualdad invertida, el mismo corolario asegura un cero en $[a,b]$, pero éste puede ser un extremo: no se debe fortalecer ilegítimamente la conclusión. $\square$
+En cualquiera de los dos casos, el cero real se encuentra estrictamente entre $f(a)$ y $f(b)$. El apartado estricto de [Corolario 18.9.2](tratado-de-analisis-capitulo-18-compacidad-y-conexidad-en-la-recta.md#ta-i-18-9-2), aplicado a $y=0$, proporciona $c\in(a,b)$ con $f(c)=0$. El punto es interior porque ni $f(a)$ ni $f(b)$ son cero. Si sólo se conoce $f(a)\le0\le f(b)$, o la desigualdad invertida, el mismo corolario asegura un cero en $[a,b]$, pero éste puede ser un extremo: no se debe fortalecer ilegítimamente la conclusión. $\square$
 
 ### Corolario 18.9.4 — El recorrido sobre un intervalo cerrado es un intervalo cerrado alcanzado {#ta-i-18-9-4}
 
@@ -94,7 +94,7 @@ $$
 f[K]\subseteq[m,M].
 $$
 
-Para la inclusión contraria fijemos un $y\in[m,M]$. Los puntos $x_-,x_+$ pertenecen al intervalo $K$, y $y$ está entre sus imágenes. Aplicando [Teorema 18.9.1](tratado-de-analisis-capitulo-18-compacidad-y-conexidad-en-la-recta.md#ta-i-18-9-1) a esos dos argumentos, sin presuponer cuál de ellos es menor, obtenemos $c\in K$ con $f(c)=y$. Luego $y\in f[K]$ y $[m,M]\subseteq f[K]$. Las dos inclusiones demuestran la igualdad. Si $a=b$ o $f$ es constante, puede ocurrir $m=M$; entonces ambos conjuntos son el singleton $\{m\}$, sin ninguna excepción. Sólo se fijan los dos testigos de extremos y un testigo para el valor $y$ considerado, sin elección simultánea de preimágenes. $\square$
+Para la inclusión contraria fijemos un $y\in[m,M]$. Los puntos $x_-,x_+$ pertenecen al intervalo $K$, y $y$ está entre sus imágenes. Aplicando [Teorema 18.9.1](tratado-de-analisis-capitulo-18-compacidad-y-conexidad-en-la-recta.md#ta-i-18-9-1) a esos dos argumentos, sin presuponer cuál de ellos es menor, obtenemos $c\in K$ con $f(c)=y$. Luego $y\in f[K]$ y $[m,M]\subseteq f[K]$. Las dos inclusiones demuestran la igualdad. Si $a=b$ o $f$ es constante, necesariamente $m=M$. Entonces ambos conjuntos son el singleton $\{m\}$, sin ninguna excepción. Sólo se fijan los dos testigos de extremos y un testigo para el valor $y$ considerado, sin elección simultánea de preimágenes. $\square$
 
 **Por qué importan las hipótesis.** La continuidad es indispensable para garantizar que no haya saltos de valores: en $[-1,1]$, la función que vale $-1$ para $x<0$ y $1$ para $x\ge0$ toma valores de ambos signos pero no toma el valor cero; no es continua en $0$. También importa el carácter intervalar del dominio: la restricción de la identidad al conjunto $\{-1,1\}$ es continua en su dominio relativo y alcanza $-1$ y $1$, pero no alcanza $0$, porque el dominio no contiene los puntos intermedios. Estos casos delimitan el teorema sin imponer hipótesis de monotonía.
 

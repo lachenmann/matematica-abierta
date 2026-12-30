@@ -150,7 +150,7 @@ $$
 
 ∎
 
-> **Elección.** Para una precisión $\varepsilon$ fija, la arquimedianidad proporciona un único testigo existencial local $N$. No se escoge una familia de índices para todas las precisiones. `choice-use: none`.
+> **Elección.** Para una precisión $\varepsilon$ fija, la arquimedianidad proporciona un índice $N$. No se escoge una familia de índices para todas las precisiones. `choice-use: none`.
 
 ### Lema 10.3.3 — La incrustación racional preserva el valor absoluto {#ta-i-10-3-3}
 

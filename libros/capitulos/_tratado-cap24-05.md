@@ -32,9 +32,9 @@ La expresión $q^0$ conserva la convención $0^0=1$; en (24.5.3) el exponente $N
 
 **Demostración.**
 
-**1. Una distancia convergente mayor que $r$.** En el caso de radio finito positivo, $r<R=\sup D(a,c)$ no es cota superior de $D(a,c)$; existe por tanto $d\in D(a,c)$ con $d>r$. Si el radio es infinito, $D(a,c)$ no está acotado superiormente por definición y obtenemos igualmente $d\in D(a,c)$ con $d>r$. En cualquiera de los casos, la definición de $D(a,c)$ proporciona un solo punto $y\in C(a,c)$ con $|y-c|=d>r\ge0$. Por consiguiente $y\ne c$ y $d>0$. No hemos seleccionado testigos simultáneamente para todos los radios.
+**1. Una distancia convergente mayor que $r$.** En el caso de radio finito positivo, $r<R=\sup D(a,c)$ no es cota superior de $D(a,c)$; existe por tanto $d\in D(a,c)$ con $d>r$. Si el radio es infinito, $D(a,c)$ no está acotado superiormente por definición y obtenemos igualmente $d\in D(a,c)$ con $d>r$. En cualquiera de los casos, la definición de $D(a,c)$ proporciona un punto $y\in C(a,c)$ con $|y-c|=d>r\ge0$. Por consiguiente $y\ne c$ y $d>0$. No hemos seleccionado testigos simultáneamente para todos los radios.
 
-**2. Mayoración válida en todos los puntos.** Como la serie numérica $\sum a_n(y-c)^n$ converge, [Lema 24.1.6](tratado-de-analisis-capitulo-24-series-de-potencias.md#ta-i-24-1-6) proporciona un único $M>0$ tal que $|a_n(y-c)^n|\le M$ para todo $n$. Fijemos
+**2. Mayoración válida en todos los puntos.** Como la serie numérica $\sum a_n(y-c)^n$ converge, [Lema 24.1.6](tratado-de-analisis-capitulo-24-series-de-potencias.md#ta-i-24-1-6) proporciona una cota $M>0$ tal que $|a_n(y-c)^n|\le M$ para todo $n$. Fijemos
 
 $$
 q:=\frac r d,\qquad 0\le q<1.
@@ -69,7 +69,7 @@ La identidad finita geométrica, válida también para $q=0$, da $U_N=M(1-q^{N+1
 
 ### Corolario 24.5.2 — Uniformidad en conjuntos de distancia uniformemente interior {#ta-i-24-5-2}
 
-Bajo las hipótesis sobre el radio del teorema precedente, sea $E\subseteq\mathbb R$ cualquier conjunto tal que exista un solo real admisible $r\ge0$ con
+Bajo las hipótesis sobre el radio del teorema precedente, sea $E\subseteq\mathbb R$ cualquier conjunto tal que exista un real $r\ge0$ común a todos los puntos de $E$ con
 
 $$
 \forall x\in E:\quad |x-c|\le r,

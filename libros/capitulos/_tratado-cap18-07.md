@@ -70,7 +70,7 @@ $$
 
 Así $c\in[a,b]\subseteq E$, de modo que exactamente una de las posibilidades $c\in A$ y $c\in B$ es verdadera.
 
-3. Si $c\in A$, se puede avanzar más allá del supremo. Como $b\in B$ y las partes son disjuntas, $c\ne b$, luego $c<b$. La apertura relativa de $A$ y el criterio por bolas de §17.3.2 proporcionan un único radio testigo $r>0$ tal que
+3. Si $c\in A$, se puede avanzar más allá del supremo. Como $b\in B$ y las partes son disjuntas, $c\ne b$, luego $c<b$. La apertura relativa de $A$ y el criterio por bolas de §17.3.2 proporcionan un radio $r>0$ tal que
 
 $$
 E\cap B_r(c)\subseteq A.
@@ -114,7 +114,7 @@ $$
 a<c<b,\qquad c\notin E.
 $$
 
-Fijado ese único punto omitido, consideremos los conjuntos existentes por Separación
+Fijado tal punto omitido, consideremos los conjuntos existentes por Separación
 
 $$
 L_c:=\{x\in\mathbb R:x<c\},\qquad
@@ -153,7 +153,7 @@ Sean $E,F\subseteq\mathbb R$ conexos y supongamos $E\cap F\ne\varnothing$. Enton
 
 **Demostración.**
 
-Pongamos $H:=E\cup F$ y fijemos un único $p\in E\cap F$. Si $H$ no fuera conexo, existiría una separación $H=A\cup B$ con $A,B\ne\varnothing$, abiertos relativos a $H$ y disjuntos. Las intersecciones $E\cap A$ y $E\cap B$ son abiertas relativas a $E$: en efecto, si $A=H\cap U$ con $U$ abierto en la recta, entonces $E\cap A=E\cap U$ porque $E\subseteq H$, y análogamente para $B$. Son disjuntas y su unión es $E$. Dado que $E$ es conexo, no pueden ser ambas no vacías. Lo mismo se verifica con $F\cap A$ y $F\cap B$.
+Pongamos $H:=E\cup F$ y fijemos un punto $p\in E\cap F$. Si $H$ no fuera conexo, existiría una separación $H=A\cup B$ con $A,B\ne\varnothing$, abiertos relativos a $H$ y disjuntos. Las intersecciones $E\cap A$ y $E\cap B$ son abiertas relativas a $E$: en efecto, si $A=H\cap U$ con $U$ abierto en la recta, entonces $E\cap A=E\cap U$ porque $E\subseteq H$, y análogamente para $B$. Son disjuntas y su unión es $E$. Dado que $E$ es conexo, no pueden ser ambas no vacías. Lo mismo se verifica con $F\cap A$ y $F\cap B$.
 
 Como $p\in H=A\cup B$ y $A\cap B=\varnothing$, exactamente una de las dos partes contiene $p$. Supongamos $p\in A$; el caso $p\in B$ es simétrico. Entonces $E\cap A$ y $F\cap A$ son no vacíos. Por la conexidad de $E$ y de $F$, necesariamente $E\cap B=F\cap B=\varnothing$. Se sigue
 

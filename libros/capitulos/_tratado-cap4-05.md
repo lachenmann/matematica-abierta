@@ -91,7 +91,7 @@ Por [Corolario 4.1.10](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-pro
 
 > **Nota fundacional.** El argumento recurre a la lógica clásica al aplicar el principio de buen orden a $A$. Conocemos un elemento de $A$, pero en un cuerpo ordenado abstracto no disponemos en general de un procedimiento para decidir, dado $m$, si $Nu\leq\nu_F(m)$. Por eso el argumento no da un algoritmo uniforme para localizar el primer índice. La unicidad del mínimo se sigue de la antisimetría. En ningún paso se utiliza el axioma de elección.
 
-Veamos qué exige la construcción de la malla. El subcuerpo primo contiene el cero y la unidad, y es estable por suma. Contiene, pues, todos los numerales y sus opuestos. Podemos partir de un punto suyo a la izquierda del intervalo y dar pasos de longitud $1/n$ con $n$ positivo y $1/n<b-a$. La propiedad arquimediana asegura que algún paso rebasa $a$. Si el primero que lo hace termina en $x$, entonces $x-1/n\le a$ y, por tanto, $a<x<b$. Tanto el paso como cada punto de la malla pertenecen al subcuerpo.
+Otra forma de usar la malla consiste en buscar el primer punto que supere estrictamente el extremo izquierdo. Para $a<b$ en $F$, tomemos un punto $p\in P_F$ con $p<a$ y un paso $h=\nu_F(n)^{-1}$ con $n\neq0$ y $0<h<b-a$. Podemos tomar como $p$ el opuesto de un numeral mayor que $-a$. Por arquimedianidad, algún numeral supera $(a-p)h^{-1}$. Por buen orden existe entonces un primer índice $k$ tal que $x=p+\nu_F(k)h>a$. Como $p<a$, el índice tiene predecesor. El punto anterior satisface $x-h\leq a$, de donde $a<x\leq a+h<b$. La clausura de $P_F$ garantiza que todos los puntos de esta malla pertenecen al subcuerpo.
 
 ### Corolario 4.5.2 — Todo subcuerpo de un cuerpo arquimediano es denso {#ta-todo-subcuerpo-denso-arquimediano}
 

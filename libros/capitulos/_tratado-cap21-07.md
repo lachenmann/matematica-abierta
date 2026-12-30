@@ -42,6 +42,8 @@ $$
 
 Por tanto, $P=\langle n,p\rangle$ es una partición estricta. Multiplicar (21.7.3) por $b-a>0$ demuestra que su anchura común es menor que $\delta$. $\square$
 
+Si se prescribe de antemano una anchura $r>0$ y un número $n\ge1$ de celdas, los nodos $a+\nu_{\mathbb R}(k)r$ para $0\le k\le n$ forman la partición buscada de $[a,a+\nu_{\mathbb R}(n)r]$, pues dos consecutivos difieren en $r$.
+
 **Lectura.** El lema no afirma que una partición arbitraria se vuelva «fina» por aumentar simbólicamente un índice. Exhibe, para un $\delta$ fijo, una familia finita de nodos cuya anchura se calcula exactamente. La propiedad arquimediana garantiza la existencia de $n$.
 
 ### Lema 21.7.2 — Control de la oscilación mediante diferencias de valores {#ta-i-21-7-2}
@@ -80,6 +82,8 @@ $$
 $$
 
 donde el último paso es [Proposición 21.1.2](tratado-de-analisis-capitulo-21-integral-de-riemann.md#ta-i-21-1-2). $\square$
+
+Basta incluso la desigualdad $f(x)-f(y)\le\eta$ para todos los pares de la celda. Con ella, $f(y)+\eta$ sigue siendo una cota superior. Si la hipótesis solo vale cuando $|x-y|<\delta$, basta que la anchura de cada celda sea menor que $\delta$, pues dicha anchura acota la distancia entre cualesquiera dos de sus puntos.
 
 **Precisión sobre el signo.** Aunque en (21.7.4) todas las diferencias son estrictamente menores que $\eta$, su supremo puede ser igual a $\eta$. Por eso (21.7.5) lleva $\le\eta$ y no $<\eta$; la estricta desigualdad que necesita Darboux se asegurará escogiendo una tolerancia menor que la final.
 
@@ -123,6 +127,8 @@ $$
 $$
 
 El lema [Lema 21.7.1](tratado-de-analisis-capitulo-21-integral-de-riemann.md#ta-i-21-7-1) asegura la existencia de una partición equidistante $P_\varepsilon$ con todas sus anchuras menores que este $\delta$. Para esa partición (21.7.10) proporciona el testigo requerido por el criterio de Darboux ([Teorema 21.4.2](tratado-de-analisis-capitulo-21-integral-de-riemann.md#ta-i-21-4-2)); como $f$ ya es acotada, el criterio concluye que es integrable. La prueba establece incluso (21.7.7) para toda partición suficientemente fina, sin afirmar convergencia de sumas etiquetadas ni elegir una sucesión de particiones. $\square$
+
+La estimación para una partición con sus sumas de Darboux ya dadas solo usa la continuidad uniforme y las propiedades de esas sumas. La acotación global garantiza que existen para toda partición y permite aplicar el criterio de integrabilidad. Si $a=b$, no hay particiones estrictas y la integral vale cero por la convención de 21.6.5.
 
 ### Corolario 21.7.4 — Toda función continua en un intervalo cerrado es integrable {#ta-i-21-7-4}
 

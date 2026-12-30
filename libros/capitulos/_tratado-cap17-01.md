@@ -28,7 +28,7 @@ $$
 
 Supongamos continua la función en $a$ y fijemos $\varepsilon>0$. Sea $\delta>0$ el radio de la definición. Si $y\in f[D\cap B_\delta(a)]$, la definición de imagen proporciona un $x\in D\cap B_\delta(a)$ con $y=f(x)$. Por la definición de bola, $|x-a|<\delta$; la continuidad da $|y-f(a)|<\varepsilon$, esto es, $y\in B_\varepsilon(f(a))$. Se obtiene la inclusión.
 
-Recíprocamente, fijemos $\varepsilon>0$ y tomemos el $\delta>0$ suministrado por la inclusión. Para cualquier $x\in D$ con $|x-a|<\delta$, tenemos $x\in D\cap B_\delta(a)$ y por tanto $f(x)\in B_\varepsilon(f(a))$, es decir, $|f(x)-f(a)|<\varepsilon$. Es exactamente la continuidad definida en §17.1.1. Las dos implicaciones utilizan puntos arbitrarios y un solo radio por tolerancia; no construyen una sucesión de elecciones. ∎
+Recíprocamente, fijemos $\varepsilon>0$ y tomemos el $\delta>0$ suministrado por la inclusión. Para cualquier $x\in D$ con $|x-a|<\delta$, tenemos $x\in D\cap B_\delta(a)$ y por tanto $f(x)\in B_\varepsilon(f(a))$, es decir, $|f(x)-f(a)|<\varepsilon$. Es exactamente la continuidad definida en §17.1.1. En ambas implicaciones basta un radio adecuado para la tolerancia fijada, sin construir una sucesión de elecciones. ∎
 
 > **Comparación con §16.1.3.** Para el límite se utiliza la bola perforada $B_\delta(a)\setminus\{a\}$ y un valor candidato $L$. Para la continuidad se utiliza la bola completa intersectada con $D$, y la bola de llegada está centrada en el valor efectivo $f(a)$.
 

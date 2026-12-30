@@ -116,7 +116,7 @@ $$
 \end{aligned}
 $$
 
-La primera desigualdad es estricta por las estimaciones de ambos límites; en consecuencia, el resultado final es $|f(x)g(x)-LM|<\varepsilon$, como exige la definición.
+La desigualdad triangular puede ser una igualdad. El paso siguiente es estricto porque $K>0$ y $|f(x)-L||g(x)|\le |f(x)-L|K<\varepsilon/2$. Para el segundo sumando basta la cota no estricta, válida también cuando $L=0$. Por tanto $|f(x)g(x)-LM|<\varepsilon$.
 
 **Valor absoluto.** La desigualdad triangular inversa, ya demostrada en [Corolario 4.2.4](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-desigualdad-triangular-inversa), da
 
@@ -167,7 +167,7 @@ El límite de $f$ relativo a $D$ también es límite de su restricción a $D_g$,
 
 **Demostración.**
 
-El lema anterior proporciona $r>0$ con $D\cap(B_r(a)\setminus\{a\})\subseteq D_g$. Dado $\rho>0$, por $a\in\operatorname{Acc}(D)$ y [Lema 16.1.1](tratado-de-analisis-capitulo-16-limites-de-funciones.md#ta-i-16-1-1) existe un solo punto $x\in D$ tal que $0<|x-a|<\min\{r,\rho\}$. Este $x$ también pertenece a $D_g$; aplicar de nuevo el criterio de acumulación demuestra $a\in\operatorname{Acc}(D_g)$. No se ha seleccionado una familia de puntos.
+El lema anterior proporciona $r>0$ con $D\cap(B_r(a)\setminus\{a\})\subseteq D_g$. Dado $\rho>0$, por $a\in\operatorname{Acc}(D)$ y [Lema 16.1.1](tratado-de-analisis-capitulo-16-limites-de-funciones.md#ta-i-16-1-1) existe un punto $x\in D$ tal que $0<|x-a|<\min\{r,\rho\}$. Este $x$ también pertenece a $D_g$; aplicar de nuevo el criterio de acumulación demuestra $a\in\operatorname{Acc}(D_g)$. No se ha seleccionado una familia de puntos.
 
 Fijemos ahora $\varepsilon>0$. Por $g\to M$, existe $\delta_g>0$ que fuerza
 

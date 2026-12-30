@@ -481,7 +481,7 @@ $$
 x\le y\iff(x<y\ \text{o}\ x=y).
 $$
 
-La equivalencia estricta y la inyectividad recién demostradas producen entonces
+Si $q\le r$, esta disyunción y la preservación del orden estricto dan la desigualdad correspondiente entre sus imágenes. Recíprocamente, si las imágenes están ordenadas en sentido amplio, la equivalencia estricta excluye $r<q$ y la tricotomía racional da $q\le r$. En consecuencia,
 
 $$
 q\le_{\mathbb Q}r
@@ -745,7 +745,7 @@ q=\frac ab,
 b\neq0_{\mathbb Z}.
 $$
 
-Por [Definición 3.6.6](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-division-racional),
+Las copias racionales de $a$ y $b$ están representadas por $(a,1_{\mathbb Z})$ y $(b,1_{\mathbb Z})$. Puesto que $b\neq0_{\mathbb Z}$, el recíproco de la segunda está representado por $(1_{\mathbb Z},b)$. Al multiplicar por la primera obtenemos la clase de $(a,b)$. Así, por la definición de división [Definición 3.6.6](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-division-racional),
 
 $$
 q

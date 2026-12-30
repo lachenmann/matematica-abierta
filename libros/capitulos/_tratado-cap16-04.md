@@ -170,6 +170,8 @@ Si se cumple la primera circunstancia, aplica [Teorema 16.4.3](tratado-de-analis
 
 > Una función exterior puede tener un límite perfectamente determinado y, aun así, asignar un valor diferente en el punto intermedio. La composición sólo falla por ese valor cuando la función interior lo alcanza arbitrariamente cerca del punto inicial. El criterio precedente identifica exactamente esa obstrucción, además de hacer explícito el dominio efectivo. No presupone continuidad ni usa la recíproca secuencial condicional.
 
+**Ejemplo del dominio efectivo en Lean.** Sea $f$ nula para $x<0$ e igual a $2$ para $x\ge0$, definida en toda la recta. Tomemos $E=\{y\in\mathbb R:y<1\}$ y $g(y)=y$ en $E$. Entonces $T=\{x\in\mathbb R:x<0\}$, que acumula en cero, y tanto $f_T$ como la composición son constantes de valor cero en $T$. En cambio, sobre toda la recta $f$ carece de límite en cero, como se comprueba en §16.5.7.
+
 El dominio y el punto intermedio están ya controlados para la composición. Examinaremos ahora los límites laterales, para los que la procedencia izquierda o derecha de los argumentos debe incorporarse al dominio sin redefinir el orden real ni atribuir un límite a un conjunto sin puntos de acumulación en el lado elegido.
 
 [Demostraciones de §16.4 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C16.md#s16-4)

@@ -18,7 +18,7 @@ Si $0\le u<v$, entonces $u^{k+1}<v^{k+1}$. Por tanto, para cada exponente natura
 
 **Demostración.**
 
-La positividad de $t^j$ para $t\ge0$ y $j\in\mathbb N$ se obtiene inmediatamente por inducción usando $t^0=1$ y $t^{j+1}=t^jt$. Igualmente, si $0\le s\le t$, la inducción da $s^j\le t^j$ para todo $j$. Fijados $u,v,M$ como en el enunciado, probaremos (14.9.1) por inducción sobre $k$.
+La no negatividad de $t^j$ para $t\ge0$ y $j\in\mathbb N$ se obtiene inmediatamente por inducción usando $t^0=1$ y $t^{j+1}=t^jt$. Igualmente, si $0\le s\le t$, la inducción da $s^j\le t^j$ para todo $j$. Fijados $u,v,M$ como en el enunciado, probaremos (14.9.1) por inducción sobre $k$.
 
 Para $k=0$ la diferencia es $v-u$, y el factor derecho es $\nu_{\mathbb R}(1)M^0=1$, incluso si $M=0$. Supongamos válida la estimación para $k$ y escribamos, con $\delta=v-u\ge0$,
 
@@ -232,7 +232,7 @@ q:=\operatorname{quo}_0\bigl(\operatorname{Abs}(a)^{\langle1\rangle},
 \operatorname{Abs}(a)\bigr).
 $$
 
-Desde $N_0$, y sólo desde allí, $q_n=|a_{n+1}|/|a_n|$. Si $q_n\to L\in\mathbb R$, entonces $L\ge0$ y:
+Siempre que $a_n\ne0$, en particular para todo $n\ge N_0$, se cumple $q_n=|a_{n+1}|/|a_n|$. Si $q_n\to L\in\mathbb R$, entonces $L\ge0$ y:
 
 1. Si $L<1$, la serie $\sum a_n$ converge absolutamente.
 2. Si $L>1$, la serie $\sum a_n$ diverge porque $a_n\not\to0$.
@@ -288,13 +288,7 @@ entendiendo el segundo límite mediante la sucesión total $R(a)$ de (14.9.3). E
 
 **Demostración.**
 
-Sea $q_n=|a_{n+1}|/|a_n|$ en la cola legítima y $q_n\to L$. Por no negatividad, $L\ge0$. Fijemos dos constantes positivas $r,R$ tales que
-
-$$
-0<r<L<R
-$$
-
-si $L>0$. Por convergencia existe un índice $N\ge1$ a partir del cual todos los cocientes están entre $r$ y $R$. Las mismas inducciones de §14.9.7, aplicadas a ambas desigualdades, proporcionan constantes positivas
+Sea $q_n=|a_{n+1}|/|a_n|$ en la cola legítima y $q_n\to L$. Por no negatividad, $L\ge0$. Supongamos primero $L>0$ y fijemos $0<r<L<R$. Por convergencia y no anulación eventual existe un índice $N\ge1$ a partir del cual $a_n\ne0$ y todos los cocientes están entre $r$ y $R$. Las mismas inducciones de §14.9.7, aplicadas a ambas desigualdades, proporcionan constantes positivas
 
 $$
 C:=|a_N|(r^N)^{-1},

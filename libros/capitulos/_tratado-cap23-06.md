@@ -159,7 +159,7 @@ f_n(x):=h_n\quad(x\in[0,1]).
 \tag{23.6.13}
 $$
 
-Cada numerador y denominador está tipado en $\mathbb R$; $\nu_{\mathbb R}(n+1)>0$, así que su inverso existe. Los grafos de las funciones constantes y el de la familia $n\mapsto f_n$ existen por Separación, pues la fórmula da un único valor para cada par $(n,x)$. Cada $f_n$ es continua. [Lema 13.10.2](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-10-2) demuestra que $h_n\to0$; como $|f_n(x)|=|h_n|$ independientemente de $x$, un único índice numérico para cada tolerancia verifica la convergencia uniforme de $f_n$ hacia $0_{[0,1]}$.
+Cada numerador y denominador está tipado en $\mathbb R$; $\nu_{\mathbb R}(n+1)>0$, así que su inverso existe. Los grafos de las funciones constantes y el de la familia $n\mapsto f_n$ existen por Separación, pues la fórmula da un único valor para cada par $(n,x)$. Cada $f_n$ es continua. [Lema 13.10.2](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-10-2) demuestra que $h_n\to0$; como $|f_n(x)|=|h_n|$ independientemente de $x$, para cada tolerancia basta un índice común a todos los puntos para probar la convergencia uniforme de $f_n$ hacia $0_{[0,1]}$.
 
 Sin embargo, en cualquier $x\in[0,1]$, las sumas parciales $S_n(x)$ coinciden, por (23.6.3), con las sumas parciales numéricas de la serie armónica. [Proposición 14.2.7](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-2-7) prueba que esa serie diverge. No existe, pues, un límite de $S_n(x)$ en ningún punto; en particular, no hay función suma ni convergencia uniforme. Se ha demostrado que la condición necesaria del corolario anterior no es suficiente. $\square$
 

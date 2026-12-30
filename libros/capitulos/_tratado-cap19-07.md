@@ -91,7 +91,7 @@ $$
 \end{aligned}
 $$
 
-Hemos encontrado un único $\eta>0$ para todos los $y\in E$ con $0<|y-b|<\eta$; así $q_{g,b}$ tiene límite $1/L$ y la definición [Definición 19.1.3](tratado-de-analisis-capitulo-19-diferenciacion.md#ta-i-19-1-3), junto con la unicidad, concluye $g'(b)=1/L$. La prueba emplea dos radios de derivabilidad y uno de continuidad para una tolerancia fijada; no requiere elección ni teoremas globales del capítulo 20. $\square$
+Hemos encontrado un mismo radio $\eta>0$ para todos los $y\in E$ con $0<|y-b|<\eta$; así $q_{g,b}$ tiene límite $1/L$ y la definición [Definición 19.1.3](tratado-de-analisis-capitulo-19-diferenciacion.md#ta-i-19-1-3), junto con la unicidad, concluye $g'(b)=1/L$. La prueba emplea dos radios de derivabilidad y uno de continuidad para una tolerancia fijada; no requiere elección ni teoremas globales del capítulo 20. $\square$
 
 También aquí podemos usar la factorización del incremento. Si $y=f(x)$ y $u$ es el factor de §19.2, el cociente incremental de la inversa fuera del centro vale $1/u(x)$. Como $u(a)=f'(a)\ne0$, el recíproco es continuo cerca del centro. Para pasar de $y$ a $x$ en esta estimación se usa justamente la continuidad de la inversa.
 
@@ -165,6 +165,8 @@ $$
 $$
 
 Para cualquier $\eta>0$ existe $n$ con $|-m_n^{-1}|<\eta$, mientras $|g(-m_n^{-1})-g(0)|\ge2>1$. La condición de continuidad de $g$ en $0$ falla ya para $\varepsilon=1$. En particular, $g$ tampoco es derivable allí por [Teorema 19.2.1](tratado-de-analisis-capitulo-19-diferenciacion.md#ta-i-19-2-1). La continuidad de la inversa no puede deducirse de la derivabilidad local de $f$ en un dominio no compacto y desconectado.
+
+La prueba en Lean usa dos semirrectas y prescinde de la propiedad arquimediana. Sobre $(-\infty,-1)\cup[0,\infty)$ definamos $f(x)=x+1$ si $x<-1$ y $f(x)=x$ si $x\ge0$. Las imágenes de las dos ramas son disjuntas, y cada rama es inyectiva. En el dominio perforado a distancia menor que uno de cero solo queda la segunda rama. Su pendiente vale uno y el dominio acumula en cero por la derecha. En cambio, dado $\eta>0$, el número $y=-\eta/2$ cumple $|y|<\eta$ y su preimagen $y-1$ dista de cero más de una unidad. La inversa es discontinua en cero.
 
 **(ii) Inversa continua con derivada original nula.** Tomemos $K=[0,1]$ y $f:K\to\mathbb R$, $f(x)=x^2$. El intervalo es compacto por [Teorema 18.2.1](tratado-de-analisis-capitulo-18-compacidad-y-conexidad-en-la-recta.md#ta-i-18-2-1), y $f$ es continua por [Teorema 17.5.3](tratado-de-analisis-capitulo-17-continuidad.md#ta-i-17-5-3). Si $0\le x<z\le1$, entonces $z^2-x^2=(z-x)(z+x)>0$, por lo que $f$ es inyectiva. Además $0\in\operatorname{Acc}(K)$; por [Proposición 19.1.6](tratado-de-analisis-capitulo-19-diferenciacion.md#ta-i-19-1-6) y restricción [Proposición 19.5.2](tratado-de-analisis-capitulo-19-diferenciacion.md#ta-i-19-5-2), $f'(0)=0$. La inversa real $g:E=f[K]\to\mathbb R$ es continua por §19.7.3 y satisface $g(0)=0$, $g(t^2)=t$ para todo $0\le t\le1$.
 

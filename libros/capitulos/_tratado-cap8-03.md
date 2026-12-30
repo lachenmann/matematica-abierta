@@ -98,13 +98,13 @@ Sea $q=(q_n)_{n\in\mathbb N}$ una sucesión racional y sea $\ell\in\mathbb Q$. S
 
 **Demostración.**
 
-Según 8.3.1, para cada $\varepsilon>0$, existe un índice $N$ a partir del cual
+Según 8.3.1, la primera condición significa que, para cada $\varepsilon>0$ racional, existe un índice $N$ a partir del cual
 
 $$
 d_{\mathbb Q}(q_n,\ell)<\varepsilon.
 $$
 
-Pero 8.2.3, aplicada a $x=q_n$ y $y=\ell$, establece término a término las equivalencias
+La definición de distancia y la proposición 8.2.3, con $x=q_n$ e $y=\ell$, dan término a término las equivalencias
 
 $$
 d_{\mathbb Q}(q_n,\ell)<\varepsilon

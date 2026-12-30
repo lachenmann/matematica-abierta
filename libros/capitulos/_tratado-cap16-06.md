@@ -136,11 +136,11 @@ $$
 d=|L-N|\le |L-f(x)|+|f(x)-N|<2d/3<d,
 $$
 
-contradicción. Si $x\to-\infty$, elegimos en cambio un solo $x<\min\{R_L,R_N\}$; el resto es idéntico.
+contradicción. Si $x\to-\infty$, tomamos en cambio $x\in D$ con $x<\min\{R_L,R_N\}$; el resto es idéntico.
 
 **Incompatibilidad con un límite finito.** Supongamos que el límite finito es $L$. Tomando $\varepsilon=1$, obtenemos, en la zona suficientemente próxima o en la cola suficientemente extrema, las dos cotas $L-1<f(x)<L+1$. Si además se afirmara límite $+\infty$, el umbral de salida $M=L+2$ proporcionaría en otra zona del mismo régimen la cota $f(x)>L+2$. Intersecamos las dos zonas tomando el mínimo de sus radios cuando $x\to a$, el máximo de sus umbrales cuando $x\to+\infty$, o el mínimo de sus umbrales cuando $x\to-\infty$. La acumulación o no acotación correspondiente proporciona un punto perteneciente a esa zona común. En él tendríamos simultáneamente $f(x)<L+1$ y $f(x)>L+2$, imposible. Para un supuesto límite $-\infty$ elegimos $M=L-2$ y obtenemos $f(x)>L-1$ y $f(x)<L-2$, igualmente imposible.
 
-**Incompatibilidad de los dos signos infinitos.** Instanciemos las dos afirmaciones con el mismo umbral de salida $M=0$. Después de combinar las dos zonas como antes y elegir un único punto del dominio dentro de la zona común, deduciríamos a la vez $f(x)>0$ y $f(x)<0$. La contradicción concluye la prueba. Sólo se extrae un número finito de testigos para cada comparación; no hay selección numerable. ∎
+**Incompatibilidad de los dos signos infinitos.** Instanciemos las dos afirmaciones con el mismo umbral de salida $M=0$. Después de combinar las dos zonas como antes y tomar un punto del dominio dentro de la zona común, deduciríamos a la vez $f(x)>0$ y $f(x)<0$. La contradicción concluye la prueba. Sólo se extrae un número finito de testigos para cada comparación; no hay selección numerable. ∎
 
 > **Alcance.** Dos límites tomados en regímenes *distintos* no tienen por qué coincidir. Por ejemplo, una función puede crecer sin cota por un lado y decrecer sin cota por el otro; el teorema no compara relaciones con dominios de aproximación diferentes.
 

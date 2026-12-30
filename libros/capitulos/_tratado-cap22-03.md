@@ -52,6 +52,8 @@ $$
 
 La suma central es telescópica: por asociatividad y cancelación de términos adyacentes, o por inducción sobre el número finito de subintervalos, vale $H(x_n)-H(x_0)=H(b)-H(a)$. Las sumas externas son precisamente $L(f,P)$ y $U(f,P)$ según [Definición 21.2.4](tratado-de-analisis-capitulo-21-integral-de-riemann.md#ta-i-21-2-4). Resulta (22.3.1). $\square$
 
+El mismo encierro vale para cualquier par de sumas auxiliares en un subsegmento $[s,t]\subseteq[a,b]$. En cada celda de anchura positiva, el valor de la derivada que proporciona Lagrange está entre las alturas elegidas. En una celda puntual las áreas y el incremento son cero. Al sumar queda encerrado $H(t)-H(s)$.
+
 **Lectura.** El teorema del valor medio entrega un testigo por intervalo, pero la prueba sólo retiene desigualdades que no dependen del testigo. El encierro tiene sentido incluso antes de conocer si $f$ es integrable.
 
 ### Teorema 22.3.3 — Regla de Newton–Leibniz para integrandas integrables que admiten primitiva {#ta-i-22-3-3}
@@ -81,6 +83,8 @@ $$
 $$
 
 La integrabilidad significa, exactamente, que los dos extremos coinciden. Su valor común es $\int_a^b f$ por [Definición 21.4.3](tratado-de-analisis-capitulo-21-integral-de-riemann.md#ta-i-21-4-3). Así (22.3.5) se convierte en $\int_a^b f\le D\le\int_a^b f$. La antisimetría del orden real obliga a $D=\int_a^b f$, que prueba (22.3.4). No usamos [Teorema 22.2.2](tratado-de-analisis-capitulo-22-teorema-fundamental-del-calculo.md#ta-i-22-2-2): el resultado no depende de la continuidad de $f$ en ninguno de sus puntos. $\square$
+
+Si la integranda tiene un dominio mayor, basta restringirla a $[a,b]$, ya que las cotas de las celdas solo dependen de sus valores en ese segmento. Si $a=b$, tanto la integral como el incremento son cero.
 
 ### Proposición 22.3.4 — Dos primitivas difieren en una constante {#ta-i-22-3-4}
 
@@ -132,6 +136,8 @@ $$
 **Demostración.**
 
 Si $u=v$, la integral de la restricción tipada al singleton es $0$ por [Definición 21.6.5](tratado-de-analisis-capitulo-21-integral-de-riemann.md#ta-i-21-6-5) y $H(v)-H(u)=0$ por igualdad de argumentos. Supongamos $u<v$. La integrabilidad de $g:=f\upharpoonright[u,v]:[u,v]\to\mathbb R$ se deduce de [Corolario 21.6.6](tratado-de-analisis-capitulo-21-integral-de-riemann.md#ta-i-21-6-6). La función $J:=H\upharpoonright[u,v]$ es continua en el cerrado por [Corolario 17.4.6](tratado-de-analisis-capitulo-17-continuidad.md#ta-i-17-4-6) y derivable en cada punto interior por [Proposición 19.5.2](tratado-de-analisis-capitulo-19-diferenciacion.md#ta-i-19-5-2), con $J'(x)=H'(x)=f(x)=g(x)$. Luego $J$ es primitiva de $g$, y [Teorema 22.3.3](tratado-de-analisis-capitulo-22-teorema-fundamental-del-calculo.md#ta-i-22-3-3) proporciona $\int_u^v g=J(v)-J(u)=H(v)-H(u)$. Sólo se usan extremos ordenados; no queda introducida una integral con $u>v$. $\square$
+
+En realidad, basta la integrabilidad en $[u,v]$. El encierro de 22.3.2, aplicado a este segmento, contiene $H(v)-H(u)$ para todo par de sumas auxiliares, y 21.4.5 identifica ese incremento con la integral.
 
 En §§21.7 y 22.2 partimos de la continuidad para probar la integrabilidad y construir una primitiva. En §22.3 bastó disponer de una primitiva y conocer la integrabilidad para aplicar Newton–Leibniz. Conviene distinguir los datos de partida al elegir cuál de los dos argumentos usar.
 

@@ -135,6 +135,8 @@ Si $P,Q\in\operatorname{Part}[a,b]$ y $V(P)=V(Q)$, entonces $P=Q$ como pares de 
 
 Escribamos $P=(x_0<\cdots<x_n)$ y $Q=(y_0<\cdots<y_m)$, abreviando las funciones del par original. Sus primeros nodos son $a$, y ambos conjuntos de nodos coinciden. Supongamos que los primeros $j$ nodos coinciden, con $j<n$ y $j<m$. El nodo $x_{j+1}$ es el menor elemento de $V(P)\setminus\{x_0,\dots,x_j\}$: todos los nodos posteriores son estrictamente mayores y no hay nodos de $P$ entre dos consecutivos. Idénticamente, $y_{j+1}$ es el menor elemento del mismo conjunto, pues $V(Q)=V(P)$ y el prefijo es común. La unicidad del mínimo en un orden total da $x_{j+1}=y_{j+1}$. Por inducción, ambas enumeraciones coinciden hasta el menor de $n,m$. Si $n<m$, en ese índice $x_n=b$, mientras que la estricta lista $Q$ aún tiene $y_{n+1}>y_n=b$, contradicción con $y_{n+1}\in[a,b]$. El caso $m<n$ es simétrico. Luego $n=m$, todos los valores de los grafos son iguales y los dominios y codominios también; la igualdad de funciones [Proposición 0.6.3](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-igualdad-funciones) proporciona $P=Q$. La segunda afirmación es doble inclusión de los conjuntos de nodos seguida del resultado recién demostrado. $\square$
 
+El argumento vale para dos listas finitas estrictamente crecientes con los mismos elementos. Si una es vacía, la otra también. En caso contrario, ambas comienzan por el mínimo, y al suprimirlo quedan dos listas con los mismos elementos. La inducción en la longitud de la primera prueba la igualdad.
+
 ### Teorema 21.2.8 — Monotonía de las sumas bajo refinamiento {#ta-i-21-2-8}
 
 Para toda función acotada $f:[a,b]\to\mathbb R$ y todas las particiones $P,Q$, si $P\preccurlyeq Q$, entonces

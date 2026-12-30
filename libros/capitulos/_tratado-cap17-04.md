@@ -124,7 +124,7 @@ Con $\delta=\min\{r_0,\delta_g\}$, para todo $x\in D_g$ con $|x-a|<\delta$ tenem
 $$
 \left|\frac1{g(x)}-\frac1M\right|
 =\frac{|g(x)-M|}{|g(x)|\,|M|}
-<\frac{2|g(x)-M|}{|M|^2}<\varepsilon.
+\le\frac{2|g(x)-M|}{|M|^2}<\varepsilon.
 $$
 
 Esto prueba la continuidad de $1/g$ en $a$ con el dominio exacto $D_g$. La restricción $f\upharpoonright D_g:D_g\to\mathbb R$ es continua en $a$: todo radio que funciona para $f$ sobre $D$ sigue funcionando para el subconjunto $D_g$ que contiene $a$. Sobre $D_g$, la función producto $(f\upharpoonright D_g)(1/g)$ coincide con $f/g$ en dominio, codominio y valores. Por el Teorema 17.4.3 dicho producto es continuo en $a$. No se define $1/g(a)$ si $g(a)=0$, ni se afirma que $f/g$ sea una función total sobre $D$ cuando $D_g\ne D$. ∎
@@ -169,11 +169,11 @@ Esto es continuidad relativa a $T$, incluidos sus puntos aislados. No se exige q
 
 ### Corolario 17.4.6 — Clausura global, restricciones y cocientes {#ta-i-17-4-6}
 
-Si $f,g:D\to\mathbb R$ son continuas en todos los puntos de $D$, también lo son $f\pm g$, $cf$, $fg$ y $|f|$. La restricción de cualquier función continua $f$ a $A\subseteq D$ es continua en cada punto de $A$. Si $g$ es continua en todo $D$, entonces $1/g$ y $f/g$ son continuas en su dominio efectivo $D_g$, que puede ser vacío. Para funciones $f:D\to\mathbb R$, $g:E\to\mathbb R$ globalmente continuas en sus respectivos dominios, su composición tipada es continua en $T=\{x\in D:f(x)\in E\}$; en particular, si $f[D]\subseteq E$, es continua en $D$.
+Si $f,g:D\to\mathbb R$ son continuas en todos los puntos de $D$, también lo son $f\pm g$, $cf$, $fg$ y $|f|$. La restricción de cualquier función continua $f$ a $A\subseteq D$ es continua en cada punto de $A$. Si $g$ es continua en todo $D$, entonces $1/g$ es continua en $D_g$. Si además $f$ es continua en $D$, también $f/g$ es continua en $D_g$. Este dominio puede ser vacío. Para funciones $f:D\to\mathbb R$, $g:E\to\mathbb R$ globalmente continuas en sus respectivos dominios, su composición tipada es continua en $T=\{x\in D:f(x)\in E\}$; en particular, si $f[D]\subseteq E$, es continua en $D$.
 
 **Demostración.**
 
-Fijado cualquier $a\in D$, el Teorema 17.4.3 demuestra la primera afirmación, y la arbitrariedad del punto la extiende a $D$. Si $a\in A$, entonces $a\in D$ y cualquier radio de continuidad de $f$ en $a$ controla también los argumentos de $A$; la restricción conserva el valor en $a$, por lo que es continua allí. Para cada $a\in D_g$, tenemos $g(a)\ne0$ y aplicamos el Teorema 17.4.4; si $D_g$ es vacío, la afirmación universal no exige testigos. Finalmente, fijemos $a\in T$: la continuidad de $f$ en $a$ y la de $g$ en $f(a)\in E$ permiten aplicar el Teorema 17.4.5. Otra vez, $T=\varnothing$ presenta una cuantificación universal vacía y no un límite vacuo. ∎
+Fijado cualquier $a\in D$, el Teorema 17.4.3 demuestra la primera afirmación, y la arbitrariedad del punto la extiende a $D$. Si $a\in A$, entonces $a\in D$ y cualquier radio de continuidad de $f$ en $a$ controla también los argumentos de $A$; la restricción conserva el valor en $a$, por lo que es continua allí. Para cada $a\in D_g$, tenemos $g(a)\ne0$. El argumento del recíproco del Teorema 17.4.4 solo requiere la continuidad de $g$ en $a$. Para el cociente usamos también la continuidad de $f$ en ese punto. Si $D_g$ es vacío, la afirmación universal no exige testigos. Finalmente, fijemos $a\in T$: la continuidad de $f$ en $a$ y la de $g$ en $f(a)\in E$ permiten aplicar el Teorema 17.4.5. Otra vez, $T=\varnothing$ presenta una cuantificación universal vacía y no un límite vacuo. ∎
 
 Al formar un cociente hay que retirar los ceros del denominador. Al componer hay que comprobar que la primera función toma valores en el dominio de la segunda. Una vez precisados estos dominios, podemos aplicar las reglas de continuidad a las funciones elementales sin recurrir a la implicación condicional del criterio secuencial.
 

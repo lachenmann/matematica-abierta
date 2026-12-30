@@ -89,7 +89,7 @@ Aquí $|x-c|\le b-a=\ell$ porque ambos puntos pertenecen a $[a,b]$. El índice $
 
 Finalmente, la convergencia uniforme implica convergencia puntual en $c$ por [Proposición 23.1.6](tratado-de-analisis-capitulo-23-sucesiones-y-series-de-funciones.md#ta-i-23-1-6), mientras que la hipótesis dice que $f_n(c)\to\lambda$. La unicidad del límite numérico [Teorema 13.3.5](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-3-5) da $f(c)=\lambda$. Se han reunido sólo los dos testigos $N_0,N_1$, sin seleccionar puntos, derivadas o límites simultáneamente. $\square$
 
-**Lectura.** El teorema del valor medio transporta desde $c$ a cualquier $x$ el control de las derivadas. El factor $b-a$ permite usar un mismo índice para todo el intervalo. La convergencia de un único valor fija la constante que la derivada no distingue.
+**Lectura.** El teorema del valor medio transporta desde $c$ a cualquier $x$ el control de las derivadas. El factor $b-a$ permite usar un mismo índice para todo el intervalo. La convergencia de $(f_n(c))$ en un punto fijo $c$ determina la constante que la derivada no distingue.
 
 ### Teorema 23.5.4 — Diferenciación bajo límite uniforme de derivadas {#ta-i-23-5-4}
 
@@ -174,7 +174,7 @@ Existe una sucesión de funciones continuas en $[0,1]$ y derivables en $(0,1)$ c
 
 Para $n\in\mathbb N$ sea $f_n:[0,1]\to\mathbb R$ la función constante $f_n(x)=\nu_{\mathbb R}(n)$, donde $\nu_{\mathbb R}:\mathbb N\to\mathbb R$ es la incrustación de numerales reales de [Definición 4.1.5](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-numerales-naturales-cuerpo-ordenado). Sus grafos y la función $n\mapsto f_n$ se construyen por Separación, con valores únicos. Cada $f_n$ es continua y derivable en el interior; por el cálculo de la derivada de una función constante ([Proposición 19.1.6](tratado-de-analisis-capitulo-19-diferenciacion.md#ta-i-19-1-6)), $d_n(t)=0$ en $(0,1)$ para todo $n$. Por tanto, las derivadas convergen uniformemente a la función nula: todos los errores son exactamente cero.
 
-Sin embargo, fijado cualquier $c\in[0,1]$, la sucesión $f_n(c)=\nu_{\mathbb R}(n)$ no es de Cauchy: para cualquier $N$, los índices explícitos $n=N$ y $m=N+1$ verifican $|f_m(c)-f_n(c)|=1$, contra la tolerancia $1/2$ de [Definición 13.8.1](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-8-1). Toda sucesión real convergente es de Cauchy ([Teorema 13.8.2](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-8-2)), así que no existe límite en $c$. La falta de anclaje no puede suprimirse del teorema general. $\square$
+Sin embargo, fijado cualquier $c\in[0,1]$, la sucesión $f_n(c)=\nu_{\mathbb R}(n)$ no es de Cauchy: para cualquier $N$, los índices explícitos $n=N$ y $m=N+1$ verifican $|f_m(c)-f_n(c)|=1$, contra la tolerancia $1/2$ de [Definición 13.8.1](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-8-1). Toda sucesión real convergente es de Cauchy ([Teorema 13.8.2](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-8-2)), así que no existe límite en $c$. El ejemplo muestra por qué el teorema general requiere una hipótesis de anclaje. $\square$
 
 ### Proposición 23.5.6 — La convergencia uniforme de funciones no garantiza la de sus derivadas {#ta-i-23-5-6}
 
@@ -208,7 +208,7 @@ $$
 \frac1{1+m_n^2h^2}\longrightarrow1\quad(h\to0),
 $$
 
-pues $m_n$ es una constante fija al derivar cada término. Por definición, $f_n'(0)=1$ para todo $n$, mientras que $f'(0)=0$ porque $f$ es constante. La sucesión numérica de derivadas en $0$ es constantemente igual a $1$ y no converge a $0$. En particular, no existe convergencia uniforme de $d_n$ a $f'\upharpoonright(-1,1)$. Este contraejemplo no contradice el teorema anterior: precisamente falta la hipótesis de convergencia uniforme de las derivadas hacia una función. $\square$
+pues $m_n$ es una constante fija al derivar cada término. Por definición, $f_n'(0)=1$ para todo $n$, mientras que $f'(0)=0$ porque $f$ es constante. La sucesión numérica de derivadas en $0$ es constantemente igual a $1$ y no converge a $0$. En particular, no existe convergencia uniforme de $d_n$ a $f'\upharpoonright(-1,1)$. Tampoco pueden converger uniformemente hacia otra función $g$. En efecto, $f_n(0)=0$ proporciona el anclaje y el Teorema 23.5.4 obligaría a que $g=f'$ en $(-1,1)$. $\square$
 
 Las derivadas controlan la variación y el valor fijado en un punto determina la constante que la derivación pierde. Apliquemos lo aprendido a las sumas parciales de una serie de funciones. El criterio $M$ de Weierstrass nos permitirá estudiar su convergencia uniforme a partir de cada sumando.
 

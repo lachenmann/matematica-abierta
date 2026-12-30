@@ -54,7 +54,7 @@ $$
 
 **Demostración.**
 
-Comencemos por dos hechos sobre sumas finitas que derivaremos de su recursión. Si $v_k=0$ para todos los $k$ entre $P+1$ y $K$, con $P\le K$, la inducción sobre $K-P$ da $\sum_{k=0}^{K}v_k=\sum_{k=0}^{P}v_k$. Además, si dos sucesiones $v,w$ sólo difieren en un índice $r\le K$, entonces
+Comencemos por dos hechos sobre sumas finitas que derivaremos de su recursión. Si $v_k=0$ para todos los $k$ entre $P+1$ y $K$, con $P\le K$, la inducción sobre $K-P$ da $\sum_{k=0}^{K}v_k=\sum_{k=0}^{P}v_k$. Además, si dos sucesiones $v,w$ coinciden salvo quizá en un índice $r\le K$, entonces
 
 $$
 \sum_{k=0}^{K}w_k-\sum_{k=0}^{K}v_k=w_r-v_r.
@@ -65,7 +65,7 @@ Para comprobar esta última identidad, una inducción sobre el extremo superior 
 
 Demostremos (14.10.2) por inducción sobre la longitud $m+1$ de la lista, para todos los $K$ que acoten sus índices. En $m=0$, la sucesión $c$ es nula salvo en $r=f(0)$. Aplicando (14.10.4) a la sucesión nula, cuya suma finita es cero por inducción, obtenemos $\sum_{k=0}^{K}c_k=a_r$, como se requiere.
 
-Supongamos la identidad para $f(0),\ldots,f(m)$ y consideremos un índice adicional $r=f(m+1)$ distinto de todos ellos. Sea $c'$ la sucesión auxiliar correspondiente a los primeros $m+1$ índices, sin incluir $r$, y sea $c$ la correspondiente a la lista ampliada. Por inyectividad, $c'$ y $c$ sólo difieren en $r$: allí sus valores son $0$ y $a_r$. La identidad (14.10.4) proporciona
+Supongamos la identidad para $f(0),\ldots,f(m)$ y consideremos un índice adicional $r=f(m+1)$ distinto de todos ellos. Sea $c'$ la sucesión auxiliar correspondiente a los primeros $m+1$ índices, sin incluir $r$, y sea $c$ la correspondiente a la lista ampliada. Por inyectividad, $c'$ y $c$ coinciden fuera de $r$: allí sus valores son $0$ y $a_r$. La identidad (14.10.4) proporciona
 
 $$
 \sum_{k=0}^{K}c_k

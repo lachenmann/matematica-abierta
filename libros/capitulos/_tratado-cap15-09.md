@@ -203,6 +203,8 @@ $$
 
 **Existencia de un real fuera de la copia racional.** En el modelo de Dedekind, [Proposición 5.3.3](tratado-de-analisis-capitulo-5-cortaduras-de-dedekind.md#ta-i-5-3-3) y [Corolario 5.5.4](tratado-de-analisis-capitulo-5-cortaduras-de-dedekind.md#ta-i-5-5-4) proporcionan una cortadura $\alpha_2\in\mathbb R_D$ que no pertenece a $\iota_D[\mathbb Q]$. La unicidad estructural de la completación ([Teorema 12.7.2](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-7-2)–[Teorema 12.8.1](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-8-1)) proporciona un isomorfismo de cuerpos ordenados $\Phi:\mathbb R_D\to\mathbb R$ que conmuta con las incrustaciones racionales: $\Phi\circ\iota_D=j$. Fijemos $\xi:=\Phi(\alpha_2)$. Si $\xi=j(q)$ para algún $q\in\mathbb Q$, la inyectividad de $\Phi$ implicaría $\alpha_2=\iota_D(q)$, contradicción. Por tanto $\xi\notin D_{\mathbb Q}$; en particular, $\xi\ne0$.
 
+La prueba en Lean obtiene el irracional inicial de otra manera. La composición de la enumeración racional con $j$ tiene imagen $D_{\mathbb Q}$. Por el lema 15.8.10 esta sucesión omite algún real, que puede tomarse como $\xi$.
+
 **Un elemento del complemento en cada intervalo.** Sean $a<b$. También $a-\xi<b-\xi$; por la densidad racional de orden [Corolario 12.3.2](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-3-2), existe $q\in\mathbb Q$ tal que
 
 $$

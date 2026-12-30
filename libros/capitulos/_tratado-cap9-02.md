@@ -383,7 +383,7 @@ $$
 
 ∎
 
-> **Nota fundacional.** De la acotación se utiliza un único testigo $M$ para la sucesión fija $u$, y de la nulidad un único índice para la precisión $\delta$ construida. No interviene Choice.
+> **Nota fundacional.** La acotación proporciona una cota $M$ para la sucesión fija $u$, y la nulidad proporciona un índice para la precisión $\delta$ construida. No interviene Choice.
 
 ### Corolario 9.2.5 — Producto de una sucesión de Cauchy por una sucesión nula {#ta-i-9-2-5}
 

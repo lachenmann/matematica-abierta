@@ -42,7 +42,7 @@ $$
 K\subseteq\bigcup_{i\in I}W_i.
 $$
 
-La compacidad de $K$ entrega un único conjunto finito $J\subseteq I$ tal que $K\subseteq\bigcup_{j\in J}W_j$. Tomemos ahora un $y\in f[K]$ arbitrario. Por definición de imagen existe $x\in K$ con $y=f(x)$; la cobertura finita de $K$ proporciona algún $j\in J$ con $x\in W_j$. Como $x\in K$, la identidad $K\cap W_j=A_j$ implica $x\in A_j$, es decir, $y=f(x)\in U_j$. Hemos demostrado
+La compacidad de $K$ proporciona un conjunto finito $J\subseteq I$ tal que $K\subseteq\bigcup_{j\in J}W_j$. Tomemos ahora un $y\in f[K]$ arbitrario. Por definición de imagen existe $x\in K$ con $y=f(x)$; la cobertura finita de $K$ proporciona algún $j\in J$ con $x\in W_j$. Como $x\in K$, la identidad $K\cap W_j=A_j$ implica $x\in A_j$, es decir, $y=f(x)\in U_j$. Hemos demostrado
 
 $$
 \boxed{f[K]\subseteq\bigcup_{j\in J}U_j,\qquad J\subseteq I\text{ finito}.}
@@ -118,7 +118,7 @@ $$
 
 La prueba extrae dos testigos de dos afirmaciones existenciales concretas; no selecciona una preimagen para cada valor de $f[K]$. Si $K$ fuese vacío no existirían $x_-,x_+$: por eso la no vaciedad es una hipótesis esencial, no una convención. $\square$
 
-**Caso fundamental.** Cuando $a\le b$, el intervalo $[a,b]$ es compacto por [Teorema 18.2.1](tratado-de-analisis-capitulo-18-compacidad-y-conexidad-en-la-recta.md#ta-i-18-2-1). Si además $a\le b$ garantiza que contiene al menos $a$, toda función continua $f:[a,b]\to\mathbb R$ alcanza máximo y mínimo. No se exige continuidad fuera del intervalo ni se atribuyen necesariamente esos extremos a los puntos $a,b$.
+**Caso fundamental.** Cuando $a\le b$, el intervalo $[a,b]$ es compacto por [Teorema 18.2.1](tratado-de-analisis-capitulo-18-compacidad-y-conexidad-en-la-recta.md#ta-i-18-2-1). Como $a\le b$ garantiza también que $a\in[a,b]$, toda función continua $f:[a,b]\to\mathbb R$ alcanza máximo y mínimo. No se exige continuidad fuera del intervalo ni se atribuyen necesariamente esos extremos a los puntos $a,b$.
 
 ### Corolario 18.5.5 — Separación uniforme respecto del cero {#ta-i-18-5-5}
 
@@ -146,6 +146,6 @@ $$
 
 Finalmente, [Corolario 18.5.2](tratado-de-analisis-capitulo-18-compacidad-y-conexidad-en-la-recta.md#ta-i-18-5-2) aplicado a $g$ proporciona una cota $H>0$ con $|g(x)|\le H$ para todo $x\in K$ (si las dos cotas de la imagen son $L_0,H_0$, basta tomar $H=|L_0|+|H_0|+1$). Entonces $|g(x)/f(x)|\le H/m$ para todo $x\in K$, y el cociente es acotado. Si $f>0$, su valor absoluto coincide con $f$, lo que da la formulación final. $\square$
 
-Ya tenemos un máximo y un mínimo. Para probar la continuidad uniforme necesitamos extraer de las vecindades de todos los puntos un solo radio. Una subcubierta finita volverá a servirnos, esta vez para tomar el menor de varios radios positivos.
+Ya tenemos un máximo y un mínimo. Para probar la continuidad uniforme necesitamos obtener, para cada tolerancia, un radio común a todos los puntos. Una subcubierta finita volverá a servirnos, esta vez para tomar el menor de varios radios positivos.
 
 [Demostraciones de §18.5 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C18.md#s18-5)

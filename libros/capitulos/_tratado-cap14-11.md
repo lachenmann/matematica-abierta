@@ -149,13 +149,13 @@ $$
 0\le s_n-S\le E_k-O_k=b_{2k+1}=b_{n+1}.
 $$
 
-Si $n=2k+1$, entonces $s_n=O_k\le S$. La demostración de [Lema 14.11.2](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-11-2) dio $S\le E_j$ para cada $j$; en particular $S\le E_{k+1}=s_{n+1}$. Como $E_{k+1}=O_k+b_{2k+2}$,
+Si $n=2k+1$, entonces $s_n=O_k\le S$. La cota (14.11.6) da $S\le E_j$ para cada $j$; en particular $S\le E_{k+1}=s_{n+1}$. Como $E_{k+1}=O_k+b_{2k+2}$,
 
 $$
 0\le S-s_n\le E_{k+1}-O_k=b_{2k+2}=b_{n+1}.
 $$
 
-En ambos casos $S$ se encuentra entre las dos sumas parciales consecutivas. El signo de $s_n-S$ es $(-1)^n$, de donde se obtiene la primera desigualdad de (14.11.8); la segunda se sigue de la definición de valor absoluto y de $b_{n+1}\ge0$. ∎
+En ambos casos $S$ se encuentra entre las dos sumas parciales consecutivas. Además, $(-1)^n(s_n-S)=|s_n-S|$, incluso si el error es cero. Así se obtiene la primera desigualdad de (14.11.8). La segunda se sigue de la definición de valor absoluto y de $b_{n+1}\ge0$. ∎
 
 > **Uso práctico de la estimación.** Para garantizar $|S-s_n|<\varepsilon$, basta encontrar un índice con $b_{n+1}<\varepsilon$. La mera afirmación $b_n\to0$ asegura que existen tales índices, pero no proporciona automáticamente un algoritmo para calcularlos a partir de una sucesión dada sin información efectiva.
 >

@@ -68,6 +68,8 @@ La inducción natural ([Teorema 1.1.10](tratado-de-analisis-capitulo-1-los-numer
 
 **Cobertura.** Cada $I_k(P)\subseteq[a,b]$ porque los nodos están ordenados entre los extremos. Recíprocamente, dado $t\in[a,b]$, si $t=b$ pertenece a $I_{n-1}(P)$, cuyo índice predecesor existe porque $n\ge1$. Si $t<b$, el conjunto finito no vacío $\{j\in J_n:t<x_j\}$ contiene $n$ y no contiene $0$ salvo que $t<a$, caso excluido. Su mínimo $j$ existe por el buen orden de $\mathbb N$ ([Teorema 1.6.13](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-principio-buen-orden-naturales)). Tenemos $j=S(k)$ para un único $k<n$. La minimalidad impide $t<x_k$ y la definición del conjunto da $t<x_j$, luego $x_k\le t<x_j$ y $t\in I_k(P)$. Por último, si $k+1<\ell$, entonces $x_{k+1}\le x_\ell$; los interiores de $[x_k,x_{k+1}]$ y $[x_\ell,x_{\ell+1}]$ son disjuntos. Incluso los consecutivos comparten sólo el nodo común, no un punto interior. $\square$
 
+Recíprocamente, los extremos de toda partición estricta satisfacen $a=x_0<x_n=b$, pues $n\ge1$. Así, la existencia de una partición de esta clase equivale a $a<b$.
+
 **Lectura.** La positividad de las anchuras no es una hipótesis adicional: resulta del crecimiento estricto. La suma de anchuras recupera $b-a$ porque los puntos intermedios aparecen una vez con signo positivo y otra con signo negativo. Todavía no hay función integranda ni sumas superiores o inferiores.
 
 Hay una manera de recuperar la lista de una partición si solo conservamos su conjunto de nodos. El primero es el mínimo del conjunto. Una vez retirado, el siguiente es el mínimo de los que quedan. La lista es finita y estrictamente creciente, de modo que al repetir el procedimiento recuperamos todos los nodos en su orden, y con ellos el número de subintervalos. Por eso dos particiones estrictas con el mismo conjunto de nodos son iguales. La agrupación que usemos para concatenar los subintervalos no cambia la partición.
@@ -119,6 +121,8 @@ $$
 En el último caso $k>j\ge1$, por lo que el predecesor $s$ existe y es único; además $s\le n$, de modo que $x_s$ está definido. Las tres ramas son disjuntas y cubren $J_m$. Cada valor pertenece a $I$, así que la función tipada existe mediante Separación en el producto finito apropiado, sin seleccionar representantes ni índices adicionales.
 
 Las comparaciones consecutivas de $q$ coinciden con las de $p$ salvo en las dos nuevas junturas: $q(r)=x_r<t=q(j)$ y $q(j)=t<x_j=q(S(j))$, donde $S(j)\le S(n)=m$. Los extremos siguen siendo $q(0)=a$ y $q(m)=x_n=b$. En consecuencia $Q:=\langle m,q\rangle$ es una partición. La inspección de (21.1.7) muestra que sus nodos son exactamente los antiguos junto con $t$ y que este último no estaba antes. No hay elección: $j$ es el único mínimo de un subconjunto natural especificado. $\square$
+
+Al separar la lista en $t$, conservando ese punto al final de la primera parte y al comienzo de la segunda, se obtienen particiones de $[a,t]$ y $[t,b]$. Si $t$ ya era nodo basta cortar allí la lista original. En ambos casos, al reunir las partes y escribir una sola vez el nodo común se obtiene exactamente $V(P)\cup\{t\}$.
 
 **Interpretación.** Insertar un punto divide un subintervalo $[x_r,x_j]$ en dos, sin alterar ninguno de los demás. Sus anchuras satisfacen la identidad aritmética
 

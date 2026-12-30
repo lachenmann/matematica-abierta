@@ -126,7 +126,7 @@ $$
 \tag{24.8.11}
 $$
 
-La conclusión exige identidad de centro y coincidencia en un entorno abierto; no exige que los radios o los conjuntos de convergencia completos sean idénticos *a priori*. Recíprocamente, si $a=b$ y el centro es el mismo, las sumas parciales son idénticas en toda $\mathbb R$, y las funciones suma coinciden en su dominio exacto común.
+El teorema supone que ambas series tienen el mismo centro y que sus sumas coinciden en un entorno abierto del centro contenido en ambos interiores radiales. Los radios y los conjuntos de convergencia completos no tienen que suponerse idénticos *a priori*. Recíprocamente, si $a=b$ y el centro es el mismo, las sumas parciales son idénticas en toda $\mathbb R$, y las funciones suma coinciden en su dominio exacto común.
 
 **Demostración.**
 
@@ -154,7 +154,7 @@ $$
 
 **Demostración.**
 
-Como el radio es positivo o infinito, existe un $r>0$ admisible: en el caso finito $r:=R(a,c)/2$; en el infinito, $r:=1$. Entonces $K_r=[c-r,c+r]\subseteq I$, es un intervalo cerrado no degenerado y contiene $c$. Para cada $0\le k\le N$ restringimos la función ya determinada $F_k$ del teorema 24.8.3 a $K_r$. Es continua en todo $K_r$ por [Teorema 24.5.3](tratado-de-analisis-capitulo-24-series-de-potencias.md#ta-i-24-5-3) aplicado a la serie $a^{[k]}$, y satisface $F_k'=F_{k+1}$ en su interior por (24.8.8) cuando $k<N$. Las restricciones $F_0\upharpoonright K_r,\ldots,F_N\upharpoonright K_r$ forman una cadena diferencial finita de orden $N$ en el sentido de [Definición 20.8.4](tratado-de-analisis-capitulo-20-teoremas-fundamentales-del-calculo-diferencial.md#ta-i-20-8-4); se define por restricción única para un conjunto finito de índices, sin elegir funciones.
+Como el radio es positivo o infinito, existe un $r>0$ admisible: en el caso finito $r:=R(a,c)/2$; en el infinito, $r:=1$. Fijemos ahora cualquier $r>0$ admisible. El intervalo cerrado $K_r=[c-r,c+r]\subseteq I$ es no degenerado y contiene $c$. Para cada $0\le k\le N$ restringimos la función ya determinada $F_k$ del teorema 24.8.3 a $K_r$. Es continua en todo $K_r$ por [Teorema 24.5.3](tratado-de-analisis-capitulo-24-series-de-potencias.md#ta-i-24-5-3) aplicado a la serie $a^{[k]}$, y satisface $F_k'=F_{k+1}$ en su interior por (24.8.8) cuando $k<N$. Las restricciones $F_0\upharpoonright K_r,\ldots,F_N\upharpoonright K_r$ forman una cadena diferencial finita de orden $N$ en el sentido de [Definición 20.8.4](tratado-de-analisis-capitulo-20-teoremas-fundamentales-del-calculo-diferencial.md#ta-i-20-8-4); se define por restricción única para un conjunto finito de índices, sin elegir funciones.
 
 Por [Definición 20.8.5](tratado-de-analisis-capitulo-20-teoremas-fundamentales-del-calculo-diferencial.md#ta-i-20-8-5), su polinomio de Taylor es la primera suma de (24.8.13). La recuperación (24.8.9) prueba que cada coeficiente de esa suma es exactamente $a_k$. La construcción de las sumas parciales en [Proposición 24.1.2](tratado-de-analisis-capitulo-24-series-de-potencias.md#ta-i-24-1-2) identifica el resultado con $S_N^{a,c}$ sobre toda la recta, pues ambas expresiones polinómicas definen el mismo valor para cada real. Hemos establecido una igualdad finita; la identificación de la serie de Taylor infinita con una función arbitraria deberá justificarse con el comportamiento de los restos, no sólo mediante la existencia de las derivadas. $\square$
 

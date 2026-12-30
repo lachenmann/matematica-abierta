@@ -160,7 +160,7 @@ $$
 |b_n-b_m|<\delta.
 $$
 
-Como antes, por totalidad del orden natural tomamos un único $N$ mayor o igual que ambos índices. Sean $m,n\ge N$. En el cuerpo racional,
+Como antes, por totalidad del orden natural tomamos como $N$ el mayor de ambos índices. Sean $m,n\ge N$. En el cuerpo racional,
 
 $$
 a_nb_n-a_mb_m

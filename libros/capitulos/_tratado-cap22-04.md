@@ -90,6 +90,8 @@ $$
 
 Si $r=s$, ambas integrales son cero por la convención tipada [Definición 21.6.5](tratado-de-analisis-capitulo-21-integral-de-riemann.md#ta-i-21-6-5) y la diferencia de productos extremos también es cero. Si $r<s$, [Corolario 21.6.6](tratado-de-analisis-capitulo-21-integral-de-riemann.md#ta-i-21-6-6) proporciona la integrabilidad de las restricciones de $A$ y $B$ a $[r,s]$. Las restricciones de $u,v$ son continuas en el nuevo cerrado por [Corolario 17.4.6](tratado-de-analisis-capitulo-17-continuidad.md#ta-i-17-4-6); son derivables en $(r,s)$ con derivadas dadas por las restricciones de $p,q$, respectivamente, según [Proposición 19.5.2](tratado-de-analisis-capitulo-19-diferenciacion.md#ta-i-19-5-2). La igualdad de funciones tipadas asegura que los productos puntuales de las restricciones coinciden con $A\upharpoonright[r,s]$ y $B\upharpoonright[r,s]$. Aplicar [Teorema 22.4.1](tratado-de-analisis-capitulo-22-teorema-fundamental-del-calculo.md#ta-i-22-4-1) a estas cuatro funciones restringidas produce (22.4.7). No aparece en ningún paso una integral con extremo superior menor que el inferior. $\square$
 
+La misma prueba funciona si solo se supone la integrabilidad de los dos productos sobre $[r,s]$. En efecto, se puede aplicar directamente la regla de Newton y Leibniz a la suma de sus restricciones, cuya primitiva es el producto restringido.
+
 ### Proposición 22.4.4 — Primer cálculo por integración por partes: la función identidad {#ta-i-22-4-4}
 
 Para todo intervalo no degenerado $[a,b]$ y la función identidad tipada $\iota:[a,b]\to\mathbb R$, $\iota(t)=t$, se tiene

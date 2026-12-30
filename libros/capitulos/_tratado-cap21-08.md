@@ -33,7 +33,7 @@ $$
 
 Para $a\le t\le b$, la definición de función no decreciente, aplicada a los pares $a<t$ y $t<b$ cuando sean estrictos, da $f(a)\le f(t)\le f(b)$; en caso de igualdad de argumentos, la correspondiente desigualdad es reflexiva. Así, $A=f(a)$ y $B=f(b)$ son dos cotas globales concretas. Sobre $I_k(P)=[x_k,x_{S(k)}]$ vale $f(x_k)\le f(t)\le f(x_{S(k)})$ para cada $t$. Como ambos extremos del subintervalo pertenecen a él, las dos cotas de valores se alcanzan y son respectivamente el ínfimo y el supremo; la existencia y unicidad de estos números están garantizadas por [Lema 21.2.2](tratado-de-analisis-capitulo-21-integral-de-riemann.md#ta-i-21-2-2). Esto demuestra (21.8.1).
 
-Para $f$ no creciente, las desigualdades se invierten, sus cotas globales pasan a ser $A=f(b)$ y $B=f(a)$, y los extremos locales intercambian papeles. La resta $M_k(P)-m_k(P)$ es en cada caso la diferencia positiva correspondiente, equivalente al valor absoluto de la diferencia de los valores extremos por [Definición 4.2.1](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-valor-absoluto). No se requiere continuidad en ningún nodo. $\square$
+Para $f$ no creciente, las desigualdades se invierten, sus cotas globales pasan a ser $A=f(b)$ y $B=f(a)$, y los extremos locales intercambian papeles. La resta $M_k(P)-m_k(P)$ es en cada caso la diferencia no negativa correspondiente, equivalente al valor absoluto de la diferencia de los valores extremos por [Definición 4.2.1](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-valor-absoluto). No se requiere continuidad en ningún nodo. $\square$
 
 ### Proposición 21.8.2 — Identidad telescópica y estimación de la brecha {#ta-i-21-8-2}
 
@@ -77,6 +77,8 @@ $$
 
 La comparación de sumas finitas es [Proposición 14.5.1](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-5-1). Si todas las anchuras son la misma cantidad $h$, se obtiene igualdad en la extracción del factor. En esta prueba no se afirma que exista una anchura máxima seleccionada ni se introduce notación de malla. $\square$
 
+Para una función acotada cualquiera, si $s$ es la suma de las oscilaciones de las celdas, el mismo cálculo da $G(f,P)\le\delta s$ y, con anchura constante $h$, da $G(f,P)=hs$. Solo la identificación de $s$ con $|f(b)-f(a)|$ ha usado la monotonía.
+
 **Lectura de la estimación.** No es necesario que $\omega_k(P)$ tienda a cero en la celda que contiene un salto. Lo que permanece acotado es la suma no ponderada de las oscilaciones: es exactamente la variación neta entre los dos extremos, por monotonía.
 
 ### Teorema 21.8.3 — Toda función monótona sobre un intervalo cerrado es integrable {#ta-i-21-8-3}
@@ -99,7 +101,7 @@ $$
  \tag{21.8.7}
 $$
 
-El lema [Lema 21.7.1](tratado-de-analisis-capitulo-21-integral-de-riemann.md#ta-i-21-7-1) construye una partición estricta con esas anchuras: para el $\delta$ ya fijado proporciona un único testigo finito requerido, sin elegir una sucesión de particiones. La brecha correspondiente satisface el criterio de Darboux [Teorema 21.4.2](tratado-de-analisis-capitulo-21-integral-de-riemann.md#ta-i-21-4-2), que concluye la integrabilidad. No se utilizó el corolario sobre funciones continuas, ninguna derivada ni el teorema fundamental del cálculo. $\square$
+El lema [Lema 21.7.1](tratado-de-analisis-capitulo-21-integral-de-riemann.md#ta-i-21-7-1) construye una partición estricta con esas anchuras: para el $\delta$ ya fijado basta una de esas particiones, sin elegir una sucesión de particiones. La brecha correspondiente satisface el criterio de Darboux [Teorema 21.4.2](tratado-de-analisis-capitulo-21-integral-de-riemann.md#ta-i-21-4-2), que concluye la integrabilidad. No se utilizó el corolario sobre funciones continuas, ninguna derivada ni el teorema fundamental del cálculo. $\square$
 
 ### Proposición 21.8.4 — Ejemplo explícito: una función monótona integrable con un salto {#ta-i-21-8-4}
 
@@ -128,6 +130,8 @@ $$
 
 Por la negación de la definición de continuidad relativa de [Definición 17.1.1](tratado-de-analisis-capitulo-17-continuidad.md#ta-i-17-1-1), $s_c$ no es continua en $c$. El punto $x$ se obtiene por fórmula para cada $\delta$; no hay selección de una familia numerable. $\square$
 
+El argumento por la izquierda sigue siendo válido si $a<c=b$. Las cotas y la monotonía se deducen de la misma distinción de casos para cualquier posición del umbral, aun si queda fuera de $[a,b]$ y la función es constante.
+
 ### Proposición 21.8.5 — Cálculo directo de la integral de la función escalón {#ta-i-21-8-5}
 
 Para la función $s_c:[a,b]\to\mathbb R$ de (21.8.8),
@@ -155,7 +159,9 @@ $$
  \tag{21.8.11}
 $$
 
-El encierro de la integral da $J\le b-c+h$. Si $J>b-c$, elijamos el único real explícito $h:=\frac12\min\{c-a,J-(b-c)\}>0$; entonces $h<c-a$ y $h<J-(b-c)$, de modo que $J\le b-c+h<J$, contradicción. Por totalidad del orden, $J\le b-c$. Combinando con la cota inferior concluimos (21.8.9), sin recurrir a primitivas, a sumas etiquetadas ni a un teorema de paso al límite. $\square$
+El encierro de la integral da $J\le b-c+h$. Si $J>b-c$, tomemos $h:=\frac12\min\{c-a,J-(b-c)\}>0$; entonces $h<c-a$ y $h<J-(b-c)$, de modo que $J\le b-c+h<J$, contradicción. Por totalidad del orden, $J\le b-c$. Combinando con la cota inferior concluimos (21.8.9), sin recurrir a primitivas, a sumas etiquetadas ni a un teorema de paso al límite. $\square$
+
+En $[a,c]$ la suma inferior es cero y la partición de nodos $a,c-h,c$ tiene suma superior $h$ para todo $0<h<c-a$. Luego la integral sobre ese tramo es cero, también cuando $c=b$. En $[c,b]$ la función vale uno y su integral es $b-c$, que se anula si $c=b$.
 
 En cada subintervalo hemos usado dos números, el ínfimo y el supremo de los valores de la función. ¿Cuánta información perderíamos si tomáramos un solo valor en un punto elegido dentro de cada celda?
 

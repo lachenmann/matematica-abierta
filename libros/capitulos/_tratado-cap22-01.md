@@ -58,6 +58,8 @@ $$
 
 Las restricciones sucesivas son, como funciones tipadas, respectivamente $f\upharpoonright[a,x]$ y $f\upharpoonright[x,y]$: tienen iguales dominios, codominio real y grafos. Las dos primeras integrales son entonces $F_{f,a}(y)$ y $F_{f,a}(x)$. Restarlas en el cuerpo real da (22.1.4). Si $x=y$, el último término es cero por §21.6; no se divide por $y-x$ ni se utiliza una partición estricta de un singleton. $\square$
 
+La construcción se extiende también al caso $a=b$. El único valor posible de la acumulada es la integral sobre $[a,a]$, que vale cero. Las identidades de los extremos y de los incrementos se reducen entonces a $0=0$.
+
 **Lectura.** El cambio de la acumulación entre dos extremos ordenados es la integral sobre el tramo que los separa. La igualdad es anterior a cualquier afirmación acerca de la derivada y no necesita continuidad de $f$.
 
 ### Proposición 22.1.3 — Encierro del incremento y de su cociente medio {#ta-i-22-1-3}
@@ -96,6 +98,8 @@ m(y-x)\le\int_x^y g\le M(y-x).
 $$
 
 Esto prueba (22.1.5). Como $[x,y]$ es no vacío y $f$ está acotada, [Lema 21.2.2](tratado-de-analisis-capitulo-21-integral-de-riemann.md#ta-i-21-2-2) permite tomar las cotas particulares $m=\inf f[[x,y]]$ y $M=\sup f[[x,y]]$. Dado que $y-x>0$, dividir (22.1.5) por esta anchura conserva ambas desigualdades y produce (22.1.6). No se selecciona un punto donde $f$ alcance alguno de los dos extremos; tales puntos pueden no existir. $\square$
+
+De hecho, la primera desigualdad sigue siendo válida si $x=y$, pues los tres términos se anulan. Cuando $x<y$, cualquier número $z$ que satisfaga $(y-x)z=F_{f,a}(y)-F_{f,a}(x)$ queda entre $m$ y $M$ al dividir por $y-x$.
 
 La proposición expresa el control local necesario para el futuro teorema fundamental: el cociente incremental de la acumulación está entre el ínfimo y el supremo de los valores de $f$ en el pequeño tramo, antes de tomar límite alguno.
 

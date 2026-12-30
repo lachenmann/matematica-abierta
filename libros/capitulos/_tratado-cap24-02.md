@@ -58,9 +58,9 @@ La lógica clásica garantiza que exactamente uno de los casos ocurre. En el cas
 
 Para cualquier serie real de potencias centrada en $c$ vale exactamente una de las siguientes alternativas.
 
-**(i) Radio cero.** Si $R(a,c)=0$, entonces $C(a,c)=\{c\}$.
+**(i) Radio cero.** Se tiene $R(a,c)=0$ y $C(a,c)=\{c\}$.
 
-**(ii) Radio finito positivo.** Si $R:=R(a,c)\in\mathbb R$ y $R>0$, entonces
+**(ii) Radio finito positivo.** El radio $R:=R(a,c)$ es un real positivo y para cada $x\in\mathbb R$ se cumplen las implicaciones
 
 $$
 \boxed{|x-c|<R\ \Longrightarrow\
@@ -74,7 +74,7 @@ $$
 \tag{24.2.6}
 $$
 
-**(iii) Radio infinito.** Si $R(a,c)=+\infty$, la serie converge absolutamente para todo $x\in\mathbb R$ y $C(a,c)=\mathbb R$.
+**(iii) Radio infinito.** Se tiene $R(a,c)=+\infty$, la serie converge absolutamente para todo $x\in\mathbb R$ y $C(a,c)=\mathbb R$.
 
 **Demostración.**
 
@@ -88,7 +88,7 @@ $$
 
 Por último, el caso finito se separa exhaustivamente en $R=0$ y $R>0$, pues $R\ge0$; el caso no acotado es excluyente del caso finito. Ninguna etapa emplea un conjunto de testigos escogidos de manera simultánea. $\square$
 
-**Advertencia decisiva.** Las dos desigualdades de (24.2.5)–(24.2.6) son *estrictas*. El teorema no resuelve el caso $|x-c|=R$ y no permite reemplazar $<$ por $\le$ en la afirmación de convergencia.
+**Advertencia decisiva.** Las dos desigualdades de (24.2.5)–(24.2.6) son *estrictas*. Para un radio finito positivo, el teorema no resuelve el caso $|x-c|=R$ y no permite reemplazar $<$ por $\le$ en la afirmación de convergencia.
 
 ### Corolario 24.2.5 — Forma exacta del conjunto de convergencia salvo los extremos {#ta-i-24-2-5}
 
@@ -119,7 +119,7 @@ Para cualquier centro real $c$ hay series de potencias con radio cero y con radi
 
 **Demostración.**
 
-**Radio infinito.** Tomemos $a_0=1$ y $a_n=0$ para $n\ge1$. Para cualquier real $x$, la sucesión de sumas parciales es constantemente $1$, por lo que converge absolutamente. Así $C(a,c)=\mathbb R$, las distancias admitidas son todos los reales no negativos (para $d\ge0$, basta $x=c+d$) y son no acotadas por la arquimedianidad. El radio es infinito.
+**Radio infinito.** Tomemos $a_0=1$ y $a_n=0$ para $n\ge1$. Para cualquier real $x$, las sumas parciales de la serie y las de la serie de valores absolutos valen $1$ en todos los índices. Por tanto, la serie converge absolutamente. Así $C(a,c)=\mathbb R$, las distancias admitidas son todos los reales no negativos (para $d\ge0$, basta $x=c+d$) y son no acotadas por la arquimedianidad. El radio es infinito.
 
 **Radio finito prescrito.** Fijemos $r>0$ y tomemos $a_n=(1/r)^n$ para todo $n\in\mathbb N$. La serie en $x$ es exactamente la serie geométrica de razón $(x-c)/r$, pues la regla de potencias de un producto se demuestra por la misma inducción de (24.1.13). Según la clasificación cerrada [Teorema 14.3.7](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-3-7), converge precisamente cuando $|(x-c)/r|<1$, o equivalentemente $|x-c|<r$. Por tanto $D(a,c)=[0,r)$: si $0\le d<r$, el punto explícito $c+d$ converge; y ninguna distancia $d\ge r$ lo hace. El conjunto es no vacío y está acotado, y su supremo es $r$: $r$ es cota superior y, si $b<r$, el punto medio entre $\max\{b,0\}$ y $r$ pertenece a $D$ y supera a $b$. Luego $R(a,c)=r$.
 

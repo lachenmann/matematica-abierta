@@ -87,7 +87,7 @@ La implicación 1 $\Rightarrow$ 2 es [Proposición 23.2.2](tratado-de-analisis-c
 
 Para 2 $\Rightarrow$ 1, [Lema 23.2.3](tratado-de-analisis-capitulo-23-sucesiones-y-series-de-funciones.md#ta-i-23-2-3) proporciona una función $f:E\to\mathbb R$ construida por su grafo y tal que, para cada $x\in E$, la sucesión $f_n(x)$ converge a $f(x)$. Resta demostrar la uniformidad: la convergencia puntual, por sí sola, no bastaría.
 
-Fijemos $\varepsilon>0$. La condición (23.2.1), aplicada a $\varepsilon/2$, da un único umbral $N\in\mathbb N$ tal que
+Fijemos $\varepsilon>0$. La condición (23.2.1), aplicada a $\varepsilon/2$, da un umbral común $N\in\mathbb N$ tal que
 
 $$
 |f_n(x)-f_m(x)|<\frac\varepsilon2
@@ -110,7 +110,7 @@ Es importante el orden de la prueba: $M$ puede depender de $x$, pero sólo se ut
 
 Si $g:E\to\mathbb R$ fuese otro límite uniforme, [Proposición 23.1.6](tratado-de-analisis-capitulo-23-sucesiones-y-series-de-funciones.md#ta-i-23-1-6) aplicado a ambas convergencias daría dos límites puntuales; [Proposición 23.1.4](tratado-de-analisis-capitulo-23-sucesiones-y-series-de-funciones.md#ta-i-23-1-4) implica $g=f$. $\square$
 
-**Lectura de la estrategia.** Completitud proporciona los límites numéricos y unicidad permite ensamblarlos en una función. La condición uniforme de Cauchy hace lo que la mera convergencia puntual no puede hacer: conserva un único umbral al pasar desde las diferencias $f_n-f_m$ a las diferencias $f_n-f$.
+**Lectura de la estrategia.** Completitud proporciona los límites numéricos y unicidad permite ensamblarlos en una función. La condición uniforme de Cauchy hace lo que la mera convergencia puntual no puede hacer: conserva un umbral común a todos los puntos al pasar desde las diferencias $f_n-f_m$ a las diferencias $f_n-f$.
 
 **Aplicación al ejemplo anterior.** Las funciones $x\mapsto x^n$ de [Proposición 23.1.7](tratado-de-analisis-capitulo-23-sucesiones-y-series-de-funciones.md#ta-i-23-1-7) no son uniformemente de Cauchy sobre $[0,1]$. En efecto, si lo fueran, el teorema les daría un límite uniforme; la proposición [Proposición 23.1.6](tratado-de-analisis-capitulo-23-sucesiones-y-series-de-funciones.md#ta-i-23-1-6) y la unicidad [Proposición 23.1.4](tratado-de-analisis-capitulo-23-sucesiones-y-series-de-funciones.md#ta-i-23-1-4) obligarían a que fuese la función discontinua (23.1.6), pero [Proposición 23.1.7](tratado-de-analisis-capitulo-23-sucesiones-y-series-de-funciones.md#ta-i-23-1-7) ya probó que no hay convergencia uniforme hacia ella. No hemos usado aquí el teorema todavía pendiente sobre continuidad de límites uniformes.
 

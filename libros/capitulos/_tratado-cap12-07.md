@@ -122,7 +122,7 @@ T=\Psi_{E,F}.
 }
 $$
 
-Aquí «isomorfismo de cuerpos ordenados» significa, una incrustación de cuerpos ordenados en el sentido de [Definición 4.8.1](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-incrustacion-cuerpos-ordenados) que además es biyectiva.
+Aquí «isomorfismo de cuerpos ordenados» significa una incrustación de cuerpos ordenados en el sentido de [Definición 4.8.1](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-incrustacion-cuerpos-ordenados) que además es biyectiva.
 
 **Demostración.**
 

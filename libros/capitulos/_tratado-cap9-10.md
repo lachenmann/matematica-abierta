@@ -118,7 +118,7 @@ $$
 
 ∎
 
-> **Elección.** Se usan únicamente tres representantes locales de los elementos fijos $x,y,z$ y, para una tolerancia fija $\varepsilon$, un único índice proporcionado por $a\preccurlyeq_C b$. No se seleccionan representantes ni índices de manera global.
+> **Elección.** Se usan únicamente tres representantes locales de los elementos fijos $x,y,z$ y, para una tolerancia fija $\varepsilon$, un índice proporcionado por $a\preccurlyeq_C b$. No se seleccionan representantes ni índices de manera global.
 
 ### Proposición 9.10.2 — El producto de elementos no negativos es no negativo {#ta-i-9-10-2}
 

@@ -20,7 +20,7 @@ Si $f(y)>k$, entonces $f(x_+)\ge f(y)>k=f(a)=f(b)$. Por ello $x_+$ no puede ser 
 
 Si $f(y)<k$, se tiene $f(x_-)\le f(y)<k=f(a)=f(b)$. El mismo argumento sitúa $x_-$ en $(a,b)$, donde se alcanza el mínimo global.
 
-La demostración sólo obtiene los dos puntos cuya existencia afirma Weierstrass y fija el único testigo de desviación dado; no construye una selección de extremos para una familia de funciones. $\square$
+La demostración sólo obtiene los dos puntos cuya existencia afirma Weierstrass y fija un punto donde la función difiere del valor común de los extremos; no construye una selección de extremos para una familia de funciones. $\square$
 
 **Interpretación.** La coincidencia de los valores de borde no asegura por sí sola que *ambos* extremos globales estén en el interior. Asegura algo más preciso y suficiente: si aparece un valor superior al común de los bordes, el máximo se desplaza al interior; si aparece uno inferior, lo hace el mínimo.
 
@@ -59,6 +59,8 @@ Sean $a<b$ y $f:[a,b]\to\mathbb R$ continua en $[a,b]$ y derivable en cada punto
 **Demostración.**
 
 La igualdad $f(a)=f(b)=0$ implica la tercera hipótesis de [Teorema 20.2.2](tratado-de-analisis-capitulo-20-teoremas-fundamentales-del-calculo-diferencial.md#ta-i-20-2-2); las otras dos están expresamente supuestas y el dominio es exactamente $[a,b]$. Aplicar Rolle proporciona el punto interior requerido. No se afirma que ese punto sea un cero de la función. $\square$
+
+La misma conclusión vale si $[u,v]\subseteq D$, $u<v$ y $f:D\to\mathbb R$ es continua en los puntos de $[u,v]$ y derivable en los de $(u,v)$ respecto de $D$, con $f(u)=f(v)$. En efecto, la restricción al segmento conserva la continuidad y las derivadas interiores. Rolle da un punto donde la derivada de la restricción se anula. Por unicidad, la derivada de $f$ en ese punto también es cero.
 
 ### Proposición 20.2.4 — Las tres hipótesis de Rolle no son prescindibles {#ta-i-20-2-4}
 

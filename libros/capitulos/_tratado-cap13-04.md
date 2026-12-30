@@ -122,7 +122,7 @@ $$
 
 para todo índice. Por tanto $M$ es una cota superior, $-M$ es una cota inferior y $a$ es acotada. ∎
 
-Esta formulación será especialmente útil en estimaciones: en lugar de transportar simultáneamente una cota superior y otra inferior, podremos trabajar con un único número no negativo que controle $|a_n|$.
+Esta formulación será especialmente útil en estimaciones: en lugar de transportar simultáneamente una cota superior y otra inferior, podremos trabajar con un número no negativo que controle $|a_n|$.
 
 ### Proposición 13.4.3 — Todo prefijo finito de una sucesión real está acotado {#ta-i-13-4-3}
 
@@ -326,7 +326,7 @@ $$
 |a_n|\le |\ell|+1.
 $$
 
-Por la regla de estabilidad de la eventualidad bajo implicación `TA-PRO-00176(5)`, la propiedad
+Por la regla de estabilidad de la eventualidad bajo implicación `TA-PRO-00176(2)`, la propiedad
 
 $$
 |a_n|\le |\ell|+1
