@@ -1,6 +1,6 @@
 ## 15.0. De las aproximaciones a la proximidad {#sec-ta-15-0}
 
-El Capítulo 13 estudió el acercamiento de los términos de una sucesión real a un límite. El Capítulo 14 estudió cuándo las sumas parciales de una serie poseen un límite real. Ambas teorías utilizaron desigualdades de la forma
+Al estudiar la convergencia de una sucesión, o la de las sumas parciales de una serie, usábamos una y otra vez desigualdades de la forma
 
 $$
 |x-a|<r,
@@ -8,8 +8,8 @@ $$
 
 con $x,a\in\mathbb R$ y $r>0$. Hasta ahora tales desigualdades servían para controlar procesos indexados. Podemos considerarlas también como una descripción de todos los puntos de la recta que están suficientemente cerca de un punto dado.
 
-Esta transición nos lleva a una nueva pregunta: ¿qué propiedades de un subconjunto de $\mathbb R$ se pueden describir mediante la posibilidad de permanecer dentro de él al desplazarnos una distancia suficientemente pequeña?
+Fijemos ahora un subconjunto de $\mathbb R$. Si partimos de uno de sus puntos, ¿hasta dónde podemos movernos en ambas direcciones con la seguridad de seguir dentro?
 
-Para responderla no introduciremos una topología abstracta, un espacio métrico arbitrario ni resultados sobre funciones continuas. Trabajaremos directamente con el cuerpo ordenado completo $\mathbb R$, estructuralmente fijado en §12.9. La noción de distancia que aparecerá no es un nuevo objeto primitivo: es el valor absoluto de una diferencia, ya disponible desde §4.2. Los intervalos, definidos en §4.3, permitirán interpretar inmediatamente las primeras construcciones.
+En $\mathbb R$, tal como quedó fijado en §12.9, medimos la distancia por el valor absoluto de una diferencia (§4.2). Así podremos interpretar cada una de estas desigualdades mediante un intervalo de los que definimos en §4.3.
 
-La ruta del capítulo será: proximidad y vecindades; interior y exterior; abiertos y cerrados; adherencia y acumulación; interior, clausura y frontera como operaciones sobre conjuntos; leyes de unión e intersección; descripciones secuenciales; densidad e intervalos. Los primeros pasos se desarrollarán antes de dar por supuesto cualquiera de los posteriores.
+Una misma pregunta sobre intervalos pequeños nos permitirá distinguir los puntos interiores, los exteriores y los de frontera. Para estudiar la acumulación tendremos que afinarla y preguntar si, además del centro, hay en el intervalo algún otro punto del conjunto.

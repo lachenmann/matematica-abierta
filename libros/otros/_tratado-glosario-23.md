@@ -1,3 +1,5 @@
+---
+
 ## Multiplicación racional {#gl-multiplicacion-racional}
 
 **Idea.** La multiplicación de números racionales se obtiene multiplicando numeradores entre sí y denominadores entre sí, pero esa fórmula sólo es legítima después de comprobar que no depende de los representantes elegidos.
@@ -53,5 +55,3 @@ $$
 **En el Tratado:** [Notación 3.4.4 — Unidad racional](../capitulos/tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-unidad-racional), [Proposición 3.4.5](../capitulos/tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-leyes-multiplicativas-distributivas-racionales) y [Proposición 3.4.6](../capitulos/tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-cero-uno-racionales-distintos).
 
 **Véase también:** [Cero racional](#gl-cero-racional), [Multiplicación racional](#gl-multiplicacion-racional), [Unidad multiplicativa](#gl-unidad-multiplicativa).
-
----

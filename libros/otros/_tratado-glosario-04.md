@@ -1,3 +1,5 @@
+---
+
 ## Transitividad {#gl-transitividad}
 
 **Idea.** Dos pasos consecutivos de la relación pueden comprimirse en uno.
@@ -64,7 +66,7 @@ $$
 
 **En este tratado.** ZF, junto con lógica clásica de primer orden con igualdad, constituye el fundamento ambiente. Los axiomas no se cuentan como teoremas internos. El axioma de elección no se presupone ni se utiliza silenciosamente.
 
-**En el Tratado:** [§0.1.1 — Inventario axiomático](../capitulos/tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-zf).
+**En el Tratado:** [Inventario axiomático de §0.1](../capitulos/tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-zf).
 
 **Véase también:** [Lógica clásica](#gl-logica-clasica), [Separación restringida](#gl-separacion-restringida), [Extensionalidad](#gl-extensionalidad).
 
@@ -237,5 +239,3 @@ $$
 **En el Tratado:** [Definición 0.7.1 — Preorden, orden parcial y orden total](../capitulos/tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-preorden-orden-parcial-total).
 
 **Véase también:** [Orden parcial](#gl-orden-parcial), [Reflexividad](#gl-reflexividad), [Transitividad](#gl-transitividad).
-
----

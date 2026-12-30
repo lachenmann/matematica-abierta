@@ -1,3 +1,5 @@
+---
+
 ## Función {#gl-funcion}
 
 **Idea.** Una asignación que proporciona a cada entrada exactamente una salida.
@@ -201,7 +203,7 @@ $$
 
 ## Par no ordenado {#gl-par-no-ordenado}
 
-**Idea.** Un conjunto que contiene exactamente dos objetos, sin distinguir cuál aparece “primero”.
+**Idea.** Un conjunto formado por dos objetos dados, sin distinguir cuál aparece primero; tiene un solo elemento si ambos objetos coinciden.
 
 **En este tratado.** $\{a,b\}$ denota el único conjunto cuyos elementos son exactamente $a$ y $b$. La unicidad se sigue de extensionalidad. No debe confundirse con el par ordenado, que se introducirá más adelante.
 
@@ -256,5 +258,3 @@ Esta notación no presupone que $f$ sea biyectiva y no debe confundirse con la f
 **En el Tratado:** [Definición 0.6.9 — Imagen y preimagen](../capitulos/tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-imagen-preimagen).
 
 **Véase también:** [Imagen directa](#gl-imagen-directa), [Función inversa](#gl-funcion-inversa), [Función](#gl-funcion).
-
----

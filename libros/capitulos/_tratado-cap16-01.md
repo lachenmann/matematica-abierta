@@ -2,7 +2,8 @@
 
 La noción de acumulación proporciona exactamente la disponibilidad de puntos que necesitaremos. Conviene expresarla primero sin conjuntos perforados, mediante una desigualdad.
 
-### Lema 16.1.1 — Acumulación y aproximación perforada
+### Lema 16.1.1 — Acumulación y aproximación perforada {#ta-i-16-1-1}
+
 Sean $D\subseteq\mathbb R$ y $a\in\mathbb R$. Entonces
 
 $$
@@ -13,12 +14,13 @@ $$
 $$
 
 **Demostración.**
-Por Definición §15.5.1 — Punto de acumulación y Definición §15.5.2 — Conjunto derivado o conjunto de puntos de acumulación, $a\in\operatorname{Acc}(D)$ significa que para cada $r>0$ existe un elemento de $(B_r(a)\setminus\{a\})\cap D$. Por la definición de bola (Definición §15.1.1 — Bola abierta en la recta), pertenecer a $B_r(a)$ equivale a $|x-a|<r$. Por la caracterización del valor absoluto (Proposición §4.2.2 — Propiedades elementales del valor absoluto), $x\ne a$ equivale a $|x-a|>0$. Por tanto, dicho elemento satisface simultáneamente $x\in D$ y $0<|x-a|<r$. A la inversa, un punto que cumple estas dos condiciones pertenece a la intersección perforada correspondiente. Ambas implicaciones valen para cada $r>0$, lo que prueba la equivalencia. ∎
+
+Por [Definición 15.5.1](tratado-de-analisis-capitulo-15-topologia-de-la-recta-real.md#ta-i-15-5-1) y [Definición 15.5.2](tratado-de-analisis-capitulo-15-topologia-de-la-recta-real.md#ta-i-15-5-2), $a\in\operatorname{Acc}(D)$ significa que para cada $r>0$ existe un elemento de $(B_r(a)\setminus\{a\})\cap D$. Por la definición de bola ([Definición 15.1.1](tratado-de-analisis-capitulo-15-topologia-de-la-recta-real.md#ta-i-15-1-1)), pertenecer a $B_r(a)$ equivale a $|x-a|<r$. Por la caracterización del valor absoluto ([Proposición 4.2.2](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-propiedades-elementales-valor-absoluto)), $x\ne a$ equivale a $|x-a|>0$. Por tanto, dicho elemento satisface simultáneamente $x\in D$ y $0<|x-a|<r$. A la inversa, un punto que cumple estas dos condiciones pertenece a la intersección perforada correspondiente. Ambas implicaciones valen para cada $r>0$, lo que prueba la equivalencia. ∎
 
 > **Lectura de cuantificadores.** El lema afirma $\forall r>0\,\exists x\in D$; no construye ni necesita una sucesión $x_0,x_1,\ldots$ elegida simultáneamente. Para cada radio de una prueba concreta basta obtener un punto.
 
+### Definición 16.1.2 — Límite real finito de una función {#ta-i-16-1-2}
 
-### Definición 16.1.2 — Límite real finito de una función
 Sean $D\subseteq\mathbb R$, una función $f:D\to\mathbb R$, un punto $a\in\operatorname{Acc}(D)$ y un número $L\in\mathbb R$. Diremos que $f$ tiene límite finito $L$ cuando $x$ tiende a $a$ a través del dominio $D$ si
 
 $$
@@ -42,8 +44,8 @@ La primera desigualdad, $0<|x-a|$, elimina precisamente $x=a$. No exigimos $a\in
 
 > **Traducción lógica.** Para cualquier tolerancia positiva propuesta para la salida, debe existir un margen positivo de entrada tal que *todos* los argumentos del dominio situados dentro de ese margen, excepto el centro, produzcan imágenes dentro de la tolerancia. No basta encontrar un argumento favorable ni se exige un único $\delta$ que sirva para todas las tolerancias.
 
+### Proposición 16.1.3 — Criterio mediante imágenes de bolas perforadas {#ta-i-16-1-3}
 
-### Proposición 16.1.3 — Criterio mediante imágenes de bolas perforadas
 Sean $f:D\to\mathbb R$ y $a\in\operatorname{Acc}(D)$, con $L\in\mathbb R$. La relación $\lim_{\substack{x\to a\\x\in D}} f(x)=L$ equivale a
 
 $$
@@ -53,14 +55,15 @@ f\!\left[D\cap\bigl(B_\delta(a)\setminus\{a\}\bigr)\right]
 $$
 
 **Demostración.**
-Supongamos la condición $\varepsilon$–$\delta$ y fijemos $\varepsilon>0$. Existe $\delta>0$ con la implicación definitoria para todo $x\in D$. Si $y$ pertenece a la imagen indicada, por la definición de imagen directa Definición §0.6.9 — Imagen y preimagen existe $x\in D\cap(B_\delta(a)\setminus\{a\})$ con $y=f(x)$. La pertenencia al conjunto perforado da $0<|x-a|<\delta$, y la condición del límite da $|y-L|<\varepsilon$, esto es, $y\in B_\varepsilon(L)$. Se obtiene la inclusión.
+
+Supongamos la condición $\varepsilon$–$\delta$ y fijemos $\varepsilon>0$. Existe $\delta>0$ con la implicación definitoria para todo $x\in D$. Si $y$ pertenece a la imagen indicada, por la definición de imagen directa [Definición 0.6.9](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-imagen-preimagen) existe $x\in D\cap(B_\delta(a)\setminus\{a\})$ con $y=f(x)$. La pertenencia al conjunto perforado da $0<|x-a|<\delta$, y la condición del límite da $|y-L|<\varepsilon$, esto es, $y\in B_\varepsilon(L)$. Se obtiene la inclusión.
 
 Recíprocamente, supongamos las inclusiones de imágenes. Dado $\varepsilon>0$, tomemos el $\delta>0$ suministrado por la hipótesis. Si $x\in D$ y $0<|x-a|<\delta$, entonces $x\in D\cap(B_\delta(a)\setminus\{a\})$ y su imagen pertenece a $B_\varepsilon(L)$. Esto significa $|f(x)-L|<\varepsilon$, exactamente la condición de la definición. ∎
 
 La caracterización no introduce una topología de subespacios: la intersección con $D$ aparece dentro de cada fórmula y las dos bolas son las ya definidas en la recta real.
 
+### Teorema 16.1.4 — Unicidad del límite finito {#ta-i-16-1-4}
 
-### Teorema 16.1.4 — Unicidad del límite finito
 Sean $f:D\to\mathbb R$ y $a\in\operatorname{Acc}(D)$. Si $L,M\in\mathbb R$ satisfacen
 
 $$
@@ -72,7 +75,8 @@ $$
 entonces $L=M$. Así, un límite real finito, cuando existe, está determinado de manera única.
 
 **Demostración.**
-Supongamos que $L\ne M$. La propiedad del valor absoluto Proposición §4.2.2 — Propiedades elementales del valor absoluto implica que $d:=|L-M|>0$. Definamos $\varepsilon:=d/(1+1+1)>0$, donde los unos y las operaciones corresponden al cuerpo real, sin identificar conjuntos numéricos por inclusión literal.
+
+Supongamos que $L\ne M$. La propiedad del valor absoluto [Proposición 4.2.2](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-propiedades-elementales-valor-absoluto) implica que $d:=|L-M|>0$. Definamos $\varepsilon:=d/(1+1+1)>0$, donde los unos y las operaciones corresponden al cuerpo real, sin identificar conjuntos numéricos por inclusión literal.
 
 La hipótesis de límite $L$ proporciona $\delta_L>0$ tal que
 
@@ -81,7 +85,7 @@ $$
  \quad\Longrightarrow\quad |f(x)-L|<\varepsilon.
 $$
 
-Análogamente, el límite $M$ proporciona $\delta_M>0$ con la desigualdad correspondiente para $M$. Tomemos $r:=\min\{\delta_L,\delta_M\}>0$. Como $a$ es punto de acumulación de $D$, el Lema 16.1.1 proporciona un punto $x\in D$ tal que $0<|x-a|<r$. Ambas estimaciones se aplican a ese mismo punto. Por la desigualdad triangular Teorema §4.2.3 — Desigualdad triangular,
+Análogamente, el límite $M$ proporciona $\delta_M>0$ con la desigualdad correspondiente para $M$. Tomemos $r:=\min\{\delta_L,\delta_M\}>0$. Como $a$ es punto de acumulación de $D$, el Lema 16.1.1 proporciona un punto $x\in D$ tal que $0<|x-a|<r$. Ambas estimaciones se aplican a ese mismo punto. Por la desigualdad triangular [Teorema 4.2.3](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-desigualdad-triangular),
 
 $$
 \begin{aligned}
@@ -95,8 +99,8 @@ una contradicción. Por tanto $L=M$. Los dos radios y el único punto utilizado 
 
 > **Por qué importa la acumulación.** Si $D=\{a\}$, la implicación de la definición, sin la hipótesis de acumulación, sería verdadera para todo $L$: ningún $x\in D$ cumple $0<|x-a|$. En tal caso la demostración anterior fallaría precisamente donde necesita obtener un $x$ cercano y distinto de $a$. La hipótesis no es ornamental: evita una definición vacía y hace posible la unicidad.
 
+### Proposición 16.1.5 — Carácter local y libertad del valor puntual {#ta-i-16-1-5}
 
-### Proposición 16.1.5 — Carácter local y libertad del valor puntual
 Sean $f,g:D\to\mathbb R$ dos funciones con el mismo dominio y sea $a\in\operatorname{Acc}(D)$. Supongamos que existe $r>0$ tal que
 
 $$
@@ -114,6 +118,7 @@ $$
 En particular, si $a\in D$, modificar exclusivamente el valor asignado en $a$ no modifica ningún límite finito de la función en dicho punto.
 
 **Demostración.**
+
 Supongamos que el límite de $f$ es $L$ y fijemos $\varepsilon>0$. Existe $\delta_f>0$ tal que $x\in D$ y $0<|x-a|<\delta_f$ implican $|f(x)-L|<\varepsilon$. Definamos $\delta:=\min\{\delta_f,r\}>0$. Para $x\in D$ con $0<|x-a|<\delta$ se cumplen simultáneamente $|x-a|<\delta_f$ y $|x-a|<r$. Por la hipótesis, $g(x)=f(x)$, de donde
 
 $$
@@ -130,5 +135,4 @@ $$
 
 La misma comprobación vale para la función constante cero: los valores cercanos, y no el valor en el centro, deciden el límite.
 
-
-Hemos construido el límite como una relación local no vacía, probado una caracterización con bolas y demostrado su unicidad. En la siguiente sección investigaremos qué pueden detectar las sucesiones del dominio. La implicación «límite funcional $\Rightarrow$ mismo límite a lo largo de cualquier sucesión del dominio que tienda a $a$ sin alcanzarlo» utiliza únicamente la definición; una recíproca universal para dominios arbitrarios requiere una revisión separada de los posibles selectores de puntos. No adoptaremos tácitamente `CC(\mathbb R)`.
+Probemos a examinar el límite mediante sucesiones. La implicación «límite funcional $\Rightarrow$ mismo límite a lo largo de toda sucesión del dominio que tienda a $a$ sin alcanzarlo» se desprende de la definición. Para invertirla en un dominio arbitrario habrá que averiguar cómo escoger los términos de una sucesión. Mantendremos explícita cualquier hipótesis de elección numerable `CC(\mathbb R)`.

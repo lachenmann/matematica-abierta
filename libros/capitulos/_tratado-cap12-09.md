@@ -106,7 +106,7 @@ $$
 }
 $$
 
-La construcción conjuntista ha terminado. A partir de aquí, el tratado puede estudiar análisis real sobre $\mathbb R$ distinguiendo, cuando sea necesario, la estructura matemática del modo concreto de representar sus elementos.
+En adelante podremos trabajar en $\mathbb R$ sin elegir entre cortaduras y clases de sucesiones. Si una demostración requiere una representación concreta, el isomorfismo que acabamos de construir nos permitirá transportar el resultado.
 
 $$
 \boxed{

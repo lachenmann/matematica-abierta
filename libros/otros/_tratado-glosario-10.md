@@ -1,3 +1,5 @@
+---
+
 ## Alcanzabilidad aditiva {#gl-alcanzabilidad-aditiva}
 
 **Idea.** Comparar dos naturales preguntando si el segundo puede alcanzarse desde el primero mediante la suma de algún natural.
@@ -28,9 +30,9 @@ A\subseteq\mathbb N,\ A\neq\varnothing
 A\text{ tiene mínimo}.
 $$
 
-Este resultado permite, entre otras consecuencias, obtener la inducción fuerte mediante un argumento por mínimo contraejemplo.
+En lógica clásica permite obtener la inducción fuerte por mínimo contraejemplo. El tratado demuestra la inducción fuerte por otra vía: inducción ordinaria, sin utilizar este principio.
 
-**En el Tratado:** [Teorema 1.6.12 — Principio de buen orden](../capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-principio-buen-orden-naturales).
+**En el Tratado:** [Teorema 1.6.13 — Principio de buen orden](../capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-principio-buen-orden-naturales).
 
 **Véase también:** [Mínimo](#gl-minimo), [Orden natural](#gl-orden-natural), [Inducción fuerte](#gl-induccion-fuerte).
 
@@ -48,9 +50,9 @@ $$
 
 entonces $P(n)$ vale para todo $n\in\mathbb N$.
 
-La demostración utiliza el principio de buen orden: si hubiera contraejemplos, el menor de ellos contradice la hipótesis inductiva fuerte.
+La demostración del Corolario 1.6.15 aplica inducción ordinaria a la propiedad $Q(n)\iff\forall m<n,\ P(m)$. No utiliza mínimo contraejemplo ni el principio de buen orden; conserva así la ausencia de uso sustantivo de lógica clásica declarada en la prueba.
 
-**En el Tratado:** [Corolario 1.6.13 — Inducción fuerte](../capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-induccion-fuerte).
+**En el Tratado:** [Corolario 1.6.15 — Inducción fuerte](../capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-induccion-fuerte).
 
 **Véase también:** [Principio de inducción](#gl-principio-induccion), [Buen orden](#gl-buen-orden), [Orden estricto](#gl-orden-estricto).
 
@@ -76,8 +78,6 @@ $$
 
 Así, el orden aritmético y la estructura conjuntista de los naturales coinciden.
 
-**En el Tratado:** [Definición 1.6.1 — Orden aritmético](../capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-orden-natural), [Teorema 1.6.5 — Orden total](../capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-orden-natural-total), [Proposición 1.6.8 — El orden coincide con la inclusión](../capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-orden-natural-inclusion) y [Teorema 1.6.11 — Orden estricto y pertenencia](../capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-orden-estricto-pertenencia).
+**En el Tratado:** [Definición 1.6.1 — Orden aritmético](../capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-orden-natural), [Teorema 1.6.5 — Orden total](../capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-orden-natural-total), [Proposición 1.6.9 — El orden coincide con la inclusión](../capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-orden-natural-inclusion) y [Teorema 1.6.12 — Orden estricto y pertenencia](../capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-orden-estricto-pertenencia).
 
 **Véase también:** [Alcanzabilidad aditiva](#gl-alcanzabilidad-aditiva), [Orden total](#gl-orden-total), [Orden estricto](#gl-orden-estricto), [Subconjunto](#gl-subconjunto).
-
----

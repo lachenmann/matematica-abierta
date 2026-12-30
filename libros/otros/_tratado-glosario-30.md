@@ -1,3 +1,5 @@
+---
+
 ## Intervalos acotados {#gl-intervalos-acotados}
 
 **Idea.** Un intervalo acotado recoge los elementos de un cuerpo ordenado situados entre dos extremos, incluyendo o excluyendo cada extremo según la notación utilizada.
@@ -43,5 +45,3 @@ Esta equivalencia enlaza directamente la notación de intervalos con el valor ab
 **En el Tratado:** [Proposición 4.3.3 — Intervalos centrados y valor absoluto](../capitulos/tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-intervalos-centrados-valor-absoluto).
 
 **Véase también:** [Intervalos acotados](#gl-intervalos-acotados), [Valor absoluto](#gl-valor-absoluto).
-
----

@@ -1,3 +1,5 @@
+---
+
 ## Incompletitud de $\mathbb Q$ {#gl-incompletitud-racionales}
 
 **Idea.** Un sistema ordenado puede ser muy rico localmente y aun así carecer de ciertos puntos frontera determinados por subconjuntos acotados.
@@ -45,5 +47,3 @@ Se demuestra por inducción que todo natural es exactamente par o impar. Esta di
 **En el Tratado:** [Definición 3.9.2 — Paridad natural](../capitulos/tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-paridad-natural) y [Lema 3.9.3 — Dicotomía de paridad](../capitulos/tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-dicotomia-paridad).
 
 **Véase también:** [Números naturales](#gl-numeros-naturales), [Principio de inducción](#gl-principio-induccion).
-
----

@@ -6,13 +6,13 @@ $$
 (\mathbb R_C,+_C,\cdot_C,0_C,1_C)
 $$
 
-es un cuerpo (Teorema 9.7.10 — $\mathbb R_C$ es un cuerpo), y
+es un cuerpo ([Teorema 9.7.10](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-7-10)), y
 
 $$
 (\mathbb R_C,\le_C)
 $$
 
-es un conjunto totalmente ordenado (Teorema 9.8.5 — $\le_C$ es un orden total). Falta verificar exactamente las dos compatibilidades exigidas por la definición abstracta de cuerpo ordenado Definición 4.1.1 — Cuerpo ordenado:
+es un conjunto totalmente ordenado ([Teorema 9.8.5](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-8-5)). Falta verificar exactamente las dos compatibilidades exigidas por la definición abstracta de cuerpo ordenado [Definición 4.1.1](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-cuerpo-ordenado):
 
 $$
 x\le_C y
@@ -30,7 +30,7 @@ $$
 
 La primera se transmitirá directamente desde la comparación asintótica de representantes. Para la segunda conviene aprovechar el criterio estricto ya obtenido: dos clases estrictamente positivas admiten representantes que, a partir de cierto índice, están separados de cero por márgenes racionales positivos; el producto de esos márgenes vuelve a ser positivo.
 
-### Proposición 9.10.1 — Invariancia del orden de Cauchy por traslación
+### Proposición 9.10.1 — Invariancia del orden de Cauchy por traslación {#ta-i-9-10-1}
 
 Para cualesquiera $x,y,z\in\mathbb R_C$,
 
@@ -50,7 +50,7 @@ $$
 x\le_C y.
 $$
 
-Por Proposición 9.4.4 — Representantes y criterio de igualdad de clases de Cauchy, tomemos representantes locales
+Por [Proposición 9.4.4](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-4-4), tomemos representantes locales
 
 $$
 x=[a]_C,
@@ -62,19 +62,19 @@ $$
 
 con $a,b,c\in\mathcal C_{\mathbb Q}$.
 
-El criterio de representantes de Definición 9.8.4 — Orden de Cauchy da
+El criterio de representantes de [Definición 9.8.4](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-8-4) da
 
 $$
 a\preccurlyeq_C b.
 $$
 
-Sea $\varepsilon\in\mathbb Q$ con $0<\varepsilon$. Por Definición 9.8.1 — Comparación asintótica de representantes, existe $N\in\mathbb N$ tal que, para todo $n\ge N$,
+Sea $\varepsilon\in\mathbb Q$ con $0<\varepsilon$. Por [Definición 9.8.1](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-8-1), existe $N\in\mathbb N$ tal que, para todo $n\ge N$,
 
 $$
 a_n<b_n+\varepsilon.
 $$
 
-Como $\mathbb Q$ es un cuerpo ordenado (Proposición 4.1.4 — $\mathbb Q$ es un cuerpo ordenado), la invariancia estricta por traslación de Lema 4.1.3 — Cálculo elemental de signos en un cuerpo ordenado permite sumar $c_n$ a ambos miembros:
+Como $\mathbb Q$ es un cuerpo ordenado ([Proposición 4.1.4](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-q-cuerpo-ordenado)), la invariancia estricta por traslación de [Lema 4.1.3](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-calculo-signos-cuerpo-ordenado) permite sumar $c_n$ a ambos miembros:
 
 $$
 a_n+c_n
@@ -102,7 +102,7 @@ $$
 a+c\preccurlyeq_C b+c.
 $$
 
-Las sucesiones $a+c$ y $b+c$ pertenecen a $\mathcal C_{\mathbb Q}$ por Proposición 9.5.1 — Estabilidad de $\mathcal C_{\mathbb Q}$ bajo suma y producto, y la definición de la suma en el cociente (Definición 9.5.4 — Suma y producto en $\mathbb R_C$) da
+Las sucesiones $a+c$ y $b+c$ pertenecen a $\mathcal C_{\mathbb Q}$ por [Proposición 9.5.1](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-5-1), y la definición de la suma en el cociente ([Definición 9.5.4](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-5-4)) da
 
 $$
 x+z=[a+c]_C,
@@ -110,7 +110,7 @@ x+z=[a+c]_C,
 y+z=[b+c]_C.
 $$
 
-Aplicando nuevamente Definición 9.8.4 — Orden de Cauchy, concluimos
+Aplicando nuevamente [Definición 9.8.4](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-8-4), concluimos
 
 $$
 x+z\le_C y+z.
@@ -118,7 +118,9 @@ $$
 
 ∎
 
-### Proposición 9.10.2 — El producto de elementos no negativos es no negativo
+> **Elección.** Se usan únicamente tres representantes locales de los elementos fijos $x,y,z$ y, para una tolerancia fija $\varepsilon$, un único índice proporcionado por $a\preccurlyeq_C b$. No se seleccionan representantes ni índices de manera global.
+
+### Proposición 9.10.2 — El producto de elementos no negativos es no negativo {#ta-i-9-10-2}
 
 Para cualesquiera $x,y\in\mathbb R_C$,
 
@@ -159,7 +161,7 @@ $$
 \underline{0_{\mathbb Q}}\preccurlyeq_C b.
 $$
 
-Por Teorema 8.6.3 — Toda sucesión racional de Cauchy es acotada, las dos sucesiones son acotadas. Existen racionales no negativos
+Por [Teorema 8.6.3](tratado-de-analisis-capitulo-8-sucesiones-racionales-y-aproximacion.md#ta-i-8-6-3), las dos sucesiones son acotadas. Existen racionales no negativos
 $B_a,B_b$ tales que
 
 $$
@@ -257,11 +259,12 @@ $$
 
 ∎
 
+> **Hipótesis utilizadas.** La prueba no separa los casos $x=0_C$ y $x\neq0_C$, ni utiliza
 > apartness de los factores. Sólo usa el preorder asintótico, acotación racional y decisiones de signo
-> para términos racionales individuales. Por ello no hereda la clasicidad de Lema 9.7.2 — Separación eventual respecto de cero ni de la
+> para términos racionales individuales. Por ello no hereda la clasicidad de [Lema 9.7.2](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-7-2) ni de la
 > totalidad de $\mathbb R_C$. Tampoco utiliza Choice.
 
-### Teorema 9.10.3 — $\mathbb R_C$ es un cuerpo ordenado
+### Teorema 9.10.3 — $\mathbb R_C$ es un cuerpo ordenado {#ta-i-9-10-3}
 
 Con las operaciones y el orden construidos en este capítulo,
 
@@ -274,15 +277,15 @@ $$
 
 **Demostración.**
 
-Teorema 9.7.10 — $\mathbb R_C$ es un cuerpo demuestra que
+[Teorema 9.7.10](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-7-10) demuestra que
 
 $$
 (\mathbb R_C,+_C,\cdot_C,0_C,1_C)
 $$
 
-es un cuerpo, y Teorema 9.8.5 — $\le_C$ es un orden total demuestra que $\le_C$ es un orden total sobre $\mathbb R_C$.
+es un cuerpo, y [Teorema 9.8.5](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-8-5) demuestra que $\le_C$ es un orden total sobre $\mathbb R_C$.
 
-La primera compatibilidad exigida por Definición 4.1.1 — Cuerpo ordenado,
+La primera compatibilidad exigida por [Definición 4.1.1](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-cuerpo-ordenado),
 
 $$
 x\le_C y
@@ -290,7 +293,7 @@ x\le_C y
 x+z\le_C y+z,
 $$
 
-es exactamente Proposición 9.10.1 — Invariancia del orden de Cauchy por traslación.
+es exactamente [Proposición 9.10.1](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-10-1).
 
 La segunda,
 
@@ -302,11 +305,11 @@ $$
 0_C\le_C xy,
 $$
 
-es Proposición 9.10.2 — El producto de elementos no negativos es no negativo.
+es [Proposición 9.10.2](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-10-2).
 
-Se satisfacen, por tanto, todas las condiciones de Definición 4.1.1 — Cuerpo ordenado. ∎
+Se satisfacen, por tanto, todas las condiciones de [Definición 4.1.1](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-cuerpo-ordenado). ∎
 
-### Corolario 9.10.4 — La aplicación racional es una incrustación de cuerpos ordenados
+### Corolario 9.10.4 — La aplicación racional es una incrustación de cuerpos ordenados {#ta-i-9-10-4}
 
 La función
 
@@ -316,13 +319,13 @@ $$
 q\longmapsto[\underline q]_C,
 $$
 
-es una incrustación de cuerpos ordenados en el sentido de Definición 4.8.1 — Incrustación de cuerpos ordenados.
+es una incrustación de cuerpos ordenados en el sentido de [Definición 4.8.1](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-incrustacion-cuerpos-ordenados).
 
 **Demostración.**
 
-Por Proposición 4.1.4 — $\mathbb Q$ es un cuerpo ordenado, $\mathbb Q$ es un cuerpo ordenado, y por Teorema 9.10.3 — $\mathbb R_C$ es un cuerpo ordenado, $\mathbb R_C$ también lo es.
+Por [Proposición 4.1.4](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-q-cuerpo-ordenado), $\mathbb Q$ es un cuerpo ordenado, y por [Teorema 9.10.3](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-10-3), $\mathbb R_C$ también lo es.
 
-La función $\iota_C$ fue construida en Definición 9.9.1 — Aplicación canónica de $\mathbb Q$ en $\mathbb R_C$. Proposición 9.9.2 — Igualdad de imágenes e inyectividad de $\iota_C$ demuestra que es inyectiva. Proposición 9.9.3 — Preservación de la aritmética racional establece
+La función $\iota_C$ fue construida en [Definición 9.9.1](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-9-1). [Proposición 9.9.2](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-9-2) demuestra que es inyectiva. [Proposición 9.9.3](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-9-3) establece
 
 $$
 \iota_C(0_{\mathbb Q})=0_C,
@@ -338,7 +341,7 @@ $$
 \iota_C(qr)=\iota_C(q)\iota_C(r).
 $$
 
-Finalmente, Proposición 9.9.5 — Preservación y reflexión del orden racional demuestra, para cualesquiera $q,r\in\mathbb Q$,
+Finalmente, [Proposición 9.9.5](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-9-5) demuestra, para cualesquiera $q,r\in\mathbb Q$,
 
 $$
 q\le r
@@ -346,7 +349,7 @@ q\le r
 \iota_C(q)\le_C\iota_C(r).
 $$
 
-Éstas son exactamente las condiciones de Definición 4.8.1 — Incrustación de cuerpos ordenados. ∎
+Éstas son exactamente las condiciones de [Definición 4.8.1](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-incrustacion-cuerpos-ordenados). ∎
 
 ### Lo que hemos ganado
 
@@ -369,8 +372,8 @@ $$
 
 es ahora formalmente una incrustación de cuerpos ordenados. En particular, la copia racional dentro de $\mathbb R_C$ no es una convención de escritura: es la imagen de una función inyectiva que preserva exactamente la aritmética y el orden.
 
-Desde este punto, todos los resultados abstractos demostrados en el Capítulo 4 para cuerpos ordenados pueden aplicarse legítimamente a $\mathbb R_C$: reglas de signos, positividad de inversos, invariancia estricta por traslación y multiplicación por factores positivos, valor absoluto y demás infraestructura estructural correspondiente.
+Podemos aplicar los resultados del capítulo 4 a $\mathbb R_C$: reglas de signos, positividad de inversos, invariancia estricta por traslación y multiplicación por factores positivos, y propiedades del valor absoluto.
 
 No hemos usado para ello ningún hecho de completitud de $\mathbb R_D$, ni hemos identificado los racionales con un subconjunto literal de $\mathbb R_C$, ni hemos recurrido a Choice.
 
-Con esto termina la construcción algebraica y ordenada del cuerpo de Cauchy. Lo que todavía falta para convertirlo en una completación ordenada de $\mathbb Q$ en el sentido de Definición 4.8.2 — Completación ordenada de $\mathbb Q$ es demostrar su completitud. Ése será el objeto del capítulo siguiente.
+¿Resolvimos el problema que nos llevó a abandonar los racionales? Para tener una completación ordenada de $\mathbb Q$ en el sentido de [Definición 4.8.2](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-completacion-ordenada-q) nos falta demostrar la completitud del cuerpo de Cauchy.

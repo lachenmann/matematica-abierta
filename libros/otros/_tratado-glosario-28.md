@@ -1,3 +1,5 @@
+---
+
 ## Aplicación canónica de numerales naturales {#gl-numerales-naturales-cuerpo-ordenado}
 
 **Idea.** En un cuerpo ordenado, los naturales pueden representarse internamente sumando repetidamente la unidad multiplicativa.
@@ -169,5 +171,3 @@ Si $F$ es completo, la arquimedianidad se obtiene como teorema y, por tanto, est
 **En el Tratado:** [Definición 4.1.8 — Subcuerpo primo](../capitulos/tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-subcuerpo-primo), [Proposición 4.1.9 — Minimalidad del subcuerpo primo](../capitulos/tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-minimalidad-subcuerpo-primo), [Teorema 4.5.1 — Densidad del subcuerpo primo en un cuerpo arquimediano](../capitulos/tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-densidad-subcuerpo-primo-arquimediano) y [Corolario 4.6.4 — El subcuerpo primo es denso en todo cuerpo ordenado completo](../capitulos/tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-subcuerpo-primo-denso-completo).
 
 **Véase también:** [Subcuerpo](#gl-subcuerpo), [Aplicación canónica de numerales naturales](#gl-numerales-naturales-cuerpo-ordenado), [Propiedad arquimediana](#gl-propiedad-arquimediana), [Cuerpo ordenado completo](#gl-cuerpo-ordenado-completo).
-
----

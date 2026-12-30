@@ -136,7 +136,7 @@ La primera expresión es la definición conjuntista canónica; la segunda es not
 $$
 B^A
 $$
-denota el conjunto de todas las funciones $f:A\to B$. Su existencia se demuestra dentro de ZF a partir de $\mathcal P(A\times B)$, reemplazo y separación.
+denota el conjunto de todas las funciones $f:A\to B$. Su existencia se demuestra en la Proposición 0.6.12 mediante par, unión, conjunto potencia y separación: se construye un conjunto ambiente que contiene todos los triples candidatos y se separan los que son funciones. Esta prueba no utiliza reemplazo.
 
 **En el Tratado:** [Definición 0.6.11 — Conjunto de funciones](../capitulos/tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-conjunto-funciones).
 
@@ -269,5 +269,3 @@ La escribimos $(x_i)_{i\in I}$, con $x_i:=x(i)$. Para familias de subconjuntos d
 **En el Tratado:** [Definición 0.6.16 — Familia indexada](../capitulos/tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-familia-indexada).
 
 **Véase también:** [Función](#gl-funcion), [Imagen directa](#gl-imagen-directa), [Unión](#gl-union), [Intersección](#gl-interseccion).
-
----

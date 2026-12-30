@@ -22,7 +22,7 @@ $$
 
 La definición siguiente es uno de los primeros lugares del tratado en que el orden de los cuantificadores forma parte esencial del contenido matemático.
 
-### Definición 13.3.1 — Convergencia de una sucesión real
+### Definición 13.3.1 — Convergencia de una sucesión real {#ta-i-13-3-1}
 
 Sea
 
@@ -40,7 +40,7 @@ $$
 
 vale eventualmente.
 
-Por Definición 13.2.4 — Conjunto eventual y propiedad eventual, esto significa exactamente
+Por [Definición 13.2.4](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-2-4), esto significa exactamente
 
 $$
 \boxed{
@@ -75,17 +75,17 @@ La definición contiene tres dependencias lógicas que no deben alterarse:
 > $$
 > no puede reemplazarse por «para cada $\varepsilon$ aparecen términos arbitrariamente tardíos dentro de la ventana». Esa condición permitiría que la sucesión volviera a alejarse infinitas veces. Convergencia exige permanencia eventual.
 
-> **Prueba de estrés.** Tampoco podemos colocar el cuantificador de $N$ antes del de $\varepsilon$:
+> Tampoco podemos colocar el cuantificador de $N$ antes del de $\varepsilon$:
 > $$
 > \exists N\;\forall\varepsilon>0\;\forall n\ge N.
 > $$
 > Esa condición es mucho más fuerte: en el marco clásico del tratado obligaría a que todos los términos de una cola fueran exactamente iguales a $\ell$.
 
-> **Nota fundacional.** La definición no usa Choice. Para cada precisión positiva se afirma la existencia de un umbral; no se presupone una función global $\varepsilon\mapsto N$. Si más adelante se desea empaquetar umbrales en un módulo de convergencia, eso constituye datos adicionales. Para cada $\varepsilon>0$ fijo, el conjunto de umbrales que funcionan existe por Separación, es no vacío y posee un menor elemento por Teorema 1.6.13 — Principio de buen orden. Si se empaquetan esos mínimos para todas las precisiones en una función, Replacement basta porque el valor está unívocamente determinado; no se requiere Choice. De ello no se sigue que el módulo sea computable.
+> **Nota fundacional.** La definición no usa Choice. Para cada precisión positiva se afirma la existencia de un umbral; no se presupone una función global $\varepsilon\mapsto N$. Si más adelante se desea empaquetar umbrales en un módulo de convergencia, eso constituye datos adicionales. Para cada $\varepsilon>0$ fijo, el conjunto de umbrales que funcionan existe por Separación, es no vacío y posee un menor elemento por [Teorema 1.6.13](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-principio-buen-orden-naturales). Si se empaquetan esos mínimos para todas las precisiones en una función, Replacement basta porque el valor está unívocamente determinado; no se requiere Choice. De ello no se sigue que el módulo sea computable.
 
 > **Nota estructural.** La completitud de $\mathbb R$ no interviene en la definición. La misma noción tiene sentido en cualquier cuerpo ordenado. La completitud será necesaria después para demostrar que ciertas sucesiones poseen un límite, no para explicar qué significa converger a uno ya dado.
 
-### Notación 13.3.2 — Flecha de convergencia real
+### Notación 13.3.2 — Flecha de convergencia real {#ta-i-13-3-2}
 
 Cuando $a=(a_n)$ converge a $\ell\in\mathbb R$, escribiremos
 
@@ -113,7 +113,7 @@ $$
 
 la flecha sin subíndice se reserva desde ahora para la convergencia en el $\mathbb R$ estructural de la Parte II.
 
-### Proposición 13.3.3 — Formulaciones equivalentes de la convergencia
+### Proposición 13.3.3 — Formulaciones equivalentes de la convergencia {#ta-i-13-3-3}
 
 Sea $a=(a_n)$ una sucesión real y sea $\ell\in\mathbb R$. Son equivalentes:
 
@@ -138,7 +138,7 @@ Sea $a=(a_n)$ una sucesión real y sea $\ell\in\mathbb R$. Son equivalentes:
 
 **Demostración.**
 
-La equivalencia entre (1) y (2) es exactamente la definición de convergencia junto con la definición de propiedad eventual Definición 13.2.4 — Conjunto eventual y propiedad eventual.
+La equivalencia entre (1) y (2) es exactamente la definición de convergencia junto con la definición de propiedad eventual [Definición 13.2.4](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-2-4).
 
 Para comparar (2) y (3), fijemos $\varepsilon>0$ y un índice $n$. Pondremos
 
@@ -156,13 +156,13 @@ $$
 }
 $$
 
-Supongamos primero $|x|<\varepsilon$. Por Proposición 4.2.2 — Propiedades elementales del valor absoluto (4),
+Supongamos primero $|x|<\varepsilon$. Por `TA-PRO-00071(4)`,
 
 $$
 -|x|\le x\le|x|.
 $$
 
-De $|x|<\varepsilon$ tenemos $|x|\le\varepsilon$ y $|x|\ne\varepsilon$. Por Lema 4.1.3 — Cálculo elemental de signos en un cuerpo ordenado (2),
+De $|x|<\varepsilon$ tenemos $|x|\le\varepsilon$ y $|x|\ne\varepsilon$. Por `TA-LEM-00020(2)`,
 
 $$
 -\varepsilon\le -|x|.
@@ -194,7 +194,7 @@ $$
 |x|=x<\varepsilon.
 $$
 
-Si $x\le0$, entonces $|x|=-x$. De $-\varepsilon<x$ se obtiene $-x\le\varepsilon$ por Lema 4.1.3 — Cálculo elemental de signos en un cuerpo ordenado (2). La igualdad $-x=\varepsilon$ devolvería $x=-\varepsilon$, contradiciendo la desigualdad estricta; por tanto
+Si $x\le0$, entonces $|x|=-x$. De $-\varepsilon<x$ se obtiene $-x\le\varepsilon$ por `TA-LEM-00020(2)`. La igualdad $-x=\varepsilon$ devolvería $x=-\varepsilon$, contradiciendo la desigualdad estricta; por tanto
 
 $$
 -x<\varepsilon,
@@ -212,7 +212,7 @@ $$
 -\varepsilon<a_n-\ell<\varepsilon
 $$
 
-obtenemos, por Lema 4.1.3 — Cálculo elemental de signos en un cuerpo ordenado (8),
+obtenemos, por `TA-LEM-00020(8)`,
 
 $$
 \ell-\varepsilon<a_n<\ell+\varepsilon.
@@ -220,7 +220,7 @@ $$
 
 Por tanto (2) y (3) expresan la misma propiedad eventual para cada $\varepsilon>0$.
 
-Finalmente, por la definición del intervalo abierto Definición 4.3.1 — Intervalos acotados,
+Finalmente, por la definición del intervalo abierto [Definición 4.3.1](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-intervalos-acotados),
 
 $$
 a_n\in(\ell-\varepsilon,\ell+\varepsilon)
@@ -244,7 +244,9 @@ $$
 
 La tercera y la cuarta formulación hacen especialmente visible la geometría de la recta: toda ventana abierta centrada en $\ell$, por pequeña que sea, contiene finalmente todos los términos de la sucesión.
 
-### Proposición 13.3.4 — Las sucesiones constantes convergen a su valor
+Volvamos a la pregunta de §13.2. Si un mismo índice sirviera para todas las tolerancias positivas, cada término de esa cola tendría que coincidir con el límite. En efecto, si uno de ellos distara del límite una cantidad positiva, bastaría tomar esa distancia como tolerancia para contradecir la desigualdad estricta. Recíprocamente, cuando la sucesión es constante a partir de cierto índice, ese índice sirve para todas las tolerancias respecto del valor constante.
+
+### Proposición 13.3.4 — Las sucesiones constantes convergen a su valor {#ta-i-13-3-4}
 
 Para todo $c\in\mathbb R$,
 
@@ -274,7 +276,7 @@ $$
 \varepsilon.
 $$
 
-La propiedad vale para todos los índices y, por Proposición 13.2.5 — Reglas elementales de eventualidad (1), vale eventualmente. Como $\varepsilon>0$ era arbitrario, Definición 13.3.1 — Convergencia de una sucesión real da
+La propiedad vale para todos los índices y, por `TA-PRO-00176(1)`, vale eventualmente. Como $\varepsilon>0$ era arbitrario, [Definición 13.3.1](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-3-1) da
 
 $$
 \underline c_n\to c.
@@ -284,7 +286,7 @@ $$
 
 La proposición no identifica $c$ con $\underline c$. Afirma que el proceso constante asociado a $c$ tiene a $c$ como límite.
 
-### Teorema 13.3.5 — Unicidad del límite real
+### Teorema 13.3.5 — Unicidad del límite real {#ta-i-13-3-5}
 
 Sea $a=(a_n)$ una sucesión real. Si
 
@@ -320,7 +322,7 @@ $$
 \delta:=|\ell-m|.
 $$
 
-Por Proposición 4.2.2 — Propiedades elementales del valor absoluto,
+Por [Proposición 4.2.2](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-propiedades-elementales-valor-absoluto),
 
 $$
 0\le\delta
@@ -358,7 +360,7 @@ $$
 s:=1+1.
 $$
 
-Por Lema 4.1.3 — Cálculo elemental de signos en un cuerpo ordenado (3),
+Por `TA-LEM-00020(3)`,
 
 $$
 0<1.
@@ -376,7 +378,7 @@ $$
 0<s.
 $$
 
-En particular $s\ne0$, de modo que $s^{-1}$ está definido y, por Lema 4.1.3 — Cálculo elemental de signos en un cuerpo ordenado (6),
+En particular $s\ne0$, de modo que $s^{-1}$ está definido y, por `TA-LEM-00020(6)`,
 
 $$
 0<s^{-1}.
@@ -420,7 +422,7 @@ $$
 
 valen eventualmente.
 
-Por Proposición 13.2.5 — Reglas elementales de eventualidad (3), ambas valen simultáneamente de manera eventual. Existe entonces un umbral $N\in\mathbb N$ tal que, en particular para $n=N$,
+Por `TA-PRO-00176(3)`, ambas valen simultáneamente de manera eventual. Existe entonces un umbral $N\in\mathbb N$ tal que, en particular para $n=N$,
 
 $$
 |a_N-\ell|<\varepsilon,
@@ -428,7 +430,7 @@ $$
 |a_N-m|<\varepsilon.
 $$
 
-Por la desigualdad triangular Teorema 4.2.3 — Desigualdad triangular y la simetría del valor absoluto,
+Por la desigualdad triangular [Teorema 4.2.3](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-desigualdad-triangular) y la simetría del valor absoluto,
 
 $$
 \begin{aligned}
@@ -472,9 +474,11 @@ $$
 
 ∎
 
+> **Hipótesis utilizadas.** La prueba no usa Choice. Sí utiliza lógica clásica en el último paso: a diferencia de lo ocurrido para $\mathbb Q$, no hemos establecido que la igualdad de números reales sea decidible. El argumento anterior produce constructivamente la imposibilidad de que dos candidatos distintos sean límites; convertir $\neg(\ell\ne m)$ en $\ell=m$ usa la lógica clásica declarada en el contrato fundacional.
+
 La unicidad permite pasar ahora de «un límite» a el límite de una sucesión convergente.
 
-### Notación 13.3.6 — Límite de una sucesión convergente
+### Notación 13.3.6 — Límite de una sucesión convergente {#ta-i-13-3-6}
 
 Si $a=(a_n)$ es convergente, denotaremos por
 
@@ -498,7 +502,7 @@ La expresión $n\to\infty$ pertenece a la notación de límite; no afirma que $\
 
 La notación sólo se utilizará cuando la convergencia haya sido establecida o cuando aparezca dentro de una afirmación condicional que la suponga.
 
-### Proposición 13.3.7 — Invariancia de la convergencia bajo coincidencia eventual
+### Proposición 13.3.7 — Invariancia de la convergencia bajo coincidencia eventual {#ta-i-13-3-7}
 
 Sean $a,b\in\mathbb R^{\mathbb N}$ y supongamos
 
@@ -548,7 +552,7 @@ $$
 a_n=b_n.
 $$
 
-La regla de intersección Proposición 13.2.5 — Reglas elementales de eventualidad (3) da un tramo final en el que ambas propiedades son verdaderas simultáneamente. En ese tramo,
+La regla de intersección `TA-PRO-00176(3)` da un tramo final en el que ambas propiedades son verdaderas simultáneamente. En ese tramo,
 
 $$
 |b_n-\ell|
@@ -558,7 +562,7 @@ $$
 \varepsilon.
 $$
 
-Por Proposición 13.2.5 — Reglas elementales de eventualidad (2), la propiedad
+Por `TA-PRO-00176(2)`, la propiedad
 
 $$
 |b_n-\ell|<\varepsilon
@@ -570,7 +574,7 @@ $$
 b_n\to\ell.
 $$
 
-La implicación recíproca se obtiene del mismo argumento usando la simetría de $\sim_{\mathrm{ev}}$, probada en Proposición 13.2.7 — La coincidencia eventual es una relación de equivalencia.
+La implicación recíproca se obtiene del mismo argumento usando la simetría de $\sim_{\mathrm{ev}}$, probada en [Proposición 13.2.7](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-2-7).
 
 Así, para cada $\ell$,
 
@@ -580,7 +584,7 @@ a_n\to\ell
 b_n\to\ell.
 $$
 
-Si una de las sucesiones es convergente, la otra converge al mismo número real. La última igualdad se sigue entonces de la notación introducida en Notación 13.3.6 — Límite de una sucesión convergente. ∎
+Si una de las sucesiones es convergente, la otra converge al mismo número real. La última igualdad se sigue entonces de la notación introducida en [Notación 13.3.6](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-3-6). ∎
 
 Esta proposición formaliza una de las ideas centrales del análisis secuencial:
 
@@ -590,4 +594,4 @@ $$
 }
 $$
 
-El paso siguiente será introducir la acotación de sucesiones reales y demostrar que toda sucesión convergente es acotada. Ese resultado proporcionará la infraestructura necesaria para el producto de sucesiones convergentes y para los argumentos de compacidad secuencial posteriores.
+Para acotar una sucesión convergente podemos fijar una sola tolerancia. Esto controla una cola entera. Quedan fuera de ella unos cuantos términos, y para esos podremos escoger una cota común.

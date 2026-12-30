@@ -1,6 +1,6 @@
 ## 19.0. De la variación entre dos puntos a la variación en uno {#sec-ta-19-0}
 
-La continuidad describe la proximidad de $f(x)$ a $f(a)$ cuando $x$ se aproxima a $a$. No distingue, sin embargo, la rapidez con que varían esos valores: las funciones $x\mapsto x$ y $x\mapsto x^2$ son continuas, pero sus cambios locales responden a expresiones distintas. Para medir esa variación compararemos el incremento de la función con el incremento de su argumento y estudiaremos el límite del cociente.
+Comparemos el cambio de $f(x)$ respecto de $f(a)$ cuando $x$ se acerca a $a$. En el origen, tanto $x\mapsto x$ como $x\mapsto x^2$ toman el valor cero y son continuas. Si duplicamos el incremento del argumento, el incremento de la primera se duplica y el de la segunda se cuadruplica. Para medir esa diferencia dividiremos el incremento de la función por el del argumento.
 
 La operación es local y exige precisar el dominio. Trabajaremos con $D\subseteq\mathbb R$, una función tipada $f:D\to\mathbb R$ y un punto $a\in D$. El cociente sólo existe para argumentos $x\in D$ distintos de $a$; para exigirle un límite no vacuo, $a$ deberá ser además punto de acumulación de $D$. Un punto aislado del dominio admite continuidad automática (§17.1), pero no recibirá una derivada por vacuidad.
 

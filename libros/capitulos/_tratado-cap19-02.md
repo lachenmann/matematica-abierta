@@ -8,7 +8,8 @@ $$
 
 La igualdad no se utilizará en $x=a$, donde el cociente no está definido. En el centro, la continuidad se comprobará separadamente mediante $f(a)-f(a)=0$. Además de demostrar la implicación, identificaremos una estimación cuantitativa y mostraremos que su recíproca es falsa.
 
-### Teorema 19.2.1 — Toda función derivable en un punto es continua en él
+### Teorema 19.2.1 — Toda función derivable en un punto es continua en él {#ta-i-19-2-1}
+
 Sean $D\subseteq\mathbb R$, $f:D\to\mathbb R$ y $a\in D\cap\operatorname{Acc}(D)$. Si $f$ es derivable en $a$ relativamente a $D$, entonces es continua en $a$ relativamente al mismo dominio:
 
 $$
@@ -16,6 +17,7 @@ $$
 $$
 
 **Demostración.**
+
 Sea $L:=f'(a)$. Por la definición de derivada, $q_{f,a}:D_a\to\mathbb R$ converge a $L$ cuando $x\to a$ por $D_a$. Apliquemos la definición del límite a la única tolerancia $1>0$. Existe $r>0$ tal que, para todo $x\in D$,
 
 $$
@@ -45,11 +47,12 @@ $$
 |f(x)-f(a)|<C|x-a|<C\delta\le\varepsilon.
 $$
 
-Si $x=a$, se tiene directamente $|f(a)-f(a)|=0<\varepsilon$. Por tanto, el mismo $\delta$ sirve para todos los puntos de $D$ comprendidos en la bola de radio $\delta$. Ésta es exactamente la continuidad relativa de Definición §17.1.1 — Continuidad relativa al dominio en un punto. La prueba no escoge puntos del dominio, no invoca teoremas globales y no altera el codominio de $f$. $\square$
+Si $x=a$, se tiene directamente $|f(a)-f(a)|=0<\varepsilon$. Por tanto, el mismo $\delta$ sirve para todos los puntos de $D$ comprendidos en la bola de radio $\delta$. Ésta es exactamente la continuidad relativa de [Definición 17.1.1](tratado-de-analisis-capitulo-17-continuidad.md#ta-i-17-1-1). La prueba no escoge puntos del dominio, no invoca teoremas globales y no altera el codominio de $f$. $\square$
 
 **Lectura de la prueba.** La existencia de un límite finito para las pendientes obliga a que éstas estén acotadas cerca del punto. Multiplicar esa cota por el incremento $|x-a|$, que puede hacerse arbitrariamente pequeño, controla el cambio de los valores de $f$. El carácter perforado del cociente y el carácter no perforado de la continuidad quedan conciliados al verificar aparte $x=a$.
 
-### Corolario 19.2.2 — Control lineal local respecto del centro
+### Corolario 19.2.2 — Control lineal local respecto del centro {#ta-i-19-2-2}
+
 Bajo las hipótesis del teorema, existen números $r>0$ y $C>0$ tales que
 
 $$
@@ -60,13 +63,16 @@ $$
 En particular, puede tomarse $C=|f'(a)|+1$. Esta desigualdad controla la variación respecto del punto fijo $a$; no afirma todavía que $|f(x)-f(y)|\le C|x-y|$ para cualesquiera dos puntos próximos $x,y$.
 
 **Demostración.**
+
 Tomemos $L=f'(a)$ y apliquemos la condición de derivabilidad con tolerancia $1$. Existe $r>0$ tal que $0<|x-a|<r$ implica $|q_{f,a}(x)-L|<1$. La desigualdad triangular proporciona $|q_{f,a}(x)|<|L|+1=C$, de modo que $|f(x)-f(a)|<C|x-a|$ cuando $x\ne a$. Para $x=a$, ambos miembros de la desigualdad no estricta son cero. Así, un mismo $r$ y un mismo $C$ funcionan para todos los puntos indicados, sin seleccionar radios para una familia de centros. $\square$
 
-### Proposición 19.2.3 — La continuidad no implica derivabilidad
+### Proposición 19.2.3 — La continuidad no implica derivabilidad {#ta-i-19-2-3}
+
 La función $g:\mathbb R\to\mathbb R$ definida por $g(x)=|x|$ es continua en todo punto de $\mathbb R$, pero no es derivable en $0$.
 
 **Demostración.**
-El valor absoluto determina una función tipada $g:\mathbb R\to\mathbb R$ por Separación en $\mathbb R\times\mathbb R$. Para cualesquiera $x,y\in\mathbb R$, la desigualdad triangular inversa Corolario §4.2.4 — Desigualdad triangular inversa da
+
+El valor absoluto determina una función tipada $g:\mathbb R\to\mathbb R$ por Separación en $\mathbb R\times\mathbb R$. Para cualesquiera $x,y\in\mathbb R$, la desigualdad triangular inversa [Corolario 4.2.4](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-desigualdad-triangular-inversa) da
 
 $$
 \bigl||x|-|y|\bigr|\le |x-y|.
@@ -74,7 +80,7 @@ $$
 
 Dado $a\in\mathbb R$ y $\varepsilon>0$, el radio $\delta=\varepsilon$ prueba que $|x-a|<\delta$ implica $|g(x)-g(a)|\le|x-a|<\varepsilon$. Luego $g$ es continua en todos los puntos, en particular en $0$.
 
-Además, $0\in\operatorname{Acc}(\mathbb R)$: para cada $r>0$, $r/2\in\mathbb R$ cumple $0<|r/2|<r$. Supongamos, para obtener una contradicción, que $g$ fuera derivable en $0$, con derivada $L\in\mathbb R$. Al aplicar Definición §19.1.3 — Derivabilidad en un punto con $\varepsilon=1/2$, habría un $\delta>0$ tal que
+Además, $0\in\operatorname{Acc}(\mathbb R)$: para cada $r>0$, $r/2\in\mathbb R$ cumple $0<|r/2|<r$. Supongamos, para obtener una contradicción, que $g$ fuera derivable en $0$, con derivada $L\in\mathbb R$. Al aplicar [Definición 19.1.3](tratado-de-analisis-capitulo-19-diferenciacion.md#ta-i-19-1-3) con $\varepsilon=1/2$, habría un $\delta>0$ tal que
 
 $$
 0<|x|<\delta\quad\Longrightarrow\quad
@@ -97,4 +103,4 @@ contradicción. Así, $g'(0)$ no está definido. Se han construido dos testigos 
 
 **Interpretación.** La continuidad permite cambios que se anulan al acercarnos al punto, pero no impone una única pendiente límite. En $g(x)=|x|$, las pendientes secantes calculadas desde argumentos positivos y negativos son incompatibles. La implicación demostrada en el teorema es estricta.
 
-**Transición.** La estimación del error de §19.1.4 permite ahora una descripción más precisa: una derivada existente es el coeficiente de una aproximación afín cuyo error es pequeño en comparación con $|x-a|$. Éste será el contenido de §19.3, antes de formular las reglas de derivación.
+La estimación de §19.1.4 permite separar el término lineal de un error que, dividido por $|x-a|$, tiende a cero. Veremos que esa descomposición determina la derivada de manera única.

@@ -1,3 +1,5 @@
+---
+
 ## Asociatividad del producto {#gl-asociatividad-producto}
 
 **Idea.** Al multiplicar tres naturales, la forma de agrupar los factores no modifica el resultado.
@@ -111,5 +113,3 @@ $$
 **En el Tratado:** [Proposición 1.5.4 — Leyes de la unidad](../capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-unidad-producto).
 
 **Véase también:** [Multiplicación natural](#gl-multiplicacion-natural), [Uno](#gl-uno).
-
----

@@ -1,10 +1,10 @@
 ## 11.4. Preservación de suma y producto {#sec-ta-11-4}
 
-La aplicación $\Phi$ ya está definida sobre todo $\mathbb R_C$, pero hasta aquí sólo sabemos cómo leer su valor a partir de un representante. Antes de comparar operaciones conviene eliminar también esa dependencia expositiva: la cortadura $\Phi(x)$ puede reconocerse directamente a partir de la posición de $x$ respecto de la copia racional en $\mathbb R_C$.
+Para comparar las operaciones de ambos cuerpos conviene describir $\Phi(x)$ sin recurrir a un representante de $x$. Bastará conocer la posición de $x$ respecto de los racionales incrustados en $\mathbb R_C$.
 
-Este criterio será el puente entre las dos aritméticas. Para la suma permitirá traducir la pertenencia a una suma de cortaduras en una desigualdad en $\mathbb R_C$ y volver de ella mediante densidad racional. Para el producto habrá que respetar una dificultad adicional ya presente en el Capítulo 6: la multiplicación de Dedekind se construyó primero sobre cortaduras estrictamente positivas y sólo después se extendió por signos. Seguiremos exactamente ese orden.
+Esta descripción permitirá traducir la pertenencia a una suma de cortaduras en una desigualdad y, mediante la densidad racional, recorrer el camino inverso. Para el producto seguiremos el orden del capítulo 6. Primero trataremos las cortaduras estrictamente positivas y luego distinguiremos los signos de los factores.
 
-### Lema 11.4.1 — Traza racional de $\Phi(x)$
+### Lema 11.4.1 — Traza racional de $\Phi(x)$ {#ta-i-11-4-1}
 
 Para todo $x\in\mathbb R_C$ y todo $q\in\mathbb Q$,
 
@@ -18,19 +18,19 @@ $$
 
 **Demostración.**
 
-Fijemos $x\in\mathbb R_C$. Por Proposición 9.4.4 — Representantes y criterio de igualdad de clases de Cauchy existe una sucesión $a\in\mathcal C_{\mathbb Q}$ tal que
+Fijemos $x\in\mathbb R_C$. Por [Proposición 9.4.4](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-4-4) existe una sucesión $a\in\mathcal C_{\mathbb Q}$ tal que
 
 $$
 x=[a]_C.
 $$
 
-Para este representante local, Definición 11.3.1 — Aplicación canónica de Cauchy a Dedekind da
+Para este representante local, [Definición 11.3.1](tratado-de-analisis-capitulo-11-dedekind-y-cauchy.md#ta-i-11-3-1) da
 
 $$
 \Phi(x)=\Phi([a]_C)=\mathcal L_C(a).
 $$
 
-Por Proposición 11.1.2 — Caracterización mediante el orden de $\mathbb R_C$, para todo $q\in\mathbb Q$,
+Por [Proposición 11.1.2](tratado-de-analisis-capitulo-11-dedekind-y-cauchy.md#ta-i-11-1-2), para todo $q\in\mathbb Q$,
 
 $$
 q\in\mathcal L_C(a)
@@ -48,9 +48,11 @@ $$
 
 ∎
 
-El lema muestra que $\Phi(x)$ es exactamente la traza racional inferior de $x$ dentro del cuerpo de Cauchy. Esta descripción no identifica los modelos: el miembro izquierdo es pertenencia a una cortadura de $\mathbb R_D$ y el derecho es una desigualdad en $\mathbb R_C$.
+> **Elección.** El representante $a$ se toma únicamente después de fijar un elemento concreto $x$. No se construye una sección de la proyección $\mathcal C_{\mathbb Q}\to\mathbb R_C$. El enunciado final ya no contiene representantes. `choice-use: none`.
 
-### Proposición 11.4.2 — Preservación de la suma
+El lado izquierdo de la equivalencia expresa la pertenencia a una cortadura y el derecho, una desigualdad en $\mathbb R_C$. Llamaremos a $\Phi(x)$ la traza racional inferior de $x$.
+
+### Proposición 11.4.2 — Preservación de la suma {#ta-i-11-4-2}
 
 Para todos $x,y\in\mathbb R_C$,
 
@@ -62,7 +64,7 @@ $$
 
 **Demostración.**
 
-Demostraremos igualdad de cortaduras por extensionalidad. Fijemos $r\in\mathbb Q$.
+Demostraremos la igualdad de las cortaduras por extensionalidad. Fijemos $r\in\mathbb Q$.
 
 Supongamos primero
 
@@ -70,7 +72,7 @@ $$
 r\in\Phi(x)+_D\Phi(y).
 $$
 
-Por Definición 6.1.4 — Adición de Dedekind y Definición 6.1.2 — Conjunto suma de dos cortaduras, existen $p,q\in\mathbb Q$ tales que
+Por [Definición 6.1.4](tratado-de-analisis-capitulo-6-aritmetica-de-las-cortaduras.md#ta-i-6-1-4) y [Definición 6.1.2](tratado-de-analisis-capitulo-6-aritmetica-de-las-cortaduras.md#ta-i-6-1-2), existen $p,q\in\mathbb Q$ tales que
 
 $$
 p\in\Phi(x),
@@ -88,13 +90,13 @@ $$
 \iota_C(q)<_C y.
 $$
 
-Como $\mathbb R_C$ es un cuerpo ordenado (Teorema 9.10.3 — $\mathbb R_C$ es un cuerpo ordenado), la invariancia estricta por traslación permite sumar las desigualdades y obtener
+Como $\mathbb R_C$ es un cuerpo ordenado ([Teorema 9.10.3](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-10-3)), la invariancia estricta por traslación permite sumar las desigualdades y obtener
 
 $$
 \iota_C(p)+\iota_C(q)<_C x+y.
 $$
 
-Por Proposición 9.9.3 — Preservación de la aritmética racional, $\iota_C$ preserva la suma racional, de modo que
+Por [Proposición 9.9.3](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-9-3), $\iota_C$ preserva la suma racional, de modo que
 
 $$
 \iota_C(r)
@@ -105,7 +107,7 @@ $$
 <_C x+y.
 $$
 
-Aplicando Lema 11.4.1 — Traza racional de $\Phi(x)$ a $x+y$,
+Aplicando [Lema 11.4.1](tratado-de-analisis-capitulo-11-dedekind-y-cauchy.md#ta-i-11-4-1) a $x+y$,
 
 $$
 r\in\Phi(x+y).
@@ -135,7 +137,7 @@ $$
 \iota_C(r)-y<_C x.
 $$
 
-La densidad de la copia racional, Corolario 10.6.2 — Densidad de la copia racional en $\mathbb R_C$, proporciona un racional $p\in\mathbb Q$ tal que
+La densidad de la copia racional, [Corolario 10.6.2](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-6-2), proporciona un racional $p\in\mathbb Q$ tal que
 
 $$
 \iota_C(r)-y
@@ -162,7 +164,7 @@ $$
 <_C y.
 $$
 
-Por Lema 11.4.1 — Traza racional de $\Phi(x)$,
+Por [Lema 11.4.1](tratado-de-analisis-capitulo-11-dedekind-y-cauchy.md#ta-i-11-4-1),
 
 $$
 p\in\Phi(x),
@@ -182,11 +184,13 @@ $$
 r\in\Phi(x)+_D\Phi(y).
 $$
 
-Hemos probado ambas inclusiones; Teorema 0.2.4 — Criterio extensional por doble inclusión da la igualdad de cortaduras.
+Hemos probado ambas inclusiones. La igualdad de las cortaduras se sigue de [Teorema 0.2.4](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-i-0-2-4).
 
 ∎
 
-### Corolario 11.4.3 — Preservación del cero y del opuesto
+> **Elección.** Para un racional fijo $r$ en la inclusión recíproca se usa una sola aplicación de densidad para obtener un racional intermedio $p$; después $q=r-p$ queda determinado. No se eligen simultáneamente descomposiciones para todos los racionales. `choice-use: none`.
+
+### Corolario 11.4.3 — Preservación del cero y del opuesto {#ta-i-11-4-3}
 
 Para todo $x\in\mathbb R_C$,
 
@@ -206,7 +210,7 @@ $$
 
 **Demostración.**
 
-Para la primera igualdad, sea $q\in\mathbb Q$. Por Lema 11.4.1 — Traza racional de $\Phi(x)$,
+Para la primera igualdad, sea $q\in\mathbb Q$. Por [Lema 11.4.1](tratado-de-analisis-capitulo-11-dedekind-y-cauchy.md#ta-i-11-4-1),
 
 $$
 q\in\Phi(0_C)
@@ -214,7 +218,7 @@ q\in\Phi(0_C)
 \iota_C(q)<_C0_C.
 $$
 
-Como $\iota_C(0_{\mathbb Q})=0_C$ por Proposición 9.9.3 — Preservación de la aritmética racional y $\iota_C$ refleja el orden estricto por Proposición 9.9.5 — Preservación y reflexión del orden racional,
+Como $\iota_C(0_{\mathbb Q})=0_C$ por [Proposición 9.9.3](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-9-3) y $\iota_C$ refleja el orden estricto por [Proposición 9.9.5](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-9-5),
 
 $$
 \iota_C(q)<_C0_C
@@ -222,7 +226,7 @@ $$
 q<0_{\mathbb Q}.
 $$
 
-La última condición equivale a $q\in0_D$ por Definición 6.2.1 — Cero de Dedekind. Por extensionalidad,
+La última condición equivale a $q\in0_D$ por [Definición 6.2.1](tratado-de-analisis-capitulo-6-aritmetica-de-las-cortaduras.md#ta-i-6-2-1). Por extensionalidad,
 
 $$
 \Phi(0_C)=0_D.
@@ -246,7 +250,7 @@ $$
 \Phi(x)+_D(-_D\Phi(x))=0_D.
 $$
 
-La cancelación aditiva en $\mathbb R_D$, Proposición 6.3.11 — Cancelación aditiva en $\mathbb R_D$, implica
+La cancelación aditiva en $\mathbb R_D$, [Proposición 6.3.11](tratado-de-analisis-capitulo-6-aritmetica-de-las-cortaduras.md#ta-i-6-3-11), implica
 
 $$
 \Phi(-x)=-_D\Phi(x).
@@ -254,9 +258,9 @@ $$
 
 ∎
 
-Este corolario no introduce una comparación general de órdenes entre los dos modelos. Registra únicamente las dos identidades algebraicas que serán necesarias para extender el producto desde el cono positivo a todos los signos.
+Usaremos estas dos identidades al extender la ley del producto a los factores nulos y negativos.
 
-### Lema 11.4.4 — Preservación del producto en el cono positivo
+### Lema 11.4.4 — Preservación del producto en el cono positivo {#ta-i-11-4-4}
 
 Sean $x,y\in\mathbb R_C$ tales que
 
@@ -282,13 +286,13 @@ $$
 
 **Demostración.**
 
-Como $\iota_C(0_{\mathbb Q})=0_C<_Cx$, Lema 11.4.1 — Traza racional de $\Phi(x)$ da
+Como $\iota_C(0_{\mathbb Q})=0_C<_Cx$, [Lema 11.4.1](tratado-de-analisis-capitulo-11-dedekind-y-cauchy.md#ta-i-11-4-1) da
 
 $$
 0_{\mathbb Q}\in\Phi(x).
 $$
 
-Por Lema 6.4.2 — Caracterizaciones de la positividad, esto equivale a
+Por [Lema 6.4.2](tratado-de-analisis-capitulo-6-aritmetica-de-las-cortaduras.md#ta-i-6-4-2), esto equivale a
 
 $$
 0_D<_D\Phi(x).
@@ -300,7 +304,7 @@ $$
 0_D<_D\Phi(y).
 $$
 
-Por tanto ambos factores pertenecen a $\mathbb R_D^{>0}$ y el producto $\cdot_D^+$ está legítimamente definido.
+Por tanto, ambos factores pertenecen a $\mathbb R_D^{>0}$ y podemos aplicarles la operación $\cdot_D^+$.
 
 Probemos ahora la igualdad por extensionalidad. Fijemos $r\in\mathbb Q$.
 
@@ -310,7 +314,7 @@ $$
 r\in\Phi(x)\cdot_D^+\Phi(y).
 $$
 
-Por Definición 6.4.4 — Candidato a producto positivo, existen racionales $p,q$ tales que
+Por [Definición 6.4.4](tratado-de-analisis-capitulo-6-aritmetica-de-las-cortaduras.md#ta-i-6-4-4), existen racionales $p,q$ tales que
 
 $$
 0<p,
@@ -324,7 +328,7 @@ q\in\Phi(y),
 r<pq.
 $$
 
-Por Lema 11.4.1 — Traza racional de $\Phi(x)$,
+Por [Lema 11.4.1](tratado-de-analisis-capitulo-11-dedekind-y-cauchy.md#ta-i-11-4-1),
 
 $$
 \iota_C(p)<_Cx,
@@ -332,7 +336,7 @@ $$
 \iota_C(q)<_Cy.
 $$
 
-Como $p,q>0$ y $\iota_C$ preserva el orden, ambos $\iota_C(p)$ y $\iota_C(q)$ son positivos. En el cuerpo ordenado $\mathbb R_C$ podemos multiplicar sucesivamente por factores positivos:
+Como $p,q>0$ y $\iota_C$ preserva el orden, tanto $\iota_C(p)$ como $\iota_C(q)$ son positivos. Al multiplicar sucesivamente por factores positivos en el cuerpo ordenado $\mathbb R_C$, obtenemos
 
 $$
 \iota_C(p)\iota_C(q)
@@ -342,7 +346,7 @@ x\iota_C(q)
 xy.
 $$
 
-Además, de $r<pq$ y Proposición 9.9.3 — Preservación de la aritmética racional–Proposición 9.9.5 — Preservación y reflexión del orden racional se obtiene
+Además, de $r<pq$, por [Proposición 9.9.3](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-9-3) y [Proposición 9.9.5](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-9-5), se obtiene
 
 $$
 \iota_C(r)
@@ -358,7 +362,7 @@ $$
 \iota_C(r)<_Cxy,
 $$
 
-y Lema 11.4.1 — Traza racional de $\Phi(x)$ da
+y [Lema 11.4.1](tratado-de-analisis-capitulo-11-dedekind-y-cauchy.md#ta-i-11-4-1) da
 
 $$
 r\in\Phi(xy).
@@ -404,13 +408,13 @@ $$
 r<pq.
 $$
 
-El lema de traza racional da $p\in\Phi(x)$ y $q\in\Phi(y)$; por Definición 6.4.4 — Candidato a producto positivo,
+El lema de traza racional da $p\in\Phi(x)$ y $q\in\Phi(y)$; por [Definición 6.4.4](tratado-de-analisis-capitulo-6-aritmetica-de-las-cortaduras.md#ta-i-6-4-4),
 
 $$
 r\in\Phi(x)\cdot_D^+\Phi(y).
 $$
 
-**Caso 2: $0<r$.** Como $y>0_C$, su inverso es positivo por Lema 4.1.3 — Cálculo elemental de signos en un cuerpo ordenado. Multiplicando
+**Caso 2: $0<r$.** Como $y>0_C$, su inverso es positivo por [Lema 4.1.3](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-calculo-signos-cuerpo-ordenado). Multiplicando
 
 $$
 \iota_C(r)<_Cxy
@@ -470,7 +474,7 @@ $$
 r<pq.
 $$
 
-Además, las desigualdades $\iota_C(p)<_Cx$ y $\iota_C(q)<_Cy$ implican, por Lema 11.4.1 — Traza racional de $\Phi(x)$,
+Además, las desigualdades $\iota_C(p)<_Cx$ y $\iota_C(q)<_Cy$ implican, por [Lema 11.4.1](tratado-de-analisis-capitulo-11-dedekind-y-cauchy.md#ta-i-11-4-1),
 
 $$
 p\in\Phi(x),
@@ -478,7 +482,7 @@ p\in\Phi(x),
 q\in\Phi(y).
 $$
 
-Por Definición 6.4.4 — Candidato a producto positivo, nuevamente
+Por [Definición 6.4.4](tratado-de-analisis-capitulo-6-aritmetica-de-las-cortaduras.md#ta-i-6-4-4), nuevamente
 
 $$
 r\in\Phi(x)\cdot_D^+\Phi(y).
@@ -492,9 +496,11 @@ $$
 
 ∎
 
-La demostración anterior es la única parte realmente analítica de la compatibilidad multiplicativa: expresa que todo racional situado bajo $xy$ queda por debajo de algún producto $pq$ con $0<p<x$ y $0<q<y$, donde las comparaciones se entienden a través de $\iota_C$.
+> **Elección.** En ambos casos se aplica dos veces la densidad para un $r$ fijo. Cuando $r>0$, la segunda aplicación depende del primer racional obtenido. El argumento es local y no requiere reunir las parejas de testigos en una familia. `choice-use: none`.
 
-### Proposición 11.4.5 — Preservación del producto
+El paso decisivo de la inclusión recíproca ha sido encontrar racionales positivos $p,q$ que satisfagan simultáneamente $\iota_C(p)<_Cx$, $\iota_C(q)<_Cy$ y $r<pq$.
+
+### Proposición 11.4.5 — Preservación del producto {#ta-i-11-4-5}
 
 Para todos $x,y\in\mathbb R_C$,
 
@@ -506,15 +512,15 @@ $$
 
 **Demostración.**
 
-Como $\mathbb R_C$ es un cuerpo ordenado, cada factor es negativo, nulo o positivo. Distinguimos los casos exigidos por la propia definición signada del producto de Dedekind.
+Como $\mathbb R_C$ es un cuerpo ordenado, cada factor es negativo, nulo o positivo. Sigamos la definición del producto de Dedekind según los signos de los factores.
 
-**1. Algún factor es nulo.** Si, por ejemplo, $x=0_C$, entonces $xy=0_C$ y, por Corolario 11.4.3 — Preservación del cero y del opuesto,
+**1. Algún factor es nulo.** Si, por ejemplo, $x=0_C$, entonces $xy=0_C$ y, por [Corolario 11.4.3](tratado-de-analisis-capitulo-11-dedekind-y-cauchy.md#ta-i-11-4-3),
 
 $$
 \Phi(xy)=0_D=\Phi(x).
 $$
 
-Como $\Phi(x)=0_D$, la rama nula de Definición 6.5.4 — Producto signado candidato–Definición 6.5.6 — Multiplicación de Dedekind da
+Como $\Phi(x)=0_D$, por [Definición 6.5.4](tratado-de-analisis-capitulo-6-aritmetica-de-las-cortaduras.md#ta-i-6-5-4) y [Definición 6.5.6](tratado-de-analisis-capitulo-6-aritmetica-de-las-cortaduras.md#ta-i-6-5-6) el producto vale cero, de modo que
 
 $$
 \Phi(x)\cdot_D\Phi(y)=0_D.
@@ -522,13 +528,13 @@ $$
 
 El caso $y=0_C$ es idéntico.
 
-**2. Ambos factores son positivos.** Si $0_C<_Cx$ y $0_C<_Cy$, Lema 11.4.4 — Preservación del producto en el cono positivo da
+**2. Ambos factores son positivos.** Si $0_C<_Cx$ y $0_C<_Cy$, [Lema 11.4.4](tratado-de-analisis-capitulo-11-dedekind-y-cauchy.md#ta-i-11-4-4) da
 
 $$
 \Phi(xy)=\Phi(x)\cdot_D^+\Phi(y),
 $$
 
-con $\Phi(x),\Phi(y)>_D0_D$. En esta rama, Definición 6.5.6 — Multiplicación de Dedekind coincide con el producto positivo, por lo que
+con $\Phi(x),\Phi(y)>_D0_D$. En esta rama, [Definición 6.5.6](tratado-de-analisis-capitulo-6-aritmetica-de-las-cortaduras.md#ta-i-6-5-6) coincide con el producto positivo, por lo que
 
 $$
 \Phi(xy)=\Phi(x)\cdot_D\Phi(y).
@@ -542,13 +548,13 @@ x<_C0_C,
 y<_C0_C.
 $$
 
-Por Lema 4.1.3 — Cálculo elemental de signos en un cuerpo ordenado, $-x$ y $-y$ son positivos, y Lema 4.1.2 — Identidades algebraicas elementales en un cuerpo da
+Por [Lema 4.1.3](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-calculo-signos-cuerpo-ordenado), $-x$ y $-y$ son positivos, y [Lema 4.1.2](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-identidades-elementales-cuerpo) da
 
 $$
 xy=(-x)(-y).
 $$
 
-Aplicando el caso positivo y después Corolario 11.4.3 — Preservación del cero y del opuesto,
+Aplicando el caso positivo y después [Corolario 11.4.3](tratado-de-analisis-capitulo-11-dedekind-y-cauchy.md#ta-i-11-4-3),
 
 $$
 \begin{aligned}
@@ -559,7 +565,7 @@ $$
 \end{aligned}
 $$
 
-Además, $\Phi(-x)$ y $\Phi(-y)$ son positivas por Lema 11.4.4 — Preservación del producto en el cono positivo; como
+Además, $\Phi(-x)$ y $\Phi(-y)$ son positivas por [Lema 11.4.4](tratado-de-analisis-capitulo-11-dedekind-y-cauchy.md#ta-i-11-4-4); como
 
 $$
 \Phi(-x)=-_D\Phi(x),
@@ -567,7 +573,7 @@ $$
 \Phi(-y)=-_D\Phi(y),
 $$
 
-Lema 6.5.3 — El opuesto intercambia los signos implica que $\Phi(x)$ y $\Phi(y)$ son negativas. La rama «negativo por negativo» de Definición 6.5.4 — Producto signado candidato es precisamente
+[Lema 6.5.3](tratado-de-analisis-capitulo-6-aritmetica-de-las-cortaduras.md#ta-i-6-5-3) implica que $\Phi(x)$ y $\Phi(y)$ son negativas. La rama «negativo por negativo» de [Definición 6.5.4](tratado-de-analisis-capitulo-6-aritmetica-de-las-cortaduras.md#ta-i-6-5-4) es precisamente
 
 $$
 \Phi(x)\cdot_D\Phi(y)
@@ -591,7 +597,7 @@ $$
 xy=-\bigl(x(-y)\bigr)
 $$
 
-por Lema 4.1.2 — Identidades algebraicas elementales en un cuerpo. Utilizando sucesivamente la preservación del opuesto y el caso positivo,
+por [Lema 4.1.2](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-identidades-elementales-cuerpo). Utilizando sucesivamente la preservación del opuesto y el caso positivo,
 
 $$
 \begin{aligned}
@@ -603,7 +609,7 @@ $$
 \end{aligned}
 $$
 
-Aquí $\Phi(x)>_D0_D$ y $\Phi(-y)=-_D\Phi(y)>_D0_D$, de donde Lema 6.5.3 — El opuesto intercambia los signos da $\Phi(y)<_D0_D$. La expresión final es exactamente la rama «positivo por negativo» de Definición 6.5.4 — Producto signado candidato, y por tanto
+Aquí $\Phi(x)>_D0_D$ y $\Phi(-y)=-_D\Phi(y)>_D0_D$, de donde [Lema 6.5.3](tratado-de-analisis-capitulo-6-aritmetica-de-las-cortaduras.md#ta-i-6-5-3) da $\Phi(y)<_D0_D$. La expresión final es exactamente la rama «positivo por negativo» de [Definición 6.5.4](tratado-de-analisis-capitulo-6-aritmetica-de-las-cortaduras.md#ta-i-6-5-4), y por tanto
 
 $$
 \Phi(xy)=\Phi(x)\cdot_D\Phi(y).
@@ -623,7 +629,7 @@ $$
 xy=-\bigl((-x)y\bigr).
 $$
 
-Por Corolario 11.4.3 — Preservación del cero y del opuesto y el caso positivo,
+Por [Corolario 11.4.3](tratado-de-analisis-capitulo-11-dedekind-y-cauchy.md#ta-i-11-4-3) y el caso positivo,
 
 $$
 \begin{aligned}
@@ -635,7 +641,7 @@ $$
 \end{aligned}
 $$
 
-Aquí $-_D\Phi(x)=\Phi(-x)>_D0_D$ y $\Phi(y)>_D0_D$; por Lema 6.5.3 — El opuesto intercambia los signos, $\Phi(x)<_D0_D$. La última expresión es exactamente la rama «negativo por positivo» de Definición 6.5.4 — Producto signado candidato. Por consiguiente,
+Aquí $-_D\Phi(x)=\Phi(-x)>_D0_D$ y $\Phi(y)>_D0_D$. Por [Lema 6.5.3](tratado-de-analisis-capitulo-6-aritmetica-de-las-cortaduras.md#ta-i-6-5-3), $\Phi(x)<_D0_D$. La última expresión es exactamente la rama «negativo por positivo» de [Definición 6.5.4](tratado-de-analisis-capitulo-6-aritmetica-de-las-cortaduras.md#ta-i-6-5-4). Por consiguiente,
 
 $$
 \Phi(xy)=\Phi(x)\cdot_D\Phi(y).
@@ -644,3 +650,5 @@ $$
 Los casos son exhaustivos por la totalidad del orden de $\mathbb R_C$. Queda demostrada la preservación del producto para todos $x,y$.
 
 ∎
+
+> **Elección.** Una vez demostrado el caso positivo, basta distinguir los signos de los dos factores. El análisis de estos casos es finito y no requiere seleccionar representantes ni invocar el axioma de elección.

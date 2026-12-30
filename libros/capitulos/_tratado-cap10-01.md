@@ -1,3 +1,34 @@
+El capítulo anterior construyó
+
+$$
+\mathbb R_C
+=
+\mathcal C_{\mathbb Q}/{\sim_C}
+$$
+
+como un cuerpo ordenado y estableció que
+
+$$
+\iota_C:\mathbb Q\longrightarrow\mathbb R_C
+$$
+
+es una incrustación de cuerpos ordenados. En el capítulo 8 vimos que una sucesión de Cauchy en $\mathbb Q$ podía carecer de límite racional. ¿Qué impide que vuelva a ocurrir lo mismo en el cuerpo recién construido?
+
+Tomemos un elemento de $\mathbb R_C$. Para calcular con él podemos escoger una sucesión racional de Cauchy que lo represente. Pero ahora se nos da toda una sucesión
+
+$$
+(x_n)_{n\in\mathbb N}
+$$
+
+de elementos de $\mathbb R_C$ tiene dos niveles distintos que no deben confundirse:
+
+- el índice exterior $n$, que recorre los términos $x_n\in\mathbb R_C$;
+- las sucesiones racionales internas que pueden representar individualmente a cada $x_n$.
+
+Elegir de una vez un representante racional para cada $x_n$ produciría una familia numerable de elecciones. El tratado no hará eso silenciosamente. La prueba de completitud se organizará de modo que toda selección necesaria sea canónica y definible.
+
+La primera tarea es intrínseca: formular qué significa que una sucesión de elementos de $\mathbb R_C$ sea de Cauchy sin escoger representante alguno. Después mostraremos que, aunque la definición utiliza tolerancias positivas de $\mathbb R_C$, basta verificar tolerancias provenientes de racionales positivos. Ese paso será la puerta de entrada a la construcción diagonal posterior.
+
 ## 10.1. Sucesiones de Cauchy en $\mathbb R_C$ {#sec-ta-10-1}
 
 Como $\mathbb R_C$ es un conjunto, el conjunto de funciones
@@ -6,9 +37,9 @@ $$
 \mathbb R_C^{\mathbb N}
 $$
 
-existe por la construcción general de conjuntos de funciones. Sus elementos serán las sucesiones de reales de Cauchy. Además, Teorema 9.10.3 — $\mathbb R_C$ es un cuerpo ordenado permite aplicar a $\mathbb R_C$ la definición general de valor absoluto de un cuerpo ordenado (Definición 4.2.1 — Valor absoluto).
+existe por la construcción general de conjuntos de funciones. Sus elementos serán las sucesiones de reales de Cauchy. Además, [Teorema 9.10.3](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-10-3) permite aplicar a $\mathbb R_C$ la definición general de valor absoluto de un cuerpo ordenado ([Definición 4.2.1](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-valor-absoluto)).
 
-### Definición 10.1.1 — Sucesión de Cauchy en $\mathbb R_C$
+### Definición 10.1.1 — Sucesión de Cauchy en $\mathbb R_C$ {#ta-i-10-1-1}
 
 Sea
 
@@ -39,7 +70,7 @@ La definición es enteramente interna al cuerpo ordenado $\mathbb R_C$. En parti
 
 Conviene observar también que la tolerancia $\varepsilon$ pertenece aquí a $\mathbb R_C$. Todavía no hemos demostrado completitud ni densidad de la copia racional; por tanto, no sustituiremos esa cuantificación por una cuantificación racional sin una prueba previa.
 
-### Lema 10.1.2 — Escalas racionales positivas dentro de toda escala positiva de $\mathbb R_C$
+### Lema 10.1.2 — Escalas racionales positivas dentro de toda escala positiva de $\mathbb R_C$ {#ta-i-10-1-2}
 
 Para todo $\varepsilon\in\mathbb R_C$ con
 
@@ -59,7 +90,7 @@ $$
 
 **Demostración.**
 
-Fijemos $\varepsilon\in\mathbb R_C$ con $0_C<_C\varepsilon$. Por Proposición 9.4.4 — Representantes y criterio de igualdad de clases de Cauchy, existe un representante
+Fijemos $\varepsilon\in\mathbb R_C$ con $0_C<_C\varepsilon$. Por [Proposición 9.4.4](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-4-4), existe un representante
 
 $$
 a\in\mathcal C_{\mathbb Q}
@@ -73,13 +104,13 @@ $$
 
 Esta elección es local: corresponde a un único elemento $\varepsilon$ ya fijado.
 
-Por Definición 9.6.1 — Cero y unidad de Cauchy,
+Por [Definición 9.6.1](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-6-1),
 
 $$
 0_C=[\underline{0_{\mathbb Q}}]_C.
 $$
 
-Aplicamos Proposición 9.8.6 — Criterio de separación eventual para el orden estricto a
+Aplicamos [Proposición 9.8.6](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-8-6) a
 
 $$
 [\underline{0_{\mathbb Q}}]_C
@@ -130,7 +161,7 @@ $$
 q+q=\delta.
 $$
 
-La sucesión constante $\underline q$ pertenece a $\mathcal C_{\mathbb Q}$ por Proposición 8.4.4 — Las sucesiones constantes son de Cauchy. Para todo $n\ge N$ tenemos
+La sucesión constante $\underline q$ pertenece a $\mathcal C_{\mathbb Q}$ por [Proposición 8.4.4](tratado-de-analisis-capitulo-8-sucesiones-racionales-y-aproximacion.md#ta-i-8-4-4). Para todo $n\ge N$ tenemos
 
 $$
 \underline q_n+q
@@ -139,7 +170,7 @@ $$
 <a_n.
 $$
 
-Como $q>0$, otra aplicación de Proposición 9.8.6 — Criterio de separación eventual para el orden estricto produce
+Como $q>0$, otra aplicación de [Proposición 9.8.6](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-8-6) produce
 
 $$
 [\underline q]_C<_C[a]_C.
@@ -157,7 +188,7 @@ $$
 \iota_C(q)<_C\varepsilon.
 $$
 
-Finalmente, Proposición 9.9.5 — Preservación y reflexión del orden racional preserva el orden estricto racional. Como
+Finalmente, [Proposición 9.9.5](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-9-5) preserva el orden estricto racional. Como
 
 $$
 0_{\mathbb Q}<q,
@@ -169,7 +200,7 @@ $$
 \iota_C(0_{\mathbb Q})<_C\iota_C(q).
 $$
 
-Por Proposición 9.9.3 — Preservación de la aritmética racional,
+Por [Proposición 9.9.3](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-9-3),
 
 $$
 \iota_C(0_{\mathbb Q})=0_C.
@@ -183,9 +214,11 @@ $$
 
 ∎
 
+> **Elección.** Sólo se toma un representante de un elemento fijo $\varepsilon$ y los testigos $\delta,N$ suministrados por una única instancia de [Proposición 9.8.6](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-8-6). No se selecciona una familia de representantes ni una familia de racionales para todos los $\varepsilon$ simultáneamente.
+
 El lema no afirma todavía que $\iota_C[\mathbb Q]$ sea denso en todo $\mathbb R_C$. Afirma exactamente lo que necesitamos en este punto: los racionales positivos incrustados forman una familia de escalas suficientemente pequeñas alrededor de cero.
 
-### Proposición 10.1.3 — Criterio racional para las sucesiones de Cauchy en $\mathbb R_C$
+### Proposición 10.1.3 — Criterio racional para las sucesiones de Cauchy en $\mathbb R_C$ {#ta-i-10-1-3}
 
 Sea
 
@@ -223,13 +256,13 @@ $$
 
 **Demostración.**
 
-Supongamos primero que $x$ es de Cauchy en $\mathbb R_C$. Sea $q\in\mathbb Q$ con $0<q$. Por Proposición 9.9.5 — Preservación y reflexión del orden racional y Proposición 9.9.3 — Preservación de la aritmética racional,
+Supongamos primero que $x$ es de Cauchy en $\mathbb R_C$. Sea $q\in\mathbb Q$ con $0<q$. Por [Proposición 9.9.5](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-9-5) y [Proposición 9.9.3](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-9-3),
 
 $$
 0_C<_C\iota_C(q).
 $$
 
-Aplicando Definición 10.1.1 — Sucesión de Cauchy en $\mathbb R_C$ a la tolerancia
+Aplicando [Definición 10.1.1](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-1-1) a la tolerancia
 
 $$
 \varepsilon:=\iota_C(q),
@@ -251,7 +284,7 @@ $$
 0_C<_C\varepsilon.
 $$
 
-Por Lema 10.1.2 — Escalas racionales positivas dentro de toda escala positiva de $\mathbb R_C$, existe $q\in\mathbb Q$ con
+Por [Lema 10.1.2](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-1-2), existe $q\in\mathbb Q$ con
 
 $$
 0<q
@@ -275,8 +308,10 @@ $$
 |x_m-x_n|<_C\varepsilon.
 $$
 
-Como $\varepsilon>_C0_C$ era arbitraria, Definición 10.1.1 — Sucesión de Cauchy en $\mathbb R_C$ muestra que $x$ es de Cauchy en $\mathbb R_C$.
+Como $\varepsilon>_C0_C$ era arbitraria, [Definición 10.1.1](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-1-1) muestra que $x$ es de Cauchy en $\mathbb R_C$.
 
 ∎
+
+> **Elección.** En la implicación recíproca, para una tolerancia $\varepsilon$ fija se usa un único racional $q$ cuya existencia garantiza [Lema 10.1.2](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-1-2). No se define todavía una función $\varepsilon\mapsto q$ ni se necesita elegir simultáneamente racionales para todas las tolerancias.
 
 La proposición permite trabajar desde ahora con tolerancias racionales positivas sin modificar la noción intrínseca de Cauchy en $\mathbb R_C$. Éste es el puente exacto que necesitaremos para la construcción de aproximantes racionales.

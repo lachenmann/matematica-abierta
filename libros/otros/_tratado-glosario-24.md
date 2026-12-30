@@ -1,3 +1,5 @@
+---
+
 ## Cuerpo {#gl-cuerpo}
 
 **Idea.** Es una estructura algebraica en la que pueden realizarse suma, resta, multiplicación y división por elementos no nulos sin salir del sistema.
@@ -81,5 +83,3 @@ $$
 **En el Tratado:** [Proposición 3.6.3 — Construcción del recíproco](../capitulos/tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-construccion-reciproco), [Notación 3.6.4](../capitulos/tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-reciproco-racional) y [Proposición 3.6.5](../capitulos/tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-ley-inverso-multiplicativo-racional).
 
 **Véase también:** [Racionales no nulos](#gl-racionales-no-nulos), [Unidad racional](#gl-unidad-racional), [División racional](#gl-division-racional), [Cuerpo](#gl-cuerpo).
-
----

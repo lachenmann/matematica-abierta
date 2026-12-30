@@ -1,8 +1,8 @@
 ## 7.1. Cotas en $\mathbb R_D$ {#sec-ta-7-1}
 
-### Proposición 7.1.1 — Caracterización conjuntista de las cotas superiores
+### Proposición 7.1.1 — Caracterización conjuntista de las cotas superiores {#ta-i-7-1-1}
 
-Sean $\mathcal A\subseteq\mathbb R_D$ y $\beta\in\mathbb R_D$. Entonces $\beta$ es una cota superior de $\mathcal A$ si y sólo si
+Sean $\mathcal A\subseteq\mathbb R_D$ y $\beta\in\mathbb R_D$. Entonces $\beta$ es una cota superior de $\mathcal A$ si y solo si
 
 $$
 \boxed{\forall\alpha\in\mathcal A,\quad \alpha\subseteq\beta.}
@@ -10,18 +10,18 @@ $$
 
 **Demostración.**
 
-Por definición, $\beta$ es una cota superior de $\mathcal A$ precisamente cuando
+Por las definiciones de cota superior ([0.7.4](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-cotas)) y del orden de Dedekind (5.4.1),
 
 $$
-\forall\alpha\in\mathcal A,\qquad \alpha\leq_D\beta.
+\begin{aligned}
+\beta\text{ es cota superior de }\mathcal A
+&\iff \forall\alpha\in\mathcal A,\quad \alpha\leq_D\beta\\
+&\iff \forall\alpha\in\mathcal A,\quad \alpha\subseteq\beta.
+\end{aligned}
 $$
 
-Pero el orden de Dedekind fue definido por
+∎
 
-$$
-\alpha\leq_D\beta\iff\alpha\subseteq\beta.
-$$
+La equivalencia vale incluso para la familia vacía. En ese caso toda cortadura es cota superior, pues no hay ningún miembro de la familia que deba estar contenido en ella.
 
-Sustituyendo una condición por la otra obtenemos la equivalencia. ∎
-
-En el modelo de Dedekind, por tanto, ser una cota superior significa contener a cada una de las cortaduras de la familia.
+*Consulta* · [cota superior](../otros/tratado-de-analisis-glosario.md#gl-cota-superior)

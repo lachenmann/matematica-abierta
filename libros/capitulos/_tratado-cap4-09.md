@@ -1,43 +1,20 @@
 ## 4.9. Qué hemos establecido {#sec-ta-4-9}
 
-En este capítulo no hemos construido todavía $\mathbb R$. Hemos aislado la estructura que una construcción de los reales deberá satisfacer.
+La construcción de los numerales $\nu_F:\mathbb N\to F$ nos permitió hablar de naturales dentro de un cuerpo ordenado cualquiera. La aplicación conserva la suma, el producto y el orden. Todos los numerales pertenecen al subcuerpo primo $P_F$.
 
-Partiendo de la noción de cuerpo ordenado, construimos la aplicación canónica
+Conviene distinguir dos afirmaciones de densidad. Entre dos elementos $x<y$ de cualquier cuerpo ordenado, el punto medio proporciona un tercer elemento del mismo cuerpo. Si pedimos que el elemento intermedio pertenezca a $P_F$, la propiedad arquimediana nos permite satisfacer esa exigencia adicional.
 
-$$
-\nu_F:\mathbb N\to F
-$$
-
-y demostramos que preserva la aritmética y el orden de los naturales. Introdujimos el subcuerpo primo $P_F$ y demostramos que todo cuerpo ordenado es denso en sí mismo.
-
-El valor absoluto quedó definido y satisface las desigualdades fundamentales, incluida
+El valor absoluto expresa la pertenencia a un intervalo centrado mediante una sola comparación. Las dos desigualdades triangulares obtenidas en §4.2 son
 
 $$
-|x+y|\leq|x|+|y|.
+\begin{aligned}
+|x+y|&\leq |x|+|y|,\\
+\bigl||x|-|y|\bigr|&\leq |x-y|.
+\end{aligned}
 $$
 
-La notación de intervalos quedó activada formalmente, después de haber sido reservada desde capítulos anteriores.
+La propiedad arquimediana pide que, dado $x\in F$, exista un natural $n$ con $x<\nu_F(n)$. Hay una formulación equivalente. Dada cualquier cantidad positiva, existe un numeral positivo cuyo recíproco es menor que ella. En lógica clásica, la primera formulación equivale también a decir que el conjunto de los numerales carece de cota superior.
 
-La propiedad arquimediana se formuló primariamente mediante la condición positiva $\forall x\,\exists n\;(x<\nu_F(n))$; en lógica clásica se identificó además con la no acotación superior de los numerales. Se caracterizó por la existencia de recíprocos positivos arbitrariamente pequeños. En un cuerpo arquimediano, el subcuerpo primo es denso, aunque la prueba abstracta de esta densidad conserva una dependencia clásica en el buen orden de un subconjunto arbitrario de $\mathbb N$.
+Todo cuerpo ordenado completo es arquimediano. La recíproca falla ya en $\mathbb Q$. Allí los naturales sobrepasan cualquier racional dado, pero el conjunto $S_2$ carece de supremo racional.
 
-La completitud quedó definida por la propiedad del supremo y se demostraron tres hechos estructurales decisivos:
-
-$$
-\text{completo}
-\Longrightarrow
-\text{arquimediano}
-\Longrightarrow
-\text{subcuerpo primo denso},
-$$
-
-mientras que
-
-$$
-\mathbb Q
-$$
-
-es arquimediano pero no completo.
-
-Finalmente, la propiedad del supremo quedó caracterizada, en la base clásica del tratado, mediante separación e intersección de intervalos cerrados; se registraron también sus formas positivas con datos de habitabilidad. Se fijó formalmente qué entenderemos por una completación ordenada de $\mathbb Q$, distinguiendo completitud extensional de cualquier pretensión algorítmica de calcular supremos.
-
----
+En el marco clásico del tratado, la propiedad del supremo, la del ínfimo, la separación y el principio de intersección de §4.7 son equivalentes. El último se refiere a familias de intervalos cerrados en las que cada extremo izquierdo es menor o igual que cada extremo derecho. En las demostraciones hemos distinguido la hipótesis de que un conjunto es distinto del vacío del dato de un elemento suyo.

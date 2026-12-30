@@ -2,25 +2,27 @@
 
 Una función continua transforma información local sobre abiertos del codominio en información local sobre su dominio. La compacidad convierte esa correspondencia en un principio global: si una cubierta cubre los valores de la función, sus preimágenes cubren los argumentos, y bastan finalmente los mismos índices finitos para cubrir unos y otros. Debemos respetar que las preimágenes son abiertas *relativas* al dominio, mientras que nuestra definición de compacidad utiliza abiertos de toda la recta.
 
-### Teorema 18.5.1 — La imagen continua de un compacto es compacta
+### Teorema 18.5.1 — La imagen continua de un compacto es compacta {#ta-i-18-5-1}
+
 Sea $f:D\to\mathbb R$ una función continua en todos los puntos de $D\subseteq\mathbb R$. Si $K\subseteq D$ es compacto, su imagen $f[K]\subseteq\mathbb R$ es compacta. La afirmación comprende $K=\varnothing$ y no exige que $D$ sea abierto, cerrado o compacto.
 
 **Demostración.**
+
 **1. Una cubierta de la imagen.** Fijemos una cubierta abierta *arbitraria* $U:I\to\mathcal P(\mathbb R)$ de $f[K]$. Así, todos los $U_i$ son abiertos en $\mathbb R$ y
 
 $$
 f[K]\subseteq\bigcup_{i\in I}U_i.
 $$
 
-La imagen existe por Definición §0.6.9 — Imagen y preimagen: concretamente, $f[K]=\{y\in\mathbb R:\exists x\in K,\ f(x)=y\}$. No hemos sustituido el codominio de $f$ por su imagen: $f$ sigue siendo la función tipada $D\to\mathbb R$.
+La imagen existe por [Definición 0.6.9](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-imagen-preimagen): concretamente, $f[K]=\{y\in\mathbb R:\exists x\in K,\ f(x)=y\}$. No hemos sustituido el codominio de $f$ por su imagen: $f$ sigue siendo la función tipada $D\to\mathbb R$.
 
-**2. Preimágenes relativas y levantamiento canónico.** Sea $h:=f\upharpoonright K:K\to\mathbb R$, la restricción en el sentido de Definición §1.3.1 — Restricción de una función. Es continua por Corolario §17.4.6 — Clausura global, restricciones y cocientes. Para cada $i\in I$ definamos
+**2. Preimágenes relativas y levantamiento canónico.** Sea $h:=f\upharpoonright K:K\to\mathbb R$, la restricción en el sentido de [Definición 1.3.1](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-restriccion-funcion). Es continua por [Corolario 17.4.6](tratado-de-analisis-capitulo-17-continuidad.md#ta-i-17-4-6). Para cada $i\in I$ definamos
 
 $$
 A_i:=h^{-1}[U_i]=\{x\in K:f(x)\in U_i\}.
 $$
 
-Por Teorema §17.3.4 — Caracterización global por preimágenes de abiertos, $A_i$ es abierto relativo a $K$. La compacidad de $K$ implica que $K$ es cerrado en $\mathbb R$ (Proposición §18.3.3 — Todo compacto de la recta es cerrado). En consecuencia, el conjunto determinado sin ninguna selección
+Por [Teorema 17.3.4](tratado-de-analisis-capitulo-17-continuidad.md#ta-i-17-3-4), $A_i$ es abierto relativo a $K$. La compacidad de $K$ implica que $K$ es cerrado en $\mathbb R$ ([Proposición 18.3.3](tratado-de-analisis-capitulo-18-compacidad-y-conexidad-en-la-recta.md#ta-i-18-3-3)). En consecuencia, el conjunto determinado sin ninguna selección
 
 $$
 \boxed{W_i:=(\mathbb R\setminus K)\cup A_i}
@@ -50,7 +52,8 @@ La familia restringida $U\upharpoonright J$ es por tanto una subcubierta finita 
 
 **Lectura de la prueba.** No basta declarar que las preimágenes de los abiertos son abiertas: sólo sabemos que son abiertas respecto de $K$. El complemento abierto del compacto permite convertirlas mediante una fórmula en abiertos ambientales, sin cambiar el conjunto de índices. La subcubierta finita de los argumentos se convierte así en una subcubierta finita de los valores.
 
-### Corolario 18.5.2 — La imagen continua es cerrada y acotada
+### Corolario 18.5.2 — La imagen continua es cerrada y acotada {#ta-i-18-5-2}
+
 Bajo las hipótesis del teorema anterior, $f[K]$ es cerrado en $\mathbb R$ y acotado inferior y superiormente. En particular, si $K\ne\varnothing$, existen $L,H\in\mathbb R$ tales que
 
 $$
@@ -58,9 +61,11 @@ $$
 $$
 
 **Demostración.**
-Por Teorema §18.5.1 — La imagen continua de un compacto es compacta, $f[K]$ es compacto. Sus propiedades de cerradura y acotación son, respectivamente, Proposición §18.3.3 — Todo compacto de la recta es cerrado y Proposición §18.3.2 — Todo compacto de la recta es acotado, o conjuntamente la dirección pertinente de Heine–Borel Teorema §18.3.4 — Heine–Borel en la recta real. Las cotas obtenidas se aplican a $f(x)$ porque $f(x)\in f[K]$ para cada $x\in K$. La imagen vacía también es cerrada y acotada, pero no se le atribuye punto de máximo o mínimo. $\square$
 
-### Lema 18.5.3 — Los extremos de un compacto no vacío le pertenecen
+Por [Teorema 18.5.1](tratado-de-analisis-capitulo-18-compacidad-y-conexidad-en-la-recta.md#ta-i-18-5-1), $f[K]$ es compacto. Sus propiedades de cerradura y acotación son, respectivamente, [Proposición 18.3.3](tratado-de-analisis-capitulo-18-compacidad-y-conexidad-en-la-recta.md#ta-i-18-3-3) y [Proposición 18.3.2](tratado-de-analisis-capitulo-18-compacidad-y-conexidad-en-la-recta.md#ta-i-18-3-2), o conjuntamente la dirección pertinente de Heine–Borel [Teorema 18.3.4](tratado-de-analisis-capitulo-18-compacidad-y-conexidad-en-la-recta.md#ta-i-18-3-4). Las cotas obtenidas se aplican a $f(x)$ porque $f(x)\in f[K]$ para cada $x\in K$. La imagen vacía también es cerrada y acotada, pero no se le atribuye punto de máximo o mínimo. $\square$
+
+### Lema 18.5.3 — Los extremos de un compacto no vacío le pertenecen {#ta-i-18-5-3}
+
 Si $S\subseteq\mathbb R$ es compacto y no vacío, existen $m,M\in S$ tales que
 
 $$
@@ -68,9 +73,10 @@ $$
 $$
 
 **Demostración.**
-Por Proposición §18.3.2 — Todo compacto de la recta es acotado, $S$ tiene cotas inferior y superior. Como es no vacío y $\mathbb R$ es un cuerpo ordenado completo (Teorema §12.8.1 — Existencia y caracterización única de la completación ordenada de $\mathbb Q$), la propiedad del supremo (Definición §4.6.1 — Propiedad del supremo y cuerpo ordenado completo) proporciona $M=\sup S$, y la propiedad del ínfimo (Proposición §4.6.2 — La propiedad del supremo implica la propiedad del ínfimo) proporciona $m=\inf S$. Se cumplen $m\le y\le M$ para todo $y\in S$. Falta probar que ambos extremos pertenecen al conjunto.
 
-Supongamos $M\notin S$. El conjunto $S$ es cerrado por Proposición §18.3.3 — Todo compacto de la recta es cerrado; el criterio exterior Proposición §15.3.6 — Criterio de cerradura mediante puntos exteriores proporciona $r>0$ tal que
+Por [Proposición 18.3.2](tratado-de-analisis-capitulo-18-compacidad-y-conexidad-en-la-recta.md#ta-i-18-3-2), $S$ tiene cotas inferior y superior. Como es no vacío y $\mathbb R$ es un cuerpo ordenado completo ([Teorema 12.8.1](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-8-1)), la propiedad del supremo ([Definición 4.6.1](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-propiedad-supremo-cuerpo-completo)) proporciona $M=\sup S$, y la propiedad del ínfimo ([Proposición 4.6.2](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-supremo-implica-infimo)) proporciona $m=\inf S$. Se cumplen $m\le y\le M$ para todo $y\in S$. Falta probar que ambos extremos pertenecen al conjunto.
+
+Supongamos $M\notin S$. El conjunto $S$ es cerrado por [Proposición 18.3.3](tratado-de-analisis-capitulo-18-compacidad-y-conexidad-en-la-recta.md#ta-i-18-3-3); el criterio exterior [Proposición 15.3.6](tratado-de-analisis-capitulo-15-topologia-de-la-recta-real.md#ta-i-15-3-6) proporciona $r>0$ tal que
 
 $$
 B_r(M)\cap S=\varnothing.
@@ -86,7 +92,8 @@ Esto coloca $y$ en $B_r(M)\cap S$, contradicción. Luego $M\in S$ y, siendo cota
 
 Si $m\notin S$, existe de modo análogo un radio $s>0$ con $B_s(m)\cap S=\varnothing$. La desigualdad $m+s/2>m$ impide que $m+s/2$ sea cota inferior, pues $m$ es la mayor de ellas. Existe entonces $z\in S$ con $z<m+s/2$; como $m\le z$, tenemos $|z-m|=z-m<s/2<s$, contradicción. En consecuencia $m\in S$ y $m=\min S$. Sólo se han usado dos argumentos existenciales independientes y ningún selector para una colección de conjuntos. $\square$
 
-### Teorema 18.5.4 — Teorema del valor extremo: Weierstrass
+### Teorema 18.5.4 — Teorema del valor extremo: Weierstrass {#ta-i-18-5-4}
+
 Sea $f:D\to\mathbb R$ continua en $D$ y sea $K\subseteq D$ compacto y no vacío. Entonces existen $x_-,x_+\in K$ tales que
 
 $$
@@ -96,7 +103,8 @@ $$
 Equivalentemente, la restricción $f\upharpoonright K:K\to\mathbb R$ alcanza sus valores mínimo y máximo sobre $K$. No se afirma que los puntos $x_-$ y $x_+$ sean únicos ni que sean distintos.
 
 **Demostración.**
-Al ser $K\ne\varnothing$, fijar un punto $a\in K$ muestra que $f(a)\in f[K]$, de modo que la imagen tampoco es vacía. Es compacta por Teorema §18.5.1 — La imagen continua de un compacto es compacta. El lema anterior proporciona valores $m,M\in f[K]$ con
+
+Al ser $K\ne\varnothing$, fijar un punto $a\in K$ muestra que $f(a)\in f[K]$, de modo que la imagen tampoco es vacía. Es compacta por [Teorema 18.5.1](tratado-de-analisis-capitulo-18-compacidad-y-conexidad-en-la-recta.md#ta-i-18-5-1). El lema anterior proporciona valores $m,M\in f[K]$ con
 
 $$
 m\le y\le M\qquad(y\in f[K]).
@@ -110,9 +118,10 @@ $$
 
 La prueba extrae dos testigos de dos afirmaciones existenciales concretas; no selecciona una preimagen para cada valor de $f[K]$. Si $K$ fuese vacío no existirían $x_-,x_+$: por eso la no vaciedad es una hipótesis esencial, no una convención. $\square$
 
-**Caso fundamental.** Cuando $a\le b$, el intervalo $[a,b]$ es compacto por Teorema §18.2.1 — Todo intervalo cerrado y acotado es compacto. Si además $a\le b$ garantiza que contiene al menos $a$, toda función continua $f:[a,b]\to\mathbb R$ alcanza máximo y mínimo. No se exige continuidad fuera del intervalo ni se atribuyen necesariamente esos extremos a los puntos $a,b$.
+**Caso fundamental.** Cuando $a\le b$, el intervalo $[a,b]$ es compacto por [Teorema 18.2.1](tratado-de-analisis-capitulo-18-compacidad-y-conexidad-en-la-recta.md#ta-i-18-2-1). Si además $a\le b$ garantiza que contiene al menos $a$, toda función continua $f:[a,b]\to\mathbb R$ alcanza máximo y mínimo. No se exige continuidad fuera del intervalo ni se atribuyen necesariamente esos extremos a los puntos $a,b$.
 
-### Corolario 18.5.5 — Separación uniforme respecto del cero
+### Corolario 18.5.5 — Separación uniforme respecto del cero {#ta-i-18-5-5}
+
 Sea $K\subseteq\mathbb R$ compacto no vacío, y sean $f,g:K\to\mathbb R$ continuas. Si $f(x)\ne0$ para todo $x\in K$, existe un real $m>0$ tal que
 
 $$
@@ -122,18 +131,19 @@ $$
 En consecuencia, $1/f:K\to\mathbb R$ es una función bien definida y acotada por $|(1/f)(x)|\le1/m$. Además, $g/f:K\to\mathbb R$ es continua y acotada. Cuando $f(x)>0$ en todo $K$, la primera desigualdad puede escribirse $f(x)\ge m$.
 
 **Demostración.**
-La operación puntual de valor absoluto, existente en Proposición §16.3.2 — Existencia y tipado de las operaciones puntuales, da $|f|:K\to\mathbb R$, continua por Teorema §17.4.3 — Estabilidad de la continuidad bajo operaciones algebraicas y valor absoluto. Apliquemos el teorema del valor extremo a esta función: existe $x_0\in K$ tal que
+
+La operación puntual de valor absoluto, existente en [Proposición 16.3.2](tratado-de-analisis-capitulo-16-limites-de-funciones.md#ta-i-16-3-2), da $|f|:K\to\mathbb R$, continua por [Teorema 17.4.3](tratado-de-analisis-capitulo-17-continuidad.md#ta-i-17-4-3). Apliquemos el teorema del valor extremo a esta función: existe $x_0\in K$ tal que
 
 $$
 m:=|f(x_0)|=\min\{|f(x)|:x\in K\}.
 $$
 
-La hipótesis $f(x_0)\ne0$ implica $m>0$. Por minimalidad, $|f(x)|\ge m$ para todo $x\in K$. Como no hay ceros en $K$, el dominio efectivo de $1/f$ y de $g/f$ definido en §16.3.2 es exactamente $K$, no un subconjunto propio que deba ser identificado con él. La continuidad de ambos cocientes resulta de Teorema §17.4.4 — Continuidad del recíproco y del cociente en sus dominios efectivos. Por las reglas de valor absoluto y el orden de inversos positivos,
+La hipótesis $f(x_0)\ne0$ implica $m>0$. Por minimalidad, $|f(x)|\ge m$ para todo $x\in K$. Como no hay ceros en $K$, el dominio efectivo de $1/f$ y de $g/f$ definido en §16.3.2 es exactamente $K$, no un subconjunto propio que deba ser identificado con él. La continuidad de ambos cocientes resulta de [Teorema 17.4.4](tratado-de-analisis-capitulo-17-continuidad.md#ta-i-17-4-4). Por las reglas de valor absoluto y el orden de inversos positivos,
 
 $$
 \left|\frac1{f(x)}\right|=\frac1{|f(x)|}\le\frac1m.
 $$
 
-Finalmente, Corolario §18.5.2 — La imagen continua es cerrada y acotada aplicado a $g$ proporciona una cota $H>0$ con $|g(x)|\le H$ para todo $x\in K$ (si las dos cotas de la imagen son $L_0,H_0$, basta tomar $H=|L_0|+|H_0|+1$). Entonces $|g(x)/f(x)|\le H/m$ para todo $x\in K$, y el cociente es acotado. Si $f>0$, su valor absoluto coincide con $f$, lo que da la formulación final. $\square$
+Finalmente, [Corolario 18.5.2](tratado-de-analisis-capitulo-18-compacidad-y-conexidad-en-la-recta.md#ta-i-18-5-2) aplicado a $g$ proporciona una cota $H>0$ con $|g(x)|\le H$ para todo $x\in K$ (si las dos cotas de la imagen son $L_0,H_0$, basta tomar $H=|L_0|+|H_0|+1$). Entonces $|g(x)/f(x)|\le H/m$ para todo $x\in K$, y el cociente es acotado. Si $f>0$, su valor absoluto coincide con $f$, lo que da la formulación final. $\square$
 
-**Transición.** La imagen continua de un compacto es compacta; por ello hay cotas y, si no está vacía, valores extremos alcanzados. El siguiente resultado global relacionará otra vez continuidad y compacidad, pero ya no buscará un valor extremo: demostrará que, sobre un compacto, los radios de continuidad puntual se pueden reemplazar por un radio que funciona simultáneamente para todos sus puntos (teorema de Heine–Cantor).
+Ya tenemos un máximo y un mínimo. Para probar la continuidad uniforme necesitamos extraer de las vecindades de todos los puntos un solo radio. Una subcubierta finita volverá a servirnos, esta vez para tomar el menor de varios radios positivos.

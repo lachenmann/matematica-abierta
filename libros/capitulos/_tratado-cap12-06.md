@@ -12,7 +12,7 @@ No introduciremos una segunda construcción del transporte ni apelaremos a la un
 
 Comenzaremos verificando que el transporte fija la copia racional canónica. Después describiremos la traza de una suma exclusivamente mediante las trazas de los sumandos. Para el producto será necesario aislar primero el cono no negativo, donde la multiplicación es monótona; los signos permitirán extender luego el resultado a todo el cuerpo.
 
-### Lema 12.6.1 — Traza de un racional canónico
+### Lema 12.6.1 — Traza de un racional canónico {#ta-i-12-6-1}
 
 Sea $G$ un cuerpo ordenado y sea $q\in\mathbb Q$. Entonces
 
@@ -24,7 +24,7 @@ $$
 
 **Demostración.**
 
-Sea $r\in\mathbb Q$. Por Definición 12.4.1 — Traza racional inferior de un elemento,
+Sea $r\in\mathbb Q$. Por [Definición 12.4.1](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-4-1),
 
 $$
 r\in L_G\bigl(\jmath_{\mathbb Q}^{G}(q)\bigr)
@@ -34,7 +34,7 @@ r\in L_G\bigl(\jmath_{\mathbb Q}^{G}(q)\bigr)
 \jmath_{\mathbb Q}^{G}(q).
 $$
 
-Como Teorema 12.2.5 — La copia racional es una incrustación de cuerpos ordenados afirma que la copia racional preserva y refleja el orden estricto,
+Como [Teorema 12.2.5](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-2-5) afirma que la copia racional preserva y refleja el orden estricto,
 
 $$
 \jmath_{\mathbb Q}^{G}(r)
@@ -44,7 +44,7 @@ $$
 r<q.
 $$
 
-Finalmente, por Definición 5.2.1 — Sección inferior determinada por un racional,
+Finalmente, por [Definición 5.2.1](tratado-de-analisis-capitulo-5-cortaduras-de-dedekind.md#ta-i-5-2-1),
 
 $$
 r<q
@@ -52,7 +52,7 @@ r<q
 r\in\delta_q.
 $$
 
-Así ambos subconjuntos de $\mathbb Q$ poseen exactamente los mismos elementos. Por extensionalidad (Teorema 0.2.4 — Criterio extensional por doble inclusión),
+Así ambos subconjuntos de $\mathbb Q$ poseen exactamente los mismos elementos. Por extensionalidad ([Teorema 0.2.4](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-i-0-2-4)),
 
 $$
 L_G\bigl(\jmath_{\mathbb Q}^{G}(q)\bigr)=\delta_q.
@@ -62,7 +62,7 @@ $$
 
 El lema identifica la traza, no los objetos. El racional $q$, su imagen $\jmath_{\mathbb Q}^{G}(q)$ y la cortadura $\delta_q$ siguen perteneciendo a tipos distintos.
 
-### Proposición 12.6.2 — El transporte fija la copia racional canónica
+### Proposición 12.6.2 — El transporte fija la copia racional canónica {#ta-i-12-6-2}
 
 Sean $(E,\iota_E)$ y $(F,\iota_F)$ completaciones ordenadas de $\mathbb Q$. Para todo $q\in\mathbb Q$,
 
@@ -84,7 +84,7 @@ $$
 
 **Demostración.**
 
-Fijemos $q\in\mathbb Q$. Por Teorema 12.4.5 — El transporte reconstruye exactamente la misma traza racional,
+Fijemos $q\in\mathbb Q$. Por [Teorema 12.4.5](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-4-5),
 
 $$
 L_F\!\left(
@@ -94,7 +94,7 @@ L_F\!\left(
 L_E\bigl(\jmath_{\mathbb Q}^{E}(q)\bigr).
 $$
 
-Aplicando Lema 12.6.1 — Traza de un racional canónico primero en $E$ y después en $F$,
+Aplicando [Lema 12.6.1](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-6-1) primero en $E$ y después en $F$,
 
 $$
 L_E\bigl(\jmath_{\mathbb Q}^{E}(q)\bigr)
@@ -114,7 +114,7 @@ L_F\!\left(
 L_F\bigl(\jmath_{\mathbb Q}^{F}(q)\bigr).
 $$
 
-Como $F$ es completo, Teorema 4.6.3 — Todo cuerpo ordenado completo es arquimediano implica que es arquimediano. La igualdad de trazas da las dos inclusiones, y Proposición 12.5.1 — La inclusión de trazas racionales caracteriza el orden las convierte en las dos desigualdades opuestas entre los elementos de $F$. Por antisimetría,
+Como $F$ es completo, [Teorema 4.6.3](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-completo-implica-arquimediano) implica que es arquimediano. La igualdad de trazas da las dos inclusiones, y [Proposición 12.5.1](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-5-1) las convierte en las dos desigualdades opuestas entre los elementos de $F$. Por antisimetría,
 
 $$
 \Psi_{E,F}\bigl(\jmath_{\mathbb Q}^{E}(q)\bigr)
@@ -122,7 +122,7 @@ $$
 \jmath_{\mathbb Q}^{F}(q).
 $$
 
-Finalmente, Corolario 12.2.9 — La copia racional de toda completación es la copia canónica identifica las incrustaciones que forman parte de las completaciones con las copias canónicas:
+Finalmente, [Corolario 12.2.9](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-2-9) identifica las incrustaciones que forman parte de las completaciones con las copias canónicas:
 
 $$
 \iota_E=\jmath_{\mathbb Q}^{E},
@@ -140,7 +140,7 @@ $$
 
 No se ha identificado $\mathbb Q$ con un subconjunto literal de ninguno de los dos cuerpos. El transporte conmuta con dos funciones explícitamente construidas.
 
-### Lema 12.6.3 — Caracterización racional de la suma
+### Lema 12.6.3 — Caracterización racional de la suma {#ta-i-12-6-3}
 
 Sea $G$ un cuerpo ordenado arquimediano y sean $x,y\in G$. Para todo $q\in\mathbb Q$,
 
@@ -179,7 +179,7 @@ $$
 \jmath_{\mathbb Q}^{G}(q)-y<x.
 $$
 
-Como $G$ es arquimediano, Teorema 12.3.1 — Densidad de la copia racional canónica en un cuerpo arquimediano proporciona un racional $r$ tal que
+Como $G$ es arquimediano, [Teorema 12.3.1](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-3-1) proporciona un racional $r$ tal que
 
 $$
 \jmath_{\mathbb Q}^{G}(q)-y
@@ -227,13 +227,13 @@ $$
 \jmath_{\mathbb Q}^{G}(s).
 $$
 
-Por la compatibilidad aditiva de Proposición 12.2.4 — Compatibilidad algebraica de la copia racional, el miembro derecho es
+Por la compatibilidad aditiva de [Proposición 12.2.4](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-2-4), el miembro derecho es
 
 $$
 \jmath_{\mathbb Q}^{G}(r+s).
 $$
 
-Reflejando el orden mediante Teorema 12.2.5 — La copia racional es una incrustación de cuerpos ordenados, obtenemos
+Reflejando el orden mediante [Teorema 12.2.5](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-2-5), obtenemos
 
 $$
 q<r+s.
@@ -269,7 +269,7 @@ $$
 x+y.
 $$
 
-Además, $q<r+s$ y Teorema 12.2.5 — La copia racional es una incrustación de cuerpos ordenados implican
+Además, $q<r+s$ y [Teorema 12.2.5](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-2-5) implican
 
 $$
 \jmath_{\mathbb Q}^{G}(q)
@@ -295,7 +295,9 @@ $$
 
 ∎
 
-### Teorema 12.6.4 — El transporte preserva la suma
+> **Elección.** Para un $q$ fijo se usan dos aplicaciones sucesivas de la densidad, cada una de las cuales proporciona un único testigo existencial local para esa demostración. No se construyen funciones $q\mapsto r_q$ ni $q\mapsto s_q$.
+
+### Teorema 12.6.4 — El transporte preserva la suma {#ta-i-12-6-4}
 
 Sean $(E,\iota_E)$ y $(F,\iota_F)$ completaciones ordenadas de $\mathbb Q$. Para todos $x,y\in E$,
 
@@ -309,9 +311,9 @@ $$
 
 **Demostración.**
 
-Como $E$ y $F$ son completos, Teorema 4.6.3 — Todo cuerpo ordenado completo es arquimediano implica que ambos son arquimedianos. Fijemos $x,y\in E$.
+Como $E$ y $F$ son completos, [Teorema 4.6.3](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-completo-implica-arquimediano) implica que ambos son arquimedianos. Fijemos $x,y\in E$.
 
-Por Teorema 12.4.5 — El transporte reconstruye exactamente la misma traza racional,
+Por [Teorema 12.4.5](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-4-5),
 
 $$
 L_F\bigl(\Psi_{E,F}(x)\bigr)=L_E(x),
@@ -325,7 +327,7 @@ $$
 L_F\bigl(\Psi_{E,F}(x+y)\bigr)=L_E(x+y).
 $$
 
-Sea $q\in\mathbb Q$. Aplicando Lema 12.6.3 — Caracterización racional de la suma en $E$,
+Sea $q\in\mathbb Q$. Aplicando [Lema 12.6.3](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-6-3) en $E$,
 
 $$
 \begin{aligned}
@@ -352,7 +354,7 @@ q\in L_E(x+y)
 \end{aligned}
 $$
 
-Aplicando ahora Lema 12.6.3 — Caracterización racional de la suma en $F$, el miembro derecho equivale a
+Aplicando ahora [Lema 12.6.3](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-6-3) en $F$, el miembro derecho equivale a
 
 $$
 q\in
@@ -372,7 +374,7 @@ L_F\bigl(
 \bigr).
 $$
 
-La extensionalidad da igualdad de las dos trazas. Como $F$ es arquimediano, Proposición 12.5.1 — La inclusión de trazas racionales caracteriza el orden transforma esa igualdad en las dos desigualdades opuestas entre los elementos correspondientes; por antisimetría,
+La extensionalidad da igualdad de las dos trazas. Como $F$ es arquimediano, [Proposición 12.5.1](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-5-1) transforma esa igualdad en las dos desigualdades opuestas entre los elementos correspondientes; por antisimetría,
 
 $$
 \Psi_{E,F}(x+y)
@@ -382,7 +384,7 @@ $$
 
 ∎
 
-### Corolario 12.6.5 — Cero, opuesto y sustracción
+### Corolario 12.6.5 — Cero, opuesto y sustracción {#ta-i-12-6-5}
 
 Para toda pareja de completaciones ordenadas $(E,\iota_E)$ y $(F,\iota_F)$ y todo $x,y\in E$,
 
@@ -410,7 +412,7 @@ $$
 
 **Demostración.**
 
-Por Proposición 12.6.2 — El transporte fija la copia racional canónica aplicado a $0_{\mathbb Q}$,
+Por [Proposición 12.6.2](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-6-2) aplicado a $0_{\mathbb Q}$,
 
 $$
 \Psi_{E,F}\bigl(\jmath_{\mathbb Q}^{E}(0_{\mathbb Q})\bigr)
@@ -418,13 +420,13 @@ $$
 \jmath_{\mathbb Q}^{F}(0_{\mathbb Q}).
 $$
 
-Proposición 12.2.4 — Compatibilidad algebraica de la copia racional identifica los dos miembros con $\Psi_{E,F}(0_E)$ y $0_F$, respectivamente. Luego
+[Proposición 12.2.4](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-2-4) identifica los dos miembros con $\Psi_{E,F}(0_E)$ y $0_F$, respectivamente. Luego
 
 $$
 \Psi_{E,F}(0_E)=0_F.
 $$
 
-Para el opuesto, Teorema 12.6.4 — El transporte preserva la suma da
+Para el opuesto, [Teorema 12.6.4](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-6-4) da
 
 $$
 \begin{aligned}
@@ -454,7 +456,7 @@ $$
 
 ∎
 
-### Lema 12.6.6 — Caracterización racional del producto no negativo
+### Lema 12.6.6 — Caracterización racional del producto no negativo {#ta-i-12-6-6}
 
 Sea $G$ un cuerpo ordenado arquimediano y sean $x,y\in G$ tales que
 
@@ -507,7 +509,7 @@ $$
 0_{\mathbb Q}\le q.
 $$
 
-Teorema 12.2.5 — La copia racional es una incrustación de cuerpos ordenados implica
+[Teorema 12.2.5](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-2-5) implica
 
 $$
 0_G
@@ -524,7 +526,7 @@ $$
 0_G<y.
 $$
 
-El inverso de $y$ es positivo por Lema 4.1.3 — Cálculo elemental de signos en un cuerpo ordenado. Multiplicando
+El inverso de $y$ es positivo por [Lema 4.1.3](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-calculo-signos-cuerpo-ordenado). Multiplicando
 
 $$
 \jmath_{\mathbb Q}^{G}(q)<xy
@@ -542,7 +544,7 @@ $$
 0_G\le \jmath_{\mathbb Q}^{G}(q)y^{-1}.
 $$
 
-La densidad racional Teorema 12.3.1 — Densidad de la copia racional canónica en un cuerpo arquimediano proporciona $r\in\mathbb Q$ tal que
+La densidad racional [Teorema 12.3.1](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-3-1) proporciona $r\in\mathbb Q$ tal que
 
 $$
 \jmath_{\mathbb Q}^{G}(q)y^{-1}
@@ -558,7 +560,7 @@ $$
 0_G<\jmath_{\mathbb Q}^{G}(r),
 $$
 
-y Teorema 12.2.5 — La copia racional es una incrustación de cuerpos ordenados refleja esto como
+y [Teorema 12.2.5](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-2-5) refleja esto como
 
 $$
 0_{\mathbb Q}<r.
@@ -609,7 +611,7 @@ $$
 \jmath_{\mathbb Q}^{G}(s).
 $$
 
-Por Proposición 12.2.4 — Compatibilidad algebraica de la copia racional,
+Por [Proposición 12.2.4](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-2-4),
 
 $$
 \jmath_{\mathbb Q}^{G}(r)
@@ -618,7 +620,7 @@ $$
 \jmath_{\mathbb Q}^{G}(rs).
 $$
 
-La reflexión del orden de Teorema 12.2.5 — La copia racional es una incrustación de cuerpos ordenados da
+La reflexión del orden de [Teorema 12.2.5](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-2-5) da
 
 $$
 q<rs.
@@ -626,13 +628,13 @@ $$
 
 Hemos obtenido la segunda alternativa.
 
-Recíprocamente, supongamos primero $q<0_{\mathbb Q}$. Como $x,y\ge0_G$, el cálculo de signos de Lema 4.1.3 — Cálculo elemental de signos en un cuerpo ordenado da
+Recíprocamente, supongamos primero $q<0_{\mathbb Q}$. Como $x,y\ge0_G$, el cálculo de signos de [Lema 4.1.3](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-calculo-signos-cuerpo-ordenado) da
 
 $$
 0_G\le xy.
 $$
 
-Por Teorema 12.2.5 — La copia racional es una incrustación de cuerpos ordenados,
+Por [Teorema 12.2.5](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-2-5),
 
 $$
 \jmath_{\mathbb Q}^{G}(q)<0_G\le xy,
@@ -716,7 +718,9 @@ $$
 
 ∎
 
-### Teorema 12.6.7 — El transporte preserva el producto
+> **Elección.** Cuando $q\ge0$ se obtienen sucesivamente dos racionales, primero $r$ y después $s$, mediante densidad en dos intervalos determinados por los datos ya fijados. No se define una selección simultánea de aproximantes para todos los triples $(x,y,q)$.
+
+### Teorema 12.6.7 — El transporte preserva el producto {#ta-i-12-6-7}
 
 Sean $(E,\iota_E)$ y $(F,\iota_F)$ completaciones ordenadas de $\mathbb Q$. Para todos $x,y\in E$,
 
@@ -730,7 +734,7 @@ $$
 
 **Demostración.**
 
-Como $E$ y $F$ son completos, ambos son arquimedianos por Teorema 4.6.3 — Todo cuerpo ordenado completo es arquimediano.
+Como $E$ y $F$ son completos, ambos son arquimedianos por [Teorema 4.6.3](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-completo-implica-arquimediano).
 
 Comenzamos por el caso
 
@@ -740,7 +744,7 @@ $$
 0_E\le y.
 $$
 
-Por Corolario 12.6.5 — Cero, opuesto y sustracción y la preservación del orden de Teorema 12.5.2 — El transporte preserva y refleja el orden,
+Por [Corolario 12.6.5](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-6-5) y la preservación del orden de [Teorema 12.5.2](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-5-2),
 
 $$
 0_F\le\Psi_{E,F}(x),
@@ -748,7 +752,7 @@ $$
 0_F\le\Psi_{E,F}(y).
 $$
 
-Sea $q\in\mathbb Q$. El criterio de Lema 12.6.6 — Caracterización racional del producto no negativo aplicado en $E$ expresa la pertenencia
+Sea $q\in\mathbb Q$. El criterio de [Lema 12.6.6](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-6-6) aplicado en $E$ expresa la pertenencia
 
 $$
 q\in L_E(xy)
@@ -756,7 +760,7 @@ $$
 
 exclusivamente mediante la relación $q<0_{\mathbb Q}$ y la existencia de racionales positivos $r,s$ pertenecientes respectivamente a $L_E(x)$ y $L_E(y)$ con $q<rs$.
 
-Pero Teorema 12.4.5 — El transporte reconstruye exactamente la misma traza racional da
+Pero [Teorema 12.4.5](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-4-5) da
 
 $$
 L_E(x)=L_F\bigl(\Psi_{E,F}(x)\bigr),
@@ -781,7 +785,7 @@ $$
 L_F\bigl(\Psi_{E,F}(xy)\bigr)=L_E(xy)
 $$
 
-por Teorema 12.4.5 — El transporte reconstruye exactamente la misma traza racional. Como la equivalencia vale para todo racional $q$, la extensionalidad da
+por [Teorema 12.4.5](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-4-5). Como la equivalencia vale para todo racional $q$, la extensionalidad da
 
 $$
 L_F\bigl(\Psi_{E,F}(xy)\bigr)
@@ -791,7 +795,7 @@ L_F\bigl(
 \bigr).
 $$
 
-La igualdad de trazas y Proposición 12.5.1 — La inclusión de trazas racionales caracteriza el orden implican, por antisimetría,
+La igualdad de trazas y [Proposición 12.5.1](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-5-1) implican, por antisimetría,
 
 $$
 \Psi_{E,F}(xy)
@@ -803,7 +807,7 @@ Así el producto queda preservado cuando ambos factores son no negativos.
 
 Extendamos ahora el resultado a signos arbitrarios. Por totalidad del orden, para cada elemento vale $0\le x$ o $x<0$, y análogamente para $y$.
 
-Si $x<0$ y $0\le y$, entonces $0<-x$. Usando las identidades elementales de cuerpo, Corolario 12.6.5 — Cero, opuesto y sustracción y el caso no negativo ya probado,
+Si $x<0$ y $0\le y$, entonces $0<-x$. Usando las identidades elementales de cuerpo, [Corolario 12.6.5](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-6-5) y el caso no negativo ya probado,
 
 $$
 \begin{aligned}
@@ -838,7 +842,7 @@ $$
 
 Los cuatro casos cubren todas las posibilidades. ∎
 
-### Teorema 12.6.8 — El transporte es un isomorfismo de cuerpos ordenados
+### Teorema 12.6.8 — El transporte es un isomorfismo de cuerpos ordenados {#ta-i-12-6-8}
 
 Sean $(E,\iota_E)$ y $(F,\iota_F)$ completaciones ordenadas de $\mathbb Q$. Entonces
 
@@ -904,9 +908,9 @@ $$
 
 **Demostración.**
 
-La biyectividad fue demostrada en Corolario 12.5.3 — Los transportes simétricos son inversos; la preservación y reflexión del orden, en Teorema 12.5.2 — El transporte preserva y refleja el orden; la suma, en Teorema 12.6.4 — El transporte preserva la suma; el cero y el opuesto, en Corolario 12.6.5 — Cero, opuesto y sustracción; y el producto, en Teorema 12.6.7 — El transporte preserva el producto.
+La biyectividad fue demostrada en [Corolario 12.5.3](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-5-3); la preservación y reflexión del orden, en [Teorema 12.5.2](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-5-2); la suma, en [Teorema 12.6.4](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-6-4); el cero y el opuesto, en [Corolario 12.6.5](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-6-5); y el producto, en [Teorema 12.6.7](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-6-7).
 
-La unidad se obtiene de Proposición 12.6.2 — El transporte fija la copia racional canónica aplicada a $1_{\mathbb Q}$. En efecto,
+La unidad se obtiene de [Proposición 12.6.2](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-6-2) aplicada a $1_{\mathbb Q}$. En efecto,
 
 $$
 \Psi_{E,F}\bigl(\jmath_{\mathbb Q}^{E}(1_{\mathbb Q})\bigr)
@@ -914,13 +918,13 @@ $$
 \jmath_{\mathbb Q}^{F}(1_{\mathbb Q}),
 $$
 
-y Proposición 12.2.4 — Compatibilidad algebraica de la copia racional convierte esta igualdad en
+y [Proposición 12.2.4](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-2-4) convierte esta igualdad en
 
 $$
 \Psi_{E,F}(1_E)=1_F.
 $$
 
-La compatibilidad con las incrustaciones racionales es exactamente la segunda afirmación de Proposición 12.6.2 — El transporte fija la copia racional canónica.
+La compatibilidad con las incrustaciones racionales es exactamente la segunda afirmación de [Proposición 12.6.2](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-6-2).
 
 Resta el recíproco. Sea $x\neq0_E$. Como $\Psi_{E,F}$ es inyectiva y preserva el cero,
 
@@ -953,7 +957,7 @@ $$
 
 Así $\Psi_{E,F}$ conserva toda la estructura de cuerpo y toda la estructura de orden, y es biyectiva. Por tanto es un isomorfismo de cuerpos ordenados. ∎
 
-La existencia del isomorfismo abstracto entre dos completaciones queda ya establecida. A diferencia del isomorfismo concreto del Capítulo 11, aquí no hemos usado ninguna codificación particular de los elementos: toda la construcción depende únicamente de la copia racional densa, el orden y la completitud.
+Para construir el isomorfismo nos han bastado el orden, la completitud y la copia racional densa en cada cuerpo. Podemos por tanto olvidar la representación particular por cortaduras o por clases de sucesiones del capítulo 11.
 
 Falta todavía una cuestión lógica esencial. Podría existir, en principio, otro isomorfismo de cuerpos ordenados $T:E\to F$ que también satisfaga
 

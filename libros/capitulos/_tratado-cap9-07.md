@@ -20,7 +20,7 @@ $$
 
 No elegiremos simultáneamente representantes para todas las clases. El representante se utilizará sólo como testigo local dentro de una prueba de existencia; la función inversa sobre el cociente se construirá después mediante un grafo definido por la ecuación $xy=1_C$.
 
-### Proposición 9.7.1 — Criterio de nulidad de una clase de Cauchy
+### Proposición 9.7.1 — Criterio de nulidad de una clase de Cauchy {#ta-i-9-7-1}
 
 Para todo $a\in\mathcal C_{\mathbb Q}$,
 
@@ -44,13 +44,13 @@ $$
 
 **Demostración.**
 
-Por Definición 9.6.1 — Cero y unidad de Cauchy,
+Por [Definición 9.6.1](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-6-1),
 
 $$
 0_C=[\underline{0_{\mathbb Q}}]_C.
 $$
 
-El criterio de igualdad de clases Proposición 9.4.4 — Representantes y criterio de igualdad de clases de Cauchy da
+El criterio de igualdad de clases [Proposición 9.4.4](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-4-4) da
 
 $$
 [a]_C=0_C
@@ -66,7 +66,7 @@ $$
 =a_n.
 $$
 
-Por el criterio término a término Proposición 8.1.2 — Criterio término a término para la igualdad de sucesiones,
+Por el criterio término a término [Proposición 8.1.2](tratado-de-analisis-capitulo-8-sucesiones-racionales-y-aproximacion.md#ta-i-8-1-2),
 
 $$
 a-\underline{0_{\mathbb Q}}=a.
@@ -82,7 +82,7 @@ $$
 
 Negando ambos miembros obtenemos la segunda equivalencia. ∎
 
-### Lema 9.7.2 — Separación eventual respecto de cero
+### Lema 9.7.2 — Separación eventual respecto de cero {#ta-i-9-7-2}
 
 Sea
 
@@ -151,7 +151,7 @@ $$
 \delta+\delta=\varepsilon_0.
 $$
 
-Como $a$ es de Cauchy, la formulación de Proposición 8.4.3 — Formulaciones equivalentes de la condición de Cauchy aplicada a la precisión $\delta$ proporciona $N_0\in\mathbb N$ tal que
+Como $a$ es de Cauchy, la formulación de [Proposición 8.4.3](tratado-de-analisis-capitulo-8-sucesiones-racionales-y-aproximacion.md#ta-i-8-4-3) aplicada a la precisión $\delta$ proporciona $N_0\in\mathbb N$ tal que
 
 $$
 N_0\le m,
@@ -209,7 +209,7 @@ $$
 \delta+|a_n|.
 $$
 
-La invariancia estricta del orden bajo traslación (Lema 4.1.3 — Cálculo elemental de signos en un cuerpo ordenado) permite cancelar el primer $\delta$ y concluir
+La invariancia estricta del orden bajo traslación ([Lema 4.1.3](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-calculo-signos-cuerpo-ordenado)) permite cancelar el primer $\delta$ y concluir
 
 $$
 \delta<|a_n|.
@@ -217,13 +217,14 @@ $$
 
 Como $n\ge N_0$ era arbitrario, queda demostrada la separación eventual. ∎
 
+> **Elección.** La negación de la nulidad produce un único testigo $\varepsilon_0$ para la sucesión fija $a$. Después se toma un único índice $k$ correspondiente al índice fijo $N_0$. No se construye ninguna función $N\mapsto k_N$ ni se seleccionan testigos simultáneamente.
 >
 > **Frontera clásica.** El paso desde la información negativa
 > $$ a\notin\mathcal N_{\mathbb Q} $$
 > hasta un margen positivo eventual $\delta<|a_n|$ usa negación clásica de cuantificadores. En una
 > futura interfaz constructiva, ese margen debe tratarse como apartness positiva dada explícitamente.
 
-### Definición 9.7.3 — Recíproco seguro de una sucesión racional
+### Definición 9.7.3 — Recíproco seguro de una sucesión racional {#ta-i-9-7-3}
 
 Definimos la función
 
@@ -273,7 +274,7 @@ No se ha elegido ningún valor arbitrario: tanto en el caso $a_n\neq0$ como en e
 > igualdad $a_n=0_{\mathbb Q}$ es decidible para cada término racional. Aquí “canónico” y
 > “computable” coinciden por una razón adicional explícita: la decidibilidad racional.
 
-### Lema 9.7.4 — El recíproco seguro de un representante no nulo es de Cauchy
+### Lema 9.7.4 — El recíproco seguro de un representante no nulo es de Cauchy {#ta-i-9-7-4}
 
 Sea
 
@@ -298,7 +299,7 @@ En particular, la clase $[b]_C$ es un candidato legítimo al inverso de $[a]_C$.
 
 **Demostración.**
 
-Por Lema 9.7.2 — Separación eventual respecto de cero, existen $\delta\in\mathbb Q$ y $N_0\in\mathbb N$ tales que
+Por [Lema 9.7.2](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-7-2), existen $\delta\in\mathbb Q$ y $N_0\in\mathbb N$ tales que
 
 $$
 0<\delta
@@ -346,7 +347,7 @@ N_1\le n
 |a_n-a_m|<\eta.
 $$
 
-Combinamos $N_0$ y $N_1$ sin introducir una operación de máximo. Por la totalidad del orden natural (Teorema 1.6.5 — Orden total), o bien $N_0\le N_1$ o bien $N_1\le N_0$. Tomamos como $N$ el mayor de los dos en el caso correspondiente. Entonces
+Combinamos $N_0$ y $N_1$ sin introducir una operación de máximo. Por la totalidad del orden natural ([Teorema 1.6.5](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-orden-natural-total)), o bien $N_0\le N_1$ o bien $N_1\le N_0$. Tomamos como $N$ el mayor de los dos en el caso correspondiente. Entonces
 
 $$
 N_0\le N,
@@ -394,7 +395,7 @@ $$
 0<\delta<|a_n|
 $$
 
-y la inversión del orden positivo (Lema 4.1.3 — Cálculo elemental de signos en un cuerpo ordenado) implican
+y la inversión del orden positivo ([Lema 4.1.3](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-calculo-signos-cuerpo-ordenado)) implican
 
 $$
 0<|a_n^{-1}|<\delta^{-1}.
@@ -449,7 +450,7 @@ $$
 b\in\mathcal C_{\mathbb Q}.
 $$
 
-**(2) El producto $ab$ es equivalente a la unidad constante.** Como $a,b\in\mathcal C_{\mathbb Q}$, Proposición 9.5.1 — Estabilidad de $\mathcal C_{\mathbb Q}$ bajo suma y producto da
+**(2) El producto $ab$ es equivalente a la unidad constante.** Como $a,b\in\mathcal C_{\mathbb Q}$, [Proposición 9.5.1](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-5-1) da
 
 $$
 ab\in\mathcal C_{\mathbb Q}.
@@ -497,7 +498,7 @@ $$
 
 > **Nota estructural.** Los valores de $\rho_0(a)$ antes de $N_0$ son irrelevantes para la clase asintótica. La modificación queda confinada al segmento inicial $n<N_0$, porque la separación eventual garantiza que, desde $N_0$ en adelante, ningún término de $a$ vuelve a ser cero.
 
-### Definición 9.7.5 — Reales de Cauchy no nulos
+### Definición 9.7.5 — Reales de Cauchy no nulos {#ta-i-9-7-5}
 
 Definimos
 
@@ -511,7 +512,7 @@ $$
 
 Este conjunto existe por separación dentro de $\mathbb R_C$.
 
-### Proposición 9.7.6 — Existencia local de inversos multiplicativos
+### Proposición 9.7.6 — Existencia local de inversos multiplicativos {#ta-i-9-7-6}
 
 Para todo
 
@@ -535,13 +536,13 @@ $$
 
 **Demostración.**
 
-Sea $x\in\mathbb R_{C,\neq0}$. Por Proposición 9.4.4 — Representantes y criterio de igualdad de clases de Cauchy, para este $x$ fijo existe $a\in\mathcal C_{\mathbb Q}$ tal que
+Sea $x\in\mathbb R_{C,\neq0}$. Por [Proposición 9.4.4](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-4-4), para este $x$ fijo existe $a\in\mathcal C_{\mathbb Q}$ tal que
 
 $$
 x=[a]_C.
 $$
 
-Como $x\neq0_C$, Proposición 9.7.1 — Criterio de nulidad de una clase de Cauchy implica
+Como $x\neq0_C$, [Proposición 9.7.1](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-7-1) implica
 
 $$
 a\notin\mathcal N_{\mathbb Q}.
@@ -553,7 +554,7 @@ $$
 b:=\rho_0(a).
 $$
 
-El lema Lema 9.7.4 — El recíproco seguro de un representante no nulo es de Cauchy da
+El lema [Lema 9.7.4](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-7-4) da
 
 $$
 b\in\mathcal C_{\mathbb Q}
@@ -583,13 +584,13 @@ xy
 \end{aligned}
 $$
 
-Debemos verificar que $y\neq0_C$. Si $y=0_C$, la ley absorbente de Proposición 9.6.2 — Leyes del cero y de la unidad daría
+Debemos verificar que $y\neq0_C$. Si $y=0_C$, la ley absorbente de [Proposición 9.6.2](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-6-2) daría
 
 $$
 xy=x0_C=0_C,
 $$
 
-mientras que acabamos de probar $xy=1_C$. Esto contradice Proposición 9.6.7 — Distinción entre cero y unidad. Por tanto
+mientras que acabamos de probar $xy=1_C$. Esto contradice [Proposición 9.6.7](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-6-7). Por tanto
 
 $$
 y\in\mathbb R_{C,\neq0}.
@@ -603,7 +604,9 @@ $$
 
 ∎
 
-### Proposición 9.7.7 — Construcción de la función inversa en $\mathbb R_C$
+> **Elección.** La prueba usa un representante $a$ únicamente para el elemento fijo $x$. No se define una familia de representantes de todas las clases. La existencia de la futura función inversa se obtendrá por unicidad algebraica, no por una elección global de representantes.
+
+### Proposición 9.7.7 — Construcción de la función inversa en $\mathbb R_C$ {#ta-i-9-7-7}
 
 Existe una única función
 
@@ -639,7 +642,7 @@ $$
 
 El producto cartesiano existe y $G_C$ existe por separación.
 
-Por Proposición 9.7.6 — Existencia local de inversos multiplicativos, para cada $x\in\mathbb R_{C,\neq0}$ existe al menos un $y\in\mathbb R_{C,\neq0}$ con $xy=1_C$.
+Por [Proposición 9.7.6](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-7-6), para cada $x\in\mathbb R_{C,\neq0}$ existe al menos un $y\in\mathbb R_{C,\neq0}$ con $xy=1_C$.
 
 Probemos unicidad. Supongamos
 
@@ -649,7 +652,7 @@ xy=1_C
 xz=1_C.
 $$
 
-Usando las leyes del anillo conmutativo Teorema 9.6.6 — $\mathbb R_C$ es un anillo conmutativo con identidad,
+Usando las leyes del anillo conmutativo [Teorema 9.6.6](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-6-6),
 
 $$
 \begin{aligned}
@@ -672,7 +675,7 @@ $$
 
 No se ha elegido ningún representante ni ningún inverso entre varias posibilidades: el valor queda determinado de manera única por la ecuación $xy=1_C$. ∎
 
-### Notación 9.7.8 — Recíproco de un real de Cauchy
+### Notación 9.7.8 — Recíproco de un real de Cauchy {#ta-i-9-7-8}
 
 Para $x\in\mathbb R_{C,\neq0}$ escribiremos
 
@@ -682,9 +685,9 @@ x^{-1}:=\operatorname{inv}_C(x).
 }
 $$
 
-El símbolo $x^{-1}$ está sobrecargado por tipo: para racionales designa el recíproco definido en Notación 3.6.4 — Recíproco; para reales de Cauchy designa la función anterior. No debe confundirse con $f^{-1}$, que para funciones denota la función inversa de una biyección.
+El símbolo $x^{-1}$ está sobrecargado por tipo: para racionales designa el recíproco definido en [Notación 3.6.4](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-reciproco-racional); para reales de Cauchy designa la función anterior. No debe confundirse con $f^{-1}$, que para funciones denota la función inversa de una biyección.
 
-### Proposición 9.7.9 — Ley del inverso multiplicativo en $\mathbb R_C$
+### Proposición 9.7.9 — Ley del inverso multiplicativo en $\mathbb R_C$ {#ta-i-9-7-9}
 
 Para todo $x\in\mathbb R_{C,\neq0}$,
 
@@ -696,15 +699,15 @@ $$
 
 **Demostración.**
 
-La primera igualdad es la propiedad definitoria de $\operatorname{inv}_C$ en Proposición 9.7.7 — Construcción de la función inversa en $\mathbb R_C$:
+La primera igualdad es la propiedad definitoria de $\operatorname{inv}_C$ en [Proposición 9.7.7](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-7-7):
 
 $$
 xx^{-1}=1_C.
 $$
 
-La segunda se sigue de la conmutatividad del producto establecida en Teorema 9.6.6 — $\mathbb R_C$ es un anillo conmutativo con identidad. ∎
+La segunda se sigue de la conmutatividad del producto establecida en [Teorema 9.6.6](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-6-6). ∎
 
-### Teorema 9.7.10 — $\mathbb R_C$ es un cuerpo
+### Teorema 9.7.10 — $\mathbb R_C$ es un cuerpo {#ta-i-9-7-10}
 
 Con las operaciones ya construidas,
 
@@ -717,29 +720,29 @@ $$
 
 **Demostración.**
 
-El teorema Teorema 9.6.6 — $\mathbb R_C$ es un anillo conmutativo con identidad demuestra que
+El teorema [Teorema 9.6.6](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-6-6) demuestra que
 
 $$
 (\mathbb R_C,+_C,\cdot_C,0_C,1_C)
 $$
 
-es un anillo conmutativo con identidad. La proposición Proposición 9.6.7 — Distinción entre cero y unidad establece
+es un anillo conmutativo con identidad. La proposición [Proposición 9.6.7](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-6-7) establece
 
 $$
 0_C\neq1_C.
 $$
 
-Finalmente, si $x\neq0_C$, entonces $x\in\mathbb R_{C,\neq0}$ y Proposición 9.7.9 — Ley del inverso multiplicativo en $\mathbb R_C$ proporciona $x^{-1}\in\mathbb R_{C,\neq0}$ con
+Finalmente, si $x\neq0_C$, entonces $x\in\mathbb R_{C,\neq0}$ y [Proposición 9.7.9](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-7-9) proporciona $x^{-1}\in\mathbb R_{C,\neq0}$ con
 
 $$
 xx^{-1}=1_C=x^{-1}x.
 $$
 
-Éstas son exactamente las condiciones de la convención de cuerpo Convención 3.6.7 — Terminología de cuerpo. ∎
+Éstas son exactamente las condiciones de la convención de cuerpo [Convención 3.6.7](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-convencion-cuerpo). ∎
 
 > **Nota fundacional.** El anillo de Cauchy se obtiene con argumentos algebraicos robustos; el salto
 > fundacional aparece al construir inversos de clases meramente no nulas, porque la separación
-> cuantitativa respecto de cero se obtiene mediante Lema 9.7.2 — Separación eventual respecto de cero. Por ello:
+> cuantitativa respecto de cero se obtiene mediante [Lema 9.7.2](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-7-2). Por ello:
 > $$ \boxed{\text{no nulidad negativa}\neq\text{apartness positiva}.} $$
 
 ### Lo que hemos ganado

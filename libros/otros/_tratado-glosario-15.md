@@ -1,3 +1,5 @@
+---
+
 ## Multiplicación entera {#gl-multiplicacion-entera}
 
 **Idea.** La operación multiplicativa de $\mathbb Z$, construida a partir del producto de diferencias formales y descendida al cociente.

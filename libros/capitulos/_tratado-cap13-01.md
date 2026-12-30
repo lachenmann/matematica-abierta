@@ -1,6 +1,6 @@
 ## 13.1. Sucesiones como funciones {#sec-ta-13-1}
 
-### Definición 13.1.1 — Sucesión real
+### Definición 13.1.1 — Sucesión real {#ta-i-13-1-1}
 
 Una sucesión real es una función
 
@@ -18,9 +18,9 @@ $$
 }
 $$
 
-Su existencia como conjunto es una instancia de Proposición 0.6.12 — Existencia de $B^A$, aplicada a los conjuntos $\mathbb N$ y $\mathbb R$.
+Su existencia como conjunto es una instancia de [Proposición 0.6.12](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-existencia-conjunto-funciones), aplicada a los conjuntos $\mathbb N$ y $\mathbb R$.
 
-Como una sucesión es una familia indexada, utilizaremos la notación general ya fijada en Definición 0.6.16 — Familia indexada:
+Como una sucesión es una familia indexada, utilizaremos la notación general ya fijada en [Definición 0.6.16](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-familia-indexada):
 
 $$
 a=(a_n)_{n\in\mathbb N},
@@ -48,11 +48,11 @@ $$
 
 Aquí $a$ es una función, $a_n$ es un número real y $\{a_n:n\in\mathbb N\}$ es el recorrido de la sucesión. Una sucesión no queda determinada únicamente por su recorrido: el índice forma parte de su estructura. El orden en que aparecen los términos y sus posibles repeticiones son datos matemáticos del objeto.
 
-> **Lectura conceptual.** Una sucesión no es todavía un límite ni una aproximación. La definición sólo organiza una familia numerable de reales. Palabras como «se acerca», «tiende» o «se estabiliza» adquirirán contenido matemático únicamente después de introducir cuantificadores que expresen qué ocurre para índices suficientemente grandes.
+> Una sucesión no es todavía un límite ni una aproximación. La definición sólo organiza una familia numerable de reales. Palabras como «se acerca», «tiende» o «se estabiliza» adquirirán contenido matemático únicamente después de introducir cuantificadores que expresen qué ocurre para índices suficientemente grandes.
 
 > **Nota fundacional.** Al igual que en el Capítulo 8, la sucesión es un objeto extensional. La existencia de una función $a:\mathbb N\to\mathbb R$ no afirma que exista un algoritmo que calcule $a_n$ a partir de $n$. No confundiremos existencia conjuntista, especificación matemática y computabilidad.
 
-### Proposición 13.1.2 — Criterio término a término para la igualdad de sucesiones reales
+### Proposición 13.1.2 — Criterio término a término para la igualdad de sucesiones reales {#ta-i-13-1-2}
 
 Sean
 
@@ -124,13 +124,13 @@ $$
 \langle n,x\rangle\in G_b.
 $$
 
-Así $G_a\subseteq G_b$. Intercambiando $a$ y $b$ obtenemos $G_b\subseteq G_a$; por Teorema 0.2.4 — Criterio extensional por doble inclusión,
+Así $G_a\subseteq G_b$. Intercambiando $a$ y $b$ obtenemos $G_b\subseteq G_a$; por [Teorema 0.2.4](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-i-0-2-4),
 
 $$
 G_a=G_b.
 $$
 
-Las dos funciones tienen además el mismo dominio $\mathbb N$ y el mismo codominio $\mathbb R$. El criterio de igualdad de funciones Proposición 0.6.3 — Criterio de igualdad de funciones da entonces
+Las dos funciones tienen además el mismo dominio $\mathbb N$ y el mismo codominio $\mathbb R$. El criterio de igualdad de funciones [Proposición 0.6.3](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-igualdad-funciones) da entonces
 
 $$
 a=b.
@@ -140,7 +140,7 @@ Queda demostrada la equivalencia. ∎
 
 La proposición anterior será utilizada constantemente. En adelante, para demostrar una igualdad entre sucesiones podremos trabajar término a término, siempre que la igualdad obtenida valga para todo índice natural.
 
-### Definición 13.1.3 — Operaciones puntuales sobre sucesiones reales
+### Definición 13.1.3 — Operaciones puntuales sobre sucesiones reales {#ta-i-13-1-3}
 
 Sean
 
@@ -207,7 +207,7 @@ $$
 +_{\mathbb R}:\mathbb R\times\mathbb R\longrightarrow\mathbb R,
 $$
 
-existe un único $x\in\mathbb R$ tal que $x=a_n+b_n$. Por Definición 0.6.1 — Función como dominio, codominio y grafo, $G_{a+b}$ es el grafo de una función
+existe un único $x\in\mathbb R$ tal que $x=a_n+b_n$. Por [Definición 0.6.1](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-funcion), $G_{a+b}$ es el grafo de una función
 
 $$
 a+b:\mathbb N\longrightarrow\mathbb R.
@@ -229,7 +229,7 @@ $$
 \right\}
 $$
 
-existe por Separación. La construcción precedente da existencia para cada par $(a,b)$ y Proposición 13.1.2 — Criterio término a término para la igualdad de sucesiones reales da unicidad. Por tanto determina una función
+existe por Separación. La construcción precedente da existencia para cada par $(a,b)$ y [Proposición 13.1.2](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-1-2) da unicidad. Por tanto determina una función
 
 $$
 +_{\mathrm{seq}}:
@@ -258,7 +258,9 @@ Cuando el tipo sea inequívoco omitiremos el subíndice `seq`.
 
 > **Principio de lectura.** Las operaciones sobre sucesiones se realizan índice por índice. Esto permite heredar identidades algebraicas del cuerpo real, pero no autoriza todavía a intercambiar operaciones con límites: esa será una afirmación matemática posterior que deberá demostrarse.
 
-### Definición 13.1.4 — Sucesiones reales constantes
+> **Hipótesis utilizadas.** No interviene ninguna forma de Choice. Cada término de la sucesión resultante está determinado de manera única por operaciones ya definidas en $\mathbb R$; los grafos se obtienen por Separación dentro de productos cartesianos existentes.
+
+### Definición 13.1.4 — Sucesiones reales constantes {#ta-i-13-1-4}
 
 Sea $c\in\mathbb R$. Definimos la sucesión real constante de valor $c$ por
 
@@ -300,7 +302,7 @@ $$
 \mathbb R\times\mathbb R^{\mathbb N},
 $$
 
-y la unicidad de la sucesión cuyos términos son todos iguales a $c$ se sigue de Proposición 13.1.2 — Criterio término a término para la igualdad de sucesiones reales.
+y la unicidad de la sucesión cuyos términos son todos iguales a $c$ se sigue de [Proposición 13.1.2](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-1-2).
 
 La distinción de tipos seguirá siendo estricta:
 
@@ -314,7 +316,7 @@ $$
 
 No identificaremos un número real con la sucesión constante que determina.
 
-### Proposición 13.1.5 — Compatibilidad de las sucesiones constantes con las operaciones puntuales
+### Proposición 13.1.5 — Compatibilidad de las sucesiones constantes con las operaciones puntuales {#ta-i-13-1-5}
 
 Para todos $c,d\in\mathbb R$ se cumplen
 
@@ -358,7 +360,7 @@ c+d
 \underline{c+d}_n.
 $$
 
-Como esta igualdad vale para todo $n\in\mathbb N$, Proposición 13.1.2 — Criterio término a término para la igualdad de sucesiones reales da
+Como esta igualdad vale para todo $n\in\mathbb N$, [Proposición 13.1.2](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-1-2) da
 
 $$
 \underline c+\underline d=\underline{c+d}.
@@ -385,7 +387,7 @@ $$
 \underline{cd}_n.
 $$
 
-Aplicando nuevamente Proposición 13.1.2 — Criterio término a término para la igualdad de sucesiones reales obtenemos las dos identidades restantes. Finalmente,
+Aplicando nuevamente [Proposición 13.1.2](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-1-2) obtenemos las dos identidades restantes. Finalmente,
 
 $$
 \underline c-\underline d

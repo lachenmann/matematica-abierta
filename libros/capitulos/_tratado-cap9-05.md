@@ -1,13 +1,13 @@
 ## 9.5. Suma y producto en el cociente {#sec-ta-9-5}
 
-Las operaciones término a término ya existen sobre todo el espacio de sucesiones racionales Definición 8.1.3 — Operaciones puntuales sobre sucesiones racionales. Sin embargo, no podemos trasladarlas automáticamente al cociente. Hay dos obstáculos distintos que deben resolverse en este orden:
+Las operaciones término a término ya existen sobre todo el espacio de sucesiones racionales [Definición 8.1.3](tratado-de-analisis-capitulo-8-sucesiones-racionales-y-aproximacion.md#ta-i-8-1-3). Sin embargo, no podemos trasladarlas automáticamente al cociente. Hay dos obstáculos distintos que deben resolverse en este orden:
 
 1. si $a,b\in\mathcal C_{\mathbb Q}$, debemos demostrar que $a+b$ y $ab$ siguen siendo sucesiones de Cauchy;
 2. si sustituimos $a$ y $b$ por representantes equivalentes, debemos demostrar que las clases de $a+b$ y $ab$ no cambian.
 
 Sólo después de resolver ambos problemas será legítimo definir suma y producto en $\mathbb R_C$.
 
-### Proposición 9.5.1 — Estabilidad de $\mathcal C_{\mathbb Q}$ bajo suma y producto
+### Proposición 9.5.1 — Estabilidad de $\mathcal C_{\mathbb Q}$ bajo suma y producto {#ta-i-9-5-1}
 
 Sean
 
@@ -106,7 +106,7 @@ $$
 a+b\in\mathcal C_{\mathbb Q}.
 $$
 
-**Producto.** Por Teorema 8.6.3 — Toda sucesión racional de Cauchy es acotada, las sucesiones $a$ y $b$ son acotadas. Existen por tanto $A,B\in\mathbb Q$ tales que
+**Producto.** Por [Teorema 8.6.3](tratado-de-analisis-capitulo-8-sucesiones-racionales-y-aproximacion.md#ta-i-8-6-3), las sucesiones $a$ y $b$ son acotadas. Existen por tanto $A,B\in\mathbb Q$ tales que
 
 $$
 0\le A,
@@ -198,7 +198,9 @@ $$
 
 Esto prueba ambas afirmaciones. ∎
 
-### Proposición 9.5.2 — Compatibilidad de suma y producto con $\sim_C$
+> **Elección.** Los acotantes $A$ y $B$ son dos testigos locales proporcionados por [Teorema 8.6.3](tratado-de-analisis-capitulo-8-sucesiones-racionales-y-aproximacion.md#ta-i-8-6-3) para las dos sucesiones fijadas. Los índices de Cauchy se eligen únicamente para una precisión racional fija y se unifican mediante la totalidad del orden natural. No se construye ninguna función global de elección.
+
+### Proposición 9.5.2 — Compatibilidad de suma y producto con $\sim_C$ {#ta-i-9-5-2}
 
 Sean
 
@@ -232,7 +234,7 @@ $$
 
 **Demostración.**
 
-Por Definición 9.3.1 — Equivalencia de Cauchy, las hipótesis significan
+Por [Definición 9.3.1](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-3-1), las hipótesis significan
 
 $$
 a-a'\in\mathcal N_{\mathbb Q},
@@ -248,13 +250,13 @@ $$
 (a-a')+(b-b').
 $$
 
-La igualdad de sucesiones se justifica por Proposición 8.1.2 — Criterio término a término para la igualdad de sucesiones, pues ambas expresiones coinciden en cada índice. Como $\mathcal N_{\mathbb Q}$ es estable bajo suma (Proposición 9.2.3 — Estabilidad aditiva de las sucesiones nulas), obtenemos
+La igualdad de sucesiones se justifica por [Proposición 8.1.2](tratado-de-analisis-capitulo-8-sucesiones-racionales-y-aproximacion.md#ta-i-8-1-2), pues ambas expresiones coinciden en cada índice. Como $\mathcal N_{\mathbb Q}$ es estable bajo suma ([Proposición 9.2.3](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-2-3)), obtenemos
 
 $$
 (a+b)-(a'+b')\in\mathcal N_{\mathbb Q}.
 $$
 
-Además, Proposición 9.5.1 — Estabilidad de $\mathcal C_{\mathbb Q}$ bajo suma y producto garantiza que $a+b$ y $a'+b'$ pertenecen a $\mathcal C_{\mathbb Q}$. Por definición de $\sim_C$,
+Además, [Proposición 9.5.1](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-5-1) garantiza que $a+b$ y $a'+b'$ pertenecen a $\mathcal C_{\mathbb Q}$. Por definición de $\sim_C$,
 
 $$
 a+b\sim_C a'+b'.
@@ -268,7 +270,7 @@ a_nb_n-a'_nb'_n
 a_n(b_n-b'_n)+b'_n(a_n-a'_n).
 $$
 
-Por Proposición 8.1.2 — Criterio término a término para la igualdad de sucesiones, esto da la igualdad de sucesiones
+Por [Proposición 8.1.2](tratado-de-analisis-capitulo-8-sucesiones-racionales-y-aproximacion.md#ta-i-8-1-2), esto da la igualdad de sucesiones
 
 $$
 ab-a'b'
@@ -276,7 +278,7 @@ ab-a'b'
 a(b-b')+b'(a-a').
 $$
 
-Como $a\in\mathcal C_{\mathbb Q}$ y $b-b'\in\mathcal N_{\mathbb Q}$, el corolario Corolario 9.2.5 — Producto de una sucesión de Cauchy por una sucesión nula implica
+Como $a\in\mathcal C_{\mathbb Q}$ y $b-b'\in\mathcal N_{\mathbb Q}$, el corolario [Corolario 9.2.5](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-2-5) implica
 
 $$
 a(b-b')\in\mathcal N_{\mathbb Q}.
@@ -294,7 +296,7 @@ $$
 ab-a'b'\in\mathcal N_{\mathbb Q}.
 $$
 
-Por Proposición 9.5.1 — Estabilidad de $\mathcal C_{\mathbb Q}$ bajo suma y producto, tanto $ab$ como $a'b'$ pertenecen a $\mathcal C_{\mathbb Q}$. Por definición de la equivalencia de Cauchy,
+Por [Proposición 9.5.1](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-5-1), tanto $ab$ como $a'b'$ pertenecen a $\mathcal C_{\mathbb Q}$. Por definición de la equivalencia de Cauchy,
 
 $$
 ab\sim_C a'b'.
@@ -304,7 +306,7 @@ Quedan demostradas ambas compatibilidades. ∎
 
 > **Interpretación.** Este resultado es el verdadero criterio de buena definición. No afirma todavía que haya suma o producto en $\mathbb R_C$; afirma que las operaciones sobre representantes son constantes sobre las clases de equivalencia pertinentes.
 
-### Proposición 9.5.3 — Existencia y unicidad de las operaciones inducidas
+### Proposición 9.5.3 — Existencia y unicidad de las operaciones inducidas {#ta-i-9-5-3}
 
 Existen funciones únicas
 
@@ -368,7 +370,7 @@ G_S
 \end{aligned}
 $$
 
-Sean $x,y\in\mathbb R_C$. Por Proposición 9.4.4 — Representantes y criterio de igualdad de clases de Cauchy, existen representantes $a,b\in\mathcal C_{\mathbb Q}$ tales que
+Sean $x,y\in\mathbb R_C$. Por [Proposición 9.4.4](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-4-4), existen representantes $a,b\in\mathcal C_{\mathbb Q}$ tales que
 
 $$
 x=[a]_C,
@@ -376,7 +378,7 @@ x=[a]_C,
 y=[b]_C.
 $$
 
-Por Proposición 9.5.1 — Estabilidad de $\mathcal C_{\mathbb Q}$ bajo suma y producto,
+Por [Proposición 9.5.1](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-5-1),
 
 $$
 a+b\in\mathcal C_{\mathbb Q},
@@ -410,7 +412,7 @@ $$
 [b]_C=[b']_C.
 $$
 
-Por Proposición 9.4.4 — Representantes y criterio de igualdad de clases de Cauchy,
+Por [Proposición 9.4.4](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-4-4),
 
 $$
 a\sim_C a',
@@ -418,7 +420,7 @@ a\sim_C a',
 b\sim_C b'.
 $$
 
-La compatibilidad demostrada en Proposición 9.5.2 — Compatibilidad de suma y producto con $\sim_C$ da
+La compatibilidad demostrada en [Proposición 9.5.2](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-5-2) da
 
 $$
 a+b\sim_C a'+b'.
@@ -436,7 +438,7 @@ $$
 S_C:\mathbb R_C\times\mathbb R_C\to\mathbb R_C.
 $$
 
-La unicidad de esta función se sigue del criterio de igualdad de funciones Proposición 0.6.3 — Criterio de igualdad de funciones: cualquier otra función con la misma regla sobre clases coincide con $S_C$ en cada par $\langle x,y\rangle$, porque para ese par podemos tomar representantes locales $a,b$ y ambos valores quedan forzados a ser $[a+b]_C$.
+La unicidad de esta función se sigue del criterio de igualdad de funciones [Proposición 0.6.3](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-igualdad-funciones): cualquier otra función con la misma regla sobre clases coincide con $S_C$ en cada par $\langle x,y\rangle$, porque para ese par podemos tomar representantes locales $a,b$ y ambos valores quedan forzados a ser $[a+b]_C$.
 
 Para el producto definimos análogamente
 
@@ -460,7 +462,7 @@ G_P
 \end{aligned}
 $$
 
-La existencia del valor para cada par $\langle x,y\rangle$ usa la clausura $ab\in\mathcal C_{\mathbb Q}$ de Proposición 9.5.1 — Estabilidad de $\mathcal C_{\mathbb Q}$ bajo suma y producto; la independencia de los representantes usa la compatibilidad
+La existencia del valor para cada par $\langle x,y\rangle$ usa la clausura $ab\in\mathcal C_{\mathbb Q}$ de [Proposición 9.5.1](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-5-1); la independencia de los representantes usa la compatibilidad
 
 $$
 a\sim_C a',
@@ -470,7 +472,7 @@ b\sim_C b'
 ab\sim_C a'b'
 $$
 
-de Proposición 9.5.2 — Compatibilidad de suma y producto con $\sim_C$. Así $G_P$ es el grafo de una única función
+de [Proposición 9.5.2](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-5-2). Así $G_P$ es el grafo de una única función
 
 $$
 P_C:\mathbb R_C\times\mathbb R_C\to\mathbb R_C
@@ -478,9 +480,11 @@ $$
 
 con la propiedad requerida. ∎
 
-### Definición 9.5.4 — Suma y producto en $\mathbb R_C$
+> **Elección.** Para un par fijo $\langle x,y\rangle$ se usan representantes cuya existencia está garantizada por [Proposición 9.4.4](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-4-4). No se selecciona simultáneamente un representante para cada clase. La unicidad del valor hace que el grafo funcional quede definido por separación sin construir una sección del cociente.
 
-Sean $+_C$ y $\cdot_C$ las funciones únicas proporcionadas por Proposición 9.5.3 — Existencia y unicidad de las operaciones inducidas:
+### Definición 9.5.4 — Suma y producto en $\mathbb R_C$ {#ta-i-9-5-4}
+
+Sean $+_C$ y $\cdot_C$ las funciones únicas proporcionadas por [Proposición 9.5.3](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-5-3):
 
 $$
 +_C:\mathbb R_C\times\mathbb R_C\to\mathbb R_C,
@@ -543,6 +547,6 @@ $$
 
 obtenidas directamente de la suma y el producto término a término de sucesiones racionales. La propiedad decisiva es que ambas operaciones son independientes del representante.
 
-Todavía no hemos probado que estas operaciones satisfagan los axiomas de anillo o de cuerpo. En particular, aún debemos identificar sus elementos neutros, construir el opuesto aditivo, verificar las leyes algebraicas heredadas y, más adelante, resolver el problema sustancial de construir el inverso multiplicativo de una clase no nula.
+Para buscar los neutros de la suma y del producto probemos con las sucesiones constantes de valores cero y uno. Comprobaremos las leyes de anillo sobre representantes. La construcción del inverso multiplicativo de una clase no nula exigirá un argumento adicional.
 
 La construcción continúa sin utilizar completitud de Dedekind, sin identificar $\mathbb Q$ con un subconjunto de $\mathbb R_C$ y sin ninguna forma de elección.

@@ -4,7 +4,7 @@ La relación de equivalencia ya está construida. Podemos efectuar ahora el paso
 
 Esta distinción es estructural. Si $a\in\mathcal C_{\mathbb Q}$, entonces $a$ seguirá siendo una función $\mathbb N\to\mathbb Q$. El nuevo objeto asociado a $a$ será su clase de equivalencia. No identificaremos ambos niveles.
 
-### Proposición 9.4.1 — Existencia del cociente de Cauchy
+### Proposición 9.4.1 — Existencia del cociente de Cauchy {#ta-i-9-4-1}
 
 Existe el conjunto cociente
 
@@ -16,7 +16,7 @@ $$
 
 **Demostración.**
 
-Por Proposición 9.3.2 — $\sim_C$ es una relación de equivalencia, $\sim_C$ es una relación de equivalencia sobre $\mathcal C_{\mathbb Q}$. El resultado general Proposición 0.5.8 — Existencia del cociente garantiza entonces la existencia del conjunto cociente asociado a una relación de equivalencia. Aplicándolo a
+Por [Proposición 9.3.2](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-3-2), $\sim_C$ es una relación de equivalencia sobre $\mathcal C_{\mathbb Q}$. El resultado general [Proposición 0.5.8](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-i-0-5-8) garantiza entonces la existencia del conjunto cociente asociado a una relación de equivalencia. Aplicándolo a
 
 $$
 A=\mathcal C_{\mathbb Q}
@@ -30,7 +30,9 @@ $$
 
 No se selecciona un representante de cada clase: el cociente es el conjunto de las clases mismas. ∎
 
-### Definición 9.4.2 — El conjunto de los reales de Cauchy
+> **Hipótesis utilizadas.** La construcción heredada de [Proposición 0.5.8](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-i-0-5-8) utiliza conjunto potencia y separación. No requiere una función de elección ni una familia escogida de representantes.
+
+### Definición 9.4.2 — El conjunto de los reales de Cauchy {#ta-i-9-4-2}
 
 Definimos el conjunto de los reales de Cauchy por
 
@@ -42,11 +44,11 @@ $$
 }
 $$
 
-En este punto $\mathbb R_C$ es únicamente un conjunto. Todavía no hemos definido en él suma, producto, cero, unidad, opuestos, inversos ni orden, y por tanto no hemos demostrado aún que sea un cuerpo ordenado ni que sea completo.
+Dos representantes de un mismo elemento de $\mathbb R_C$ pueden diferir en todos sus términos. ¿Qué sucede si elegimos uno u otro para sumar o multiplicar?
 
 El subíndice $C$ se conservará hasta comparar esta construcción con el modelo de Dedekind $\mathbb R_D$.
 
-### Notación 9.4.3 — Clases de Cauchy
+### Notación 9.4.3 — Clases de Cauchy {#ta-i-9-4-3}
 
 Para cada
 
@@ -86,7 +88,7 @@ $$
 
 Una sucesión es un representante; una clase es el nuevo objeto numérico. No se escribirá $a=[a]_C$.
 
-### Proposición 9.4.4 — Representantes y criterio de igualdad de clases de Cauchy
+### Proposición 9.4.4 — Representantes y criterio de igualdad de clases de Cauchy {#ta-i-9-4-4}
 
 Se cumplen las siguientes propiedades:
 
@@ -111,7 +113,7 @@ Se cumplen las siguientes propiedades:
 
 **Demostración.**
 
-Las dos primeras afirmaciones son consecuencias directas de la definición general de cociente Definición 0.5.7 — Conjunto cociente, aplicada a
+Las dos primeras afirmaciones son consecuencias directas de la definición general de cociente [Definición 0.5.7](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-conjunto-cociente), aplicada a
 
 $$
 \mathbb R_C
@@ -121,7 +123,7 @@ $$
 
 En efecto, los elementos del cociente son precisamente las clases $[a]_C$ con $a\in\mathcal C_{\mathbb Q}$.
 
-Para la tercera afirmación, sean $a,b\in\mathcal C_{\mathbb Q}$. El lema general de igualdad de clases Lema 0.5.3 — Igualdad de clases da
+Para la tercera afirmación, sean $a,b\in\mathcal C_{\mathbb Q}$. El lema general de igualdad de clases [Lema 0.5.3](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-igualdad-clases) da
 
 $$
 [a]_C=[b]_C
@@ -129,7 +131,7 @@ $$
 a\sim_C b.
 $$
 
-Por la definición de la equivalencia de Cauchy Definición 9.3.1 — Equivalencia de Cauchy,
+Por la definición de la equivalencia de Cauchy [Definición 9.3.1](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-3-1),
 
 $$
 a\sim_C b
@@ -149,12 +151,14 @@ $$
 
 Esto prueba las tres afirmaciones. ∎
 
-> **Nota conceptual.** La igualdad en $\mathbb R_C$ no exige que dos representantes coincidan término a término. Exige exactamente que su diferencia sea asintóticamente nula. Ésta es la identificación que permitirá que procesos racionales distintos representen el mismo número.
+> La igualdad en $\mathbb R_C$ no exige que dos representantes coincidan término a término. Exige exactamente que su diferencia sea asintóticamente nula. Ésta es la identificación que permitirá que procesos racionales distintos representen el mismo número.
 >
 > **Nota fundacional.** El criterio
 > $$ [a]_C=[b]_C\iff a-b\in\mathcal N_{\mathbb Q} $$
 > caracteriza exactamente la igualdad, pero no la vuelve decidible para representantes arbitrarios:
 > $$ \boxed{\text{igualdad caracterizada}\neq\text{igualdad decidible en }\mathbb R_C.} $$
+
+> **Elección.** La afirmación de que cada clase posee un representante no requiere escoger simultáneamente uno para cada clase. Para un elemento fijo $x\in\mathbb R_C$, la propia definición del cociente proporciona un testigo local $a$ con $x=[a]_C$. No se construye ninguna sección global del cociente.
 
 ### Lo que hemos ganado
 

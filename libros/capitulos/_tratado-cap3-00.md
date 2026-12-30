@@ -1,59 +1,25 @@
 ## 3.0. El problema de la división {#sec-ta-3-0}
 
-El paso de $\mathbb N$ a $\mathbb Z$ resolvió una obstrucción algebraica concreta: la sustracción dejó de ser parcial porque todo entero adquirió un opuesto aditivo. El sistema obtenido sigue teniendo, sin embargo, una limitación igualmente fundamental. Si $a,b\in\mathbb Z$ y $a\neq0_{\mathbb Z}$, la ecuación
-
-$$
-ax=b
-$$
-
-no tiene por qué poseer una solución entera.
-
-La ecuación
+En $\mathbb Z$ podemos resolver la ecuación $b+x=a$ cualesquiera que sean los enteros $a$ y $b$. ¿Qué ocurre si reemplazamos la suma por el producto? Al final del capítulo anterior vimos que la ecuación
 
 $$
 (1_{\mathbb Z}+1_{\mathbb Z})x=1_{\mathbb Z}
 $$
 
-es el ejemplo más elemental. Queremos ampliar $\mathbb Z$ a un sistema en el que todo elemento no nulo admita inverso multiplicativo, sin destruir la suma, el producto ni el orden ya construidos.
+carece de solución entera, aunque el coeficiente de $x$ es distinto de cero.
 
-La idea heurística consiste en representar un cociente mediante un par
+Buscamos un sistema numérico en el que la ecuación $bx=a$ tenga una única solución siempre que $b$ sea distinto de cero. Al tomar $a$ igual a la unidad obtendremos, en particular, el inverso multiplicativo de cada elemento no nulo. Queremos además que la copia de los enteros en el nuevo sistema conserve la suma, el producto y el orden.
 
-$$
-(a,b),
-\qquad
-a,b\in\mathbb Z,
-\qquad
-b\neq0_{\mathbb Z},
-$$
+Como en la construcción de los enteros, comenzaremos por guardar en un par los datos de la ecuación. Al escribir $(a,b)$ pondremos en primer lugar el valor que queremos alcanzar y en segundo lugar el factor que multiplica a $x$.
 
-que informalmente pensaríamos como $a/b$. Pero esa escritura todavía no tiene significado formal. Igual que en la construcción de los enteros, distintos pares deben representar el mismo número. La igualdad esperada
+¿Cómo comparar los pares $(a,b)$ y $(c,d)$ cuando $b$ y $d$ son enteros no nulos? Multipliquemos ambos miembros de $bx=a$ por $d$ y ambos miembros de $dx=c$ por $b$. Obtenemos
 
 $$
-\frac ab=\frac cd
+(bd)x=ad
+\qquad\text{y}\qquad
+(bd)x=bc.
 $$
 
-se traduce, sin utilizar división, en la condición
+El coeficiente común $bd$ es distinto de cero porque en $\mathbb Z$ no hay divisores de cero. Las dos ecuaciones así obtenidas coinciden si y solo si $ad=bc$. Podemos comprobar esta igualdad en $\mathbb Z$ incluso cuando las ecuaciones de partida carecen de solución entera.
 
-$$
-ad=bc.
-$$
-
-La construcción seguirá la cadena
-
-$$
-\mathbb Z
-\longrightarrow
-\mathbb Z\times\mathbb Z_{\neq0}
-\longrightarrow
-\text{representantes fraccionarios}
-\longrightarrow
-\text{equivalencia}
-\longrightarrow
-\mathbb Q
-\longrightarrow
-+,-,\cdot,(\ )^{-1},\leq_{\mathbb Q}.
-$$
-
-La notación fraccionaria $\frac ab$ sólo se legitimará después de formar el cociente; inmediatamente después se demostrará el criterio de igualdad de clases que permite reconocer cuándo dos de esas escrituras designan el mismo racional. No se utilizará el axioma de elección.
-
----
+Tomaremos la igualdad de los productos cruzados como criterio para identificar pares. Primero probaremos que determina una relación de equivalencia. Después construiremos los racionales como clases de esa relación y definiremos las operaciones y el orden sobre las clases. La construcción prescinde del axioma de elección.

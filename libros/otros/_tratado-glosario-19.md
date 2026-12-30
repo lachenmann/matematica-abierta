@@ -1,3 +1,5 @@
+---
+
 ## Orden entero {#gl-orden-entero}
 
 **Idea.** El orden de los enteros se construye a partir de la estructura aditiva ya disponible: $x$ precede a $y$ cuando $y$ se obtiene sumando a $x$ la imagen de algún natural.
@@ -53,5 +55,3 @@ Es una consecuencia inmediata de que $\leq_{\mathbb Z}$ es un orden total y de l
 **En el Tratado:** [Corolario 2.9.6 — Tricotomía en $\mathbb Z$](../capitulos/tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-tricotomia-enteros).
 
 **Véase también:** [Orden entero](#gl-orden-entero), [Orden total](#gl-orden-total), [Orden estricto](#gl-orden-estricto), [Totalidad (conexidad)](#gl-totalidad).
-
----

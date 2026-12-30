@@ -22,7 +22,7 @@ $$
 
 Procederemos, por tanto, exactamente como en las construcciones anteriores: primero evaluaremos todos los representantes racionales en $F$, después probaremos invariancia sobre las clases y sólo entonces descenderemos al cociente.
 
-### Definición 12.2.1 — Evaluación de representantes racionales en un cuerpo ordenado
+### Definición 12.2.1 — Evaluación de representantes racionales en un cuerpo ordenado {#ta-i-12-2-1}
 
 Para $(a,b)\in D_{\mathbb Q}$ definimos
 
@@ -40,7 +40,7 @@ $$
 \boxed{\psi_F:D_{\mathbb Q}\longrightarrow F.}
 $$
 
-La expresión está bien tipada. En efecto, si $(a,b)\in D_{\mathbb Q}$, entonces $b\neq0_{\mathbb Z}$. Como Teorema 12.1.5 — La copia entera es una incrustación ordenada demuestra que $\jmath_{\mathbb Z}^{F}$ es inyectiva y Proposición 12.1.4 — Compatibilidad aritmética de la copia entera da
+La expresión está bien tipada. En efecto, si $(a,b)\in D_{\mathbb Q}$, entonces $b\neq0_{\mathbb Z}$. Como [Teorema 12.1.5](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-1-5) demuestra que $\jmath_{\mathbb Z}^{F}$ es inyectiva y [Proposición 12.1.4](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-1-4) da
 
 $$
 \jmath_{\mathbb Z}^{F}(0_{\mathbb Z})=0_F,
@@ -64,7 +64,7 @@ pues para cada $(a,b)\in D_{\mathbb Q}$ la fórmula anterior determina un único
 
 La función $\psi_F$ vive todavía en el nivel de representantes. El paso decisivo es demostrar que la equivalencia racional no altera su valor.
 
-### Proposición 12.2.2 — Invariancia bajo la equivalencia racional
+### Proposición 12.2.2 — Invariancia bajo la equivalencia racional {#ta-i-12-2-2}
 
 Si
 
@@ -80,13 +80,13 @@ $$
 
 **Demostración.**
 
-Por Definición 3.2.1 — Relación de equivalencia racional, la hipótesis equivale a
+Por [Definición 3.2.1](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-relacion-equivalencia-racional), la hipótesis equivale a
 
 $$
 ad=bc
 $$
 
-en $\mathbb Z$. Aplicando la compatibilidad multiplicativa de Proposición 12.1.4 — Compatibilidad aritmética de la copia entera, obtenemos
+en $\mathbb Z$. Aplicando la compatibilidad multiplicativa de [Proposición 12.1.4](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-1-4), obtenemos
 
 $$
 \jmath_{\mathbb Z}^{F}(a)\jmath_{\mathbb Z}^{F}(d)
@@ -111,9 +111,9 @@ $$
 \bigl(\jmath_{\mathbb Z}^{F}(d)\bigr)^{-1}.
 $$
 
-Por Definición 12.2.1 — Evaluación de representantes racionales en un cuerpo ordenado, los dos miembros son respectivamente $\psi_F(a,b)$ y $\psi_F(c,d)$. ∎
+Por [Definición 12.2.1](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-2-1), los dos miembros son respectivamente $\psi_F(a,b)$ y $\psi_F(c,d)$. ∎
 
-### Definición 12.2.3 — Copia canónica de los racionales en un cuerpo ordenado
+### Definición 12.2.3 — Copia canónica de los racionales en un cuerpo ordenado {#ta-i-12-2-3}
 
 Como
 
@@ -121,7 +121,7 @@ $$
 \mathbb Q=D_{\mathbb Q}/{\sim_{\mathbb Q}}
 $$
 
-y Proposición 12.2.2 — Invariancia bajo la equivalencia racional demuestra que $\psi_F$ es constante sobre las clases de $\sim_{\mathbb Q}$, el principio de definición sobre clases Teorema 0.6.15 — Principio de definición sobre clases produce una única función
+y [Proposición 12.2.2](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-2-2) demuestra que $\psi_F$ es constante sobre las clases de $\sim_{\mathbb Q}$, el principio de definición sobre clases [Teorema 0.6.15](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-definicion-sobre-clases) produce una única función
 
 $$
 \boxed{\jmath_{\mathbb Q}^{F}:\mathbb Q\longrightarrow F}
@@ -142,7 +142,7 @@ Llamaremos a $\jmath_{\mathbb Q}^{F}$ la copia canónica de los racionales en $F
 
 La fórmula no depende de una selección de representantes: la independencia ya fue demostrada antes de definir la función sobre el cociente. En particular, seguimos sin identificar literalmente $\mathbb Q$ con un subconjunto de $F$.
 
-### Proposición 12.2.4 — Compatibilidad algebraica de la copia racional
+### Proposición 12.2.4 — Compatibilidad algebraica de la copia racional {#ta-i-12-2-4}
 
 Para todos $q,r\in\mathbb Q$ y todo $a\in\mathbb Z$ se cumplen:
 
@@ -201,7 +201,7 @@ $$
 
 **Demostración.**
 
-Como todo racional es una clase del cociente Definición 3.2.4 — Conjunto de los números racionales, para los racionales fijos $q$ y $r$ podemos tomar representantes
+Como todo racional es una clase del cociente [Definición 3.2.4](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-conjunto-numeros-racionales), para los racionales fijos $q$ y $r$ podemos tomar representantes
 
 $$
 q=\frac ab,
@@ -219,7 +219,7 @@ $$
 1_{\mathbb Q}=\frac{1_{\mathbb Z}}{1_{\mathbb Z}}.
 $$
 
-Por Proposición 12.1.4 — Compatibilidad aritmética de la copia entera,
+Por [Proposición 12.1.4](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-1-4),
 
 $$
 \jmath_{\mathbb Z}^{F}(0_{\mathbb Z})=0_F,
@@ -227,7 +227,7 @@ $$
 \jmath_{\mathbb Z}^{F}(1_{\mathbb Z})=1_F,
 $$
 
-y por tanto Definición 12.2.3 — Copia canónica de los racionales en un cuerpo ordenado da las dos primeras identidades.
+y por tanto [Definición 12.2.3](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-2-3) da las dos primeras identidades.
 
 La suma racional satisface
 
@@ -286,7 +286,7 @@ $$
 -q=\frac{-a}{b}
 $$
 
-y de Proposición 12.1.4 — Compatibilidad aritmética de la copia entera:
+y de [Proposición 12.1.4](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-1-4):
 
 $$
 \begin{aligned}
@@ -299,7 +299,7 @@ $$
 \end{aligned}
 $$
 
-Para la extensión de la copia entera, Definición 3.5.1 — Incrustación entera en los racionales da
+Para la extensión de la copia entera, [Definición 3.5.1](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-incrustacion-entera-racionales) da
 
 $$
 \jmath_{\mathbb Z}^{\mathbb Q}(a)=\frac{a}{1_{\mathbb Z}}.
@@ -341,7 +341,9 @@ $$
 
 Todas las compatibilidades quedan demostradas. ∎
 
-### Teorema 12.2.5 — La copia racional es una incrustación de cuerpos ordenados
+> **Elección.** Sólo se fijan representantes para los racionales concretos que intervienen en cada argumento. La función $\jmath_{\mathbb Q}^{F}$ ya fue definida por descenso al cociente y no depende de ninguna sección de representantes.
+
+### Teorema 12.2.5 — La copia racional es una incrustación de cuerpos ordenados {#ta-i-12-2-5}
 
 La función
 
@@ -371,9 +373,9 @@ $$
 
 **Demostración.**
 
-La preservación de $0$, $1$, suma y producto ya fue demostrada en Proposición 12.2.4 — Compatibilidad algebraica de la copia racional. Falta establecer la comparación de órdenes y la inyectividad.
+La preservación de $0$, $1$, suma y producto ya fue demostrada en [Proposición 12.2.4](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-2-4). Falta establecer la comparación de órdenes y la inyectividad.
 
-Fijemos $q,r\in\mathbb Q$. Por el lema de denominador positivo Lema 3.7.1 — Representante con denominador positivo existen representantes
+Fijemos $q,r\in\mathbb Q$. Por el lema de denominador positivo [Lema 3.7.1](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-representante-denominador-positivo) existen representantes
 
 $$
 q=\frac ab,
@@ -389,13 +391,13 @@ b>_{\mathbb Z}0_{\mathbb Z},
 d>_{\mathbb Z}0_{\mathbb Z}.
 $$
 
-Por Corolario 3.7.7 — Criterio estricto de comparación cruzada,
+Por [Corolario 3.7.7](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-criterio-estricto-orden-racional),
 
 $$
 q<_{\mathbb Q}r\iff ad<_{\mathbb Z}bc.
 $$
 
-Como Teorema 12.1.5 — La copia entera es una incrustación ordenada preserva y refleja el orden estricto entero, y Proposición 12.1.4 — Compatibilidad aritmética de la copia entera preserva el producto,
+Como [Teorema 12.1.5](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-1-5) preserva y refleja el orden estricto entero, y [Proposición 12.1.4](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-1-4) preserva el producto,
 
 $$
 ad<_{\mathbb Z}bc
@@ -413,7 +415,7 @@ $$
 0_F<\jmath_{\mathbb Z}^{F}(d).
 $$
 
-Por Lema 4.1.3 — Cálculo elemental de signos en un cuerpo ordenado, su producto es positivo. Apliquemos ahora Lema 4.1.3 — Cálculo elemental de signos en un cuerpo ordenado (9) con el factor
+Por [Lema 4.1.3](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-calculo-signos-cuerpo-ordenado), su producto es positivo. Apliquemos ahora `TA-LEM-00020(9)` con el factor
 
 $$
 R:=\jmath_{\mathbb Z}^{F}(b)\jmath_{\mathbb Z}^{F}(d)>0_F.
@@ -443,7 +445,7 @@ $$
 YR=\jmath_{\mathbb Z}^{F}(b)\jmath_{\mathbb Z}^{F}(c).
 $$
 
-Por tanto Lema 4.1.3 — Cálculo elemental de signos en un cuerpo ordenado (9) da exactamente
+Por tanto `TA-LEM-00020(9)` da exactamente
 
 $$
 \jmath_{\mathbb Z}^{F}(a)\jmath_{\mathbb Z}^{F}(d)
@@ -461,7 +463,7 @@ $$
 \bigl(\jmath_{\mathbb Z}^{F}(d)\bigr)^{-1}.
 $$
 
-Por Definición 12.2.3 — Copia canónica de los racionales en un cuerpo ordenado, concluimos
+Por [Definición 12.2.3](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-2-3), concluimos
 
 $$
 q<_{\mathbb Q}r
@@ -469,7 +471,7 @@ q<_{\mathbb Q}r
 \jmath_{\mathbb Q}^{F}(q)<_F\jmath_{\mathbb Q}^{F}(r).
 $$
 
-Esta equivalencia estricta implica inyectividad. En efecto, si las imágenes de $q$ y $r$ fueran iguales con $q\neq r$, la tricotomía decidible de Proposición 3.7.6 — Tricotomía decidible de los racionales daría $q<r$ o $r<q$, y la equivalencia anterior produciría una desigualdad estricta entre elementos iguales de $F$, contradicción.
+Esta equivalencia estricta implica inyectividad. En efecto, si las imágenes de $q$ y $r$ fueran iguales con $q\neq r$, la tricotomía decidible de [Proposición 3.7.6](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-tricotomia-decidible-racionales) daría $q<r$ o $r<q$, y la equivalencia anterior produciría una desigualdad estricta entre elementos iguales de $F$, contradicción.
 
 Finalmente, la misma tricotomía decidible racional permite descomponer el orden no estricto como
 
@@ -485,9 +487,9 @@ q\le_{\mathbb Q}r
 \jmath_{\mathbb Q}^{F}(q)\le_F\jmath_{\mathbb Q}^{F}(r).
 $$
 
-Se satisfacen todas las condiciones de Definición 4.8.1 — Incrustación de cuerpos ordenados; por tanto $\jmath_{\mathbb Q}^{F}$ es una incrustación de cuerpos ordenados. ∎
+Se satisfacen todas las condiciones de [Definición 4.8.1](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-incrustacion-cuerpos-ordenados); por tanto $\jmath_{\mathbb Q}^{F}$ es una incrustación de cuerpos ordenados. ∎
 
-### Lema 12.2.6 — La imagen de la copia racional es un subcuerpo
+### Lema 12.2.6 — La imagen de la copia racional es un subcuerpo {#ta-i-12-2-6}
 
 El subconjunto
 
@@ -499,7 +501,7 @@ es un subcuerpo de $F$.
 
 **Demostración.**
 
-Por Proposición 12.2.4 — Compatibilidad algebraica de la copia racional,
+Por [Proposición 12.2.4](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-2-4),
 
 $$
 0_F=\jmath_{\mathbb Q}^{F}(0_{\mathbb Q}),
@@ -531,9 +533,9 @@ $$
 -x=\jmath_{\mathbb Q}^{F}(-q),
 $$
 
-por Proposición 12.2.4 — Compatibilidad algebraica de la copia racional. Por tanto la imagen es cerrada bajo suma, producto y opuesto.
+por [Proposición 12.2.4](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-2-4). Por tanto la imagen es cerrada bajo suma, producto y opuesto.
 
-Supongamos además $x\neq0_F$. Si $q=0_{\mathbb Q}$, la preservación del cero daría $x=0_F$, contradicción; luego $q\neq0_{\mathbb Q}$. El último apartado de Proposición 12.2.4 — Compatibilidad algebraica de la copia racional da
+Supongamos además $x\neq0_F$. Si $q=0_{\mathbb Q}$, la preservación del cero daría $x=0_F$, contradicción; luego $q\neq0_{\mathbb Q}$. El último apartado de [Proposición 12.2.4](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-2-4) da
 
 $$
 x^{-1}
@@ -545,9 +547,9 @@ $$
 
 que pertenece de nuevo a la imagen.
 
-Se satisfacen las cuatro condiciones de Definición 4.1.7 — Subcuerpo. ∎
+Se satisfacen las cuatro condiciones de [Definición 4.1.7](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-subcuerpo). ∎
 
-### Corolario 12.2.7 — La copia racional es exactamente el subcuerpo primo
+### Corolario 12.2.7 — La copia racional es exactamente el subcuerpo primo {#ta-i-12-2-7}
 
 Para todo cuerpo ordenado $F$,
 
@@ -559,7 +561,7 @@ $$
 
 **Demostración.**
 
-Por Lema 12.2.6 — La imagen de la copia racional es un subcuerpo, la imagen $\jmath_{\mathbb Q}^{F}[\mathbb Q]$ es un subcuerpo de $F$. La minimalidad de $P_F$ (Proposición 4.1.9 — Minimalidad del subcuerpo primo) implica entonces
+Por [Lema 12.2.6](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-2-6), la imagen $\jmath_{\mathbb Q}^{F}[\mathbb Q]$ es un subcuerpo de $F$. La minimalidad de $P_F$ ([Proposición 4.1.9](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-minimalidad-subcuerpo-primo)) implica entonces
 
 $$
 P_F\subseteq\jmath_{\mathbb Q}^{F}[\mathbb Q].
@@ -583,7 +585,7 @@ $$
 q=\frac ab.
 $$
 
-Por Corolario 12.1.6 — La copia entera está contenida en el subcuerpo primo,
+Por [Corolario 12.1.6](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-1-6),
 
 $$
 \jmath_{\mathbb Z}^{F}(a),
@@ -591,7 +593,7 @@ $$
 \in P_F.
 $$
 
-Además $\jmath_{\mathbb Z}^{F}(b)\neq0_F$ por la inyectividad de Teorema 12.1.5 — La copia entera es una incrustación ordenada. Como Proposición 4.1.9 — Minimalidad del subcuerpo primo demuestra que $P_F$ es un subcuerpo, también
+Además $\jmath_{\mathbb Z}^{F}(b)\neq0_F$ por la inyectividad de [Teorema 12.1.5](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-1-5). Como [Proposición 4.1.9](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-minimalidad-subcuerpo-primo) demuestra que $P_F$ es un subcuerpo, también
 
 $$
 \bigl(\jmath_{\mathbb Z}^{F}(b)\bigr)^{-1}\in P_F
@@ -605,7 +607,7 @@ $$
 \in P_F.
 $$
 
-Por Definición 12.2.3 — Copia canónica de los racionales en un cuerpo ordenado, este último elemento es $\jmath_{\mathbb Q}^{F}(q)=x$. Así
+Por [Definición 12.2.3](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-2-3), este último elemento es $\jmath_{\mathbb Q}^{F}(q)=x$. Así
 
 $$
 \jmath_{\mathbb Q}^{F}[\mathbb Q]\subseteq P_F.
@@ -615,7 +617,7 @@ Las dos inclusiones dan la igualdad. ∎
 
 > **Interpretación.** El subcuerpo primo abstracto construido en el Capítulo 4 ha quedado ahora identificado estructuralmente: en todo cuerpo ordenado es exactamente la imagen de la copia canónica de los racionales. Esto no significa que $P_F$ sea literalmente el mismo conjunto que $\mathbb Q$; significa que $\jmath_{\mathbb Q}^{F}$ proporciona un isomorfismo de $\mathbb Q$ sobre $P_F$ con las operaciones y el orden heredados.
 
-### Teorema 12.2.8 — Unicidad de la incrustación racional
+### Teorema 12.2.8 — Unicidad de la incrustación racional {#ta-i-12-2-8}
 
 Sea $F$ un cuerpo ordenado. Si
 
@@ -633,9 +635,9 @@ En particular, existe una única incrustación de cuerpos ordenados de $\mathbb 
 
 **Demostración.**
 
-Por Definición 4.8.1 — Incrustación de cuerpos ordenados, $\iota$ preserva $0$, $1$, suma y producto.
+Por [Definición 4.8.1](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-incrustacion-cuerpos-ordenados), $\iota$ preserva $0$, $1$, suma y producto.
 
-Consideremos primero la aplicación de numerales de $\mathbb Q$. Por Proposición 4.4.3 — La formulación abstracta coincide con la arquimedianidad ya probada en $\mathbb Q$, la aplicación abstracta $\nu_{\mathbb Q}:\mathbb N\to\mathbb Q$ coincide con la incrustación $\nu_{\mathbb N}^{\mathbb Q}$ de Definición 3.8.1 — Incrustación canónica de $\mathbb N$ en $\mathbb Q$. La composición
+Consideremos primero la aplicación de numerales de $\mathbb Q$. Por [Proposición 4.4.3](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-arquimedianidad-q-coincide), la aplicación abstracta $\nu_{\mathbb Q}:\mathbb N\to\mathbb Q$ coincide con la incrustación $\nu_{\mathbb N}^{\mathbb Q}$ de [Definición 3.8.1](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-incrustacion-natural-nq). La composición
 
 $$
 \iota\circ\nu_{\mathbb Q}:\mathbb N\longrightarrow F
@@ -658,7 +660,7 @@ $$
 \end{aligned}
 $$
 
-Por la unicidad de la aplicación de numerales en Definición 4.1.5 — Aplicación de numerales naturales en un cuerpo ordenado,
+Por la unicidad de la aplicación de numerales en [Definición 4.1.5](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-numerales-naturales-cuerpo-ordenado),
 
 $$
 \boxed{
@@ -668,7 +670,7 @@ $$
 
 para todo $n\in\mathbb N$.
 
-Ahora fijemos $z\in\mathbb Z$. Por la forma normal con signo Teorema 2.8.1 — Forma normal con signo existe $n\in\mathbb N$ tal que
+Ahora fijemos $z\in\mathbb Z$. Por la forma normal con signo [Teorema 2.8.1](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-forma-normal-signo) existe $n\in\mathbb N$ tal que
 
 $$
 z=\iota_{\mathbb N}^{\mathbb Z}(n)
@@ -696,7 +698,7 @@ $$
 =\jmath_{\mathbb Z}^{F}(z)
 $$
 
-por Proposición 12.1.4 — Compatibilidad aritmética de la copia entera.
+por [Proposición 12.1.4](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-1-4).
 
 En el segundo caso necesitamos únicamente observar que toda aplicación que preserva suma y cero preserva opuestos. En efecto,
 
@@ -714,7 +716,7 @@ u=\jmath_{\mathbb Z}^{\mathbb Q}
 \bigl(\iota_{\mathbb N}^{\mathbb Z}(n)\bigr),
 $$
 
-y usando que Proposición 3.5.2 — La incrustación preserva la aritmética y Proposición 12.1.4 — Compatibilidad aritmética de la copia entera preservan opuestos, tenemos
+y usando que [Proposición 3.5.2](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-incrustacion-entera-preserva-aritmetica) y [Proposición 12.1.4](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-1-4) preservan opuestos, tenemos
 
 $$
 \jmath_{\mathbb Z}^{\mathbb Q}(z)=-u,
@@ -741,7 +743,7 @@ q=\frac ab,
 b\neq0_{\mathbb Z}.
 $$
 
-Por Definición 3.6.6 — División racional,
+Por [Definición 3.6.6](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-division-racional),
 
 $$
 q
@@ -758,7 +760,7 @@ $$
 =1_F,
 $$
 
-luego $\iota(y^{-1})=\iota(y)^{-1}$. Además $\jmath_{\mathbb Z}^{\mathbb Q}(b)\neq0_{\mathbb Q}$ por la inyectividad de Proposición 3.5.2 — La incrustación preserva la aritmética. Por consiguiente,
+luego $\iota(y^{-1})=\iota(y)^{-1}$. Además $\jmath_{\mathbb Z}^{\mathbb Q}(b)\neq0_{\mathbb Q}$ por la inyectividad de [Proposición 3.5.2](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-incrustacion-entera-preserva-aritmetica). Por consiguiente,
 
 $$
 \begin{aligned}
@@ -773,17 +775,17 @@ $$
 \end{aligned}
 $$
 
-Como $q$ era arbitrario, ambas funciones $\mathbb Q\to F$ tienen los mismos valores en todos los argumentos. Por el criterio de igualdad de funciones Proposición 0.6.3 — Criterio de igualdad de funciones,
+Como $q$ era arbitrario, ambas funciones $\mathbb Q\to F$ tienen los mismos valores en todos los argumentos. Por el criterio de igualdad de funciones [Proposición 0.6.3](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-igualdad-funciones),
 
 $$
 \iota=\jmath_{\mathbb Q}^{F}.
 $$
 
-La existencia de una incrustación está dada por Teorema 12.2.5 — La copia racional es una incrustación de cuerpos ordenados, y acabamos de probar que cualquier otra coincide con ella. ∎
+La existencia de una incrustación está dada por [Teorema 12.2.5](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-2-5), y acabamos de probar que cualquier otra coincide con ella. ∎
 
-> **Consecuencia estructural.** La palabra «canónica» ya no significa sólo que poseemos una fórmula preferida. La copia racional es canónica en sentido fuerte: está determinada de manera única por la estructura de cuerpo ordenado.
+> La palabra «canónica» ya no significa sólo que poseemos una fórmula preferida. La copia racional es canónica en sentido fuerte: está determinada de manera única por la estructura de cuerpo ordenado.
 
-### Corolario 12.2.9 — La copia racional de toda completación es la copia canónica
+### Corolario 12.2.9 — La copia racional de toda completación es la copia canónica {#ta-i-12-2-9}
 
 Sea $(E,\iota_E)$ una completación ordenada de $\mathbb Q$. Entonces
 
@@ -799,13 +801,13 @@ $$
 
 **Demostración.**
 
-Por Definición 4.8.2 — Completación ordenada de $\mathbb Q$, $\iota_E:\mathbb Q\to E$ es una incrustación de cuerpos ordenados. Teorema 12.2.8 — Unicidad de la incrustación racional implica entonces
+Por [Definición 4.8.2](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-completacion-ordenada-q), $\iota_E:\mathbb Q\to E$ es una incrustación de cuerpos ordenados. [Teorema 12.2.8](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-2-8) implica entonces
 
 $$
 \iota_E=\jmath_{\mathbb Q}^{E}.
 $$
 
-Sustituyendo esta igualdad en Corolario 12.2.7 — La copia racional es exactamente el subcuerpo primo, obtenemos
+Sustituyendo esta igualdad en [Corolario 12.2.7](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-2-7), obtenemos
 
 $$
 \iota_E[\mathbb Q]

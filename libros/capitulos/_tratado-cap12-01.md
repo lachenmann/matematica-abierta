@@ -12,9 +12,9 @@ $$
 \nu_F:\mathbb N\to F
 $$
 
-ya está disponible por Definición 4.1.5 — Aplicación de numerales naturales en un cuerpo ordenado. Para prolongarla a los enteros no podemos escribir simplemente $m-n$ dentro de $\mathbb N$: debemos respetar la construcción de $\mathbb Z$ como cociente de pares de naturales. Por ello comenzamos en el nivel de representantes.
+ya está disponible por [Definición 4.1.5](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-numerales-naturales-cuerpo-ordenado). Para prolongarla a los enteros no podemos escribir simplemente $m-n$ dentro de $\mathbb N$: debemos respetar la construcción de $\mathbb Z$ como cociente de pares de naturales. Por ello comenzamos en el nivel de representantes.
 
-### Definición 12.1.1 — Evaluación de diferencias formales en un cuerpo ordenado
+### Definición 12.1.1 — Evaluación de diferencias formales en un cuerpo ordenado {#ta-i-12-1-1}
 
 Definimos
 
@@ -44,7 +44,7 @@ pues para cada par $(m,n)$ el término $\nu_F(m)-\nu_F(n)$ determina un único e
 
 La función $\theta_F$ todavía vive sobre pares de naturales. Para obtener una función definida sobre $\mathbb Z$ debemos demostrar que dos pares equivalentes producen el mismo valor.
 
-### Proposición 12.1.2 — Invariancia bajo la equivalencia entera
+### Proposición 12.1.2 — Invariancia bajo la equivalencia entera {#ta-i-12-1-2}
 
 Si
 
@@ -62,13 +62,13 @@ $$
 
 **Demostración.**
 
-Por Definición 2.1.1 — Relación de equivalencia entera, la hipótesis significa
+Por [Definición 2.1.1](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-relacion-equivalencia-entera), la hipótesis significa
 
 $$
 m+q=n+p.
 $$
 
-Aplicando $\nu_F$ a ambos miembros y usando la compatibilidad con la suma de Proposición 4.1.6 — Aritmética y orden de los numerales naturales, obtenemos
+Aplicando $\nu_F$ a ambos miembros y usando la compatibilidad con la suma de [Proposición 4.1.6](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-aritmetica-orden-numerales), obtenemos
 
 $$
 \nu_F(m)+\nu_F(q)
@@ -84,7 +84,7 @@ $$
 \nu_F(p)-\nu_F(q).
 $$
 
-Por Definición 12.1.1 — Evaluación de diferencias formales en un cuerpo ordenado, esto es exactamente
+Por [Definición 12.1.1](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-1-1), esto es exactamente
 
 $$
 \theta_F(m,n)=\theta_F(p,q).
@@ -92,7 +92,7 @@ $$
 
 Por tanto $\theta_F$ es constante sobre cada clase de la equivalencia que define a $\mathbb Z$. ∎
 
-### Definición 12.1.3 — Copia canónica de los enteros en un cuerpo ordenado
+### Definición 12.1.3 — Copia canónica de los enteros en un cuerpo ordenado {#ta-i-12-1-3}
 
 Como
 
@@ -100,7 +100,7 @@ $$
 \mathbb Z=(\mathbb N\times\mathbb N)/{\sim_{\mathbb Z}}
 $$
 
-y Proposición 12.1.2 — Invariancia bajo la equivalencia entera demuestra que $\theta_F$ es constante sobre las clases, el principio de definición sobre clases Teorema 0.6.15 — Principio de definición sobre clases produce una única función
+y [Proposición 12.1.2](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-1-2) demuestra que $\theta_F$ es constante sobre las clases, el principio de definición sobre clases [Teorema 0.6.15](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-definicion-sobre-clases) produce una única función
 
 $$
 \boxed{
@@ -122,7 +122,7 @@ Llamaremos a $\jmath_{\mathbb Z}^{F}$ la copia canónica de los enteros en $F$.
 
 No se ha escogido un representante de cada entero. La función inducida existe porque una función ya definida sobre todos los representantes es constante en cada clase; el descenso al cociente es funcional y canónico.
 
-### Proposición 12.1.4 — Compatibilidad aritmética de la copia entera
+### Proposición 12.1.4 — Compatibilidad aritmética de la copia entera {#ta-i-12-1-4}
 
 Para todos $x,y\in\mathbb Z$ y todo $n\in\mathbb N$ se cumplen:
 
@@ -178,7 +178,7 @@ x=[(a,b)]_{\mathbb Z},
 y=[(c,d)]_{\mathbb Z}.
 $$
 
-La fórmula de Definición 12.1.3 — Copia canónica de los enteros en un cuerpo ordenado permite calcular sobre estos representantes sin que el resultado dependa de la elección realizada.
+La fórmula de [Definición 12.1.3](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-1-3) permite calcular sobre estos representantes sin que el resultado dependa de la elección realizada.
 
 Para el cero y la unidad,
 
@@ -204,7 +204,7 @@ $$
 1_F
 $$
 
-por Proposición 4.1.6 — Aritmética y orden de los numerales naturales.
+por [Proposición 4.1.6](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-aritmetica-orden-numerales).
 
 La suma entera satisface
 
@@ -224,7 +224,7 @@ $$
 \end{aligned}
 $$
 
-Por Proposición 2.4.3 — Buena definición del opuesto,
+Por [Proposición 2.4.3](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-buena-definicion-opuesto),
 
 $$
 -x=[(b,a)]_{\mathbb Z},
@@ -242,7 +242,7 @@ $$
 -\jmath_{\mathbb Z}^{F}(x).
 $$
 
-Para el producto, Definición 2.5.3 — Multiplicación en $\mathbb Z$ da
+Para el producto, [Definición 2.5.3](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-multiplicacion-enteros) da
 
 $$
 xy
@@ -263,7 +263,7 @@ $$
 \end{aligned}
 $$
 
-Finalmente, por Definición 2.7.1 — Incrustación natural en los enteros,
+Finalmente, por [Definición 2.7.1](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-incrustacion-naturales-enteros),
 
 $$
 \iota_{\mathbb N}^{\mathbb Z}(n)=[(n,0)]_{\mathbb Z},
@@ -281,7 +281,9 @@ $$
 
 Quedan verificadas todas las identidades. ∎
 
-### Teorema 12.1.5 — La copia entera es una incrustación ordenada
+> **Elección.** Los representantes $x=[(a,b)]$ y $y=[(c,d)]$ se fijan únicamente para los dos enteros concretos presentes en la demostración. No se define una selección simultánea de representantes de todos los enteros. Además, la igualdad obtenida es independiente de los representantes por [Proposición 12.1.2](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-1-2).
+
+### Teorema 12.1.5 — La copia entera es una incrustación ordenada {#ta-i-12-1-5}
 
 La función
 
@@ -311,7 +313,7 @@ $$
 \jmath_{\mathbb Z}^{F}(z)=0_F.
 $$
 
-Por la forma normal con signo Teorema 2.8.1 — Forma normal con signo, existe $n\in\mathbb N$ tal que
+Por la forma normal con signo [Teorema 2.8.1](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-forma-normal-signo), existe $n\in\mathbb N$ tal que
 
 $$
 z=\iota_{\mathbb N}^{\mathbb Z}(n)
@@ -323,7 +325,7 @@ $$
 z=-\iota_{\mathbb N}^{\mathbb Z}(n).
 $$
 
-En el primer caso, Proposición 12.1.4 — Compatibilidad aritmética de la copia entera da
+En el primer caso, [Proposición 12.1.4](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-1-4) da
 
 $$
 0_F
@@ -333,7 +335,7 @@ $$
 \nu_F(n).
 $$
 
-Como $\nu_F(0)=0_F$ y $\nu_F$ es inyectiva por Proposición 4.1.6 — Aritmética y orden de los numerales naturales, resulta $n=0$. Luego $z=0_{\mathbb Z}$. En el segundo caso,
+Como $\nu_F(0)=0_F$ y $\nu_F$ es inyectiva por [Proposición 4.1.6](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-aritmetica-orden-numerales), resulta $n=0$. Luego $z=0_{\mathbb Z}$. En el segundo caso,
 
 $$
 0_F
@@ -359,7 +361,7 @@ $$
 \jmath_{\mathbb Z}^{F}(y),
 $$
 
-la compatibilidad con suma y opuesto de Proposición 12.1.4 — Compatibilidad aritmética de la copia entera produce
+la compatibilidad con suma y opuesto de [Proposición 12.1.4](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-1-4) produce
 
 $$
 \jmath_{\mathbb Z}^{F}(x-y)=0_F.
@@ -373,13 +375,13 @@ $$
 x\le_{\mathbb Z}y,
 $$
 
-por Definición 2.9.1 — Relación de orden entera existe $n\in\mathbb N$ tal que
+por [Definición 2.9.1](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-orden-entero-def) existe $n\in\mathbb N$ tal que
 
 $$
 y=x+\iota_{\mathbb N}^{\mathbb Z}(n).
 $$
 
-Aplicando Proposición 12.1.4 — Compatibilidad aritmética de la copia entera,
+Aplicando [Proposición 12.1.4](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-1-4),
 
 $$
 \jmath_{\mathbb Z}^{F}(y)
@@ -387,7 +389,7 @@ $$
 \jmath_{\mathbb Z}^{F}(x)+\nu_F(n).
 $$
 
-Como $0\le n$ en $\mathbb N$ y Proposición 4.1.6 — Aritmética y orden de los numerales naturales preserva el orden, $0_F\le_F\nu_F(n)$; por tanto la compatibilidad del orden con la suma en el cuerpo ordenado $F$ implica
+Como $0\le n$ en $\mathbb N$ y [Proposición 4.1.6](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-aritmetica-orden-numerales) preserva el orden, $0_F\le_F\nu_F(n)$; por tanto la compatibilidad del orden con la suma en el cuerpo ordenado $F$ implica
 
 $$
 \jmath_{\mathbb Z}^{F}(x)
@@ -403,7 +405,7 @@ $$
 \jmath_{\mathbb Z}^{F}(y).
 $$
 
-Por la tricotomía decidible de Corolario 2.9.6 — Tricotomía decidible en $\mathbb Z$, la comparación de $x$ e $y$ se resuelve constructivamente; en particular, se cumple $x\le_{\mathbb Z}y$ o $y\le_{\mathbb Z}x$. En el primer caso terminamos. En el segundo, la preservación ya demostrada da
+Por la tricotomía decidible de [Corolario 2.9.6](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-tricotomia-enteros), la comparación de $x$ e $y$ se resuelve constructivamente; en particular, se cumple $x\le_{\mathbb Z}y$ o $y\le_{\mathbb Z}x$. En el primer caso terminamos. En el segundo, la preservación ya demostrada da
 
 $$
 \jmath_{\mathbb Z}^{F}(y)
@@ -427,7 +429,7 @@ $$
 
 El teorema contiene un hecho estructural importante: todo cuerpo ordenado tiene característica cero en el sentido relevante para este tratado. Los enteros construidos en el Capítulo 2 aparecen en él de una manera canónica e inyectiva; no pueden colapsar dos enteros distintos.
 
-### Corolario 12.1.6 — La copia entera está contenida en el subcuerpo primo
+### Corolario 12.1.6 — La copia entera está contenida en el subcuerpo primo {#ta-i-12-1-6}
 
 Para todo cuerpo ordenado $F$,
 
@@ -441,7 +443,7 @@ $$
 
 **Demostración.**
 
-Sea $z\in\mathbb Z$. Por Teorema 2.8.1 — Forma normal con signo existe $n\in\mathbb N$ tal que
+Sea $z\in\mathbb Z$. Por [Teorema 2.8.1](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-forma-normal-signo) existe $n\in\mathbb N$ tal que
 
 $$
 z=\iota_{\mathbb N}^{\mathbb Z}(n)
@@ -453,13 +455,13 @@ $$
 z=-\iota_{\mathbb N}^{\mathbb Z}(n).
 $$
 
-En el primer caso, Proposición 12.1.4 — Compatibilidad aritmética de la copia entera da
+En el primer caso, [Proposición 12.1.4](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-1-4) da
 
 $$
 \jmath_{\mathbb Z}^{F}(z)=\nu_F(n),
 $$
 
-y Corolario 4.1.10 — Los numerales naturales pertenecen al subcuerpo primo asegura que $\nu_F(n)\in P_F$.
+y [Corolario 4.1.10](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-numerales-subcuerpo-primo) asegura que $\nu_F(n)\in P_F$.
 
 En el segundo caso,
 
@@ -467,7 +469,7 @@ $$
 \jmath_{\mathbb Z}^{F}(z)=-\nu_F(n).
 $$
 
-Por Proposición 4.1.9 — Minimalidad del subcuerpo primo, $P_F$ es un subcuerpo; por tanto es cerrado bajo opuestos. De nuevo
+Por [Proposición 4.1.9](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-minimalidad-subcuerpo-primo), $P_F$ es un subcuerpo; por tanto es cerrado bajo opuestos. De nuevo
 
 $$
 \jmath_{\mathbb Z}^{F}(z)\in P_F.
@@ -475,6 +477,8 @@ $$
 
 Como $z$ era arbitrario, la imagen entera está contenida en $P_F$. ∎
 
+> **Elección.** La forma normal se aplica a un entero fijo. No se elige simultáneamente un natural para cada entero; por tanto no se usa Choice.
+
 El corolario no afirma que la imagen de $\mathbb Z$ sea ya todo $P_F$. En general no lo es: el subcuerpo primo debe ser también cerrado bajo el inverso de cada elemento no nulo. La etapa que falta consiste precisamente en añadir a la copia entera todas las fracciones determinadas por esos inversos.
 
-Así, la siguiente sección no construirá un nuevo sistema racional. Utilizará el $\mathbb Q$ ya construido en el Capítulo 3 para demostrar que todo cuerpo ordenado contiene una única copia canónica de $\mathbb Q$, y que su imagen es exactamente $P_F$.
+Podemos volver a las fracciones de $\mathbb Q$ del capítulo 3. Demostraremos que la única copia canónica de $\mathbb Q$ en el cuerpo ordenado tiene por imagen exactamente $P_F$.

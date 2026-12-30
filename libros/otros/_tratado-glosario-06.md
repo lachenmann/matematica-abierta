@@ -1,3 +1,5 @@
+---
+
 ## Conjunto transitivo {#gl-conjunto-transitivo}
 
 **Idea.** Un conjunto que contiene, junto con cada uno de sus elementos, todos los elementos de ese elemento.
@@ -69,5 +71,3 @@ No se presupone como símbolo numérico previo: aparece después de haber constr
 **En el Tratado:** [Notación 1.2.8 — Unidad natural](../capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-unidad-natural).
 
 **Véase también:** [Cero](#gl-cero), [Sucesor](#gl-sucesor), [Números naturales](#gl-numeros-naturales).
-
----

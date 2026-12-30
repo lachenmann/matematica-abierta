@@ -1,3 +1,5 @@
+---
+
 ## Forma normal con signo {#gl-forma-normal-signo}
 
 **Idea.** Todo entero puede describirse de manera única como cero, como la imagen de un natural no nulo o como el opuesto de la imagen de un natural no nulo.
@@ -25,5 +27,3 @@ Esta forma normal separa rigurosamente el caso nulo y las dos formas no nulas $\
 **En el Tratado:** [Teorema 2.8.1 — Forma normal con signo](../capitulos/tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-forma-normal-signo).
 
 **Véase también:** [Incrustación canónica](#gl-incrustacion-canonica), [Opuesto entero](#gl-opuesto-entero), [Dominio de integridad](#gl-dominio-integridad), [Orden entero](#gl-orden-entero).
-
----

@@ -2,7 +2,7 @@
 
 Una serie se definió como una sucesión de sumas parciales. Por ello, el criterio de Cauchy del Capítulo 13 puede aplicarse sin introducir una nueva noción de completitud. Sin embargo, necesitamos traducir la diferencia entre dos sumas parciales al lenguaje natural de una suma de términos consecutivos. Éste es el contenido de la primera notación.
 
-### Notación 14.2.1 — Suma de un bloque finito posterior
+### Notación 14.2.1 — Suma de un bloque finito posterior {#ta-i-14-2-1}
 
 Sea $a=(a_n)$ una sucesión real y sea $s=\operatorname{PS}(a)$. Para naturales $n<m$, definimos la suma del bloque de términos posterior a $n$ y terminado en $m$ por
 
@@ -14,7 +14,7 @@ $$
 
 El bloque comienza en $n+1$, no en $n$: el término $a_n$ ya está contenido en $s_n$. Esta notación sólo se utiliza aquí cuando $n<m$, por lo que el bloque contiene al menos un término. No definimos todavía sumas vacías ni intervalos arbitrarios de índices. La igualdad precedente es una definición de una cantidad real finita, no una serie infinita.
 
-### Proposición 14.2.2 — Identidades de los bloques de sumación
+### Proposición 14.2.2 — Identidades de los bloques de sumación {#ta-i-14-2-2}
 
 Si $a$ es una sucesión real, $s=\operatorname{PS}(a)$ y $n<m$ son naturales, entonces:
 
@@ -39,7 +39,7 @@ Si $a$ es una sucesión real, $s=\operatorname{PS}(a)$ y $n<m$ son naturales, en
 
 **Demostración.**
 
-La recursión Definición 14.1.1 — Sucesión de sumas parciales y serie numérica y la recuperación de términos Proposición 14.1.3 — Recuperación de los términos y unicidad del proceso de sumación dan
+La recursión [Definición 14.1.1](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-1-1) y la recuperación de términos [Proposición 14.1.3](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-1-3) dan
 
 $$
 \sum_{k=n+1}^{n+1}a_k=s_{n+1}-s_n=a_{n+1}.
@@ -71,7 +71,7 @@ Por definición, el miembro izquierdo es el bloque completo. ∎
 
 Las dos primeras identidades verifican además que nuestra notación reproduce exactamente la adición finita ordinaria de los términos $a_{n+1},\ldots,a_m$: empieza por el primero y incorpora sucesivamente los restantes. No hemos introducido una suma infinita encubierta.
 
-### Teorema 14.2.3 — Criterio de Cauchy para una serie numérica
+### Teorema 14.2.3 — Criterio de Cauchy para una serie numérica {#ta-i-14-2-3}
 
 Sea $a=(a_n)$ una sucesión real. Son equivalentes:
 
@@ -87,7 +87,7 @@ Sea $a=(a_n)$ una sucesión real. Son equivalentes:
 
 **Demostración.**
 
-Escribamos $s=\operatorname{PS}(a)$. Por Definición 14.1.4 — Convergencia, divergencia y suma de una serie, la afirmación (1) significa que $s$ converge. El criterio de Cauchy real Corolario 13.8.8 — Criterio de Cauchy en $\mathbb R$ proporciona la equivalencia
+Escribamos $s=\operatorname{PS}(a)$. Por [Definición 14.1.4](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-1-4), la afirmación (1) significa que $s$ converge. El criterio de Cauchy real [Corolario 13.8.8](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-8-8) proporciona la equivalencia
 
 $$
 s\text{ converge}
@@ -104,11 +104,13 @@ $$
 =|s_m-s_n|<\varepsilon.
 $$
 
-Recíprocamente, supongamos (2) y fijemos $\varepsilon>0$. Tomemos el umbral $N$ que proporciona (2). Sean $m,n\ge N$. La tricotomía natural ya cerrada en Proposición 1.6.7 — Tricotomía decidible de los naturales permite distinguir tres posibilidades. Si $n<m$, la identidad del bloque entrega $|s_m-s_n|<\varepsilon$. Si $m<n$, aplicamos (2) al par ordenado $m<n$ y utilizamos $|s_m-s_n|=|s_n-s_m|$, propiedad ya probada en Proposición 4.2.2 — Propiedades elementales del valor absoluto (3). Si $m=n$, obtenemos $|s_m-s_n|=0<\varepsilon$. Por consiguiente, $s$ es de Cauchy según Definición 13.8.1 — Sucesión real de Cauchy y converge en $\mathbb R$ por Corolario 13.8.8 — Criterio de Cauchy en $\mathbb R$. La definición de serie concluye (1). ∎
+Recíprocamente, supongamos (2) y fijemos $\varepsilon>0$. Tomemos el umbral $N$ que proporciona (2). Sean $m,n\ge N$. La tricotomía natural ya cerrada en [Proposición 1.6.7](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-tricotomia-decidible-naturales) permite distinguir tres posibilidades. Si $n<m$, la identidad del bloque entrega $|s_m-s_n|<\varepsilon$. Si $m<n$, aplicamos (2) al par ordenado $m<n$ y utilizamos $|s_m-s_n|=|s_n-s_m|$, propiedad ya probada en `TA-PRO-00071(3)`. Si $m=n$, obtenemos $|s_m-s_n|=0<\varepsilon$. Por consiguiente, $s$ es de Cauchy según [Definición 13.8.1](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-8-1) y converge en $\mathbb R$ por [Corolario 13.8.8](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-8-8). La definición de serie concluye (1). ∎
 
 > **Qué mide el criterio.** No pide que una sola suma parcial sea pequeña ni que los términos individuales se hagan pequeños: exige que cada bloque finito completo suficientemente alejado del origen tenga suma de valor absoluto menor que la tolerancia. Los dos extremos $n,m$ se cuantifican después de elegir un único umbral $N$.
 
-### Teorema 14.2.4 — Condición necesaria de convergencia: el término general tiende a cero
+> **Hipótesis utilizadas.** La implicación «serie convergente $\Rightarrow$ bloques pequeños» utiliza sólo «convergente $\Rightarrow$ Cauchy», sin completitud. Para la recíproca importamos la completitud de $\mathbb R$ ya encapsulada en [Corolario 13.8.8](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-8-8) y su lógica clásica declarada. No usamos Choice: el criterio afirma un umbral por tolerancia, no una selección global de umbrales. Tampoco obtenemos un módulo computable de convergencia.
+
+### Teorema 14.2.4 — Condición necesaria de convergencia: el término general tiende a cero {#ta-i-14-2-4}
 
 Si la serie de términos $a=(a_n)$ converge, entonces
 
@@ -118,13 +120,13 @@ $$
 
 **Demostración.**
 
-Sea $\varepsilon>0$. Sea $s=\operatorname{PS}(a)$. Su convergencia es la hipótesis por Definición 14.1.4 — Convergencia, divergencia y suma de una serie. El teorema Teorema 13.8.2 — Toda sucesión real convergente es de Cauchy demuestra directamente —sin utilizar completitud— que $s$ es de Cauchy: existe $N\in\mathbb N$ tal que
+Sea $\varepsilon>0$. Sea $s=\operatorname{PS}(a)$. Su convergencia es la hipótesis por [Definición 14.1.4](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-1-4). El teorema [Teorema 13.8.2](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-8-2) demuestra directamente —sin utilizar completitud— que $s$ es de Cauchy: existe $N\in\mathbb N$ tal que
 
 $$
 m,n\ge N\Longrightarrow |s_m-s_n|<\varepsilon.
 $$
 
-En particular, para cada $n\ge N$, tomemos $m=n+1$. La identidad de un bloque con un término (Proposición 14.2.2 — Identidades de los bloques de sumación) da
+En particular, para cada $n\ge N$, tomemos $m=n+1$. La identidad de un bloque con un término ([Proposición 14.2.2](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-2-2)) da
 
 $$
 \boxed{|a_{n+1}|<\varepsilon\qquad(n\ge N).}
@@ -142,21 +144,21 @@ $$
 |a_k-0|=|a_{n+1}|<\varepsilon.
 $$
 
-Hemos probado que para cada $\varepsilon>0$ existe un umbral $N'$ que sirve para todos los índices $k\ge N'$. Por Definición 13.3.1 — Convergencia de una sucesión real, $a_n\to0$. ∎
+Hemos probado que para cada $\varepsilon>0$ existe un umbral $N'$ que sirve para todos los índices $k\ge N'$. Por [Definición 13.3.1](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-3-1), $a_n\to0$. ∎
 
 > **Una implicación, no una equivalencia.** El resultado demuestra que los términos de una serie convergente se anulan asintóticamente. No afirma que la mera anulación asintótica controle la suma de bloques con un número arbitrariamente grande de términos.
 
-### Corolario 14.2.5 — Criterio de divergencia por el término general
+### Corolario 14.2.5 — Criterio de divergencia por el término general {#ta-i-14-2-5}
 
 Si $a_n$ no converge a cero, entonces la serie $\sum_{k=0}^{\infty}a_k$ diverge. En particular, si $a_n\to\ell$ para algún $\ell\in\mathbb R$ con $\ell\ne0$, la serie diverge.
 
 **Demostración.**
 
-Si la serie convergiera, Teorema 14.2.4 — Condición necesaria de convergencia: el término general tiende a cero implicaría $a_n\to0$, en contradicción con la hipótesis. Para la segunda afirmación, si además $a_n\to\ell$ y la serie convergiera, la unicidad del límite Teorema 13.3.5 — Unicidad del límite real produciría $\ell=0$, contra $\ell\ne0$. ∎
+Si la serie convergiera, [Teorema 14.2.4](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-2-4) implicaría $a_n\to0$, en contradicción con la hipótesis. Para la segunda afirmación, si además $a_n\to\ell$ y la serie convergiera, la unicidad del límite [Teorema 13.3.5](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-3-5) produciría $\ell=0$, contra $\ell\ne0$. ∎
 
 Por ejemplo, recuperamos inmediatamente la divergencia de la serie de términos constantes iguales a $1_{\mathbb R}$, ya mostrada en §14.1. El corolario permite detectarla mirando los términos. No debemos, sin embargo, invertir esta regla lógica: para decidir si una sucesión de términos que sí tiende a cero genera una serie convergente, necesitamos información adicional.
 
-### Lema 14.2.6 — Cota inferior para un bloque de términos acotados inferiormente
+### Lema 14.2.6 — Cota inferior para un bloque de términos acotados inferiormente {#ta-i-14-2-6}
 
 Sean $a$ una sucesión real, $n\in\mathbb N$, $d\in\mathbb N$ con $d\ne0$ y $c\in\mathbb R$. Si
 
@@ -175,7 +177,7 @@ $$
 
 **Demostración.**
 
-La suma tiene sentido porque $d\ne0$ implica $n<n+d$, por las propiedades ya demostradas del orden y la suma natural. Demostraremos por inducción sobre $j\in\mathbb N$ la afirmación del enunciado para $d=j+1$. Esta formulación cubre todos los naturales no nulos por Teorema 1.2.7 — Predecesor de todo natural no nulo.
+La suma tiene sentido porque $d\ne0$ implica $n<n+d$, por las propiedades ya demostradas del orden y la suma natural. Demostraremos por inducción sobre $j\in\mathbb N$ la afirmación del enunciado para $d=j+1$. Esta formulación cubre todos los naturales no nulos por [Teorema 1.2.7](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-predecesor-natural).
 
 Para $j=0$, la hipótesis proporciona $a_{n+1}\ge c$. Por la identidad del bloque de un término,
 
@@ -191,7 +193,7 @@ $$
 \ge\nu_{\mathbb R}(j+1)c.
 $$
 
-El término nuevo satisface $a_{n+(j+2)}\ge c$. Por la identidad de prolongación de Proposición 14.2.2 — Identidades de los bloques de sumación y la compatibilidad aditiva de los numerales (Proposición 4.1.6 — Aritmética y orden de los numerales naturales),
+El término nuevo satisface $a_{n+(j+2)}\ge c$. Por la identidad de prolongación de [Proposición 14.2.2](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-2-2) y la compatibilidad aditiva de los numerales ([Proposición 4.1.6](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-aritmetica-orden-numerales)),
 
 $$
 \begin{aligned}
@@ -206,7 +208,7 @@ El paso usa sólo que sumar desigualdades preserva el orden en el cuerpo real; n
 
 > **Lectura de la estimación.** Una cota inferior para cada término de un bloque produce una cota para la suma que depende también de cuántos términos tiene. Ese número de términos será precisamente lo que impida invertir el teorema anterior.
 
-### Proposición 14.2.7 — La condición $a_n\to0$ no es suficiente: la serie armónica
+### Proposición 14.2.7 — La condición $a_n\to0$ no es suficiente: la serie armónica {#ta-i-14-2-7}
 
 Definamos para cada $n\in\mathbb N$
 
@@ -226,7 +228,7 @@ diverge. Ésta es la serie armónica, escrita con índices desde cero y numerale
 
 **Demostración.**
 
-El lema cerrado Lema 13.10.2 — Los recíprocos de los numerales positivos tienden a cero demuestra, exactamente para los recíprocos de los numerales positivos $\nu_{\mathbb R}(n+1)$, que $h$ es una sucesión real, $h_n>0$ y
+El lema cerrado [Lema 13.10.2](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-10-2) demuestra, exactamente para los recíprocos de los numerales positivos $\nu_{\mathbb R}(n+1)$, que $h$ es una sucesión real, $h_n>0$ y
 
 $$
 h_n\longrightarrow0.
@@ -246,7 +248,7 @@ $$
 m+1=d+d.
 $$
 
-Escribamos $r:=\nu_{\mathbb R}(d)$. Como $d>0$, la preservación del orden por los numerales Proposición 4.1.6 — Aritmética y orden de los numerales naturales asegura $r>0$. Para cada índice $k$ del bloque $N<k\le m$, tenemos $k+1\le m+1$ y, por tanto,
+Escribamos $r:=\nu_{\mathbb R}(d)$. Como $d>0$, la preservación del orden por los numerales [Proposición 4.1.6](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-aritmetica-orden-numerales) asegura $r>0$. Para cada índice $k$ del bloque $N<k\le m$, tenemos $k+1\le m+1$ y, por tanto,
 
 $$
 0<\nu_{\mathbb R}(k+1)
@@ -260,7 +262,7 @@ h_k=\nu_{\mathbb R}(k+1)^{-1}
 \ge(r+r)^{-1}=:c.
 $$
 
-Hay exactamente $d$ términos entre los índices $N+1$ y $N+d=m$. El lema Lema 14.2.6 — Cota inferior para un bloque de términos acotados inferiormente aplicado al bloque proporciona
+Hay exactamente $d$ términos entre los índices $N+1$ y $N+d=m$. El lema [Lema 14.2.6](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-2-6) aplicado al bloque proporciona
 
 $$
 \sum_{k=N+1}^{m}h_k
@@ -277,7 +279,7 @@ $$
 }
 $$
 
-El número $\eta:=(1+1)^{-1}$ es positivo. Si la serie convergiera, su sucesión de sumas parciales sería de Cauchy por Teorema 13.8.2 — Toda sucesión real convergente es de Cauchy y la definición Definición 14.1.4 — Convergencia, divergencia y suma de una serie. Para la tolerancia $\varepsilon:=\eta$ existiría un umbral $N_0$ tal que todos los pares $m>n\ge N_0$ verificaran $|s_m-s_n|<\eta$. Pero tomando $N=N_0$ en la construcción precedente, y recordando que el bloque es $s_m-s_N$, obtenemos
+El número $\eta:=(1+1)^{-1}$ es positivo. Si la serie convergiera, su sucesión de sumas parciales sería de Cauchy por [Teorema 13.8.2](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-8-2) y la definición [Definición 14.1.4](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-1-4). Para la tolerancia $\varepsilon:=\eta$ existiría un umbral $N_0$ tal que todos los pares $m>n\ge N_0$ verificaran $|s_m-s_n|<\eta$. Pero tomando $N=N_0$ en la construcción precedente, y recordando que el bloque es $s_m-s_N$, obtenemos
 
 $$
 |s_m-s_N|
@@ -286,8 +288,8 @@ $$
 
 pues la suma del bloque es al menos $\eta>0$. Esto contradice la condición de Cauchy. Por tanto la serie armónica diverge. ∎
 
-> **Prueba de estrés de la condición necesaria.** Cada término $h_n$ se vuelve pequeño; sin embargo, para cualquier lugar desde el que comencemos podemos sumar suficientes términos posteriores —en este caso, desde $N+1$ hasta $2N+1$— y obtener una cantidad al menos igual a $(1+1)^{-1}$. La diferencia entre controlar un término y controlar todos los bloques no es una sutileza notacional: es la razón exacta por la que la implicación del teorema 14.2.4 no admite conversa.
+> Cada término $h_n$ se vuelve pequeño; sin embargo, para cualquier lugar desde el que comencemos podemos sumar suficientes términos posteriores —en este caso, desde $N+1$ hasta $2N+1$— y obtener una cantidad al menos igual a $(1+1)^{-1}$. La diferencia entre controlar un término y controlar todos los bloques no es una sutileza notacional: es la razón exacta por la que la implicación del teorema 14.2.4 no admite conversa.
 
-> **Frontera deductiva.** La prueba no usa logaritmos, potencias naturales generales, el criterio de comparación ni la condensación de Cauchy; todos ellos quedan fuera de esta unidad. Los recíprocos de numerales y la arquimedianidad se importan de Lema 13.10.2 — Los recíprocos de los numerales positivos tienden a cero. No se presupone una suma infinita real para la serie armónica: precisamente demostramos que no existe.
+> **Alcance.** La prueba no usa logaritmos, potencias naturales generales, el criterio de comparación ni la condensación de Cauchy; todos ellos quedan fuera de esta unidad. Los recíprocos de numerales y la arquimedianidad se importan de [Lema 13.10.2](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-10-2). No se presupone una suma infinita real para la serie armónica: precisamente demostramos que no existe.
 
 La sección nos deja una distinción operacional: la convergencia de una serie es una propiedad de sus sumas parciales; el criterio de Cauchy la mide mediante bloques enteros; y la anulación del término general es sólo una consecuencia necesaria. El siguiente apartado podrá estudiar series geométricas a partir de identidades finitas, sin confundir una fórmula para sumas parciales con una suma infinita ya existente.

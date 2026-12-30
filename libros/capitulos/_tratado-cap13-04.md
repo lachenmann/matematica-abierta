@@ -4,7 +4,7 @@ La convergencia controla los términos de una sucesión cuando el índice es suf
 
 Esta diferencia obliga a separar dos tareas. Primero debemos formular la acotación en términos de la teoría de cotas ya construida para subconjuntos ordenados. Después mostraremos que una cota válida sólo eventualmente puede extenderse a toda la sucesión porque antes del umbral quedan únicamente finitos términos.
 
-### Definición 13.4.1 — Sucesiones acotadas superiormente, inferiormente y acotadas
+### Definición 13.4.1 — Sucesiones acotadas superiormente, inferiormente y acotadas {#ta-i-13-4-1}
 
 Sea
 
@@ -44,11 +44,11 @@ En ese caso, $L$ es una cota inferior de la sucesión.
 
 Finalmente, $a$ es acotada si está acotada tanto superior como inferiormente.
 
-> **Lectura de la definición.** La acotación no es una propiedad eventual. Las desigualdades deben controlar también los términos iniciales. Una sucesión puede poseer términos iniciales muy grandes y seguir siendo convergente; esos términos no afectan el límite, pero sí influyen en el tamaño de una cota global.
+> La acotación no es una propiedad eventual. Las desigualdades deben controlar también los términos iniciales. Una sucesión puede poseer términos iniciales muy grandes y seguir siendo convergente; esos términos no afectan el límite, pero sí influyen en el tamaño de una cota global.
 
 > **Nota de tipos.** No identificamos la sucesión $a$ con su recorrido $a[\mathbb N]$. La definición transporta a la sucesión una propiedad de ese subconjunto, pero ambos objetos siguen siendo distintos: $a$ es una función y $a[\mathbb N]$ es un conjunto de números reales.
 
-### Proposición 13.4.2 — Caracterización de la acotación mediante el valor absoluto
+### Proposición 13.4.2 — Caracterización de la acotación mediante el valor absoluto {#ta-i-13-4-2}
 
 Sea $a=(a_n)$ una sucesión real. Son equivalentes:
 
@@ -80,13 +80,13 @@ $$
 M:=|L|+|U|.
 $$
 
-Por Proposición 4.2.2 — Propiedades elementales del valor absoluto (1), ambos sumandos son no negativos, luego
+Por `TA-PRO-00071(1)`, ambos sumandos son no negativos, luego
 
 $$
 0\le M.
 $$
 
-Además, Proposición 4.2.2 — Propiedades elementales del valor absoluto (4) da
+Además, `TA-PRO-00071(4)` da
 
 $$
 -|L|\le L
@@ -100,7 +100,7 @@ $$
 -M\le -|L|\le L\le a_n\le U\le |U|\le M.
 $$
 
-Por Proposición 4.2.2 — Propiedades elementales del valor absoluto (6),
+Por `TA-PRO-00071(6)`,
 
 $$
 |a_n|\le M.
@@ -114,7 +114,7 @@ $$
 |a_n|\le M
 $$
 
-para todo $n$. Aplicando nuevamente Proposición 4.2.2 — Propiedades elementales del valor absoluto (6),
+para todo $n$. Aplicando nuevamente `TA-PRO-00071(6)`,
 
 $$
 -M\le a_n\le M
@@ -124,7 +124,7 @@ para todo índice. Por tanto $M$ es una cota superior, $-M$ es una cota inferior
 
 Esta formulación será especialmente útil en estimaciones: en lugar de transportar simultáneamente una cota superior y otra inferior, podremos trabajar con un único número no negativo que controle $|a_n|$.
 
-### Proposición 13.4.3 — Todo prefijo finito de una sucesión real está acotado
+### Proposición 13.4.3 — Todo prefijo finito de una sucesión real está acotado {#ta-i-13-4-3}
 
 Sea $a=(a_n)$ una sucesión real. Para todo $N\in\mathbb N$ existe $B\in\mathbb R$ tal que
 
@@ -146,7 +146,7 @@ $$
 
 Procedemos por inducción sobre $N$.
 
-Para $N=0$, tomamos $B=0$. No existe $n\in\mathbb N$ con $n<0$: por Teorema 1.6.12 — Orden estricto y pertenencia, tal desigualdad equivaldría a $n\in0=\varnothing$. La afirmación queda entonces satisfecha vacíamente.
+Para $N=0$, tomamos $B=0$. No existe $n\in\mathbb N$ con $n<0$: por [Teorema 1.6.12](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-orden-estricto-pertenencia), tal desigualdad equivaldría a $n\in0=\varnothing$. La afirmación queda entonces satisfecha vacíamente.
 
 Supongamos ahora que para cierto $N\in\mathbb N$ existe $B\ge0$ tal que
 
@@ -166,7 +166,7 @@ $$
 0\le B'.
 $$
 
-Sea $n<S(N)$. Por Teorema 1.6.12 — Orden estricto y pertenencia,
+Sea $n<S(N)$. Por [Teorema 1.6.12](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-orden-estricto-pertenencia),
 
 $$
 n\in S(N)=N\cup\{N\}.
@@ -174,7 +174,7 @@ $$
 
 Hay dos casos.
 
-Si $n\in N$, entonces nuevamente por Teorema 1.6.12 — Orden estricto y pertenencia se tiene $n<N$, y la hipótesis inductiva produce
+Si $n\in N$, entonces nuevamente por [Teorema 1.6.12](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-orden-estricto-pertenencia) se tiene $n<N$, y la hipótesis inductiva produce
 
 $$
 |a_n|\le B\le B+|a_N|=B'.
@@ -188,9 +188,11 @@ $$
 
 pues $B\ge0$.
 
-Así el mismo enunciado vale para $S(N)$. El principio de inducción Teorema 1.1.10 — Principio de inducción concluye la proposición para todo $N\in\mathbb N$. ∎
+Así el mismo enunciado vale para $S(N)$. El principio de inducción [Teorema 1.1.10](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-principio-induccion) concluye la proposición para todo $N\in\mathbb N$. ∎
 
-### Proposición 13.4.4 — Una cota eventual se extiende a una cota global
+> **Hipótesis utilizadas.** La inducción produce un testigo para cada prefijo a partir del testigo del paso anterior. No hemos escogido simultáneamente una familia $(B_N)_{N\in\mathbb N}$ de cotas. Por tanto el argumento no utiliza Choice.
+
+### Proposición 13.4.4 — Una cota eventual se extiende a una cota global {#ta-i-13-4-4}
 
 Sea $a=(a_n)$ una sucesión real. Supongamos que existe $B_0\in\mathbb R$ con
 
@@ -216,7 +218,7 @@ N\le n
 |a_n|\le B_0.
 $$
 
-Por Proposición 13.4.3 — Todo prefijo finito de una sucesión real está acotado, existe $B_1\ge0$ tal que
+Por [Proposición 13.4.3](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-4-3), existe $B_1\ge0$ tal que
 
 $$
 n<N
@@ -238,7 +240,7 @@ B_0\le M
 B_1\le M.
 $$
 
-Sea ahora $n\in\mathbb N$. Por la tricotomía decidible de los naturales Proposición 1.6.7 — Tricotomía decidible de los naturales, exactamente una de las relaciones
+Sea ahora $n\in\mathbb N$. Por la tricotomía decidible de los naturales [Proposición 1.6.7](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-tricotomia-decidible-naturales), exactamente una de las relaciones
 
 $$
 n<N,
@@ -270,11 +272,11 @@ $$
 |a_n|\le M.
 $$
 
-La caracterización Proposición 13.4.2 — Caracterización de la acotación mediante el valor absoluto concluye que $a$ es acotada. ∎
+La caracterización [Proposición 13.4.2](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-4-2) concluye que $a$ es acotada. ∎
 
 La proposición anterior formaliza una operación que en análisis se realiza constantemente: absorber un prefijo finito dentro de una cota global.
 
-### Teorema 13.4.5 — Toda sucesión real convergente es acotada
+### Teorema 13.4.5 — Toda sucesión real convergente es acotada {#ta-i-13-4-5}
 
 Sea $a=(a_n)$ una sucesión real y sea $\ell\in\mathbb R$. Si
 
@@ -292,7 +294,7 @@ $$
 0<1
 $$
 
-por Lema 4.1.3 — Cálculo elemental de signos en un cuerpo ordenado (3). Aplicamos la definición de convergencia con
+por `TA-LEM-00020(3)`. Aplicamos la definición de convergencia con
 
 $$
 \varepsilon=1.
@@ -324,7 +326,7 @@ $$
 |a_n|\le |\ell|+1.
 $$
 
-Por la regla de estabilidad de la eventualidad bajo implicación Proposición 13.2.5 — Reglas elementales de eventualidad (5), la propiedad
+Por la regla de estabilidad de la eventualidad bajo implicación `TA-PRO-00176(5)`, la propiedad
 
 $$
 |a_n|\le |\ell|+1
@@ -338,9 +340,9 @@ $$
 
 por la no negatividad del valor absoluto y la positividad de $1$.
 
-Proposición 13.4.4 — Una cota eventual se extiende a una cota global transforma esta cota eventual en una cota global. Por tanto $a$ es acotada. ∎
+[Proposición 13.4.4](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-4-4) transforma esta cota eventual en una cota global. Por tanto $a$ es acotada. ∎
 
-> **Arquitectura de la prueba.** La convergencia controla primero una cola de la sucesión. La proposición de prefijos controla después los términos anteriores al umbral. El teorema surge al ensamblar esas dos piezas:
+> **Idea de la prueba.** La convergencia controla primero una cola de la sucesión. La proposición de prefijos controla después los términos anteriores al umbral. El teorema surge al ensamblar esas dos piezas:
 >
 > $$
 > \boxed{
@@ -360,4 +362,4 @@ $$
 |a_nb_n-ab|.
 $$
 
-La siguiente sección desarrollará la álgebra de los límites, comenzando por suma y opuesto y utilizando la acotación precisamente cuando el producto la requiera.
+Al sumar sucesiones basta repartir la tolerancia entre los dos sumandos. Al multiplicar, una de las diferencias que tendremos que estimar quedará multiplicada por un término de la otra sucesión. Es ahí donde usaremos la acotación.

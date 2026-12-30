@@ -1,3 +1,5 @@
+---
+
 ## Cero entero {#gl-cero-entero}
 
 **Idea.** El elemento neutro para la suma en el sistema de los números enteros construido como cociente.

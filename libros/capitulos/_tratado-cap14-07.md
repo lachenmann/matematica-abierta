@@ -4,7 +4,7 @@ Comparar términos uno a uno no siempre revela por qué una serie converge. En u
 
 La fórmula usual del criterio presenta términos $2^k a_{2^k}$. Aquí debemos atender a los tipos: un subíndice pertenece a $\mathbb N$, mientras que el factor multiplicativo pertenece a $\mathbb R$. La potencia natural de base real ya fue construida en §14.3, pero todavía no hemos definido una operación general de potenciación en $\mathbb N$. Construiremos por recursión los índices diádicos y aplicaremos a ellos la función de numerales reales. Así, el símbolo informal $2^k$ no ocultará una coerción inexistente.
 
-### Definición 14.7.1 — Índices diádicos y sucesión condensada
+### Definición 14.7.1 — Índices diádicos y sucesión condensada {#ta-i-14-7-1}
 
 Definimos la sucesión de índices diádicos $d:\mathbb N\to\mathbb N$ como la única función que satisface
 
@@ -12,7 +12,7 @@ $$
 \boxed{d_0=1,\qquad d_{k+1}=d_k+d_k\quad(k\in\mathbb N).}
 $$
 
-Su existencia y unicidad se siguen del teorema de recursión Teorema 1.3.7 — Teorema de recursión sobre $\mathbb N$, aplicado a $X=\mathbb N$, al elemento inicial $1$ y a la función $g(m)=m+m$. Esta última es una función total de $\mathbb N$ en sí mismo; su grafo es un subconjunto definible de $\mathbb N\times\mathbb N$. En particular, $d_0=1$, $d_1=2$, $d_2=4$, $d_3=8$, donde estas cifras son naturales, no elementos identificados literalmente con los reales.
+Su existencia y unicidad se siguen del teorema de recursión [Teorema 1.3.7](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-teorema-recursion-naturales), aplicado a $X=\mathbb N$, al elemento inicial $1$ y a la función $g(m)=m+m$. Esta última es una función total de $\mathbb N$ en sí mismo; su grafo es un subconjunto definible de $\mathbb N\times\mathbb N$. En particular, $d_0=1$, $d_1=2$, $d_2=4$, $d_3=8$, donde estas cifras son naturales, no elementos identificados literalmente con los reales.
 
 Para cada sucesión real $a:\mathbb N\to\mathbb R$ definimos su sucesión condensada $\operatorname{Cond}(a)=b:\mathbb N\to\mathbb R$ mediante
 
@@ -22,9 +22,9 @@ $$
 
 La aplicación de numerales $\nu_{\mathbb R}:\mathbb N\to\mathbb R$ y la multiplicación real están disponibles. El grafo de $b$ se obtiene por Separación dentro de $\mathbb N\times\mathbb R$, imponiendo para cada $k$ el valor único indicado. Esto construye una sola función completa, sin elecciones de términos. La serie condensada es la serie numérica de términos $b$ en el sentido de §14.1; no afirmamos todavía que converja.
 
-> **Control de tipos.** $d_k$ es un índice natural; $\nu_{\mathbb R}(d_k)$ es su numeral real. La expresión usual $2^k a_{2^k}$ abrevia aquí $\nu_{\mathbb R}(d_k)a_{d_k}$, una vez verificada la relación de $d_k$ con las potencias reales de dos. No se declara una inclusión literal $\mathbb N\subseteq\mathbb R$.
+> **Dominios.** $d_k$ es un índice natural; $\nu_{\mathbb R}(d_k)$ es su numeral real. La expresión usual $2^k a_{2^k}$ abrevia aquí $\nu_{\mathbb R}(d_k)a_{d_k}$, una vez verificada la relación de $d_k$ con las potencias reales de dos. No se declara una inclusión literal $\mathbb N\subseteq\mathbb R$.
 
-### Proposición 14.7.2 — Crecimiento y aritmética de los índices diádicos
+### Proposición 14.7.2 — Crecimiento y aritmética de los índices diádicos {#ta-i-14-7-2}
 
 Para todo $k\in\mathbb N$ se verifican las siguientes propiedades:
 
@@ -45,7 +45,7 @@ $$
 
 El miembro izquierdo es el sucesor de $k+1$. Queda demostrado $(k+1)+1\le d_{k+1}$ y, con ello, la inducción. Se obtiene simultáneamente $1\le d_k$ para todo $k$. El incremento positivo $d_k<d_k+1\le d_{k+1}$ prueba el crecimiento estricto, usando las propiedades naturales de orden ya cerradas.
 
-Apliquemos ahora la compatibilidad de los numerales con la suma (Proposición 4.1.6 — Aritmética y orden de los numerales naturales):
+Apliquemos ahora la compatibilidad de los numerales con la suma ([Proposición 4.1.6](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-aritmetica-orden-numerales)):
 
 $$
 \nu_{\mathbb R}(d_0)=1,\qquad
@@ -54,11 +54,11 @@ $$
 =\nu_{\mathbb R}(d_k)(1+1).
 $$
 
-Estas son exactamente las ecuaciones recursivas que definen, por Definición 14.3.1 — Potencias naturales de un número real, las potencias reales $(1+1)^k$. La unicidad por inducción da $\nu_{\mathbb R}(d_k)=(1+1)^k$ para cada $k$. Por último, tomando $k=N+1$ en la cota ya probada, $d_{N+1}\ge N+2>N$. ∎
+Estas son exactamente las ecuaciones recursivas que definen, por [Definición 14.3.1](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-3-1), las potencias reales $(1+1)^k$. La unicidad por inducción da $\nu_{\mathbb R}(d_k)=(1+1)^k$ para cada $k$. Por último, tomando $k=N+1$ en la cota ya probada, $d_{N+1}\ge N+2>N$. ∎
 
 > **Interpretación.** Ahora podemos leer legítimamente $b_k$ como el término convencional $2^k a_{2^k}$, con el subíndice $2^k$ entendido como el natural $d_k$ y el coeficiente como su numeral real. La estricta monotonía impide repetir bloques; la desigualdad $d_k\ge k+1$ garantiza que sus extremos llegan arbitrariamente lejos.
 
-### Lema 14.7.3 — Cotas bilaterales de un bloque diádico
+### Lema 14.7.3 — Cotas bilaterales de un bloque diádico {#ta-i-14-7-3}
 
 Sea $a:\mathbb N\to\mathbb R$ una sucesión no negativa y decreciente en sentido no estricto:
 
@@ -86,7 +86,7 @@ donde $\frac12$ es el inverso real de $1+1$.
 
 **Demostración.**
 
-Fijemos $k$. Tenemos $d_{k+1}=d_k+d_k$ y $d_k\ne0$ por Proposición 14.7.2 — Crecimiento y aritmética de los índices diádicos. Para cualquier índice $j$ del bloque,
+Fijemos $k$. Tenemos $d_{k+1}=d_k+d_k$ y $d_k\ne0$ por [Proposición 14.7.2](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-7-2). Para cualquier índice $j$ del bloque,
 
 $$
 d_k<j\le d_{k+1}
@@ -96,7 +96,7 @@ $$
 
 por la monotonía decreciente. El bloque posee precisamente $d_k$ términos, en el sentido de que su extremo superior es $d_k+d_k$ y comienza después de $d_k$; no se presupone ninguna noción informal de suma infinita.
 
-Aplicando la cota inferior para bloques Lema 14.2.6 — Cota inferior para un bloque de términos acotados inferiormente, con $n=d_k$, $d=d_k$ y $c=a_{d_{k+1}}$, obtenemos
+Aplicando la cota inferior para bloques [Lema 14.2.6](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-2-6), con $n=d_k$, $d=d_k$ y $c=a_{d_{k+1}}$, obtenemos
 
 $$
 T_k\ge\nu_{\mathbb R}(d_k)\,a_{d_{k+1}}.
@@ -109,7 +109,7 @@ $$
 \ge-\nu_{\mathbb R}(d_k)a_{d_k}.
 $$
 
-La identidad de sumas parciales bajo multiplicación por $-1$, válida incluso para este escalar por Proposición 14.6.1 — Multiplicación de una serie por un escalar no nulo, y la definición del bloque convierten el miembro izquierdo en $-T_k$. Cambiando de signo resulta
+La identidad de sumas parciales bajo multiplicación por $-1$, válida incluso para este escalar por [Proposición 14.6.1](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-6-1), y la definición del bloque convierten el miembro izquierdo en $-T_k$. Cambiando de signo resulta
 
 $$
 T_k\le\nu_{\mathbb R}(d_k)a_{d_k}=b_k.
@@ -133,9 +133,9 @@ $$
 
 Ésta es la cota inferior anunciada. Su no negatividad procede de $b_{k+1}\ge0$ y $\frac12>0$. ∎
 
-> **Pregunta de lectura.** ¿Por qué los extremos de la estimación llevan índices distintos? Dentro del bloque, el término mayor está cerca de su comienzo y el menor en su extremo final; por eso la cota superior utiliza $a_{d_k}$ y la inferior utiliza $a_{d_{k+1}}$. El desplazamiento de un índice en $b_{k+1}$ será esencial al sumar las desigualdades.
+> ¿Por qué los extremos de la estimación llevan índices distintos? Dentro del bloque, el término mayor está cerca de su comienzo y el menor en su extremo final; por eso la cota superior utiliza $a_{d_k}$ y la inferior utiliza $a_{d_{k+1}}$. El desplazamiento de un índice en $b_{k+1}$ será esencial al sumar las desigualdades.
 
-### Proposición 14.7.4 — Telescopía y comparación de los bloques
+### Proposición 14.7.4 — Telescopía y comparación de los bloques {#ta-i-14-7-4}
 
 Bajo las hipótesis del lema anterior, sean $s=\operatorname{PS}(a)$ y $B=\operatorname{PS}(b)$; denotemos por $T=(T_k)_{k\in\mathbb N}$ la sucesión de sumas de bloques. Para cada $m\in\mathbb N$,
 
@@ -188,7 +188,7 @@ B_{m+2}&=B_{m+1}+b_{m+2}\\
 \end{aligned}
 $$
 
-Finalmente, el lema precedente establece para cada $k$ que $\frac12b_{k+1}\le T_k\le b_k$. La comparación de sumas finitas Proposición 14.5.1 — Comparación de sumas finitas y de bloques, junto con la identidad finita de escalamiento Proposición 14.6.1 — Multiplicación de una serie por un escalar no nulo, entrega
+Finalmente, el lema precedente establece para cada $k$ que $\frac12b_{k+1}\le T_k\le b_k$. La comparación de sumas finitas [Proposición 14.5.1](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-5-1), junto con la identidad finita de escalamiento [Proposición 14.6.1](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-6-1), entrega
 
 $$
 \frac12\sum_{k=0}^{m}b_{k+1}
@@ -200,7 +200,7 @@ Sustituyendo las dos identidades recién probadas obtenemos exactamente la estim
 
 > **Qué se ha hecho.** No hemos reordenado una serie infinita ni intercambiado límites: hemos sumado un número finito de bloques consecutivos y cancelado las sumas parciales intermedias. La serie de bloques $T$ es distinta de la serie condensada $b$, y el desplazamiento $b_{k+1}$ no se elimina sin compensarlo mediante el término inicial $b_0$.
 
-### Teorema 14.7.5 — Criterio de condensación de Cauchy
+### Teorema 14.7.5 — Criterio de condensación de Cauchy {#ta-i-14-7-5}
 
 Sea $a:\mathbb N\to\mathbb R$ una sucesión tal que, para todos los naturales $n\le m$,
 
@@ -222,7 +222,7 @@ Equivalente en la notación tradicional: una serie de términos no negativos y d
 
 **Demostración.**
 
-Escribamos $s=\operatorname{PS}(a)$ y $B=\operatorname{PS}(b)$. La hipótesis proporciona $a_n\ge0$; asimismo $b_k\ge0$ porque $\nu_{\mathbb R}(d_k)>0$. Ambos criterios de convergencia se reducen, por Teorema 14.4.2 — Criterio de convergencia para series de términos no negativos, a la existencia de una cota superior para las respectivas sucesiones de sumas parciales. Por Proposición 14.4.1 — Monotonía de las sumas parciales de una serie no negativa, $s$ es creciente. Disponemos además, para todo $m$, de
+Escribamos $s=\operatorname{PS}(a)$ y $B=\operatorname{PS}(b)$. La hipótesis proporciona $a_n\ge0$; asimismo $b_k\ge0$ porque $\nu_{\mathbb R}(d_k)>0$. Ambos criterios de convergencia se reducen, por [Teorema 14.4.2](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-4-2), a la existencia de una cota superior para las respectivas sucesiones de sumas parciales. Por [Proposición 14.4.1](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-4-1), $s$ es creciente. Disponemos además, para todo $m$, de
 
 $$
 \boxed{
@@ -232,7 +232,7 @@ $$
 \tag{14.7.1}
 $$
 
-Primera implicación: convergencia de la condensada $\Rightarrow$ convergencia de la original. Supongamos que la serie de $b$ converge. Existe un real $K$ tal que $B_m\le K$ para todo $m$, por Teorema 14.4.2 — Criterio de convergencia para series de términos no negativos. De la cota derecha de (14.7.1) resulta
+Primera implicación: convergencia de la condensada $\Rightarrow$ convergencia de la original. Supongamos que la serie de $b$ converge. Existe un real $K$ tal que $B_m\le K$ para todo $m$, por [Teorema 14.4.2](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-4-2). De la cota derecha de (14.7.1) resulta
 
 $$
 s_{d_{m+1}}\le s_1+K
@@ -266,7 +266,9 @@ La misma constante acota $B_0=b_0$, pues $M-s_1\ge0$. Por tanto acota todas las 
 
 Las dos implicaciones establecen la equivalencia. Puesto que divergencia significa ausencia de convergencia real, también comparten la divergencia. ∎
 
-### Corolario 14.7.6 — Nueva demostración de la divergencia armónica
+> **Auditoría de la prueba.** Sólo se usa la completitud real a través del criterio para series no negativas [Teorema 14.4.2](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-4-2); las estimaciones diádicas, la telescopía y la construcción de índices son finitas. La elección explícita $m=n$ evita cualquier selección simultánea de bloques para cada índice. No utilizamos Choice, logaritmos, integrales, sumas infinitas divergentes ni límites infinitos considerados números reales.
+
+### Corolario 14.7.6 — Nueva demostración de la divergencia armónica {#ta-i-14-7-6}
 
 La serie armónica del §14.2, cuyos términos son
 
@@ -299,11 +301,11 @@ $$
 \boxed{b_k\ge\frac12>0\qquad(k\in\mathbb N).}
 $$
 
-Por la definición de límite, una sucesión cuyos términos están todos por encima de $1/2$ no converge a cero: la tolerancia $\varepsilon=1/2$ contradice cualquier umbral de convergencia. El criterio de divergencia por el término general Corolario 14.2.5 — Criterio de divergencia por el término general muestra que la serie condensada diverge. Por Teorema 14.7.5 — Criterio de condensación de Cauchy, la serie armónica original también diverge. ∎
+Por la definición de límite, una sucesión cuyos términos están todos por encima de $1/2$ no converge a cero: la tolerancia $\varepsilon=1/2$ contradice cualquier umbral de convergencia. El criterio de divergencia por el término general [Corolario 14.2.5](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-2-5) muestra que la serie condensada diverge. Por [Teorema 14.7.5](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-7-5), la serie armónica original también diverge. ∎
 
-> **Dos demostraciones, una misma conclusión.** La prueba de §14.2 construía bloques de suma uniformemente grande y violaba el criterio de Cauchy. La condensación reúne esos bloques en una nueva sucesión, cuyos términos ni siquiera tienden a cero. La segunda demostración no reutiliza la *conclusión* de divergencia de Proposición 14.2.7 — La condición $a_n\to0$ no es suficiente: la serie armónica.
+> **Dos demostraciones, una misma conclusión.** La prueba de §14.2 construía bloques de suma uniformemente grande y violaba el criterio de Cauchy. La condensación reúne esos bloques en una nueva sucesión, cuyos términos ni siquiera tienden a cero. La segunda demostración no reutiliza la *conclusión* de divergencia de [Proposición 14.2.7](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-2-7).
 
-### Proposición 14.7.7 — La monotonía es una hipótesis esencial
+### Proposición 14.7.7 — La monotonía es una hipótesis esencial {#ta-i-14-7-7}
 
 Existen sucesiones de términos no negativos para las que la serie condensada converge y la original diverge. En consecuencia, la hipótesis de monotonía no puede suprimirse del teorema 14.7.5.
 
@@ -330,10 +332,10 @@ $$
 \operatorname{Cond}(c)_j=\nu_{\mathbb R}(d_j)c_{d_j}=0.
 $$
 
-Esta serie condensada converge, pues sus sumas parciales son constantemente cero (Proposición 14.1.6 — Estabilización de sumas parciales cuando los términos tardíos son nulos).
+Esta serie condensada converge, pues sus sumas parciales son constantemente cero ([Proposición 14.1.6](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-1-6)).
 
-**La serie original diverge.** Para cada $k\ge1$, el índice $d_k+1$ pertenece a $E$ y $c_{d_k+1}=1$. Esos índices superan cualquier umbral natural: dado $N$, el índice explícito $k=N+1$ satisface $d_k+1\ge k+2>N$. En consecuencia, para la tolerancia $\varepsilon=1/2$, después de cualquier supuesto umbral de convergencia a cero aparece un término $c_{d_k+1}=1$ cuyo valor absoluto no es menor que $\varepsilon$. Por tanto $c_n\not\to0$; el criterio Corolario 14.2.5 — Criterio de divergencia por el término general fuerza la divergencia de su serie. Además $c$ no es decreciente, pues $c_{d_1}=0<1=c_{d_1+1}$. ∎
+**La serie original diverge.** Para cada $k\ge1$, el índice $d_k+1$ pertenece a $E$ y $c_{d_k+1}=1$. Esos índices superan cualquier umbral natural: dado $N$, el índice explícito $k=N+1$ satisface $d_k+1\ge k+2>N$. En consecuencia, para la tolerancia $\varepsilon=1/2$, después de cualquier supuesto umbral de convergencia a cero aparece un término $c_{d_k+1}=1$ cuyo valor absoluto no es menor que $\varepsilon$. Por tanto $c_n\not\to0$; el criterio [Corolario 14.2.5](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-2-5) fuerza la divergencia de su serie. Además $c$ no es decreciente, pues $c_{d_1}=0<1=c_{d_1+1}$. ∎
 
-> **Alcance exacto.** La condensación no es un muestreo válido para cualquier sucesión no negativa. Sin monotonía se pueden ocultar términos grandes entre los índices diádicos: la condensada ve ceros, mientras que la serie original conserva infinitos términos de valor uno. La conclusión del criterio se aplica exclusivamente bajo sus hipótesis.
+> **Alcance.** La condensación no es un muestreo válido para cualquier sucesión no negativa. Sin monotonía se pueden ocultar términos grandes entre los índices diádicos: la condensada ve ceros, mientras que la serie original conserva infinitos términos de valor uno. La conclusión del criterio se aplica exclusivamente bajo sus hipótesis.
 
 Los bloques diádicos transforman un problema de suma infinita en dos familias de desigualdades finitas, y la completitud decide después la convergencia. Para avanzar convendrá distinguir otra forma de estabilidad: si los términos de una serie pueden cambiar de signo, la convergencia de sus valores absolutos ofrece un control que la mera convergencia no proporciona. Éste será el tema de §14.8, convergencia absoluta y condicional.

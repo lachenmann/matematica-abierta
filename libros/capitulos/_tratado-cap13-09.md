@@ -18,7 +18,7 @@ Así, una subsucesión no es un subconjunto del recorrido de la sucesión y tamp
 
 La construcción posee además una propiedad menos visible pero fundamental: un selector estrictamente creciente no puede quedarse confinado en una región inicial de $\mathbb N$. Sus valores terminan superando cualquier umbral natural. Precisaremos primero este mecanismo antes de definir formalmente la subsucesión.
 
-### Definición 13.9.1 — Selector de índices de subsucesión
+### Definición 13.9.1 — Selector de índices de subsucesión {#ta-i-13-9-1}
 
 Llamaremos selector de índices de subsucesión a una función
 
@@ -45,9 +45,9 @@ El adjetivo «selector» no significa que estemos escogiendo elementos de una fa
 
 Puede, en cambio, saltar tantos índices como quiera entre dos selecciones consecutivas.
 
-> **Prueba de estrés.** Una función constante $\phi(k)=N$ no es un selector: repite siempre el mismo índice. Una permutación que intercambie dos índices tampoco lo es si destruye el orden estricto. En cambio, $k\mapsto N+k$ sí será un selector y producirá exactamente la cola reindexada introducida en §13.2.
+> Una función constante $\phi(k)=N$ no es un selector: repite siempre el mismo índice. Una permutación que intercambie dos índices tampoco lo es si destruye el orden estricto. En cambio, $k\mapsto N+k$ sí será un selector y producirá exactamente la cola reindexada introducida en §13.2.
 
-### Proposición 13.9.2 — Crecimiento, inyectividad y cofinalidad de los selectores de índices
+### Proposición 13.9.2 — Crecimiento, inyectividad y cofinalidad de los selectores de índices {#ta-i-13-9-2}
 
 Sea $\phi:\mathbb N\to\mathbb N$ un selector de índices. Entonces:
 
@@ -73,7 +73,7 @@ $$
 \phi(m)=\phi(n).
 $$
 
-La tricotomía decidible Proposición 1.6.7 — Tricotomía decidible de los naturales da exactamente una de las posibilidades
+La tricotomía decidible [Proposición 1.6.7](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-tricotomia-decidible-naturales) da exactamente una de las posibilidades
 
 $$
 m<n,
@@ -95,7 +95,7 @@ $$
 m=n,
 $$
 
-y $\phi$ es inyectiva en el sentido de Definición 0.6.6 — Inyectividad, sobreyectividad y biyectividad.
+y $\phi$ es inyectiva en el sentido de [Definición 0.6.6](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-inyectiva-sobreyectiva-biyectiva).
 
 Demostraremos ahora
 
@@ -105,13 +105,13 @@ $$
 
 por inducción sobre $n$.
 
-Para $n=0$, Proposición 1.4.2 — Cero neutro por la izquierda da
+Para $n=0$, [Proposición 1.4.2](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-cero-neutro-izquierda-suma) da
 
 $$
 \phi(0)=0+\phi(0),
 $$
 
-de modo que la definición aritmética del orden Definición 1.6.1 — Orden aritmético implica
+de modo que la definición aritmética del orden [Definición 1.6.1](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-orden-natural) implica
 
 $$
 0\leq\phi(0).
@@ -123,7 +123,7 @@ $$
 n\leq\phi(n).
 $$
 
-Como $n\in S(n)$, Teorema 1.6.12 — Orden estricto y pertenencia da
+Como $n\in S(n)$, [Teorema 1.6.12](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-orden-estricto-pertenencia) da
 
 $$
 n<S(n).
@@ -148,19 +148,19 @@ $$
 q=p+r.
 $$
 
-Como $p\neq q$, necesariamente $r\neq0$. Por Teorema 1.2.7 — Predecesor de todo natural no nulo, existe $s\in\mathbb N$ tal que
+Como $p\neq q$, necesariamente $r\neq0$. Por [Teorema 1.2.7](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-predecesor-natural), existe $s\in\mathbb N$ tal que
 
 $$
 r=S(s).
 $$
 
-Por la definición recursiva de la suma y Lema 1.4.3 — Sucesor en el primer argumento,
+Por la definición recursiva de la suma y [Lema 1.4.3](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-sucesor-primer-argumento-suma),
 
 $$
 q=p+S(s)=S(p+s)=S(p)+s.
 $$
 
-Por Definición 1.6.1 — Orden aritmético, esto significa
+Por [Definición 1.6.1](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-orden-natural), esto significa
 
 $$
 S(p)\leq q.
@@ -178,7 +178,7 @@ $$
 S(\phi(n))\leq\phi(S(n)).
 $$
 
-Por otra parte, la compatibilidad del orden natural con la suma Proposición 1.6.6 — Compatibilidad con la suma, aplicada a la hipótesis inductiva con el sumando $1=S(0)$, da
+Por otra parte, la compatibilidad del orden natural con la suma [Proposición 1.6.6](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-orden-natural-compatible-suma), aplicada a la hipótesis inductiva con el sumando $1=S(0)$, da
 
 $$
 n+1\leq\phi(n)+1.
@@ -190,7 +190,7 @@ $$
 S(n)\leq S(\phi(n)).
 $$
 
-Por transitividad de $\leq$ (Proposición 1.6.2 — Reflexividad y transitividad),
+Por transitividad de $\leq$ ([Proposición 1.6.2](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-orden-natural-reflexividad-transitividad)),
 
 $$
 S(n)\leq\phi(S(n)).
@@ -212,9 +212,9 @@ $$
 
 Esto demuestra $3$. ∎
 
-> **Lectura conceptual.** La desigualdad $n\leq\phi(n)$ es más importante de lo que parece. Nos dice que la extracción puede acelerar el recorrido de los índices, pero nunca retrasarlo indefinidamente. Por eso cualquier propiedad que ya vale después de un umbral $N$ seguirá siendo accesible desde una subsucesión: basta tomar índices de la nueva sucesión a partir de $N$.
+> La desigualdad $n\leq\phi(n)$ es más importante de lo que parece. Nos dice que la extracción puede acelerar el recorrido de los índices, pero nunca retrasarlo indefinidamente. Por eso cualquier propiedad que ya vale después de un umbral $N$ seguirá siendo accesible desde una subsucesión: basta tomar índices de la nueva sucesión a partir de $N$.
 
-### Definición 13.9.3 — Subsucesión de una sucesión real
+### Definición 13.9.3 — Subsucesión de una sucesión real {#ta-i-13-9-3}
 
 Sean
 
@@ -244,7 +244,7 @@ $$
 b_k=a_{\phi(k)}.}
 $$
 
-La equivalencia entre ambas escrituras es sólo la definición de composición y evaluación; Proposición 13.1.2 — Criterio término a término para la igualdad de sucesiones reales permite recuperar la igualdad de sucesiones a partir de la igualdad término a término.
+La equivalencia entre ambas escrituras es sólo la definición de composición y evaluación; [Proposición 13.1.2](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-1-2) permite recuperar la igualdad de sucesiones a partir de la igualdad término a término.
 
 > **Distinción de tipos.** El selector $\phi$ actúa sobre índices,
 > $$
@@ -258,7 +258,7 @@ La equivalencia entre ambas escrituras es sólo la definición de composición y
 
 > **Nota fundacional.** La definición es existencial: para afirmar que una sucesión concreta $b$ es subsucesión de $a$ debe existir un selector que la testimonie. No se escoge simultáneamente un selector para todas las posibles subsucesiones y no interviene Choice.
 
-### Proposición 13.9.4 — Las colas son subsucesiones y las subsucesiones se componen
+### Proposición 13.9.4 — Las colas son subsucesiones y las subsucesiones se componen {#ta-i-13-9-4}
 
 Sea $a$ una sucesión real.
 
@@ -275,7 +275,7 @@ $$
 
 determina una función $\phi_N:\mathbb N\to\mathbb N$: su grafo puede obtenerse por Separación dentro de $\mathbb N\times\mathbb N$, y para cada $k$ el valor $N+k$ está determinado de manera única por la suma natural ya construida.
 
-Si $k<\ell$, Proposición 1.6.6 — Compatibilidad con la suma da
+Si $k<\ell$, [Proposición 1.6.6](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-orden-natural-compatible-suma) da
 
 $$
 k+N<\ell+N.
@@ -287,13 +287,13 @@ $$
 N+k<N+\ell.
 $$
 
-Así $\phi_N$ es un selector de índices. Por Definición 13.2.3 — Cola reindexada de una sucesión,
+Así $\phi_N$ es un selector de índices. Por [Definición 13.2.3](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-2-3),
 
 $$
 a^{\langle N\rangle}_k=a_{N+k}=a_{\phi_N(k)},
 $$
 
-y Definición 13.9.3 — Subsucesión de una sucesión real muestra que $a^{\langle N\rangle}$ es una subsucesión de $a$.
+y [Definición 13.9.3](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-9-3) muestra que $a^{\langle N\rangle}$ es una subsucesión de $a$.
 
 Probemos ahora $2$. Como $b$ es subsucesión de $a$, existe un selector $\phi$ tal que
 
@@ -327,7 +327,7 @@ $$
 \phi(\psi(\ell))=\theta(\ell).
 $$
 
-Por tanto $\theta$ es un selector. La asociatividad de la composición de funciones Proposición 0.6.5 — Asociatividad y leyes de identidad da
+Por tanto $\theta$ es un selector. La asociatividad de la composición de funciones [Proposición 0.6.5](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-asociatividad-identidad-funciones) da
 
 $$
 \begin{aligned}
@@ -343,7 +343,7 @@ Luego $c$ es una subsucesión de $a$. ∎
 
 La segunda parte muestra que «extraer de una extracción» no produce una noción nueva: dos etapas de selección pueden comprimirse en un único selector estrictamente creciente.
 
-### Teorema 13.9.5 — Toda subsucesión de una sucesión convergente converge al mismo límite
+### Teorema 13.9.5 — Toda subsucesión de una sucesión convergente converge al mismo límite {#ta-i-13-9-5}
 
 Sea $a=(a_n)$ una sucesión real y sea $b=(b_k)$ una subsucesión de $a$. Si
 
@@ -373,13 +373,13 @@ n\geq N
 |a_n-\ell|<\varepsilon.
 $$
 
-Tomemos ahora $k\geq N$. Proposición 13.9.2 — Crecimiento, inyectividad y cofinalidad de los selectores de índices da
+Tomemos ahora $k\geq N$. [Proposición 13.9.2](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-9-2) da
 
 $$
 k\leq\phi(k).
 $$
 
-Como además $N\leq k$, Proposición 13.9.2 — Crecimiento, inyectividad y cofinalidad de los selectores de índices (3) produce directamente
+Como además $N\leq k$, `TA-PRO-00192(3)` produce directamente
 
 $$
 N\leq\phi(k).
@@ -402,7 +402,7 @@ $$
 |b_k-\ell|<\varepsilon,
 $$
 
-y por Definición 13.3.1 — Convergencia de una sucesión real,
+y por [Definición 13.3.1](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-3-1),
 
 $$
 b_k\to\ell.
@@ -410,13 +410,13 @@ $$
 
 ∎
 
-> **Arquitectura de la prueba.** No necesitamos conocer una fórmula explícita para $\phi(k)$. Toda la demostración se reduce a transportar el umbral $N$ mediante
+> **Idea de la prueba.** No necesitamos conocer una fórmula explícita para $\phi(k)$. Toda la demostración se reduce a transportar el umbral $N$ mediante
 > $$
 > N\leq k\leq\phi(k).
 > $$
 > Ésta es la razón estructural por la que una subsucesión de una sucesión convergente no puede escapar de su límite.
 
-### Proposición 13.9.6 — Acotación y condición de Cauchy pasan a las subsucesiones
+### Proposición 13.9.6 — Acotación y condición de Cauchy pasan a las subsucesiones {#ta-i-13-9-6}
 
 Sea $b$ una subsucesión de una sucesión real $a$.
 
@@ -431,7 +431,7 @@ $$
 b_k=a_{\phi(k)}.
 $$
 
-Supongamos primero que $a$ es acotada. Por Proposición 13.4.2 — Caracterización de la acotación mediante el valor absoluto existe $M\geq0$ tal que
+Supongamos primero que $a$ es acotada. Por [Proposición 13.4.2](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-4-2) existe $M\geq0$ tal que
 
 $$
 |a_n|\leq M
@@ -446,7 +446,7 @@ $$
 \leq M.
 $$
 
-Otra aplicación de Proposición 13.4.2 — Caracterización de la acotación mediante el valor absoluto muestra que $b$ es acotada.
+Otra aplicación de [Proposición 13.4.2](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-4-2) muestra que $b$ es acotada.
 
 Supongamos ahora que $a$ es de Cauchy y sea $\varepsilon>0$. Existe $N\in\mathbb N$ tal que
 
@@ -456,7 +456,7 @@ m,n\geq N
 |a_m-a_n|<\varepsilon.
 $$
 
-Sean $k,j\geq N$. Por Proposición 13.9.2 — Crecimiento, inyectividad y cofinalidad de los selectores de índices (3),
+Sean $k,j\geq N$. Por `TA-PRO-00192(3)`,
 
 $$
 \phi(k)\geq N,
@@ -482,7 +482,7 @@ Esto es exactamente la condición de Cauchy para $b$. ∎
 > $$
 > esa ruta escondería innecesariamente la simplicidad del argumento y haría intervenir completitud donde no hace falta.
 
-### Corolario 13.9.7 — Caracterización de la convergencia mediante subsucesiones
+### Corolario 13.9.7 — Caracterización de la convergencia mediante subsucesiones {#ta-i-13-9-7}
 
 Para una sucesión real $a=(a_n)$ y un real $\ell$, son equivalentes:
 
@@ -491,7 +491,7 @@ Para una sucesión real $a=(a_n)$ y un real $\ell$, son equivalentes:
 
 **Demostración.**
 
-La implicación $1\Rightarrow2$ es Teorema 13.9.5 — Toda subsucesión de una sucesión convergente converge al mismo límite.
+La implicación $1\Rightarrow2$ es [Teorema 13.9.5](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-9-5).
 
 Para la recíproca, la identidad
 
@@ -507,7 +507,7 @@ m<n\Longrightarrow
 \operatorname{id}_{\mathbb N}(n).
 $$
 
-Así es un selector de índices. Por la ley de identidad para la composición Proposición 0.6.5 — Asociatividad y leyes de identidad,
+Así es un selector de índices. Por la ley de identidad para la composición [Proposición 0.6.5](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-asociatividad-identidad-funciones),
 
 $$
 a\circ\operatorname{id}_{\mathbb N}=a.
@@ -521,6 +521,6 @@ $$
 
 ∎
 
-Una consecuencia inmediata, combinando Teorema 13.9.5 — Toda subsucesión de una sucesión convergente converge al mismo límite con la unicidad del límite Teorema 13.3.5 — Unicidad del límite real, es la siguiente rigidez: si $a_n\to\ell$, ninguna subsucesión de $a$ puede converger a un real distinto de $\ell$.
+Una consecuencia inmediata, combinando [Teorema 13.9.5](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-9-5) con la unicidad del límite [Teorema 13.3.5](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-3-5), es la siguiente rigidez: si $a_n\to\ell$, ninguna subsucesión de $a$ puede converger a un real distinto de $\ell$.
 
 Esta observación señala exactamente el concepto siguiente. Una sucesión que no converge puede contener, sin embargo, subsucesiones convergentes; diferentes extracciones pueden incluso revelar comportamientos asintóticos distintos. El próximo paso será convertir esos límites obtenidos por extracción en objetos de estudio propios: los puntos límite secuenciales de una sucesión.

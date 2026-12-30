@@ -2,9 +2,9 @@
 
 La comparación por límite de §14.6 relaciona *dos* series ya dadas. Los criterios de este apartado buscan un patrón geométrico dentro de una sola sucesión: la razón compara magnitudes consecutivas; la raíz enésima mide el tamaño de un término frente a una potencia de exponente igual a su índice. Las dos pruebas remitirán a la serie geométrica de §14.3 y a la convergencia absoluta de §14.8. No afirmaremos que un límite igual a $1$ decida la convergencia.
 
-El cociente secuencial ya existe (Definición 14.6.2 — Cociente secuencial totalizado y cociente eventual) y permite precisar dónde puede anularse el denominador. No ocurre lo mismo con la raíz enésima: todavía no la hemos definido. Antes de utilizar el segundo criterio demostraremos su existencia, unicidad y dominio, directamente a partir de la completitud real y de las potencias naturales construidas en §14.3.
+El cociente secuencial ya existe ([Definición 14.6.2](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-6-2)) y permite precisar dónde puede anularse el denominador. No ocurre lo mismo con la raíz enésima: todavía no la hemos definido. Antes de utilizar el segundo criterio demostraremos su existencia, unicidad y dominio, directamente a partir de la completitud real y de las potencias naturales construidas en §14.3.
 
-### Lema 14.9.1 — Monotonía de las potencias positivas y cota de variación finita
+### Lema 14.9.1 — Monotonía de las potencias positivas y cota de variación finita {#ta-i-14-9-1}
 
 Dados $k\in\mathbb N$ y $0\le u\le v\le M$ en $\mathbb R$, se verifican
 
@@ -32,7 +32,7 @@ v^{k+2}-u^{k+2}
 \end{aligned}
 $$
 
-Ambos sumandos de la primera línea son no negativos. La última igualdad utiliza la preservación de la suma natural por $\nu_{\mathbb R}$ (Proposición 4.1.6 — Aritmética y orden de los numerales naturales), y completa la inducción.
+Ambos sumandos de la primera línea son no negativos. La última igualdad utiliza la preservación de la suma natural por $\nu_{\mathbb R}$ ([Proposición 4.1.6](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-aritmetica-orden-numerales)), y completa la inducción.
 
 Para la versión estricta, el caso $k=0$ es $u<v$. Si $u^{k+1}<v^{k+1}$ y $0\le u<v$, entonces $v^{k+1}>0$ y
 
@@ -44,7 +44,7 @@ El principio de inducción concluye también este segundo aserto. ∎
 
 > **Uso de la cota.** La desigualdad (14.9.1) controla una potencia al modificar ligeramente su base. No presupone continuidad de funciones, derivadas, un binomio general ni raíces previamente definidas. El exponente se escribe $k+1$ para no utilizar una resta natural que no hemos introducido como operación total.
 
-### Teorema 14.9.2 — Existencia y unicidad de la raíz no negativa de índice positivo
+### Teorema 14.9.2 — Existencia y unicidad de la raíz no negativa de índice positivo {#ta-i-14-9-2}
 
 Para cada $k\in\mathbb N$ y cada real $x\ge0$ existe un único $r\ge0$ tal que
 
@@ -99,9 +99,11 @@ $$
 
 Todo $t\in S$ satisface $t<r-\delta$: de lo contrario, la monotonía de las potencias positivas daría $t^m\ge(r-\delta)^m>x$, contrario a la definición de $S$. Así, $r-\delta$ sería una cota superior de $S$ estrictamente menor que su supremo. Contradicción.
 
-La tricotomía excluye ambos casos y entrega $r^m=x$. Si $0\le r<s$ fueran dos soluciones, la estricta monotonía de Lema 14.9.1 — Monotonía de las potencias positivas y cota de variación finita daría $r^m<s^m$, imposible. La solución es única. Si $x>0$ no puede ser $r=0$. Finalmente, si $x\le y$ y sus raíces fueran $r>s$, la misma monotonía produciría $x=r^m>s^m=y$, contradicción. ∎
+La tricotomía excluye ambos casos y entrega $r^m=x$. Si $0\le r<s$ fueran dos soluciones, la estricta monotonía de [Lema 14.9.1](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-9-1) daría $r^m<s^m$, imposible. La solución es única. Si $x>0$ no puede ser $r=0$. Finalmente, si $x\le y$ y sus raíces fueran $r>s$, la misma monotonía produciría $x=r^m>s^m=y$, contradicción. ∎
 
-### Notación 14.9.3 — Raíz enésima real no negativa
+> **Hipótesis utilizadas.** Se toma el supremo de *un conjunto explícito*, no una familia de elecciones. Las perturbaciones $\delta$ son expresiones unívocas de reales previamente fijados. La demostración no presupone el teorema del valor intermedio ni una continuidad general de $t\mapsto t^m$; la estimación finita del lema proporciona exactamente lo necesario.
+
+### Notación 14.9.3 — Raíz enésima real no negativa {#ta-i-14-9-3}
 
 Si $m\in\mathbb N$ es positivo y $x\in\mathbb R$ satisface $x\ge0$, denotamos por
 
@@ -113,7 +115,7 @@ el único real no negativo cuya potencia $m$-ésima es $x$. La asignación $(m,x
 
 No definimos $\sqrt[0]{x}$, raíces reales de radicandos negativos ni raíces complejas. La raíz conserva el orden para cada índice fijo y, si $c\ge0$, cumple $\sqrt[m]{c^m}=c$ por unicidad. Los índices pertenecen a $\mathbb N$, mientras que radicandos y raíces pertenecen a $\mathbb R$.
 
-### Definición 14.9.4 — Sucesión de raíces asociada a una serie
+### Definición 14.9.4 — Sucesión de raíces asociada a una serie {#ta-i-14-9-4}
 
 Para cada sucesión real $a$ definimos una nueva sucesión real $R(a)$ mediante
 
@@ -125,9 +127,9 @@ $$
 
 Para cada índice positivo el radicando es no negativo y la raíz existe y es única; en $n=0$ se asigna expresamente $0$, sin escribir una raíz de índice cero. El grafo de $R(a)$ existe por Separación dentro de $\mathbb N\times\mathbb R$ y es total y funcional. Asimismo existe el operador $R:\mathbb R^{\mathbb N}\to\mathbb R^{\mathbb N}$ por Separación en el producto de conjuntos de sucesiones.
 
-Todos los términos de $R(a)$ son no negativos. Su posible límite es, pues, no negativo por la preservación del orden al límite (Teorema 13.6.2 — Preservación del orden en el paso al límite). El valor convencional de $R(a)_0$ no afecta a la convergencia. No presupone que $a_n$ sea positivo ni que la serie de $a$ converja.
+Todos los términos de $R(a)$ son no negativos. Su posible límite es, pues, no negativo por la preservación del orden al límite ([Teorema 13.6.2](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-6-2)). El valor convencional de $R(a)_0$ no afecta a la convergencia. No presupone que $a_n$ sea positivo ni que la serie de $a$ converja.
 
-### Lema 14.9.5 — Las raíces enésimas de una constante positiva tienden a uno
+### Lema 14.9.5 — Las raíces enésimas de una constante positiva tienden a uno {#ta-i-14-9-5}
 
 Para cada real $C>0$, la sucesión definida en los índices positivos por $c_n:=\sqrt[n]{C}$ (y, por convención, $c_0:=1$) satisface
 
@@ -145,7 +147,7 @@ $$
 
 **Demostración.**
 
-Primero comprobemos dos identidades algebraicas que no supondremos implícitas. Una inducción con la recursión de Definición 14.3.1 — Potencias naturales de un número real da $(uv)^j=u^jv^j$ para $u,v\in\mathbb R$ y $j\in\mathbb N$. Si $u,v>0$ y $j\ge1$, entonces $u^j,v^j>0$. Por tanto,
+Primero comprobemos dos identidades algebraicas que no supondremos implícitas. Una inducción con la recursión de [Definición 14.3.1](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-3-1) da $(uv)^j=u^jv^j$ para $u,v\in\mathbb R$ y $j\in\mathbb N$. Si $u,v>0$ y $j\ge1$, entonces $u^j,v^j>0$. Por tanto,
 
 $$
 \bigl(\sqrt[n]{C}\,q\bigr)^n
@@ -164,7 +166,7 @@ $$
 
 El caso $n=0$ es igualdad. Multiplicar el paso inductivo por $1+\eta>0$ da, además del término $\nu_{\mathbb R}(n+1)\eta$, un sumando no negativo $\nu_{\mathbb R}(n)\eta^2$. Con esto queda demostrada la desigualdad.
 
-Si $C=1$, todas sus raíces son $1$. Si $C>1$, fijemos $\varepsilon>0$. La arquimedianidad de $\mathbb R$ (Teorema 4.6.3 — Todo cuerpo ordenado completo es arquimediano) permite encontrar $N\ge1$ con $\nu_{\mathbb R}(N)\varepsilon>C-1$. Para todo $n\ge N$, la monotonía de los numerales y (14.9.6) dan $(1+\varepsilon)^n>C$. Por la estricta monotonía de las potencias positivas,
+Si $C=1$, todas sus raíces son $1$. Si $C>1$, fijemos $\varepsilon>0$. La arquimedianidad de $\mathbb R$ ([Teorema 4.6.3](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-completo-implica-arquimediano)) permite encontrar $N\ge1$ con $\nu_{\mathbb R}(N)\varepsilon>C-1$. Para todo $n\ge N$, la monotonía de los numerales y (14.9.6) dan $(1+\varepsilon)^n>C$. Por la estricta monotonía de las potencias positivas,
 
 $$
 1<\sqrt[n]{C}<1+\varepsilon.
@@ -187,7 +189,7 @@ $$
 
 La primera desigualdad se deduce de $(1+\eta)(1-\eta)=1-\eta^2<1$ y $\eta<\varepsilon$. Así también $\sqrt[n]{C}\to1$. El valor elegido en el índice cero carece de efecto. ∎
 
-### Teorema 14.9.6 — Criterio de la raíz
+### Teorema 14.9.6 — Criterio de la raíz {#ta-i-14-9-6}
 
 Sea $a\in\mathbb R^{\mathbb N}$ y supongamos que la sucesión $R(a)$ converge a un número real $L$. Entonces $L\ge0$ y:
 
@@ -205,7 +207,7 @@ $$
 |a_n|=R(a)_n^{\,n}<q^n\quad(n\ge N).
 $$
 
-Los términos $q^n$ forman una serie geométrica convergente por Teorema 14.3.5 — Convergencia y suma de la serie geométrica para $|r|<1$; la dominación absoluta eventual Corolario 14.8.4 — Dominación absoluta eventual prueba la convergencia absoluta de la serie original. La misma comparación funciona si la cota $R(a)_n\le q$ se da directamente, sin límite.
+Los términos $q^n$ forman una serie geométrica convergente por [Teorema 14.3.5](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-3-5); la dominación absoluta eventual [Corolario 14.8.4](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-8-4) prueba la convergencia absoluta de la serie original. La misma comparación funciona si la cota $R(a)_n\le q$ se da directamente, sin límite.
 
 Si $L>1$, tomemos $r:=(1+L)/2>1$. Eventualmente $R(a)_n>r$ y, por monotonía,
 
@@ -213,11 +215,11 @@ $$
 |a_n|>r^n\ge1\qquad(n\ge N),
 $$
 
-pues $r^0=1$ y la recurrencia de las potencias conserva la cota $r^n\ge1$. Por definición, $a_n\not\to0$ (basta la tolerancia $1$), así que la condición necesaria Corolario 14.2.5 — Criterio de divergencia por el término general implica divergencia. La versión con $R(a)_n\ge r$ es idéntica, usando $|a_n|\ge1$. El valor $L=1$ no permite obtener de la sola convergencia ninguna de las dos cotas estrictas que acabamos de utilizar; los contraejemplos de §14.9.9 establecen formalmente la indecisión anunciada. ∎
+pues $r^0=1$ y la recurrencia de las potencias conserva la cota $r^n\ge1$. Por definición, $a_n\not\to0$ (basta la tolerancia $1$), así que la condición necesaria [Corolario 14.2.5](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-2-5) implica divergencia. La versión con $R(a)_n\ge r$ es idéntica, usando $|a_n|\ge1$. El valor $L=1$ no permite obtener de la sola convergencia ninguna de las dos cotas estrictas que acabamos de utilizar; los contraejemplos de §14.9.9 establecen formalmente la indecisión anunciada. ∎
 
 > **Lectura del criterio.** La raíz compara $|a_n|$ con $q^n$ para el mismo índice $n$. No exige que cada término sea no nulo: $\sqrt[n]{0}=0$ está definida para $n\ge1$. Si la sucesión de raíces carece de límite, las dos versiones de cota eventual siguen siendo válidas; el teorema no inventa un límite superior extendido $+\infty$.
 
-### Teorema 14.9.7 — Criterio de la razón con denominadores eventualmente no nulos
+### Teorema 14.9.7 — Criterio de la razón con denominadores eventualmente no nulos {#ta-i-14-9-7}
 
 Sea $a\in\mathbb R^{\mathbb N}$ y supongamos que existe $N_0$ tal que $a_n\ne0$ para todo $n\ge N_0$. Definimos la sucesión total
 
@@ -236,7 +238,7 @@ Sin requerir la existencia de $L$, las conclusiones siguen siendo válidas cuand
 
 **Demostración.**
 
-La sucesión $q$ existe por Definición 14.6.2 — Cociente secuencial totalizado y cociente eventual y es no negativa en todos los índices: en los denominadores nulos se asigna cero, y los demás son cocientes de magnitudes no negativas por números positivos. De ahí $L\ge0$. Para $L<1$, escojamos $c:=(1+L)/2$; satisface $0<c<1$ y $L<c$. Existe $N\ge N_0$ tal que $q_n<c$ para todo $n\ge N$, y por tanto
+La sucesión $q$ existe por [Definición 14.6.2](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-6-2) y es no negativa en todos los índices: en los denominadores nulos se asigna cero, y los demás son cocientes de magnitudes no negativas por números positivos. De ahí $L\ge0$. Para $L<1$, escojamos $c:=(1+L)/2$; satisface $0<c<1$ y $L<c$. Existe $N\ge N_0$ tal que $q_n<c$ para todo $n\ge N$, y por tanto
 
 $$
 |a_{n+1}|\le c|a_n|\qquad(n\ge N).
@@ -250,7 +252,7 @@ $$
 \tag{14.9.8}
 $$
 
-La serie geométrica de $c^n$ converge (Teorema 14.3.5 — Convergencia y suma de la serie geométrica para $|r|<1$), y también la de $Cc^n$: si $C>0$, por escalamiento no nulo Proposición 14.6.1 — Multiplicación de una serie por un escalar no nulo; si $C=0$, por la serie nula Proposición 14.1.6 — Estabilización de sumas parciales cuando los términos tardíos son nulos. La dominación absoluta eventual Corolario 14.8.4 — Dominación absoluta eventual concluye. Este argumento prueba igualmente la versión con cota $q_n\le c$ sin límite.
+La serie geométrica de $c^n$ converge ([Teorema 14.3.5](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-3-5)), y también la de $Cc^n$: si $C>0$, por escalamiento no nulo [Proposición 14.6.1](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-6-1); si $C=0$, por la serie nula [Proposición 14.1.6](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-1-6). La dominación absoluta eventual [Corolario 14.8.4](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-8-4) concluye. Este argumento prueba igualmente la versión con cota $q_n\le c$ sin límite.
 
 Si $L>1$, elijamos $d:=(1+L)/2>1$. Eventualmente $q_n>d$ y, con $N\ge N_0$ apropiado,
 
@@ -259,11 +261,11 @@ $$
 \qquad(j\in\mathbb N).
 $$
 
-La desigualdad se prueba por inducción; la segunda usa $d^j\ge1$, y la última la hipótesis $a_N\ne0$. La tolerancia $\varepsilon=|a_N|$ impide que $a_n\to0$, así que la serie diverge por Corolario 14.2.5 — Criterio de divergencia por el término general. El mismo razonamiento cubre la cota eventual $q_n\ge d>1$. La frontera $L=1$ queda resuelta por los ejemplos de §14.9.9, no por este argumento. ∎
+La desigualdad se prueba por inducción; la segunda usa $d^j\ge1$, y la última la hipótesis $a_N\ne0$. La tolerancia $\varepsilon=|a_N|$ impide que $a_n\to0$, así que la serie diverge por [Corolario 14.2.5](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-2-5). El mismo razonamiento cubre la cota eventual $q_n\ge d>1$. La frontera $L=1$ queda resuelta por los ejemplos de §14.9.9, no por este argumento. ∎
 
 > **Hipótesis insustituible.** No se permite dividir por $|a_n|$ cuando pueda ser cero arbitrariamente tarde. Si una serie tiene términos nulos en índices no acotados, el criterio de la razón en esta forma no se aplica, pero la serie podría converger o divergir. La definición totalizada del cociente no debe ocultar esa restricción.
 
-### Proposición 14.9.8 — Un límite de razones determina el límite de las raíces
+### Proposición 14.9.8 — Un límite de razones determina el límite de las raíces {#ta-i-14-9-8}
 
 En las hipótesis de no anulación eventual del teorema anterior, si
 
@@ -308,11 +310,11 @@ $$
 \tag{14.9.9}
 $$
 
-El lema Lema 14.9.5 — Las raíces enésimas de una constante positiva tienden a uno y la compatibilidad del límite con multiplicación por una constante hacen converger las cotas izquierda y derecha a $r$ y $R$. Para verificar exactamente $R(a)_n\to L$, demos un $\varepsilon>0$: elegimos $r,R>0$ tales que $L-\varepsilon/2<r<L<R<L+\varepsilon/2$ (si $\varepsilon$ es grande, la condición $r>0$ sigue siendo posible porque $L>0$). A partir de un índice suficientemente grande, los términos de las cotas en (14.9.9) difieren de $r,R$, respectivamente, en menos de $\varepsilon/2$. Se obtiene entonces $L-\varepsilon<R(a)_n<L+\varepsilon$, como exige la definición de límite.
+El lema [Lema 14.9.5](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-9-5) y la compatibilidad del límite con multiplicación por una constante hacen converger las cotas izquierda y derecha a $r$ y $R$. Para verificar exactamente $R(a)_n\to L$, demos un $\varepsilon>0$: elegimos $r,R>0$ tales que $L-\varepsilon/2<r<L<R<L+\varepsilon/2$ (si $\varepsilon$ es grande, la condición $r>0$ sigue siendo posible porque $L>0$). A partir de un índice suficientemente grande, los términos de las cotas en (14.9.9) difieren de $r,R$, respectivamente, en menos de $\varepsilon/2$. Se obtiene entonces $L-\varepsilon<R(a)_n<L+\varepsilon$, como exige la definición de límite.
 
 Si $L=0$, sea $\varepsilon>0$ y elijamos $0<c<\min\{1,\varepsilon/2\}$. Eventualmente $0\le q_n<c$; la inducción anterior aporta un $D>0$ con $|a_n|\le Dc^n$ para todos los índices de una cola. La monotonía de la raíz da $0\le R(a)_n\le c\sqrt[n]{D}$. Como $\sqrt[n]{D}\to1$, eventualmente $\sqrt[n]{D}<2$, y $0\le R(a)_n<2c<\varepsilon$. Por tanto también $R(a)_n\to0=L$. No se ha requerido calcular logaritmos ni utilizar una forma extendida de $\limsup$. ∎
 
-### Proposición 14.9.9 — La frontera de ambos criterios es indecisiva
+### Proposición 14.9.9 — La frontera de ambos criterios es indecisiva {#ta-i-14-9-9}
 
 Existen dos series de términos estrictamente positivos que tienen, simultáneamente, límite de razones igual a $1$ y límite de raíces igual a $1$, pero comportamientos opuestos: una diverge y la otra converge.
 
@@ -324,7 +326,7 @@ $$
 h_n:=\nu_{\mathbb R}(n+1)^{-1}>0.
 $$
 
-Su serie diverge por Proposición 14.2.7 — La condición $a_n\to0$ no es suficiente: la serie armónica, pero $h_n\to0$ por Lema 13.10.2 — Los recíprocos de los numerales positivos tienden a cero. Sus razones están definidas para todo $n$ y la aritmética del cuerpo y de los numerales da
+Su serie diverge por [Proposición 14.2.7](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-2-7), pero $h_n\to0$ por [Lema 13.10.2](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-10-2). Sus razones están definidas para todo $n$ y la aritmética del cuerpo y de los numerales da
 
 $$
 \frac{h_{n+1}}{h_n}
@@ -332,7 +334,7 @@ $$
 =1-h_{n+1}\longrightarrow1.
 $$
 
-La convergencia de la cola $h_{n+1}$ se obtiene de Definición 13.2.3 — Cola reindexada de una sucesión y la conservación de los límites de sucesiones por desplazamiento. Proposición 14.9.8 — Un límite de razones determina el límite de las raíces concluye que $\sqrt[n]{h_n}\to1$ en los índices positivos.
+La convergencia de la cola $h_{n+1}$ se obtiene de [Definición 13.2.3](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-2-3) y la conservación de los límites de sucesiones por desplazamiento. [Proposición 14.9.8](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-9-8) concluye que $\sqrt[n]{h_n}\to1$ en los índices positivos.
 
 **Ejemplo convergente.** Definamos, por Separación en $\mathbb N\times\mathbb R$, la sucesión positiva
 
@@ -362,7 +364,7 @@ $$
 =1-(1+1)h_{n+2}\longrightarrow1.
 $$
 
-De nuevo Proposición 14.9.8 — Un límite de razones determina el límite de las raíces proporciona $\sqrt[n]{b_n}\to1$. En los dos ejemplos se satisfacen las hipótesis de ambos criterios y sus límites son idénticos a $1$, pero sólo la segunda serie converge. Esto demuestra que ninguno de los criterios permite concluir nada en la frontera $L=1$. ∎
+De nuevo [Proposición 14.9.8](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-9-8) proporciona $\sqrt[n]{b_n}\to1$. En los dos ejemplos se satisfacen las hipótesis de ambos criterios y sus límites son idénticos a $1$, pero sólo la segunda serie converge. Esto demuestra que ninguno de los criterios permite concluir nada en la frontera $L=1$. ∎
 
 > **Diagnóstico pedagógico.** El cociente mide un cambio *entre términos consecutivos*; la raíz compara la magnitud del término *con una escala geométrica desde el origen*. Que ambos límites den $1$ expresa la ausencia de una separación exponencial estricta respecto de esa escala; no significa que las sumas parciales se comporten igual.
 

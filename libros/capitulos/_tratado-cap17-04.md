@@ -2,16 +2,18 @@
 
 La continuidad de una función expresa que un cambio suficientemente pequeño del argumento, dentro de su dominio, produce un cambio pequeño de su valor. Ya construimos las operaciones puntuales en §16.3.2, con sus dominios efectivos; ahora demostraremos que conservan la continuidad. Es importante no derivar estos resultados de una recíproca secuencial que, para dominios arbitrarios, sólo está disponible bajo una hipótesis adicional: todas las pruebas siguientes son directamente $\varepsilon$–$\delta$ y no utilizan elección.
 
-### Proposición 17.4.1 — Funciones constantes e inclusión continua
+### Proposición 17.4.1 — Funciones constantes e inclusión continua {#ta-i-17-4-1}
+
 Sea $D\subseteq\mathbb R$ arbitrario. Para cada $c\in\mathbb R$, la función constante $k_c:D\to\mathbb R$, $k_c(x)=c$, y la función inclusión $j_D:D\to\mathbb R$, $j_D(x)=x$, existen, son únicas con esos datos y son continuas en todos los puntos de $D$.
 
 **Demostración.**
+
 Los grafos $\{\langle x,c\rangle:x\in D\}$ y $\{\langle x,x\rangle:x\in D\}$ se obtienen por Separación dentro de $D\times\mathbb R$. Sus valores son únicos, y declarar exactamente el dominio $D$ y el codominio $\mathbb R$ determina las dos funciones. Si $D=\varnothing$, no hay puntos en los que comprobar continuidad.
 
 Fijemos $a\in D$ y $\varepsilon>0$. Para $k_c$, tomemos $\delta=1$: en cualquier $x\in D$ se tiene $|k_c(x)-k_c(a)|=0<\varepsilon$. Para $j_D$, tomemos $\delta=\varepsilon$: de $|x-a|<\delta$ resulta $|j_D(x)-j_D(a)|=|x-a|<\varepsilon$. Ambos argumentos incluyen puntos aislados y no requieren acumulación. Obsérvese que $j_D:D\to\mathbb R$ no es, como función tipada, la identidad $\operatorname{id}_D:D\to D$ cuando sus codominios difieren. ∎
 
+### Lema 17.4.2 — Acotación local y separación de un valor no nulo {#ta-i-17-4-2}
 
-### Lema 17.4.2 — Acotación local y separación de un valor no nulo
 Sea $g:D\to\mathbb R$ continua en $a\in D$ y escribamos $M=g(a)$. Existe $r>0$ tal que
 
 $$
@@ -28,6 +30,7 @@ $$
 En particular, $D_g:=\{x\in D:g(x)\ne0\}$ contiene $D\cap B_{r_0}(a)$, incluido $a$, y por tanto $a\in D_g$.
 
 **Demostración.**
+
 Apliquemos continuidad con tolerancia $1>0$ y obtengamos $r>0$ para el cual $|g(x)-M|<1$ siempre que $x\in D$ y $|x-a|<r$. La desigualdad triangular implica
 
 $$
@@ -42,11 +45,12 @@ $$
 
 Por Separación existe $D_g$ y todos los puntos de la bola relativa indicada pertenecen a él. No hemos perforado la bola ni inferido acumulación del dominio. ∎
 
+### Teorema 17.4.3 — Estabilidad de la continuidad bajo operaciones algebraicas y valor absoluto {#ta-i-17-4-3}
 
-### Teorema 17.4.3 — Estabilidad de la continuidad bajo operaciones algebraicas y valor absoluto
 Sean $f,g:D\to\mathbb R$ continuas en el mismo punto $a\in D$, y sea $c\in\mathbb R$. Entonces son continuas en $a$ las funciones $f+g$, $f-g$, $cf$, $fg$ y $|f|$, todas con dominio $D$ y codominio $\mathbb R$ conforme a §16.3.2.
 
 **Demostración.**
+
 Escribamos $L=f(a)$ y $M=g(a)$. Fijemos $\varepsilon>0$.
 
 **Suma.** La continuidad de $f$ y $g$ con tolerancias $\varepsilon/2$ proporciona radios $\delta_f,\delta_g>0$. Si $x\in D$ y $|x-a|<\min\{\delta_f,\delta_g\}$, la desigualdad triangular da
@@ -87,8 +91,8 @@ $$
 
 El radio de continuidad de $f$ para $\varepsilon$ sirve también para $|f|$. En todos los casos se eligen solamente un número finito de radios, combinados mediante su mínimo. ∎
 
+### Teorema 17.4.4 — Continuidad del recíproco y del cociente en sus dominios efectivos {#ta-i-17-4-4}
 
-### Teorema 17.4.4 — Continuidad del recíproco y del cociente en sus dominios efectivos
 Sean $f,g:D\to\mathbb R$ continuas en $a\in D$, y supongamos $g(a)\ne0$. Definamos
 
 $$
@@ -105,6 +109,7 @@ $$
 son continuas en $a$ relativamente a $D_g$. De hecho, $D_g$ coincide con $D$ en alguna bola centrada en $a$, intersectada con $D$.
 
 **Demostración.**
+
 Pongamos $M=g(a)\ne0$. El Lema 17.4.2 proporciona $r_0>0$ con $D\cap B_{r_0}(a)\subseteq D_g$; la inclusión contraria $D_g\subseteq D$ es definitoria. Por tanto $D_g\cap B_{r_0}(a)=D\cap B_{r_0}(a)$ y $a\in D_g$.
 
 Fijemos $\varepsilon>0$. La continuidad de $g$ en $a$ suministra $\delta_g>0$ tal que
@@ -126,8 +131,8 @@ Esto prueba la continuidad de $1/g$ en $a$ con el dominio exacto $D_g$. La restr
 
 **Ejemplo de la restricción necesaria.** Para $f(x)=1$ y $g(x)=x$ en $D=\mathbb R$, el cociente tiene dominio $D_g=\mathbb R\setminus\{0\}$ y es continuo en todos sus puntos, pero no se le atribuye continuidad en $0$, donde no tiene valor.
 
+### Teorema 17.4.5 — Composición en el dominio efectivo {#ta-i-17-4-5}
 
-### Teorema 17.4.5 — Composición en el dominio efectivo
 Sean $D,E\subseteq\mathbb R$, $f:D\to\mathbb R$ y $g:E\to\mathbb R$. Definamos el dominio efectivo de composición
 
 $$
@@ -137,6 +142,7 @@ $$
 La restricción de $f$ a $T$, provista del codominio $E$, es una función $f_T:T\to E$; por consiguiente $h:=g\circ f_T:T\to\mathbb R$ está definida sin evaluar $g$ fuera de $E$. Si $a\in T$, $f$ es continua en $a$ relativamente a $D$ y $g$ es continua en $b:=f(a)$ relativamente a $E$, entonces $h$ es continua en $a$ relativamente a $T$.
 
 **Demostración.**
+
 El conjunto $T$ existe por Separación en $D$. Por definición, cada $f(x)$ para $x\in T$ pertenece a $E$; la restricción del grafo de $f$ a $T$, con dominio $T$ y codominio expresamente cambiado a $E$, es una función. La composición funcional de §0.6.4 produce $h:T\to\mathbb R$ con $h(x)=g(f(x))$. Como $a\in T$, también $b=f(a)\in E$ y $h(a)=g(b)$.
 
 Fijemos $\varepsilon>0$. La continuidad de $g$ en $b$ proporciona $\eta>0$ tal que, para todo $y\in E$,
@@ -161,11 +167,12 @@ Esto es continuidad relativa a $T$, incluidos sus puntos aislados. No se exige q
 
 **Caso total.** Si $f[D]\subseteq E$, se tiene $T=D$ y la conclusión afirma continuidad de $g\circ f_D:D\to\mathbb R$ en $a$, donde $f_D:D\to E$ indica el re-tipado explícito de $f$. No identificamos dos funciones con distintos codominios.
 
+### Corolario 17.4.6 — Clausura global, restricciones y cocientes {#ta-i-17-4-6}
 
-### Corolario 17.4.6 — Clausura global, restricciones y cocientes
 Si $f,g:D\to\mathbb R$ son continuas en todos los puntos de $D$, también lo son $f\pm g$, $cf$, $fg$ y $|f|$. La restricción de cualquier función continua $f$ a $A\subseteq D$ es continua en cada punto de $A$. Si $g$ es continua en todo $D$, entonces $1/g$ y $f/g$ son continuas en su dominio efectivo $D_g$, que puede ser vacío. Para funciones $f:D\to\mathbb R$, $g:E\to\mathbb R$ globalmente continuas en sus respectivos dominios, su composición tipada es continua en $T=\{x\in D:f(x)\in E\}$; en particular, si $f[D]\subseteq E$, es continua en $D$.
 
 **Demostración.**
+
 Fijado cualquier $a\in D$, el Teorema 17.4.3 demuestra la primera afirmación, y la arbitrariedad del punto la extiende a $D$. Si $a\in A$, entonces $a\in D$ y cualquier radio de continuidad de $f$ en $a$ controla también los argumentos de $A$; la restricción conserva el valor en $a$, por lo que es continua allí. Para cada $a\in D_g$, tenemos $g(a)\ne0$ y aplicamos el Teorema 17.4.4; si $D_g$ es vacío, la afirmación universal no exige testigos. Finalmente, fijemos $a\in T$: la continuidad de $f$ en $a$ y la de $g$ en $f(a)\in E$ permiten aplicar el Teorema 17.4.5. Otra vez, $T=\varnothing$ presenta una cuantificación universal vacía y no un límite vacuo. ∎
 
-**Síntesis.** Las operaciones algebraicas conservan la continuidad donde sus expresiones están definidas; el cociente requiere la exclusión efectiva de los ceros de su denominador, y la composición requiere pertenencia al dominio exterior. Ninguna conclusión identifica dominios o codominios distintos ni necesita convertir un criterio secuencial condicional en un teorema incondicional. En §17.5 aplicaremos estas reglas a funciones elementales cuya definición y legitimidad ya estén establecidas.
+Al formar un cociente hay que retirar los ceros del denominador. Al componer hay que comprobar que la primera función toma valores en el dominio de la segunda. Una vez precisados estos dominios, podemos aplicar las reglas de continuidad a las funciones elementales sin recurrir a la implicación condicional del criterio secuencial.

@@ -1,3 +1,5 @@
+---
+
 ## Desigualdad triangular {#gl-desigualdad-triangular}
 
 **Idea.** La magnitud de una suma no supera la suma de las magnitudes.
@@ -12,7 +14,7 @@ La demostración se obtiene encajando $x$ e $y$ entre sus valores absolutos y ap
 
 **En el Tratado:** [Teorema 4.2.3 — Desigualdad triangular](../capitulos/tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-desigualdad-triangular).
 
-**Artículo transversal:** [Desigualdad triangular: demostraciones, variantes y aplicaciones](../../teoria/resultados/desigualdad-triangular.qmd#tri-cuerpo-ordenado) (`MA-ART-0003`).
+**Artículo transversal:** [Desigualdad triangular: demostraciones, variantes y aplicaciones](https://matematicaabierta.cl/teoria/resultados/desigualdad-triangular.html#tri-cuerpo-ordenado) (`MA-ART-0003`).
 
 **Véase también:** [Valor absoluto](#gl-valor-absoluto), [Desigualdad triangular inversa](#gl-desigualdad-triangular-inversa).
 
@@ -32,7 +34,7 @@ Se deduce de la desigualdad triangular aplicada a $x=(x-y)+y$ y, simétricamente
 
 **En el Tratado:** [Corolario 4.2.4 — Desigualdad triangular inversa](../capitulos/tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-desigualdad-triangular-inversa).
 
-**Artículo transversal:** [Desigualdad triangular inversa: prueba y generalizaciones](../../teoria/resultados/desigualdad-triangular.qmd#tri-inversa).
+**Artículo transversal:** [Desigualdad triangular inversa: prueba y generalizaciones](https://matematicaabierta.cl/teoria/resultados/desigualdad-triangular.html#tri-inversa).
 
 **Véase también:** [Valor absoluto](#gl-valor-absoluto), [Desigualdad triangular](#gl-desigualdad-triangular).
 
@@ -61,5 +63,3 @@ $$
 **En el Tratado:** [Definición 4.2.1 — Valor absoluto](../capitulos/tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-valor-absoluto) y [Proposición 4.2.2 — Propiedades elementales del valor absoluto](../capitulos/tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-propiedades-elementales-valor-absoluto).
 
 **Véase también:** [Cuerpo ordenado](#gl-cuerpo-ordenado), [Desigualdad triangular](#gl-desigualdad-triangular), [Desigualdad triangular inversa](#gl-desigualdad-triangular-inversa).
-
----

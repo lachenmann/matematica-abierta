@@ -1,8 +1,6 @@
-## 11.3. Homomorfismo {#sec-ta-11-3}
+## 11.3. Descenso al cociente y aplicación canónica {#sec-ta-11-3}
 
-El encabezado conserva la arquitectura fijada para el capítulo, pero conviene separar dos afirmaciones. En esta sección construiremos la aplicación canónica de las clases de Cauchy a las cortaduras de Dedekind. Que esa aplicación sea un homomorfismo para la suma y el producto será una propiedad demostrada sólo en §11.4.
-
-La situación construida hasta ahora es exactamente la requerida por el principio general de definición sobre clases. Disponemos de la relación de equivalencia
+El principio de definición sobre clases permite ahora construir la aplicación buscada. Disponemos de la relación de equivalencia
 
 $$
 \sim_C
@@ -20,11 +18,11 @@ $$
 \Lambda_C:\mathcal C_{\mathbb Q}\longrightarrow\mathbb R_D
 $$
 
-que, por Proposición 11.2.1 — Invariancia del lado inferior bajo equivalencia de Cauchy, toma el mismo valor en sucesiones equivalentes. No necesitamos, por tanto, escoger una sucesión distinguida dentro de cada clase: la función buscada debe obtenerse directamente por factorización a través de la proyección canónica del cociente.
+que, por [Proposición 11.2.1](tratado-de-analisis-capitulo-11-dedekind-y-cauchy.md#ta-i-11-2-1), toma el mismo valor en sucesiones equivalentes. Podemos, pues, factorizarla a través de la proyección canónica del cociente sin escoger un representante distinguido en cada clase.
 
-### Definición 11.3.1 — Aplicación canónica de Cauchy a Dedekind
+### Definición 11.3.1 — Aplicación canónica de Cauchy a Dedekind {#ta-i-11-3-1}
 
-Por Proposición 9.3.2 — $\sim_C$ es una relación de equivalencia, $\sim_C$ es una relación de equivalencia sobre $\mathcal C_{\mathbb Q}$, y por Definición 9.4.2 — El conjunto de los reales de Cauchy su cociente es $\mathbb R_C$. La función $\Lambda_C$ está definida en Definición 11.1.4 — Aplicación de representantes de Cauchy a cortaduras, y Proposición 11.2.1 — Invariancia del lado inferior bajo equivalencia de Cauchy demuestra que
+Por [Proposición 9.3.2](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-3-2), $\sim_C$ es una relación de equivalencia sobre $\mathcal C_{\mathbb Q}$, y por [Definición 9.4.2](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-4-2) su cociente es $\mathbb R_C$. La función $\Lambda_C$ está definida en [Definición 11.1.4](tratado-de-analisis-capitulo-11-dedekind-y-cauchy.md#ta-i-11-1-4), y [Proposición 11.2.1](tratado-de-analisis-capitulo-11-dedekind-y-cauchy.md#ta-i-11-2-1) demuestra que
 
 $$
 a\sim_C b
@@ -32,7 +30,7 @@ a\sim_C b
 \Lambda_C(a)=\Lambda_C(b).
 $$
 
-Aplicando el principio de definición sobre clases, Teorema 0.6.15 — Principio de definición sobre clases, existe una única función
+Aplicando el principio de definición sobre clases, [Teorema 0.6.15](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-definicion-sobre-clases), existe una única función
 
 $$
 \boxed{
@@ -74,9 +72,11 @@ $$
 }
 $$
 
-La fórmula anterior debe leerse con cuidado. No afirma que una clase $[a]_C$ sea una cortadura, ni que $a$ sea un representante privilegiado. Afirma que la función $\Phi$ envía la clase completa al único lado inferior racional determinado por cualquiera de sus representantes.
+> **Elección.** La construcción no elige un representante de cada clase. El teorema de definición sobre clases factoriza directamente la función ya existente $\Lambda_C$ a través de la proyección sobreyectiva $\pi_{\sim_C}$. La constancia demostrada en §11.2 garantiza que el valor descendido es único. `choice-use: none`.
 
-### Proposición 11.3.2 — Caracterización universal de $\Phi$
+La expresión $\mathcal L_C(a)$ se define a partir de una sucesión. La igualdad anterior permite usar cualquiera de los representantes de $[a]_C$ para describir la misma cortadura.
+
+### Proposición 11.3.2 — Caracterización universal de $\Phi$ {#ta-i-11-3-2}
 
 Sea
 
@@ -108,7 +108,7 @@ $$
 \mathcal L_C(a)
 $$
 
-por Definición 11.3.1 — Aplicación canónica de Cauchy a Dedekind.
+por [Definición 11.3.1](tratado-de-analisis-capitulo-11-dedekind-y-cauchy.md#ta-i-11-3-1).
 
 Recíprocamente, supongamos que
 
@@ -124,7 +124,7 @@ $$
 x\in\mathbb R_C.
 $$
 
-Por Proposición 9.4.4 — Representantes y criterio de igualdad de clases de Cauchy, existe una sucesión $a\in\mathcal C_{\mathbb Q}$ tal que
+Por [Proposición 9.4.4](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-4-4), existe una sucesión $a\in\mathcal C_{\mathbb Q}$ tal que
 
 $$
 x=[a]_C.
@@ -140,7 +140,7 @@ $$
 \mathcal L_C(a),
 $$
 
-mientras que Definición 11.3.1 — Aplicación canónica de Cauchy a Dedekind da
+mientras que [Definición 11.3.1](tratado-de-analisis-capitulo-11-dedekind-y-cauchy.md#ta-i-11-3-1) da
 
 $$
 \Phi(x)
@@ -156,7 +156,7 @@ $$
 \Psi(x)=\Phi(x).
 $$
 
-Como $x\in\mathbb R_C$ era arbitrario, ambas funciones coinciden en todo su dominio. El criterio de igualdad de funciones Proposición 0.6.3 — Criterio de igualdad de funciones proporciona
+Como $x\in\mathbb R_C$ era arbitrario, ambas funciones coinciden en todo su dominio y tienen el mismo grafo. El criterio de igualdad de funciones [Proposición 0.6.3](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-igualdad-funciones) proporciona
 
 $$
 \Psi=\Phi.
@@ -164,4 +164,6 @@ $$
 
 ∎
 
-La caracterización universal muestra que $\Phi$ no depende de una presentación particular del cociente. Es la única función $\mathbb R_C\to\mathbb R_D$ cuyo valor sobre una clase de Cauchy es la cortadura producida por cualquiera de sus representantes.
+> **Elección.** En la implicación recíproca se fija primero un elemento arbitrario $x$ y se usa después un representante cuya existencia local garantiza [Proposición 9.4.4](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-4-4). No se construye una función $x\mapsto a_x$ ni se seleccionan representantes simultáneamente para todas las clases. Así se prescinde del axioma de elección.
+
+Queda así determinada $\Phi$ por sus valores sobre las clases de las sucesiones racionales de Cauchy.
