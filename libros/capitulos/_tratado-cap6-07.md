@@ -241,6 +241,8 @@ $$
 
 Ningún par del grafo tiene primera coordenada $0_D$. El teorema siguiente justifica el nombre de **inverso multiplicativo** para el valor que acabamos de definir en cada cortadura no nula.
 
+Al construir el grafo del inverso solo admitimos como primera coordenada una cortadura distinta de cero. Para una cortadura negativa invertimos su opuesta positiva y volvemos a cambiar el signo. En ambos casos el valor es un subconjunto de $\mathbb Q$.
+
 ### Teorema 6.7.10 — Ley del inverso multiplicativo {#ta-i-6-7-10}
 
 Para toda $\alpha\in\mathbb R_D^\times$ se cumple
@@ -311,3 +313,5 @@ La misma regla impide que $0_D$ tenga inverso multiplicativo. Para toda cortadur
 Cuando esté claro que los operandos son cortaduras, escribiremos también $\alpha/\beta$. Esta operación se obtiene de las funciones ya construidas, sin axiomas adicionales. La definición clásica no proporciona un algoritmo uniforme para dividir cortaduras arbitrarias.
 
 *Consulta* · [recíproco racional](../otros/tratado-de-analisis-glosario.md#gl-reciproco-racional)
+
+[Demostraciones de §6.7 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C06.md#s6-7)

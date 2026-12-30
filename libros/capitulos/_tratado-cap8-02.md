@@ -36,6 +36,8 @@ El conjunto ambiente existe por 0.3.7, y el subconjunto indicado existe por sepa
 
 Aunque el codominio declarado sea $\mathbb Q$, veremos inmediatamente que sus valores son siempre no negativos.
 
+El grafo de la distancia se reconoce sin elegir valores auxiliares. El par $((p,q),r)$ le pertenece si y solo si $r=|p-q|$. La resta racional y el valor absoluto determinan sucesivamente un único valor.
+
 ### Proposición 8.2.2 — Propiedades fundamentales de la distancia racional {#ta-i-8-2-2}
 
 Para cualesquiera $x,y,z\in\mathbb Q$:
@@ -294,3 +296,5 @@ $$
 Las tres condiciones son equivalentes. ∎
 
 *Consulta* · [valor absoluto](../otros/tratado-de-analisis-glosario.md#gl-valor-absoluto)
+
+[Demostraciones de §8.2 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C08.md#s8-2)

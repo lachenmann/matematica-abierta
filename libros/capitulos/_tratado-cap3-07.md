@@ -300,4 +300,8 @@ Queda excluido, pues, $x^{-1}\leq0$. Por totalidad, $0\leq x^{-1}$ y la igualdad
 
 **Escalamiento estricto.** Si $x<y$ y $0<z$, por [Proposición 3.7.8](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-orden-racional-compatible-operaciones) tenemos $xz\leq yz$. La igualdad daría $(y-x)z=0$. Por [Corolario 3.6.9](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-sin-divisores-cero-racionales) y $z\neq0$ se seguiría que $y-x=0$, de donde $x=y$, en contradicción con $x<y$. Por tanto, $xz<yz$. ∎
 
+Por ejemplo, si $c>0$, entonces $a/c\le b$ equivale a $a\le bc$ y $a\le b/c$ equivale a $ac\le b$. Ambas equivalencias valen con desigualdades estrictas. La traslación da además $a-b<c$ si y solo si $a<b+c$. Para obtener las reglas de signo, escribamos cada factor negativo como opuesto de uno positivo. Un solo signo menos da un producto negativo cuando el otro factor es positivo. Dos signos menos se cancelan.
+
 *Consulta* · [orden racional](../otros/tratado-de-analisis-glosario.md#gl-orden-racional) · [tricotomía](../otros/tratado-de-analisis-glosario.md#gl-tricotomia)
+
+[Demostraciones de §3.7 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C03.md#s3-7)

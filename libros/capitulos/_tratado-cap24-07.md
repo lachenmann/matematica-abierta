@@ -227,3 +227,5 @@ $$
 La serie armónica diverge ([Proposición 14.2.7](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-2-7)); si la serie no negativa de derivadas convergiera, la comparación forzaría la convergencia de un tercio de la armónica, contradicción. Por tanto la serie original converge en $x=1$ mientras que su serie derivada diverge allí, aunque ambos radios son iguales por el teorema 24.7.3. Este ejemplo no determina por sí solo si la función suma admite alguna derivada unilateral en $1$: los teoremas de esta sección sólo operan en el abierto interior.
 
 El radio se conserva al derivar y la nueva serie converge absoluta y uniformemente en cada intervalo cerrado interior. Como $S_{N+1}^{a,c}(c)=a_0$, tenemos también el dato en un punto que exigía §23.5. Podemos ahora repetir el argumento. ¿Qué información sobre los coeficientes nos da cada derivada en el centro?
+
+[Demostraciones de §24.7 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C24.md#s24-7)

@@ -121,6 +121,8 @@ $$
 
 Reindexar el bloque finito de índices positivos mediante $r=S(s)$ produce $Q_{k+1}(t)$ exactamente, sin sumar un conjunto vacío. El mismo cálculo aplicado a $B_k$, cuyo exponente $p$ es positivo cuando $k\le n$, usa $\eta_p=\nu_{\mathbb R}(p)\eta_{p-1}$ y da $B_k'=B_{k+1}$. Cuando $k=n+1$, $p=0$ y $B_{n+1}=\eta_{n+1}/\eta_0=\eta_{n+1}$. Finalmente, en $t=a$ sólo sobrevive el término $r=0$ de $Q_k$, pues $\eta_0=1$; en $B_k(a)$ la potencia tiene exponente positivo para $k\le n$, así que vale cero. Para $k=0$, (20.8.5) es (20.8.4). La continuidad de todas estas expresiones se sigue de [Teorema 17.5.3](tratado-de-analisis-capitulo-17-continuidad.md#ta-i-17-5-3) y de la composición con la traslación afín. La restricción conserva derivadas interiores por [Proposición 19.5.2](tratado-de-analisis-capitulo-19-diferenciacion.md#ta-i-19-5-2). $\square$
 
+La construcción formal deriva primero una potencia desplazada y la multiplica por el recíproco del factorial correspondiente. Luego añade las piezas por inducción finita. Así se usa el tercero excluido que reciben las reglas de §19.4, sin introducir un paso al límite de sumas infinitas.
+
 ### Teorema 20.8.7 — Taylor finito con resto de Lagrange {#ta-i-20-8-7}
 
 Sean $A<B$, $I=[A,B]$, $n\in\mathbb N$ y $\mathbf f=(f_0,\ldots,f_n)$ una cadena diferencial de orden $n$ sobre $I$. Supongamos adicionalmente que $f_n$ es derivable en todos los puntos de $(A,B)$. Fijemos $a\in I$ y un $x\in I$ distinto de $a$. Entonces existe un punto $c$ estrictamente comprendido entre $a$ y $x$ tal que
@@ -252,3 +254,5 @@ Se trata exactamente de (20.8.17). El argumento es puntual en un par $a,x$ arbit
 El teorema del valor medio compara dos valores de una función. La fórmula de Taylor estima el error que cometemos al sustituirla por un polinomio. Ambos resultados se refieren a aproximaciones finitas.
 
 Supongamos ahora que dividimos un intervalo en muchos trozos y sumamos los incrementos de la función. Los valores de los puntos de división se cancelan. ¿Qué ocurrirá si, en cada trozo, sustituimos el incremento por una pendiente multiplicada por la longitud? Antes de responder necesitaremos estudiar las sumas que se forman de ese modo.
+
+[Demostraciones de §20.8 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C20.md#s20-8)

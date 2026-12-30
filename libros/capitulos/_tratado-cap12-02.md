@@ -343,6 +343,8 @@ Todas las compatibilidades quedan demostradas. ∎
 
 > **Elección.** Sólo se fijan representantes para los racionales concretos que intervienen en cada argumento. La función $\jmath_{\mathbb Q}^{F}$ ya fue definida por descenso al cociente y no depende de ninguna sección de representantes.
 
+Si $q\ne0$, la imagen de $q$ multiplicada por la imagen de su recíproco da la imagen de $1$. Esta última es la unidad del cuerpo. La unicidad del inverso identifica, por tanto, la imagen de $1/q$ con el inverso de la imagen de $q$.
+
 ### Teorema 12.2.5 — La copia racional es una incrustación de cuerpos ordenados {#ta-i-12-2-5}
 
 La función
@@ -820,3 +822,5 @@ $$
 La sección ha eliminado una ambigüedad que permanecía abierta desde el Capítulo 4. En un cuerpo ordenado no hay varias maneras estructuralmente distintas de insertar los racionales: la copia está forzada por $0$, $1$ y las operaciones del cuerpo. En una completación, por tanto, la incrustación racional que forma parte de los datos no añade libertad adicional.
 
 El siguiente problema es de orden. Para comparar dos completaciones necesitaremos que esa copia racional única sea suficientemente rica dentro del cuerpo: entre dos elementos distintos deberá aparecer un racional. Esa densidad será el objeto de §12.3.
+
+[Demostraciones de §12.2 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C12.md#s12-2)

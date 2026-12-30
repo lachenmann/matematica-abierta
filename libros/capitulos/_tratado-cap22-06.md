@@ -130,3 +130,5 @@ contradicción. Así $f(a)=g(a)$. Para el extremo $b$ el mismo argumento utiliza
 **Alcance.** La continuidad es esencial para recuperar también los valores puntuales en los extremos: la fórmula de derivación de la acumulada se ha demostrado en el interior bajo continuidad puntual, no para cualquier integranda discontinua. No hemos probado una regla general de diferenciación de toda función integrable ni una teoría de integración orientada.
 
 Si la integranda tiene un salto, la acumulada sigue siendo continua. En cada punto interior de continuidad de la integranda, la derivada de la acumulada recupera el valor que integramos. Esta diferencia entre las dos operaciones volverá a aparecer cuando intentemos aplicarlas al límite de una sucesión de funciones.
+
+[Demostraciones de §22.6 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C22.md#s22-6)

@@ -40,6 +40,8 @@ nombre efectivo de Cauchy con módulo.
 
 También aquí obtenemos un módulo mínimo. Para cada $\varepsilon\in\mathbb Q_{>0}$ separamos en $\mathbb N$ los índices $N$ que satisfacen la condición para todo par $m,n\geq N$. Si $q$ es de Cauchy, este conjunto tiene un elemento y, por 1.6.13, tiene mínimo. Al hacer corresponder a cada precisión su mínimo obtenemos una función por 0.6.3 bis. La unicidad se refiere al módulo mínimo. Si $\mu_C$ es un módulo, $\varepsilon\mapsto\mu_C(\varepsilon)+1$ también lo es.
 
+Un módulo de Cauchy debe servir para los dos índices a la vez. Si su valor en $\varepsilon$ es $N$, cualesquiera $m,n\ge N$ cumplen $|a_m-a_n|<\varepsilon$. Conocido el módulo, no hay que buscar un umbral nuevo al cambiar uno de los dos índices dentro de la cola.
+
 ### Definición 8.4.2 — Conjunto de las sucesiones racionales de Cauchy {#ta-i-8-4-2}
 
 Definimos
@@ -143,3 +145,5 @@ $$
 Así $\mathcal C_{\mathbb Q}$ contiene, por ejemplo, la sucesión constante $\underline{0_{\mathbb Q}}$, y por tanto es un conjunto no vacío. ∎
 
 *Consulta* · [sucesión racional de Cauchy](../otros/tratado-de-analisis-glosario.md#gl-sucesion-racional-cauchy)
+
+[Demostraciones de §8.4 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C08.md#s8-4)

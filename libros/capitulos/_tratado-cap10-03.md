@@ -470,3 +470,5 @@ $$
 $$
 
 Éste será el candidato a límite de la sucesión exterior $x$.
+
+[Demostraciones de §10.3 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C10.md#s10-3)

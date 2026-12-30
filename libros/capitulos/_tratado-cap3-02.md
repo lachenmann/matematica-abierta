@@ -150,4 +150,8 @@ $$
 
 pues $a(bt)=b(at)$. Multiplicar las dos coordenadas por el mismo entero no nulo conserva, por tanto, el racional representado.
 
+En la igualdad $ad=bc$ podemos sustituir cualquiera de los cuatro enteros por otro igual. Esta sustitución usa la compatibilidad del producto entero con la igualdad. Cambiar una fracción por otra equivalente exige algo más, pues sus numeradores y sus denominadores pueden ser distintos.
+
 *Consulta* · [relación de equivalencia racional](../otros/tratado-de-analisis-glosario.md#gl-relacion-equivalencia-racional) · [todas las clases](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#sec-ta-0-5) · [número racional](../otros/tratado-de-analisis-glosario.md#gl-numero-racional) · [clase racional](../otros/tratado-de-analisis-glosario.md#gl-clase-racional) · [notación fraccionaria](../otros/tratado-de-analisis-glosario.md#gl-notacion-fraccionaria)
+
+[Demostraciones de §3.2 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C03.md#s3-2)

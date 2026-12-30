@@ -124,3 +124,5 @@ Por tanto $V\cap W$ contiene una bola de radio positivo centrada en $a$ y es una
 > **No-ejemplo.** El conjunto $\{a\}$ contiene su único punto, pero no es vecindad de $a$: para cualquier $r>0$, el punto $a+r/(1+1)$ es distinto de $a$ y pertenece a $B_r(a)$, por lo que ninguna bola centrada en $a$ está contenida en el singleton. Aquí $1+1$ y su inverso son operaciones del cuerpo real; no se identifica ningún natural con un real por inclusión literal.
 
 Las vecindades formalizan así una exigencia más fuerte que la mera pertenencia: deben proporcionar un margen completo de puntos alrededor del centro. La distinción nos permitirá definir puntos interiores y conjuntos abiertos sin presuponer lo que queremos demostrar.
+
+[Demostraciones de §15.1 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C15.md#s15-1)

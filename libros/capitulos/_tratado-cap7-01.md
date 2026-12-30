@@ -25,3 +25,5 @@ $$
 La equivalencia vale incluso para la familia vacía. En ese caso toda cortadura es cota superior, pues no hay ningún miembro de la familia que deba estar contenido en ella.
 
 *Consulta* · [cota superior](../otros/tratado-de-analisis-glosario.md#gl-cota-superior)
+
+[Demostraciones de §7.1 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C07.md#s7-1)

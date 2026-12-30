@@ -42,6 +42,8 @@ $$
 
 El principio de inducción concluye también este segundo aserto. ∎
 
+En sentido inverso, si $0\le y$ y $x^{k+1}\le y^{k+1}$, no puede ocurrir $y<x$, pues la monotonía estricta daría la desigualdad contraria. Al pasar de la exclusión de $y<x$ a $x\le y$, la demostración formal usa el tercero excluido. La cota de variación y la monotonía estricta se obtienen antes de ese paso.
+
 > **Uso de la cota.** La desigualdad (14.9.1) controla una potencia al modificar ligeramente su base. No presupone continuidad de funciones, derivadas, un binomio general ni raíces previamente definidas. El exponente se escribe $k+1$ para no utilizar una resta natural que no hemos introducido como operación total.
 
 ### Teorema 14.9.2 — Existencia y unicidad de la raíz no negativa de índice positivo {#ta-i-14-9-2}
@@ -128,6 +130,8 @@ $$
 Para cada índice positivo el radicando es no negativo y la raíz existe y es única; en $n=0$ se asigna expresamente $0$, sin escribir una raíz de índice cero. El grafo de $R(a)$ existe por Separación dentro de $\mathbb N\times\mathbb R$ y es total y funcional. Asimismo existe el operador $R:\mathbb R^{\mathbb N}\to\mathbb R^{\mathbb N}$ por Separación en el producto de conjuntos de sucesiones.
 
 Todos los términos de $R(a)$ son no negativos. Su posible límite es, pues, no negativo por la preservación del orden al límite ([Teorema 13.6.2](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-6-2)). El valor convencional de $R(a)_0$ no afecta a la convergencia. No presupone que $a_n$ sea positivo ni que la serie de $a$ converja.
+
+Para un exponente natural fijo, el límite pasa a la potencia por multiplicación repetida. Cuando el índice de la raíz varía con el término conviene usar otra identidad. Si $x,y\ge0$ y $n\ge1$, la raíz de índice $n$ de $xy^n$ es $y\sqrt[n]{x}$. Basta elevar el candidato a la potencia $n$ y comprobar que es no negativo.
 
 ### Lema 14.9.5 — Las raíces enésimas de una constante positiva tienden a uno {#ta-i-14-9-5}
 
@@ -369,3 +373,5 @@ De nuevo [Proposición 14.9.8](tratado-de-analisis-capitulo-14-series-numericas.
 > **Diagnóstico pedagógico.** El cociente mide un cambio *entre términos consecutivos*; la raíz compara la magnitud del término *con una escala geométrica desde el origen*. Que ambos límites den $1$ expresa la ausencia de una separación exponencial estricta respecto de esa escala; no significa que las sumas parciales se comporten igual.
 
 Los criterios de razón y raíz están ahora fundamentados sin notación de raíces anterior a su teorema de existencia, sin divisiones por cero y sin confundir la frontera $1$ con una conclusión de convergencia. El siguiente frente, §14.10 — Reordenamientos y estabilidad de la suma bajo convergencia absoluta, deberá distinguir expresamente una permutación de índices de una partición meramente finita: modificar el orden de una suma infinita exige un teorema, no una aplicación informal de la conmutatividad finita.
+
+[Demostraciones de §14.9 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C14.md#s14-9)

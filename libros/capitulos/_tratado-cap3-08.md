@@ -136,3 +136,5 @@ $$
 En ambos casos hemos encontrado un natural cuya imagen es estrictamente mayor que $q$. ∎
 
 *Consulta* · [densidad del orden racional](../otros/tratado-de-analisis-glosario.md#gl-densidad-orden-racional) · [propiedad arquimediana](../otros/tratado-de-analisis-glosario.md#gl-propiedad-arquimediana)
+
+[Demostraciones de §3.8 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C03.md#s3-8)

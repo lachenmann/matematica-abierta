@@ -550,3 +550,5 @@ obtenidas directamente de la suma y el producto término a término de sucesione
 Para buscar los neutros de la suma y del producto probemos con las sucesiones constantes de valores cero y uno. Comprobaremos las leyes de anillo sobre representantes. La construcción del inverso multiplicativo de una clase no nula exigirá un argumento adicional.
 
 La construcción continúa sin utilizar completitud de Dedekind, sin identificar $\mathbb Q$ con un subconjunto de $\mathbb R_C$ y sin ninguna forma de elección.
+
+[Demostraciones de §9.5 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C09.md#s9-5)

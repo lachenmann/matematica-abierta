@@ -119,3 +119,5 @@ $$
 La primera coordenada es la unidad natural. Veremos enseguida por qué la clase de $(1,0)$ es la unidad para el producto que acabamos de definir.
 
 *Consulta* · [multiplicación entera](../otros/tratado-de-analisis-glosario.md#gl-multiplicacion-entera) · [unidad entera](../otros/tratado-de-analisis-glosario.md#gl-unidad-entera)
+
+[Demostraciones de §2.5 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C02.md#s2-5)

@@ -274,6 +274,8 @@ No se ha elegido ningún valor arbitrario: tanto en el caso $a_n\neq0$ como en e
 > igualdad $a_n=0_{\mathbb Q}$ es decidible para cada término racional. Aquí “canónico” y
 > “computable” coinciden por una razón adicional explícita: la decidibilidad racional.
 
+La prueba de nulidad de un racional da el mismo resultado para cualesquiera dos códigos que lo representen. En el caso no nulo los recíprocos vuelven a ser equivalentes. En el caso nulo se aplica a ambos la misma regla de la definición. Así se puede calcular el recíproco seguro sin fijar una escritura privilegiada de cada fracción.
+
 ### Lema 9.7.4 — El recíproco seguro de un representante no nulo es de Cauchy {#ta-i-9-7-4}
 
 Sea
@@ -745,6 +747,8 @@ $$
 > cuantitativa respecto de cero se obtiene mediante [Lema 9.7.2](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-7-2). Por ello:
 > $$ \boxed{\text{no nulidad negativa}\neq\text{apartness positiva}.} $$
 
+En particular, si $xy=0$ y $x\ne0$, al multiplicar por $x^{-1}$ obtenemos $y=0$. El cuerpo construido carece de divisores de cero.
+
 ### Lo que hemos ganado
 
 La construcción por sucesiones ha alcanzado ya el nivel algebraico de cuerpo:
@@ -766,3 +770,5 @@ $$
 cuya solución es única. De este modo se conserva el principio fundacional de que las clases son los objetos numéricos y los representantes son sólo instrumentos locales de prueba.
 
 Todavía no hemos definido un orden en $\mathbb R_C$. El siguiente frente, §9.8, será construirlo directamente a partir de la información eventual de los representantes y demostrar que es independiente de la clase elegida. Sólo después podremos relacionarlo con las sucesiones constantes y completar la estructura de cuerpo ordenado.
+
+[Demostraciones de §9.7 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C09.md#s9-7)

@@ -166,3 +166,5 @@ $$
 La última igualdad se sigue del criterio de las sumas cruzadas. En la sección siguiente veremos por qué la clase $[(0,0)]$ es el elemento neutro de la suma y qué papel desempeña el intercambio de coordenadas.
 
 *Consulta* · [principio de definición binaria sobre clases](../otros/tratado-de-analisis-glosario.md#gl-definicion-binaria-clases) · [suma entera](../otros/tratado-de-analisis-glosario.md#gl-suma-entera)
+
+[Demostraciones de §2.3 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C02.md#s2-3)

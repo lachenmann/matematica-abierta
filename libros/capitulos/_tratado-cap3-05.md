@@ -66,3 +66,5 @@ $$
 Los enteros se construyeron como clases de pares de naturales y los racionales como clases de pares de enteros con segunda coordenada no nula. La inclusión que tenemos es $\jmath[\mathbb Z]\subseteq\mathbb Q$. La inyectividad permite recuperar cada entero a partir de su imagen, y las identidades anteriores permiten calcular con esas imágenes. Cuando identifiquemos por convenio a un entero $a$ con el racional $\jmath(a)$, lo haremos mediante la incrustación $\jmath_{\mathbb Z}^{\mathbb Q}:\mathbb Z\hookrightarrow\mathbb Q$, sin presuponer la inclusión literal $\mathbb Z\subseteq\mathbb Q$.
 
 *Consulta* · [incrustación canónica](../otros/tratado-de-analisis-glosario.md#gl-incrustacion-canonica)
+
+[Demostraciones de §3.5 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C03.md#s3-5)

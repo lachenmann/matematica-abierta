@@ -223,3 +223,5 @@ Al comienzo del capítulo preguntamos qué cortadura corresponde a una sucesión
 Estas dos operaciones, entendidas sobre las clases y las cortaduras, son inversas entre sí. Conservan la aritmética, el orden y la copia de $\mathbb Q$. Cuando necesitemos distinguir las construcciones, mantendremos los subíndices $C$ y $D$.
 
 ¿Hasta qué punto dependía la comparación de la manera particular en que construimos ambos cuerpos? En el capítulo 12 estudiaremos esta cuestión para dos completaciones ordenadas cualesquiera de $\mathbb Q$ y demostraremos la unicidad del isomorfismo compatible con sus incrustaciones racionales.
+
+[Demostraciones de §11.9 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C11.md#s11-9)

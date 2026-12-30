@@ -117,3 +117,5 @@ $$
 Como $0$ carece de elementos, $1=0\cup\{0\}=\{0\}$. El predecesor de $1$ es $0$.
 
 *Consulta* · [conjunto transitivo](../otros/tratado-de-analisis-glosario.md#gl-conjunto-transitivo) · [inyectividad](../otros/tratado-de-analisis-glosario.md#gl-inyectividad) · [propiedades de Peano](../otros/tratado-de-analisis-glosario.md#gl-propiedades-peano) · [predecesor](../otros/tratado-de-analisis-glosario.md#gl-predecesor) · [uno](../otros/tratado-de-analisis-glosario.md#gl-uno)
+
+[Demostraciones de §1.2 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C01.md#s1-2)

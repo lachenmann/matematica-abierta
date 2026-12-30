@@ -28,6 +28,8 @@ $$
 
 > **Nota fundacional.** Si $0\leq x$, al tomar opuestos obtenemos $-x\leq0$, de modo que $-x\leq x$ y $|x|=x$. Si $x\leq0$, se cumple $x\leq0\leq -x$ y por tanto $|x|=-x$. La totalidad nos da al menos una de las dos desigualdades débiles. Cuando se cumplen ambas, $x=0$ y las fórmulas coinciden. Podemos, pues, razonar por estos dos casos sin decidir de antemano si $x$ es cero.
 
+Al especializar esta definición a $\mathbb Q$, las dos reglas, tomar el número o tomar su opuesto, se aplican en los mismos casos que en la definición racional. En cero ambas dan cero. Los dos valores absolutos coinciden en todo el dominio.
+
 ### Proposición 4.2.2 — Propiedades elementales del valor absoluto {#ta-propiedades-elementales-valor-absoluto}
 
 Para cualesquiera $x,y\in F$ se cumplen las siguientes propiedades.
@@ -150,3 +152,5 @@ $$
 Los miembros izquierdos son opuestos entre sí. Su máximo es $\bigl||x|-|y|\bigr|$ y ambos están acotados por $|x-y|$. Esto prueba la desigualdad. ∎
 
 *Consulta* · [valor absoluto](../otros/tratado-de-analisis-glosario.md#gl-valor-absoluto) · [desigualdad triangular](../otros/tratado-de-analisis-glosario.md#gl-desigualdad-triangular) · [desigualdad triangular inversa](../otros/tratado-de-analisis-glosario.md#gl-desigualdad-triangular-inversa)
+
+[Demostraciones de §4.2 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C04.md#s4-2)

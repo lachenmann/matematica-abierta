@@ -882,6 +882,8 @@ $\ell\in\mathbb Q$ con $a_n\to_{\mathbb Q}\ell$. ∎
 
 El teorema 3.9.5 excluye el caso de igualdad. Los otros dos casos de la tricotomía se excluyen mediante desigualdades entre racionales, sin recurrir a la completitud de un cuerpo mayor.
 
+Para calcular un umbral basta detener la bisección la primera vez que la anchura sea menor que la tolerancia. Todos los extremos posteriores pertenecen al intervalo alcanzado en ese paso. Si cambiamos los pares de enteros que representan los extremos por pares equivalentes, el punto medio y la comparación de su cuadrado con $2$ dan el mismo resultado racional. Por inducción se conservan los intervalos y el primer índice de parada.
+
 ### Corolario 8.7.7 — $\mathbb Q$ no es secuencialmente completo {#ta-i-8-7-7}
 
 El cuerpo ordenado $\mathbb Q$ no es secuencialmente completo.
@@ -914,3 +916,5 @@ Tomaremos como equivalentes dos sucesiones racionales de Cauchy cuya diferencia 
 **Nota de verificación.** El [cotejo del capítulo 8](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/CIERRE-C08.md) distingue la demostración de 8.7.6 de la formalizada en Lean. Esta última deduce primero que, si el extremo inferior convergiera a un racional, el superior convergería al mismo racional. Los [procedimientos sobre módulos](https://github.com/lachenmann/tratado-analisis-lean/blob/main/TratadoAnalisis/Cauchy/Chapter08EffectiveModuli.lean) y la [búsqueda del primer índice de anchura](https://github.com/lachenmann/tratado-analisis-lean/blob/main/TratadoAnalisis/Cauchy/Chapter08Width.lean) especifican qué datos permiten efectuar los cálculos.
 
 *Consulta* · [propiedad arquimediana](../otros/tratado-de-analisis-glosario.md#gl-propiedad-arquimediana)
+
+[Demostraciones de §8.7 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C08.md#s8-7)

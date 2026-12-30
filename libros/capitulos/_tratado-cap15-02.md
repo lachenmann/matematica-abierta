@@ -111,6 +111,8 @@ Así $U\cap V$ es abierto. Para una familia de abiertos indexada por cualquier n
 
 > **La asimetría esencial.** En el caso de las uniones basta hallar un abierto que contenga al punto. En una intersección, en cambio, necesitamos una bola contenida en todos los conjuntos involucrados; la operación de tomar el mínimo de dos radios funciona para un número finito de ellos, pero no demuestra por sí sola que una intersección infinita sea abierta. No anticiparemos tal afirmación.
 
+Si un punto pertenece a una unión de abiertos, basta un solo abierto de la familia que lo contenga. Una bola alrededor del punto contenida en ese abierto sirve también para la unión. El argumento no requiere elegir una bola simultáneamente para cada punto.
+
 ### Teorema 15.2.8 — El interior es el mayor abierto contenido en el conjunto {#ta-i-15-2-8}
 
 Sea $A\subseteq\mathbb R$. Entonces $A^\circ$ es abierto, está contenido en $A$ y satisface
@@ -158,3 +160,5 @@ Si $y\in B_r(x)$, la igualdad bola–intervalo de [Proposición 15.1.2](tratado-
 Para el singleton, supongamos que $\{a\}$ fuese abierto. La definición produciría $r>0$ con $B_r(a)\subseteq\{a\}$. Puesto que $a<a+r$ y el cuerpo ordenado real es densamente ordenado por [Teorema 4.1.11](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-cuerpo-ordenado-denso), existe $y$ tal que $a<y<a+r$. Como $a-r<a<y$, la igualdad $B_r(a)=(a-r,a+r)$ implica $y\in B_r(a)$, pero $y\ne a$; contradicción. Por consiguiente $\{a\}$ no es abierto. ∎
 
 > La expresión «intervalo abierto» coincide con la noción de conjunto abierto que acabamos de definir; en cambio, que un conjunto contenga un punto no garantiza que ese punto sea interior. En la siguiente sección estudiaremos qué sucede fuera de $A$ y cómo el complemento permite definir los conjuntos cerrados, sin confundir «no abierto» con «cerrado».
+
+[Demostraciones de §15.2 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C15.md#s15-2)

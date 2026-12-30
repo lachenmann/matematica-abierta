@@ -135,6 +135,8 @@ $$
 
 Por $g[D]\subseteq E$, todo $x\in D$ pertenece al conjunto efectivo $T=\{x\in D:g(x)\in E\}$ y la inclusión opuesta es inmediata: $T=D$. En particular, $a\in T\cap\operatorname{Acc}(T)$. La función $g_T$ de [Proposición 16.4.1](tratado-de-analisis-capitulo-16-limites-de-funciones.md#ta-i-16-4-1) tiene ahora dominio $D$, codominio $E$ y los valores de $g$; llamémosla $g_E$. Las demás hipótesis son exactamente las del teorema anterior, cuya aplicación da la afirmación. No se ha identificado $g_E$ con $g$ como objetos tipados. $\square$
 
+La ventaja de prolongar los dos cocientes se ve cuando $g(x)=g(a)$ para puntos $x\ne a$. Si los factores continuos de los incrementos de $g$ y $f$ son $u$ y $v$, el de la composición es $v(g(x))u(x)$. Esta expresión sigue definida cuando el incremento interior se anula. La construcción formal conserva la distinción de casos de §19.2. Antes de usar la fórmula queda por comprobar la acumulación en el dominio efectivo.
+
 ### Proposición 19.6.4 — La acumulación del dominio efectivo no se hereda automáticamente {#ta-i-19-6-4}
 
 Es posible que $g:D\to\mathbb R$ sea derivable en $a$, que $f:E\to\mathbb R$ sea derivable en $g(a)$ y que ambos centros sean puntos de acumulación de sus dominios, pero que la composición efectiva tenga un punto aislado en $a$ y, por definición, no sea derivable allí.
@@ -151,6 +153,8 @@ T=\{x\in\mathbb R:g(x)\in E\}
 $$
 
 La composición $h:T\to\mathbb R$ existe y satisface $h(0)=0$, pero $0\notin\operatorname{Acc}(T)$: ninguna bola perforada contiene puntos del singleton. Por [Definición 19.1.3](tratado-de-analisis-capitulo-19-diferenciacion.md#ta-i-19-1-3), $h'(0)$ no está definida, aunque las dos derivadas de entrada existan. La condición de acumulación efectiva del teorema no puede suprimirse sin modificar nuestra definición de derivada. $\square$
+
+En el ejemplo formal se toma como función interior el cuadrado y como dominio exterior el conjunto de los reales no positivos. La condición $x^2\le0$ deja únicamente el cero. El cálculo de la derivada del cuadrado hereda las reglas de §19.4, pero la falta de acumulación se lee directamente en el dominio.
 
 ### Corolario 19.6.5 — Derivada de una composición racional cuadrática {#ta-i-19-6-5}
 
@@ -180,4 +184,8 @@ $$
 
 No se ha usado una regla genérica de potencias negativas ni una extensión de $1/y$ al cero; la prueba combina dos derivadas ya justificadas con una composición tipada. $\square$
 
+Para aplicar esta regla a $1/(1+x^2)$ hay que comprobar primero que $1+x^2>0$ en todo punto. Así no se pierde ningún punto del dominio al tomar el recíproco. La prueba formal aplica las reglas de derivación anteriores con sus mismas hipótesis lógicas.
+
 Al componer una función con su inversa obtenemos la identidad. La regla de la cadena sugiere la fórmula que buscamos, pero para dividir por $f'(a)$ habrá que probar que ese número es distinto de cero. También tendremos que justificar que el punto correspondiente es de acumulación en el dominio de la inversa.
+
+[Demostraciones de §19.6 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C19.md#s19-6)

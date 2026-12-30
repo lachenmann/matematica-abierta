@@ -486,3 +486,5 @@ $$
 No hemos usado todavía la completitud de $\mathbb R$. Los cinco resultados de esta sección son compatibles con una lectura constructiva relativa a la estructura fija del cuerpo ordenado real y no emplean Choice. Esto no altera la clasificación ya registrada de [Teorema 13.3.5](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-3-5): la unicidad del límite conserva su último paso clásico de eliminación de doble negación sobre la igualdad real.
 
 Si dos sucesiones convergen al mismo límite, ¿qué margen queda para una tercera cuyos términos se mantienen entre los de ambas?
+
+[Demostraciones de §13.5 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C13.md#s13-5)

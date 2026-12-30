@@ -137,3 +137,5 @@ Se han demostrado ambas direcciones y los casos vacíos. El nombre *Heine–Bore
 **Consecuencias para la lectura.** El intervalo abierto $(0,1)$ es acotado pero no cerrado y, por este teorema, no es compacto; $\mathbb R$ es cerrado pero no acotado y tampoco es compacto. Un conjunto cerrado y acotado de la recta puede estar formado por varias piezas y no necesita ser un intervalo: la compacidad no implica conexidad. Estos contrastes no introducen ningún resultado de conexidad antes de su definición.
 
 La caracterización de Heine–Borel permite reconocer un compacto mirando sus cotas y sus puntos adherentes. Veamos ahora qué ocurre cuando elegimos en él los términos de una sucesión.
+
+[Demostraciones de §18.3 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C18.md#s18-3)

@@ -339,3 +339,5 @@ Esta serie condensada converge, pues sus sumas parciales son constantemente cero
 > **Alcance.** La condensación no es un muestreo válido para cualquier sucesión no negativa. Sin monotonía se pueden ocultar términos grandes entre los índices diádicos: la condensada ve ceros, mientras que la serie original conserva infinitos términos de valor uno. La conclusión del criterio se aplica exclusivamente bajo sus hipótesis.
 
 Los bloques diádicos transforman un problema de suma infinita en dos familias de desigualdades finitas, y la completitud decide después la convergencia. Para avanzar convendrá distinguir otra forma de estabilidad: si los términos de una serie pueden cambiar de signo, la convergencia de sus valores absolutos ofrece un control que la mera convergencia no proporciona. Éste será el tema de §14.8, convergencia absoluta y condicional.
+
+[Demostraciones de §14.7 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C14.md#s14-7)

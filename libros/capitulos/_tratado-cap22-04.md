@@ -112,3 +112,5 @@ Sumando $I$ a ambos miembros y dividiendo por el real no nulo $2_{\mathbb R}$ re
 **Nota de fuentes.** Jacob y Evans, *A Course in Analysis*, vol. I (2015), cap. 26, proposición 26.5, p. 371, enuncian la regla para dos funciones continuamente derivables. Nuestra prueba usa esa formulación como contraste y explicita, antes de presentar el corolario clásico, la hipótesis más débil de integrabilidad de los dos productos; los argumentos deductivos proceden de resultados ya demostrados en §§19.4, 21.5 y 22.3.
 
 Hagamos lo mismo con la regla de la cadena. Ahora la función que cambia la variable puede recorrer el intervalo en un sentido y luego en el otro. Habrá que comprobar dónde toma valores y en qué orden quedan las imágenes de los extremos.
+
+[Demostraciones de §22.4 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C22.md#s22-4)

@@ -524,3 +524,5 @@ $$
 Una consecuencia inmediata, combinando [Teorema 13.9.5](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-9-5) con la unicidad del límite [Teorema 13.3.5](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-3-5), es la siguiente rigidez: si $a_n\to\ell$, ninguna subsucesión de $a$ puede converger a un real distinto de $\ell$.
 
 Esta observación señala exactamente el concepto siguiente. Una sucesión que no converge puede contener, sin embargo, subsucesiones convergentes; diferentes extracciones pueden incluso revelar comportamientos asintóticos distintos. El próximo paso será convertir esos límites obtenidos por extracción en objetos de estudio propios: los puntos límite secuenciales de una sucesión.
+
+[Demostraciones de §13.9 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C13.md#s13-9)

@@ -85,6 +85,8 @@ La condición equivale a la inclusión $E\subseteq K_r=[c-r,c+r]$. Fijamos el te
 
 **Precisión sobre los compactos.** La forma de (24.5.6) es la hipótesis empleada en la demostración y no presupone que $E$ sea compacto. Todo compacto no vacío contenido en el intervalo abierto interior satisface esa condición por el teorema del valor extremo [Teorema 18.5.4](tratado-de-analisis-capitulo-18-compacidad-y-conexidad-en-la-recta.md#ta-i-18-5-4) aplicado a $x\mapsto|x-c|$; en el caso de radio infinito basta que el compacto sea acotado. Esta observación no sustituye la prueba de la uniformidad por la mera palabra «compacto».
 
+Si $t$ es un radio interior y $0\le r\le t$, el mismo punto de convergencia cuya distancia al centro supera $t$ sirve para $r$. Al pasar a un intervalo concéntrico menor podemos conservar el testigo usado para el intervalo mayor.
+
 ### Teorema 24.5.3 — Continuidad de la función suma en el interior {#ta-i-24-5-3}
 
 Definamos el dominio interior $I$ de la serie por casos: si $R:=R(a,c)$ es real positivo, $I:=(c-R,c+R)$; si $R=+\infty$ como marca formal, $I:=\mathbb R$. Entonces $I\subseteq C(a,c)$ y la función
@@ -131,3 +133,5 @@ $$
 La existencia, unicidad y desigualdades del radicando positivo y su raíz positiva provienen de [Teorema 14.9.2](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-9-2) y la monotonía de las potencias; se trata de una fórmula explícita, no de escoger puntos arbitrarios. Dada la tolerancia $\varepsilon=1/2$, ningún umbral $N$ puede conseguir $|p_n(x)|<\varepsilon$ para todos $n\ge N$ y todos $x\in E$: basta fijar $n\ge\max\{N,1\}$ y evaluar en $x_n$. Esto contradice la anulación uniforme necesaria; por tanto no hay convergencia uniforme en $(-1,1)$. $\square$
 
 En cada intervalo cerrado interior hemos obtenido una mayoración geométrica uniforme. El ejemplo de la serie geométrica muestra por qué no podemos extender la conclusión sin más al intervalo abierto entero. En un intervalo cerrado interior, en cambio, ya podemos aplicar [Corolario 23.7.6](tratado-de-analisis-capitulo-23-sucesiones-y-series-de-funciones.md#ta-i-23-7-6) e integrar término a término.
+
+[Demostraciones de §24.5 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C24.md#s24-5)

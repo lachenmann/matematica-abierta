@@ -966,3 +966,5 @@ T\circ\iota_E=\iota_F.
 $$
 
 §12.7 demostrará que esto es imposible: cualquier aplicación con esas propiedades debe preservar todas las trazas racionales y, por tanto, coincidir punto por punto con $\Psi_{E,F}$.
+
+[Demostraciones de §12.6 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C12.md#s12-6)

@@ -147,3 +147,5 @@ cuando $K>0$; si $K=0$, la primera desigualdad ya da $|F_{f,a}(y)-F_{f,a}(x)|=0<
 **Nota de consulta y contraste.** Jacob y Evans, *A Course in Analysis*, vol. I (2015), cap. 26, teorema 26.1, p. 369, formulan para integrandas continuas la derivabilidad de la función acumulada y recurren en su prueba a un teorema del valor medio para integrales. Hemos conservado la motivación del vínculo entre ambas operaciones, pero separado aquí un resultado previo más general: la continuidad de la acumulada sólo necesita que $f$ sea integrable y acotada. Nuestro encierro (22.1.6) se obtiene directamente de la estimación de integrales del Capítulo 21 y no presupone el valor medio integral.
 
 Si $f$ es continua en un punto interior $x$, podemos hacer pequeña su oscilación en todo intervalo suficientemente corto que contenga a $x$. Apliquemos (22.1.6) a los intervalos que quedan a uno y otro lado del punto. Así veremos por qué el cociente incremental de $F_{f,a}$ tiende a $f(x)$ sin invertir los límites de integración.
+
+[Demostraciones de §22.1 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C22.md#s22-1)

@@ -78,3 +78,5 @@ Cancelando $c+d$ por la proposición 1.4.6, obtenemos $a+f=b+e$. Por tanto, $(a,
 La cancelación permite eliminar el término común sin efectuar ninguna resta.
 
 *Consulta* · [diferencia formal](../otros/tratado-de-analisis-glosario.md#gl-diferencia-formal) · [relación de equivalencia entera](../otros/tratado-de-analisis-glosario.md#gl-relacion-equivalencia-entera)
+
+[Demostraciones de §2.1 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C02.md#s2-1)

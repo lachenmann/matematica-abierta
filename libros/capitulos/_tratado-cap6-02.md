@@ -48,3 +48,5 @@ $$
 **Demostración.**
 
 Por definición, ambos miembros son la sección inferior de $0_{\mathbb Q}$. ∎
+
+[Demostraciones de §6.2 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C06.md#s6-2)

@@ -183,3 +183,5 @@ a-b\in\mathcal N_{\mathbb Q}
 $$
 
 será precisamente la herramienta de control. El siguiente problema es §9.5: demostrar que suma y producto término a término son compatibles con $\sim_C$ y, sólo después, hacerlas descender al cociente.
+
+[Demostraciones de §9.4 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C09.md#s9-4)

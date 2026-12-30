@@ -111,3 +111,5 @@ En efecto, para $x\in D$, no pertenecer a $f^{-1}[F]$ equivale a que $f(x)\notin
 Si $f$ es continua y $F$ es cerrado, el complemento $V=\mathbb R\setminus F$ es abierto. El teorema anterior asegura que $f^{-1}[V]=D\setminus f^{-1}[F]$ es abierto relativo, de modo que $f^{-1}[F]$ es cerrado relativo. Inversamente, supongamos que todas las preimágenes de cerrados son cerradas relativas. Para cualquier abierto $V$, el conjunto $F=\mathbb R\setminus V$ es cerrado; su preimagen es cerrada relativa, por lo que $D\setminus f^{-1}[F]=f^{-1}[V]$ es abierta relativa. El Teorema 17.3.4 concluye que $f$ es continua en todo $D$. ∎
 
 El control $\varepsilon$–$\delta$, la condición local sobre vecindades y la condición global sobre preimágenes de abiertos o de cerrados son equivalentes en ZF. Conviene fijarse en la dirección en que viaja el abierto. Incluso una función constante y continua puede tener por imagen $f[U]$ un solo punto de la recta cuando $U$ es abierto y no vacío.
+
+[Demostraciones de §17.3 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C17.md#s17-3)

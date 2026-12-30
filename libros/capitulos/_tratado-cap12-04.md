@@ -461,3 +461,5 @@ $$
 El teorema expresa el núcleo de la construcción. El elemento $\Psi_{E,F}(x)$ no se ha obtenido intentando copiar la codificación conjuntista de $x$; se ha reconstruido exclusivamente a partir de su posición racional. La completitud del cuerpo de llegada interviene exactamente una vez: garantiza que esa posición racional tiene una frontera interna.
 
 Todavía no hemos demostrado que $\Psi_{E,F}$ preserve el orden, sea biyectiva o respete las operaciones. El paso siguiente será mostrar que en un cuerpo completo la traza racional inferior determina completamente el orden de sus elementos. La identidad de trazas recién probada convertirá entonces a $\Psi_{E,F}$ en un isomorfismo de órdenes. Ése será el contenido de §12.5.
+
+[Demostraciones de §12.4 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C12.md#s12-4)

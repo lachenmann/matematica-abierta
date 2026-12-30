@@ -111,3 +111,5 @@ $$
 Para $b=x-a$ se cumple $b<q$. Hemos escrito $x=a+b$ con $a\in\delta_p$ y $b\in\delta_q$, por lo que $x\in\delta_p+_D\delta_q$. Las dos inclusiones dan la igualdad. ∎
 
 *Consulta* · [cortadura de Dedekind](../otros/tratado-de-analisis-glosario.md#gl-cortadura-dedekind)
+
+[Demostraciones de §6.1 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C06.md#s6-1)

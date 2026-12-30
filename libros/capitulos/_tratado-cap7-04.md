@@ -61,6 +61,8 @@ $$
 
 En la última equivalencia, la implicación de derecha a izquierda usa la antisimetría. Ningún paso exige elegir una cota para cada familia.
 
+También podemos ver el supremo como una función. Tomemos por dominio las familias no vacías de cortaduras acotadas superiormente. A cada familia $\mathcal A$ le corresponde $\bigcup\mathcal A$. El grafo así obtenido contiene el par $(\mathcal A,\sigma)$ si y solo si $\sigma$ es el supremo de $\mathcal A$, pues dos supremos de la misma familia son iguales.
+
 ### Teorema 7.4.2 — Completitud del cuerpo de Dedekind {#ta-i-7-4-2}
 
 La estructura
@@ -88,3 +90,5 @@ Esto prueba la propiedad del supremo de [Definición 4.6.1](tratado-de-analisis-
 > La completitud abarca todos los subconjuntos que satisfacen las dos hipótesis. La construcción en ZF prescinde del axioma de elección. Por sí sola no proporciona una representación efectiva de las familias ni un algoritmo uniforme para calcular sus supremos.
 
 *Consulta* · [supremo](../otros/tratado-de-analisis-glosario.md#gl-supremo) · [cuerpo ordenado completo](../otros/tratado-de-analisis-glosario.md#gl-cuerpo-ordenado-completo)
+
+[Demostraciones de §7.4 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C07.md#s7-4)

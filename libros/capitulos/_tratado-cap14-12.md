@@ -73,3 +73,5 @@ La desigualdad $c^n\ge1$ se prueba por inducción a partir de $c>1$ y $c^0=1$. S
 > **Alcance fundacional.** Este resultado no atribuye un valor $+\infty$ a $\limsup r_n$ si $r$ no está acotada. Para sucesiones no acotadas siguen vigentes las versiones de cotas eventuales del criterio de §14.9; no extendemos aquí el dominio de [Definición 13.12.2](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-12-2). Los supremos de las colas son únicos: no se realiza una elección de valores, y tampoco se obtiene un procedimiento efectivo general para decidir la convergencia.
 
 En el criterio de la raíz volvimos a una pregunta sobre colas. ¿Hasta qué punto importa que ciertos valores aparezcan arbitrariamente tarde? Para plantear una pregunta semejante sobre un conjunto de puntos de la recta, tendremos que sustituir el orden de los índices por una condición de proximidad.
+
+[Demostraciones de §14.12 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C14.md#s14-12)

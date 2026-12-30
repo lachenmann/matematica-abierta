@@ -49,6 +49,8 @@ $$
 
 Si $x=a$, se tiene directamente $|f(a)-f(a)|=0<\varepsilon$. Por tanto, el mismo $\delta$ sirve para todos los puntos de $D$ comprendidos en la bola de radio $\delta$. Ésta es exactamente la continuidad relativa de [Definición 17.1.1](tratado-de-analisis-capitulo-17-continuidad.md#ta-i-17-1-1). La prueba no escoge puntos del dominio, no invoca teoremas globales y no altera el codominio de $f$. $\square$
 
+**La prolongación del cociente.** Hay una prueba que sirve también para las reglas de cálculo. Prolonguemos el cociente incremental al punto $a$ asignándole allí el valor $L=f'(a)$. Llamemos $u$ a la función así obtenida. Es continua en $a$ porque fuera del centro vale el cociente, que tiende a $L$, y en el centro el error es cero. La prueba formal usa el tercero excluido al distinguir $x=a$ de $x\ne a$. Para todo $x\in D$, incluido el centro, tenemos $f(x)=f(a)+(x-a)u(x)$. El segundo sumando es continuo en $a$ y vale cero allí. Además, como $u$ está localmente acotada, digamos por $K$ en valor absoluto, resulta $|f(x)-f(a)|\le K|x-a|$ cerca de $a$. El valor de $u$ en el centro es el coeficiente de primer orden de §19.3.
+
 **Lectura de la prueba.** La existencia de un límite finito para las pendientes obliga a que éstas estén acotadas cerca del punto. Multiplicar esa cota por el incremento $|x-a|$, que puede hacerse arbitrariamente pequeño, controla el cambio de los valores de $f$. El carácter perforado del cociente y el carácter no perforado de la continuidad quedan conciliados al verificar aparte $x=a$.
 
 ### Corolario 19.2.2 — Control lineal local respecto del centro {#ta-i-19-2-2}
@@ -104,3 +106,5 @@ contradicción. Así, $g'(0)$ no está definido. Se han construido dos testigos 
 **Interpretación.** La continuidad permite cambios que se anulan al acercarnos al punto, pero no impone una única pendiente límite. En $g(x)=|x|$, las pendientes secantes calculadas desde argumentos positivos y negativos son incompatibles. La implicación demostrada en el teorema es estricta.
 
 La estimación de §19.1.4 permite separar el término lineal de un error que, dividido por $|x-a|$, tiende a cero. Veremos que esa descomposición determina la derivada de manera única.
+
+[Demostraciones de §19.2 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C19.md#s19-2)

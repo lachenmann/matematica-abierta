@@ -362,3 +362,5 @@ $$
 La teoría anterior se ha desarrollado exclusivamente para sucesiones reales acotadas. Con ella queda cerrado el primer capítulo propiamente analítico de la Parte II: la completitud de $\mathbb R$ se ha convertido en una teoría operativa de convergencia, Cauchy, subsucesiones, puntos límite y extremos asintóticos.
 
 En vez de observar uno a uno los términos, sumemos el primero, luego los dos primeros y así sucesivamente. Se forma otra sucesión. Preguntar por su límite nos lleva al estudio de las series.
+
+[Demostraciones de §13.12 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C13.md#s13-12)

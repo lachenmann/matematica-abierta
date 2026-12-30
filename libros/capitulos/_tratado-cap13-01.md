@@ -402,3 +402,5 @@ $$
 Esto prueba todas las afirmaciones. ∎
 
 La aplicación $\kappa_{\mathbb R}$ reproduce así, dentro de las sucesiones, la aritmética del cuerpo real. No necesitamos todavía clasificar esta observación mediante vocabulario algebraico adicional; lo importante para el análisis es que las sucesiones constantes proporcionan el primer modelo de comportamiento asintótico perfectamente estable.
+
+[Demostraciones de §13.1 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C13.md#s13-1)

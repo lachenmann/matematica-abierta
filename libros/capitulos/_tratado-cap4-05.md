@@ -91,6 +91,8 @@ Por [Corolario 4.1.10](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-pro
 
 > **Nota fundacional.** El argumento recurre a la lógica clásica al aplicar el principio de buen orden a $A$. Conocemos un elemento de $A$, pero en un cuerpo ordenado abstracto no disponemos en general de un procedimiento para decidir, dado $m$, si $Nu\leq\nu_F(m)$. Por eso el argumento no da un algoritmo uniforme para localizar el primer índice. La unicidad del mínimo se sigue de la antisimetría. En ningún paso se utiliza el axioma de elección.
 
+Veamos qué exige la construcción de la malla. El subcuerpo primo contiene el cero y la unidad, y es estable por suma. Contiene, pues, todos los numerales y sus opuestos. Podemos partir de un punto suyo a la izquierda del intervalo y dar pasos de longitud $1/n$ con $n$ positivo y $1/n<b-a$. La propiedad arquimediana asegura que algún paso rebasa $a$. Si el primero que lo hace termina en $x$, entonces $x-1/n\le a$ y, por tanto, $a<x<b$. Tanto el paso como cada punto de la malla pertenecen al subcuerpo.
+
 ### Corolario 4.5.2 — Todo subcuerpo de un cuerpo arquimediano es denso {#ta-todo-subcuerpo-denso-arquimediano}
 
 Sea $K$ un subcuerpo de un cuerpo ordenado arquimediano $F$. Para cualesquiera $x<y$ en $F$ existe $q\in K$ con
@@ -104,3 +106,5 @@ $$
 Por [Proposición 4.1.9](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-minimalidad-subcuerpo-primo) se tiene $P_F\subseteq K$. Dados $x<y$, el elemento $q\in P_F$ que proporciona [Teorema 4.5.1](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-densidad-subcuerpo-primo-arquimediano) pertenece, pues, a $K$ y satisface $x<q<y$. ∎
 
 Una vez que se haya construido una copia de $\mathbb Q$ como subcuerpo de un cuerpo ordenado arquimediano, su densidad será una consecuencia de este corolario.
+
+[Demostraciones de §4.5 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C04.md#s4-5)

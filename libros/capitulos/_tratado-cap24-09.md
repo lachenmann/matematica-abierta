@@ -263,3 +263,5 @@ $$
 por lo que el resto no tiende a cero. El criterio [Teorema 24.9.4](tratado-de-analisis-capitulo-24-series-de-potencias.md#ta-i-24-9-4) descarta la analiticidad de $\phi$ en cero, a pesar de su suavidad y de la convergencia global de la serie de Taylor. La dificultad no es una serie divergente, sino la falta de igualdad con la función dada. $\square$
 
 En el origen, $\phi$ y la función nula tienen las mismas derivadas de todos los órdenes. Sus series de Taylor coinciden y convergen en toda la recta. Sin embargo, por pequeño que sea el intervalo abierto que tomemos alrededor del origen, en él hay puntos donde las funciones difieren. Para recuperar una función a partir de sus derivadas hace falta controlar también lo que los polinomios dejan fuera. El criterio del resto da a esa exigencia una forma precisa.
+
+[Demostraciones de §24.9 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C24.md#s24-9)

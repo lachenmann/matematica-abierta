@@ -110,3 +110,5 @@ $$
 que coincide con la densidad de la imagen racional probada anteriormente en [Proposición 4.8.3](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-imagen-racional-densa-completacion), pero ahora sabemos además que la incrustación que aparece allí no es un dato arbitrario: es la única copia racional posible en $E$.
 
 Este punto es decisivo para la siguiente construcción. Dado $x\in E$, podremos considerar el conjunto de todos los racionales cuya imagen canónica queda estrictamente por debajo de $x$. La densidad recién establecida garantizará que ese conjunto codifica con suficiente precisión la posición de $x$ dentro del orden. Ése será el punto de partida de §12.4.
+
+[Demostraciones de §12.3 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C12.md#s12-3)

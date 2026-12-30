@@ -756,3 +756,5 @@ $$
 ∎
 
 > **Elección.** Éste es el punto fundacional central de §10.2. La existencia local de muchos aproximantes no se convierte en una familia mediante elección numerable. Se define primero una única función global $A_C$ por mínimos naturales; después cualquier familia de aproximantes se obtiene simplemente por composición. `choice-use: none`.
+
+[Demostraciones de §10.2 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C10.md#s10-2)

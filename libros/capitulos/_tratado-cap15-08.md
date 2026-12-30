@@ -196,6 +196,8 @@ La construcción de las dos clases de aproximantes se realiza únicamente dentro
 
 > **Importancia de la hipótesis.** La enumeración no surge de la frase «$A$ es un subconjunto de la recta». Se entrega como dato estructural. El buen orden selecciona índices naturales dentro de una función disponible, no puntos arbitrarios de una familia de subconjuntos de $\mathbb R$.
 
+Cuando una sucesión enumera un conjunto, su término de índice cero proporciona un elemento de ese conjunto. En particular, el conjunto vacío no admite una enumeración con dominio $\mathbb N$ en este sentido.
+
 ### Proposición 15.8.7 — Un abierto proporciona aproximantes racionales canónicos {#ta-i-15-8-7}
 
 Si $U\subseteq\mathbb R$ es abierto, entonces
@@ -374,3 +376,5 @@ Si $x\in\partial A$, la caracterización [Teorema 15.6.3](tratado-de-analisis-ca
 Las hipótesis sí son realizables. Por ejemplo, tomemos $A=\{0\}$ y $D=A$, enumerado por la sucesión constante. Para $C=\mathbb R\setminus\{0\}$, abreviemos localmente $j:=\jmath_{\mathbb Q}^{\mathbb R}$ y consideremos $E=j[\mathbb Q\setminus\{0_{\mathbb Q}\}]$. La enumeración racional canónica $e_{\mathbb Q}$ permite enumerar $E$ reemplazando por $1_{\mathbb Q}$ cada aparición de $0_{\mathbb Q}$ y aplicando después $j$. Todo intervalo abierto no vacío contiene una imagen racional distinta de cero: basta tomar dentro de él un subintervalo abierto no vacío que no contenga cero y aplicar [Corolario 12.3.2](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-3-2). Así $\overline E=\mathbb R$ por la definición de adherencia, y las hipótesis se verifican. A diferencia de la doble enumeración de $A$ y todo su complemento, este caso no implica que la recta sea numerable.
 
 Para cualquier subconjunto de $\mathbb R$ podemos trabajar en ZF con bolas de radios tomados de una familia numerable. Otra cosa es extraer un punto de cada intersección no vacía. Para un conjunto enumerado o un abierto disponemos de procedimientos específicos. En el criterio de frontera podemos aprovechar la densidad indicada a ambos lados. En el caso general hemos mantenido explícita la hipótesis de elección de las recíprocas. Para estudiar la densidad de los racionales nos bastarán la definición de adherencia y la incrustación racional.
+
+[Demostraciones de §15.8 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C15.md#s15-8)

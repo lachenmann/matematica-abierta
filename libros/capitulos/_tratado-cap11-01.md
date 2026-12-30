@@ -359,3 +359,5 @@ a\sim_C b
 $$
 
 De ello nos ocuparemos en la sección siguiente.
+
+[Demostraciones de §11.1 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C11.md#s11-1)

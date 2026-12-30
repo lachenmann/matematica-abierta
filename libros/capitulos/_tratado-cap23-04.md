@@ -225,3 +225,5 @@ La función límite $u(x)=0$ es integrable, pero $\int_0^1u=0$ por [Proposición
 **Lectura del contraejemplo.** Los triángulos se estrechan hacia el origen, de manera que cada punto fijo termina fuera de sus soportes; al mismo tiempo, su altura crece y su área permanece igual a uno. La convergencia puntual sólo detecta lo primero. La estimación uniforme de (23.4.8) impide lo segundo cuando existe convergencia uniforme.
 
 El error de integración se acota multiplicando el error uniforme por la longitud del intervalo. En un cociente incremental, en cambio, dividimos por una longitud que puede ser arbitrariamente pequeña. ¿Qué deberíamos controlar para pasar al límite en las derivadas?
+
+[Demostraciones de §23.4 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C23.md#s23-4)

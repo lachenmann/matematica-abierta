@@ -92,6 +92,8 @@ $$
 
 En consecuencia, $fg$ es derivable en $a$, y la unicidad de su derivada establece la fórmula anunciada. Los límites invocados son los límites de funciones del capítulo 16, no los de sucesiones ni ningún resultado global de diferenciación. $\square$
 
+Podemos reunir las reglas con la prolongación de §19.2. Si $f(x)-f(a)=(x-a)u(x)$ y $g(x)-g(a)=(x-a)v(x)$, para la suma sirve $u+v$ y para un múltiplo escalar sirve el mismo múltiplo de $u$. Para el producto sirve $u(x)g(x)+f(a)v(x)$. Esta expresión es continua en $a$ y allí vale $f'(a)g(a)+f(a)g'(a)$. Con $g=f$ obtenemos la regla del cuadrado. La distinción clásica de casos se concentra en la construcción inicial de las prolongaciones.
+
 **Lectura de la regla.** No es correcto escribir $(fg)'(a)=f'(a)g'(a)$. El incremento de un producto distribuye la variación entre sus dos factores; uno de ellos se conserva con su valor en el centro mientras el otro aporta su derivada. La continuidad del factor variable es exactamente lo que permite reemplazar $f(x)$ por $f(a)$ en el límite.
 
 ### Corolario 19.4.4 — Derivada del cuadrado de una función {#ta-i-19-4-4}
@@ -113,3 +115,5 @@ $$
 La constante $2$ es aquí la suma de dos unidades reales. No hemos supuesto ni construido una regla para potencias arbitrarias a partir de este caso particular. $\square$
 
 La suma y el producto se definían en todo $D$. En cuanto aparece un denominador, hace falta saber dónde se anula y si podemos mantenernos lejos de cero en una vecindad del punto.
+
+[Demostraciones de §19.4 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C19.md#s19-4)

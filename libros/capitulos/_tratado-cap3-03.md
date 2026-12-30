@@ -203,3 +203,5 @@ $$
 Para cada $(x,y)\in\mathbb Q\times\mathbb Q$ quedan determinados primero $-y$ y luego la suma de $x$ con $-y$. La sustracción es, pues, una función de $\mathbb Q\times\mathbb Q$ en $\mathbb Q$.
 
 *Consulta* · [suma racional](../otros/tratado-de-analisis-glosario.md#gl-suma-racional) · [cero racional](../otros/tratado-de-analisis-glosario.md#gl-cero-racional) · [opuesto racional](../otros/tratado-de-analisis-glosario.md#gl-opuesto-racional) · [sustracción racional](../otros/tratado-de-analisis-glosario.md#gl-sustraccion-racional)
+
+[Demostraciones de §3.3 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C03.md#s3-3)

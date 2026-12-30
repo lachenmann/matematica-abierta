@@ -81,7 +81,9 @@ Edición A4 en blanco y negro, compuesta en Palatino, Optima y Euler.
 
 [Concordancia con Lean](tratado-de-analisis-concordancia.zip){download="tratado-de-analisis-concordancia.zip"}
 
-La primera tabla permite buscar un resultado por su número. La segunda parte de una declaración de Lean y distingue las referencias del libro, las dependencias de las pruebas y las relaciones temáticas.
+La descarga incluye el índice en ambos sentidos y el lector *Demostraciones.html*. Abra el lector para comparar cada una de las 830 demostraciones con las declaraciones de Lean, sus hipótesis y sus pruebas. Las notas sobre los pasos auxiliares se leen en los capítulos correspondientes.
+
+[Formalización y verificación en PowerShell](https://github.com/lachenmann/tratado-analisis-lean)
 
 :::
 
@@ -129,7 +131,9 @@ $$
 \texttt{TA-PRF-00211}.
 $$
 
-Los dos primeros designan una definición y un teorema. El tercero designa una prueba. La concordancia que acompaña al volumen permite pasar del número de una entrada a las declaraciones de Lean relacionadas con ella y recorrer el camino inverso.
+Los dos primeros designan una definición y un teorema. El tercero designa una prueba. La concordancia que acompaña al volumen permite pasar del número de una entrada a las declaraciones de Lean relacionadas con ella y recorrer el camino inverso. Para comparar una demostración con su versión formal, busquemos primero dónde se introduce cada hipótesis. Una afirmación sobre un intervalo puede exigir extremos distintos. Una construcción que asigna un objeto a cada índice puede requerir una regla de elección. En ambos casos, omitir una condición cambia lo que se ha demostrado.
+
+En varios argumentos una distinción de casos se apoya en el principio del tercero excluido. Lean lo recibe como hipótesis explícita en esas pruebas. Conviene distinguirlo de la elección numerable de reales, que se supone de modo condicional en seis demostraciones de los capítulos 15 a 18.
 
 Una sola línea puede reunir la existencia de una función, su unicidad y la regla que da sus valores. En Lean cada afirmación puede requerir un lema distinto. También hay pruebas que siguen caminos diferentes. Compárense las dos que identifican la raíz positiva de dos en el capítulo 7.
 

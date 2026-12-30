@@ -53,6 +53,8 @@ El número de cada lado, cuando existe, es único; los dos valores no tienen por
 
 Apliquemos [Proposición 16.5.4](tratado-de-analisis-capitulo-16-limites-de-funciones.md#ta-i-16-5-4) a la función $q_{f,a}:D_a\to\mathbb R$. Sus dominios laterales relativos a $a$ son exactamente $D_a^-$ y $D_a^+$, pues $a$ ya está excluido. En el lado izquierdo, $0<a-x<\delta$ equivale a $x\in D_a^-$ y $0<|x-a|<\delta$; la equivalencia derecha se obtiene sustituyendo $a-x$ por $x-a$. La caracterización de límites laterales da las dos condiciones anunciadas, sin evaluar el cociente en $a$. Para cada lado activo, [Teorema 16.1.4](tratado-de-analisis-capitulo-16-limites-de-funciones.md#ta-i-16-1-4) aplicado a la correspondiente restricción del cociente garantiza que dos valores de límite necesariamente coinciden. No existe razón para identificar entre sí los límites de dos funciones restringidas a dominios distintos. $\square$
 
+La unicidad de cada derivada lateral procede de §16.5.4 aplicada al cociente incremental en el lado correspondiente. Se hereda así el uso formal del tercero excluido en la unicidad, sin comparar todavía los dos lados.
+
 ### Notación 19.8.3 — Derivadas laterales {#ta-i-19-8-3}
 
 Si existe la derivada del lado indicado, la designamos por $f'_-(a)$ o $f'_+(a)$, respectivamente. Los subíndices $-$ y $+$ describen la dirección de aproximación, no el signo del número obtenido: ambas derivadas pueden ser positivas, negativas o nulas. Si un lado no acumula, no se le asigna derivada ni un símbolo con valor ficticio. Esas notaciones se refieren siempre al dominio de la función $f:D\to\mathbb R$ en cuestión.
@@ -102,6 +104,8 @@ $$
 
 pertenecen a $[a,b]$ y acreditan acumulación en ambos lados de $c$. Aplicar los tres casos de [Teorema 19.8.4](tratado-de-analisis-capitulo-19-diferenciacion.md#ta-i-19-8-4) a esos dominios demuestra todas las equivalencias. Las fórmulas proporcionan un testigo para el radio fijado; no construyen una selección infinita. $\square$
 
+La demostración formal reúne los tres casos mediante el criterio de los lados en que hay acumulación, que usa el tercero excluido. En el primer extremo solo cuenta la derecha. En el segundo solo cuenta la izquierda. En el interior cuentan ambos lados y se exige que sus pendientes coincidan.
+
 ### Proposición 19.8.6 — Una derivada lateral implica continuidad desde ese lado {#ta-i-19-8-6}
 
 Si $f:D\to\mathbb R$ posee derivada derecha en $a\in D$, entonces la restricción de $f$ al conjunto $E_+:=\{a\}\cup D_a^+$ es continua en $a$ y, en particular,
@@ -116,6 +120,8 @@ La afirmación simétrica vale para la derivada izquierda y $E_-:=\{a\}\cup D_a^
 **Demostración.**
 
 Consideremos el lado derecho; el otro es simétrico. La definición de derivada lateral incluye $a\in\operatorname{Acc}(D_a^+)$. Por inclusión, $a\in\operatorname{Acc}(E_+)$ y $a\in E_+$. La restricción $F:=f\upharpoonright E_+:E_+\to\mathbb R$ existe con ese dominio y codominio. Para $x\in E_+\setminus\{a\}=D_a^+$ se tiene $F(x)=f(x)$ y $F(a)=f(a)$, de modo que $q_{F,a}(x)=q_{f,a}(x)$. El límite lateral que define la derivada derecha es, por tanto, exactamente el límite del cociente incremental de $F$ sobre todo su dominio perforado. [Definición 19.1.3](tratado-de-analisis-capitulo-19-diferenciacion.md#ta-i-19-1-3) afirma que $F$ es derivable en $a$; [Teorema 19.2.1](tratado-de-analisis-capitulo-19-diferenciacion.md#ta-i-19-2-1) da su continuidad relativa a $E_+$. Desarrollar la definición de continuidad para $x>a$ produce la desigualdad del enunciado. No se ha restringido una derivada bilateral supuesta: la derivabilidad de $F$ procede únicamente del límite lateral disponible. $\square$
+
+El argumento se aplica a la función restringida al lado considerado con su extremo incluido. El paso a la continuidad emplea allí el teorema de continuidad de una función derivable, con el tercero excluido que recibe su prueba formal. No hace falta una derivada en el lado opuesto.
 
 ### Proposición 19.8.7 — Dos pendientes laterales distintas y efecto de la restricción {#ta-i-19-8-7}
 
@@ -140,4 +146,8 @@ Para cada $\varepsilon>0$, el radio $\delta=1$ comprueba ambas condiciones de [P
 
 Sobre $E=[0,1]$ la misma función satisface $F(x)=x$ para todo $x\in E$. La función identidad $i:\mathbb R\to\mathbb R$ es derivable en cero y $i'(0)=1$ por [Proposición 19.1.6](tratado-de-analisis-capitulo-19-diferenciacion.md#ta-i-19-1-6). Como $0\in\operatorname{Acc}(E)$ (testigos $\min\{r,1\}/2$), [Proposición 19.5.2](tratado-de-analisis-capitulo-19-diferenciacion.md#ta-i-19-5-2) establece que $i\upharpoonright E$ es derivable en cero y conserva la derivada $1$. Las funciones $F$ e $i\upharpoonright E$ tienen dominio, codominio y valores idénticos: son iguales como funciones tipadas por [Proposición 0.6.3](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-igualdad-funciones). Así $F'(0)=1$. Pero $F:E\to\mathbb R$ y $f:\mathbb R\to\mathbb R$ tienen dominios distintos; la derivabilidad de la primera no se transmite a la segunda. $\square$
 
+Si hubiera una derivada bilateral en cero, su valor coincidiría a la vez con $-1$ y con $1$. Esta contradicción usa la reconstrucción bilateral y la unicidad lateral, que en las pruebas formales reciben el tercero excluido.
+
 Supongamos que una función derivable alcanza un máximo en un punto interior. A la izquierda y a la derecha, los incrementos del argumento tienen signos opuestos y los de la función son en ambos casos menores o iguales a cero. ¿Qué valor puede tener el límite común de los dos cocientes?
+
+[Demostraciones de §19.8 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C19.md#s19-8)

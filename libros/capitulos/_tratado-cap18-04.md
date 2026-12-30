@@ -109,3 +109,5 @@ La equivalencia entre (1) y (2) es el teorema de Heine–Borel [Teorema 18.3.4](
 **Alcance exacto.** En ZF con lógica clásica, el tratado dispone ya de $K$ compacto $\Rightarrow$ $K$ secuencialmente compacto y de cerrado y acotado $\Leftrightarrow$ compacto. La recíproca secuencial establecida en esta sección tiene una hipótesis explícita adicional. No es correcto omitirla al citar el teorema ni trasladar sin prueba una equivalencia topológica familiar a nuestro marco fundacional. La diferencia aparece al intentar construir, a partir de una condición existencial en cada vecindad o en cada región lejana, una *sola sucesión de testigos*.
 
 Volvamos a las cubiertas. Para estudiar la imagen de un compacto podemos traer cada abierto de la cubierta al dominio mediante su preimagen. Así podremos aprovechar la continuidad sin recurrir a la equivalencia secuencial ni a $\mathrm{CC}(\mathbb R)$.
+
+[Demostraciones de §18.4 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C18.md#s18-4)

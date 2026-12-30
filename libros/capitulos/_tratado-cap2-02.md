@@ -78,3 +78,5 @@ $$
 En particular, $[(a,b)]=[(a+t,b+t)]$ para todo natural $t$. Una misma clase admite, pues, distintas descripciones. Al definir la suma tendremos que comprobar que el resultado es el mismo cualquiera que sea la descripción de cada sumando.
 
 *Consulta* · [número entero](../otros/tratado-de-analisis-glosario.md#gl-numero-entero) · [clase entera](../otros/tratado-de-analisis-glosario.md#gl-clase-entera)
+
+[Demostraciones de §2.2 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C02.md#s2-2)

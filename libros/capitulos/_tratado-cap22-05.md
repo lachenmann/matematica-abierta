@@ -162,3 +162,5 @@ Para (b), la función afín $\varphi:[0,1]\to[0,1]$ tiene derivada interior $-1$
 **Nota de fuentes.** Jacob y Evans, *A Course in Analysis*, vol. I (2015), cap. 13, teorema 13.7, p. 186, ofrecen una versión clásica del cambio de variable para una integranda continua y un cambio diferenciable con derivada continua; el teorema 13.12, p. 188, introduce una formulación alternativa con inversión de un cambio estrictamente monótono. Estas localizaciones se han cotejado en la extracción textual del ejemplar bibliográfico. La demostración precedente es propia: separa integrabilidad de continuidad de la derivada, considera los valores intermedios extremos mediante Fermat y Lipschitz y no exige monotonía ni una inversa.
 
 Para escoger entre varias primitivas basta prescribir su valor en un punto del intervalo. La acumulada ya nos ofrece una elección natural al tomar como referencia el extremo inferior.
+
+[Demostraciones de §22.5 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C22.md#s22-5)

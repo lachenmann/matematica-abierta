@@ -95,6 +95,8 @@ En cada caso, cuando existe, el límite lateral es único.
 
 Para $x\in D$, la desigualdad $0<a-x<\delta$ equivale a $x<a$ y $0<|x-a|<\delta$: si $x<a$, entonces $|x-a|=a-x$. Así, cuantificar sobre $x\in D$ bajo $0<a-x<\delta$ equivale exactamente a cuantificar sobre $x\in D_a^-$ bajo la condición perforada de [Definición 16.1.2](tratado-de-analisis-capitulo-16-limites-de-funciones.md#ta-i-16-1-2). En $D_a^-$ la restricción coincide punto por punto con $f$, y la hipótesis de acumulación garantiza que la notación del límite no es vacua. Esto prueba la equivalencia izquierda. Para la derecha usamos $|x-a|=x-a$ cuando $x>a$ y repetimos las dos implicaciones. La unicidad se deduce aplicando [Teorema 16.1.4](tratado-de-analisis-capitulo-16-limites-de-funciones.md#ta-i-16-1-4) a cada función restringida sobre su dominio lateral, cuya acumulación se exigió expresamente. ∎
 
+Para obtener la unicidad lateral basta aplicar la unicidad del límite a la restricción correspondiente. La prueba formal hereda de ese resultado el uso del tercero excluido. Las dos formulaciones con tolerancias se obtienen directamente al precisar de qué lado puede estar el argumento.
+
 La escritura $x\to a^-$ no indica una sucesión particular. El criterio contiene un cuantificador universal sobre todos los argumentos admisibles del lado respectivo y no invoca la recíproca secuencial condicional de §16.2.
 
 ### Teorema 16.5.5 — Reconstrucción bilateral cuando ambos lados acumulan {#ta-i-16-5-5}
@@ -128,6 +130,8 @@ La acumulación bilateral requerida para hablar del límite ordinario se sigue d
 **Bilateral $\Rightarrow$ laterales.** Supongamos que el límite bilateral es $L$ y fijemos $\varepsilon>0$. Sea $\delta>0$ un radio que controla todos los $x\in D$ con $0<|x-a|<\delta$. Toda entrada que cumpla $0<a-x<\delta$ es uno de esos puntos; por tanto satisface $|f(x)-L|<\varepsilon$. El mismo argumento se aplica a $0<x-a<\delta$. Por las caracterizaciones de [Proposición 16.5.4](tratado-de-analisis-capitulo-16-limites-de-funciones.md#ta-i-16-5-4), ambos límites laterales valen $L$.
 
 **Laterales $\Rightarrow$ bilateral.** Supongamos ambos límites laterales iguales a $L$ y fijemos $\varepsilon>0$. Obtenemos radios $\delta_->0$ y $\delta_+>0$ correspondientes a las dos caracterizaciones. Tomemos $\delta:=\min\{\delta_-,\delta_+\}>0$. Si $x\in D$ y $0<|x-a|<\delta$, entonces $x\ne a$ y se cumple exactamente una alternativa. Si $x<a$, tenemos $0<a-x<\delta_-$ y la estimación izquierda da $|f(x)-L|<\varepsilon$. Si $x>a$, se aplica la derecha. Como el punto $x$ fue arbitrario, la misma $\delta$ verifica la definición bilateral. ∎
+
+En Lean se prueba primero el criterio de §16.5.6 y se obtiene esta equivalencia como caso particular. El criterio general emplea el tercero excluido al distinguir los lados activos. Aquí las dos hipótesis de acumulación ya fijan el resultado de esa distinción.
 
 > **Consecuencia inmediata.** Si existen ambos límites laterales pero sus valores son distintos, el límite bilateral no existe: de existir, el teorema lo identificaría con cada uno y la unicidad lateral obligaría a que coincidieran.
 
@@ -177,6 +181,8 @@ Cuando coinciden, el límite común es el bilateral. Esta afirmación vale aunqu
 
 Si existe un límite bilateral $L$, [Teorema 16.5.5](tratado-de-analisis-capitulo-16-limites-de-funciones.md#ta-i-16-5-5) proporciona los dos límites laterales iguales a $L$. La unicidad lateral de [Proposición 16.5.4](tratado-de-analisis-capitulo-16-limites-de-funciones.md#ta-i-16-5-4) implica $L_-=L=L_+$. Inversamente, si $L_-=L_+=L$, aplicamos la otra implicación de [Teorema 16.5.5](tratado-de-analisis-capitulo-16-limites-de-funciones.md#ta-i-16-5-5) y obtenemos el límite bilateral $L$. Todas las desigualdades definitorias son perforadas y, por [Proposición 16.1.5](tratado-de-analisis-capitulo-16-limites-de-funciones.md#ta-i-16-1-5), un cambio exclusivamente en $f(a)$ no altera la conclusión. ∎
 
+Cuando ambas ramas son constantes, de valores $0$ y $2$, los límites laterales son distintos. Ni siquiera una modificación arbitraria en el punto de salto puede igualarlos. La construcción formal de las ramas distingue los casos mediante el tercero excluido y la incompatibilidad se deduce de la unicidad lateral.
+
 **Ejemplo: dos ramas incompatibles.** En $D=\mathbb R$, definamos
 
 $$
@@ -196,3 +202,5 @@ $$
 Como $0\ne2$, el límite bilateral no existe. Modificar $f(0)$ no puede resolverlo: el obstáculo está en las dos ramas perforadas y no en el valor central. No hemos definido todavía «continuidad» ni una clasificación general de sus discontinuidades; esas nociones quedan para el Capítulo 17.
 
 Hemos distinguido formalmente las dos direcciones del orden, exigido acumulación antes de definir cada límite lateral y determinado cómo recomponer el límite sobre cualquier dominio. La siguiente sección, §16.6, tratará límites infinitos y límites cuando el argumento crece sin cota, mediante relaciones cuantificadas y conjuntos de aproximación explícitos, sin añadir $+\infty$ ni $-\infty$ como elementos ordinarios de $\mathbb R$ ni anticipar continuidad.
+
+[Demostraciones de §16.5 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C16.md#s16-5)

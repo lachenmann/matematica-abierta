@@ -352,3 +352,5 @@ La multiplicación por el factor positivo $(1+1)^{-1}$ conserva ambas desigualda
 Así se explica que podamos intercalar un elemento entre dos elementos distintos sin saber todavía si el cuerpo es arquimediano o completo. El punto medio pertenece al cuerpo en el que hemos hecho el cálculo. ¿En qué condiciones habrá entre los dos extremos un elemento del subcuerpo primo?
 
 *Consulta* · [cuerpo ordenado](../otros/tratado-de-analisis-glosario.md#gl-cuerpo-ordenado) · [aplicación canónica de numerales naturales](../otros/tratado-de-analisis-glosario.md#gl-numerales-naturales-cuerpo-ordenado) · [subcuerpo](../otros/tratado-de-analisis-glosario.md#gl-subcuerpo) · [subcuerpo primo](../otros/tratado-de-analisis-glosario.md#gl-subcuerpo-primo)
+
+[Demostraciones de §4.1 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C04.md#s4-1)

@@ -110,6 +110,8 @@ Recíprocamente, supongamos (2) y fijemos $\varepsilon>0$. Tomemos el umbral $N$
 
 > **Hipótesis utilizadas.** La implicación «serie convergente $\Rightarrow$ bloques pequeños» utiliza sólo «convergente $\Rightarrow$ Cauchy», sin completitud. Para la recíproca importamos la completitud de $\mathbb R$ ya encapsulada en [Corolario 13.8.8](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-8-8) y su lógica clásica declarada. No usamos Choice: el criterio afirma un umbral por tolerancia, no una selección global de umbrales. Tampoco obtenemos un módulo computable de convergencia.
 
+Para aplicar este criterio a una serie dada por su grafo, se evalúan las sumas parciales en dos índices. Al restar sus valores desaparece el prefijo común y queda exactamente el bloque de términos que controla el criterio.
+
 ### Teorema 14.2.4 — Condición necesaria de convergencia: el término general tiende a cero {#ta-i-14-2-4}
 
 Si la serie de términos $a=(a_n)$ converge, entonces
@@ -155,6 +157,8 @@ Si $a_n$ no converge a cero, entonces la serie $\sum_{k=0}^{\infty}a_k$ diverge.
 **Demostración.**
 
 Si la serie convergiera, [Teorema 14.2.4](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-2-4) implicaría $a_n\to0$, en contradicción con la hipótesis. Para la segunda afirmación, si además $a_n\to\ell$ y la serie convergiera, la unicidad del límite [Teorema 13.3.5](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-3-5) produciría $\ell=0$, contra $\ell\ne0$. ∎
+
+Si sabemos que los términos convergen a $L\ne0$, la unicidad del límite excluye que converjan también a cero. Esta segunda aplicación del criterio hereda la hipótesis de tercero excluido de la prueba de unicidad usada en Lean. La primera aplicación, por contraposición de la condición necesaria, prescinde de ella.
 
 Por ejemplo, recuperamos inmediatamente la divergencia de la serie de términos constantes iguales a $1_{\mathbb R}$, ya mostrada en §14.1. El corolario permite detectarla mirando los términos. No debemos, sin embargo, invertir esta regla lógica: para decidir si una sucesión de términos que sí tiende a cero genera una serie convergente, necesitamos información adicional.
 
@@ -293,3 +297,5 @@ pues la suma del bloque es al menos $\eta>0$. Esto contradice la condición de C
 > **Alcance.** La prueba no usa logaritmos, potencias naturales generales, el criterio de comparación ni la condensación de Cauchy; todos ellos quedan fuera de esta unidad. Los recíprocos de numerales y la arquimedianidad se importan de [Lema 13.10.2](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-10-2). No se presupone una suma infinita real para la serie armónica: precisamente demostramos que no existe.
 
 La sección nos deja una distinción operacional: la convergencia de una serie es una propiedad de sus sumas parciales; el criterio de Cauchy la mide mediante bloques enteros; y la anulación del término general es sólo una consecuencia necesaria. El siguiente apartado podrá estudiar series geométricas a partir de identidades finitas, sin confundir una fórmula para sumas parciales con una suma infinita ya existente.
+
+[Demostraciones de §14.2 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C14.md#s14-2)

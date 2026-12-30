@@ -127,3 +127,5 @@ Si $(f_n)$ es uniformemente de Cauchy en $E$, el mismo $N$ de (23.2.1) satisface
 Recíprocamente, fijemos $\varepsilon>0$. Las dos condiciones proporcionan dos índices $N_A,N_B\in\mathbb N$. Pongamos $N:=\max\{N_A,N_B\}$. Para $n,m\ge N$ y $x\in E=A\cup B$, se tiene $x\in A$ o $x\in B$; en el primer caso aplicamos el umbral $N_A$ y en el segundo $N_B$. En ambos casos $|f_n(x)-f_m(x)|<\varepsilon$, independientemente de $x$. Hemos demostrado la equivalencia de Cauchy. Aplicando [Teorema 23.2.4](tratado-de-analisis-capitulo-23-sucesiones-y-series-de-funciones.md#ta-i-23-2-4) a $E$, a $A$ y a $B$ se deduce la última afirmación. Sólo se combinaron dos testigos mediante un máximo finito, no una familia infinita de elecciones. $\square$
 
 El criterio de Cauchy nos ha dado una función límite. Si los términos son continuos, podemos estudiar su continuidad eligiendo un solo término que aproxime bien al límite en todo el dominio.
+
+[Demostraciones de §23.2 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C23.md#s23-2)

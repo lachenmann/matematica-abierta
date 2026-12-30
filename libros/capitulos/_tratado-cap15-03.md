@@ -141,6 +141,8 @@ En efecto, un real está fuera de $[a,b]$ precisamente cuando es menor que $a$ o
 
 De modo idéntico, $\mathbb R\setminus\{a\}=L_a\cup R_a$, abierto, luego $\{a\}$ es cerrado. Su falta de apertura ya fue demostrada en [Proposición 15.2.9](tratado-de-analisis-capitulo-15-topologia-de-la-recta-real.md#ta-i-15-2-9). Por último, $\varnothing$ y $\mathbb R$ son abiertos por [Teorema 15.2.7](tratado-de-analisis-capitulo-15-topologia-de-la-recta-real.md#ta-i-15-2-7) y cerrados por [Teorema 15.3.7](tratado-de-analisis-capitulo-15-topologia-de-la-recta-real.md#ta-i-15-3-7). ∎
 
+Para un punto $z$ del complemento de $[a,b]$, la prueba formal distingue clásicamente si $z<a$. De no ser así, $a\le z$ y la exclusión de $z$ obliga a que $b<z$. En cada caso la distancia al extremo correspondiente da un radio positivo que mantiene la bola en el complemento. Al tomar $a=b$ obtenemos la cerradura de un conjunto de un punto.
+
 > **Advertencia terminológica.** No hay contradicción en que un conjunto sea abierto y cerrado a la vez. Tampoco hay contradicción en que no sea ninguno de los dos: las definiciones se aplican independientemente al conjunto y a su complemento.
 
 ### Proposición 15.3.10 — Un conjunto que no es ni abierto ni cerrado {#ta-i-15-3-10}
@@ -206,3 +208,5 @@ Así $\bigcup_{r\in I}F_r=\mathbb R\setminus\{a\}$. Esta unión no es cerrada: s
 > **Balance conceptual.** La dualidad entre abiertos y cerrados fija exactamente la forma de sus leyes: uniones arbitrarias e intersecciones finitas para abiertos; intersecciones arbitrarias y uniones finitas para cerrados. Ni la palabra «abierto» ni la palabra «cerrado» se deducen de incluir o excluir individualmente un punto.
 
 El siguiente paso consistirá en estudiar los puntos cuya toda vecindad encuentra al conjunto. Esa condición —distinta de ser interior o exterior— permitirá introducir la adherencia y construir la clausura sin circularidad en §15.4.
+
+[Demostraciones de §15.3 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C15.md#s15-3)

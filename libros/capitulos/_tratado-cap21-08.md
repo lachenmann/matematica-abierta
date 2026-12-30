@@ -158,3 +158,5 @@ $$
 El encierro de la integral da $J\le b-c+h$. Si $J>b-c$, elijamos el único real explícito $h:=\frac12\min\{c-a,J-(b-c)\}>0$; entonces $h<c-a$ y $h<J-(b-c)$, de modo que $J\le b-c+h<J$, contradicción. Por totalidad del orden, $J\le b-c$. Combinando con la cota inferior concluimos (21.8.9), sin recurrir a primitivas, a sumas etiquetadas ni a un teorema de paso al límite. $\square$
 
 En cada subintervalo hemos usado dos números, el ínfimo y el supremo de los valores de la función. ¿Cuánta información perderíamos si tomáramos un solo valor en un punto elegido dentro de cada celda?
+
+[Demostraciones de §21.8 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C21.md#s21-8)

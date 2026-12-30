@@ -482,3 +482,5 @@ Como $z$ era arbitrario, la imagen entera está contenida en $P_F$. ∎
 El corolario no afirma que la imagen de $\mathbb Z$ sea ya todo $P_F$. En general no lo es: el subcuerpo primo debe ser también cerrado bajo el inverso de cada elemento no nulo. La etapa que falta consiste precisamente en añadir a la copia entera todas las fracciones determinadas por esos inversos.
 
 Podemos volver a las fracciones de $\mathbb Q$ del capítulo 3. Demostraremos que la única copia canónica de $\mathbb Q$ en el cuerpo ordenado tiene por imagen exactamente $P_F$.
+
+[Demostraciones de §12.1 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C12.md#s12-1)

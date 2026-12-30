@@ -48,6 +48,8 @@ Por [Proposición 1.4.7](tratado-de-analisis-capitulo-1-los-numeros-naturales.md
 
 Llamamos **forma normal con signo** a la representación obtenida. Aunque el par de partida pueda variar, la alternativa y, cuando corresponde, el natural no nulo quedan determinados por la clase.
 
+Para escribir la forma negativa basta comprobar que $(0,n)$ pertenece a $\mathbb N\times\mathbb N$. Su clase, por tanto, es un entero. Si $n=0$ las dos formas con signo dan la misma clase.
+
 ### Proposición 2.8.2 — $0_{\mathbb Z}\neq1_{\mathbb Z}$ {#ta-cero-uno-enteros-distintos}
 
 El cero y la unidad de $\mathbb Z$ son distintos.
@@ -98,3 +100,5 @@ El anillo conmutativo $\mathbb Z$ es un dominio de integridad.
 Por [Teorema 2.6.3](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-anillo-conmutativo-enteros), $\mathbb Z$ es un anillo conmutativo con unidad. Por [Proposición 2.8.2](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-cero-uno-enteros-distintos), su unidad es distinta de cero. Por [Proposición 2.8.3](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-ausencia-divisores-cero-enteros), un producto solo se anula si se anula alguno de los factores. Estas son las condiciones de [Convención 2.6.2](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-terminologia-algebraica). ∎
 
 *Consulta* · [forma normal con signo](../otros/tratado-de-analisis-glosario.md#gl-forma-normal-signo) · [dominio de integridad](../otros/tratado-de-analisis-glosario.md#gl-dominio-integridad)
+
+[Demostraciones de §2.8 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C02.md#s2-8)

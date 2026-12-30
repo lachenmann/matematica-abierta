@@ -224,3 +224,5 @@ El intervalo $(a,b)$ era arbitrario. Por [Teorema 15.9.2](tratado-de-analisis-ca
 En cada intervalo abierto no vacío hemos podido encontrar un racional y un irracional. El argumento se aplica al intervalo que nos den, sin tener que elegir de una vez puntos para toda una familia de intervalos.
 
 En el capítulo siguiente estudiaremos qué ocurre con los valores de una función cerca de un punto. Importará que encontremos puntos del dominio distintos del centro por pequeño que sea el intervalo. Es precisamente lo que nos garantiza la acumulación.
+
+[Demostraciones de §15.9 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C15.md#s15-9)

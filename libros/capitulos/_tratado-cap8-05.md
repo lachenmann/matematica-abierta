@@ -166,3 +166,7 @@ Esto demuestra la afirmación. ∎
 > Por tanto un módulo computable de convergencia induce un módulo computable de Cauchy.
 >
 > **Elección.** Para una precisión racional positiva arbitraria $\varepsilon$ construimos canónicamente $\eta=\varepsilon/s$ y extraemos de la hipótesis de convergencia un testigo $N$ para esa precisión. No se selecciona simultáneamente una familia de índices y no interviene el axioma de elección.
+
+Podemos leer la demostración como una regla para transformar módulos. Si $M$ es un módulo de convergencia, la función $\varepsilon\mapsto M(\varepsilon/2)$ es un módulo de Cauchy. La misma cola sirve para comparar cada uno de los dos términos con el límite.
+
+[Demostraciones de §8.5 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C08.md#s8-5)

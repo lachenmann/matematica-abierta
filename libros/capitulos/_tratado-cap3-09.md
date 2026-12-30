@@ -29,6 +29,8 @@ $$
 0_{\mathbb Q}<1_{\mathbb Q}<2_{\mathbb Q}.
 $$
 
+El segundo sucesor de cero pertenece a $\omega$ por dos aplicaciones de la clausura por sucesor. De ahí que podamos tomar su imagen primero en los enteros y luego en los racionales.
+
 ### Definición 3.9.2 — Paridad natural {#ta-paridad-natural}
 
 Un natural $n$ es **par** si existe $k\in\mathbb N$ tal que $n=2k$. Es **impar** si existe $k\in\mathbb N$ tal que $n=2k+1$.
@@ -263,3 +265,5 @@ Por tricotomía, $x\leq s-h$. Esto vale para todo $x\in S_2$, de modo que $s-h$ 
 Quedan excluidas las dos posibilidades. Por tanto, $S_2$ carece de supremo en $\mathbb Q$. ∎
 
 *Consulta* · [paridad natural](../otros/tratado-de-analisis-glosario.md#gl-paridad-natural)
+
+[Demostraciones de §3.9 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C03.md#s3-9)

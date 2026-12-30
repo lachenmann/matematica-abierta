@@ -126,6 +126,8 @@ Si los dos factores son positivos, [Proposición 6.4.5](tratado-de-analisis-capi
 
 Si los signos son opuestos, se sustituye el factor negativo por su opuesto. Los dos factores del producto interior son entonces positivos y su producto es una cortadura positiva. El opuesto de esta última es una cortadura negativa por [Lema 6.5.3](tratado-de-analisis-capitulo-6-aritmetica-de-las-cortaduras.md#ta-i-6-5-3). Esto da la clausura y el signo en las cinco filas. ∎
 
+Antes de comprobar las propiedades de orden del producto hay una comprobación de dominio. El producto de las magnitudes es un conjunto de racionales. Si hay que tomar su opuesto, la construcción de §6.3 vuelve a producir un conjunto de racionales. El mismo conjunto ambiente sirve en todos los casos de signo.
+
 ### Definición 6.5.6 — Multiplicación de Dedekind {#ta-i-6-5-6}
 
 Escribamos $D=\mathbb R_D$. Por separación en $(D\times D)\times D$ formamos
@@ -209,3 +211,5 @@ $$
 $$
 
 ∎
+
+[Demostraciones de §6.5 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C06.md#s6-5)

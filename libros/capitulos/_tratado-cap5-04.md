@@ -106,4 +106,8 @@ En efecto, dada la primera inclusión, la inversa implicaría la igualdad por do
 
 Queda por comprobar que, al comparar las secciones inferiores de dos racionales por inclusión, recuperamos precisamente el orden que ya teníamos en $\mathbb Q$.
 
+Un testigo del fallo de $\alpha\subseteq\beta$ es un racional $r\in\alpha$ con $r\notin\beta$. Si solo conocemos la negación de la inclusión, el paso a ese testigo usa la negación clásica del cuantificador universal.
+
 *Consulta* · [orden de Dedekind](../otros/tratado-de-analisis-glosario.md#gl-orden-dedekind)
+
+[Demostraciones de §5.4 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C05.md#s5-4)

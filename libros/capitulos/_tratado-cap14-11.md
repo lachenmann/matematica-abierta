@@ -230,3 +230,5 @@ La serie armónica de términos no negativos diverge ([Proposición 14.2.7](trat
 El criterio de Leibniz completa un segundo mecanismo de convergencia junto a la convergencia absoluta: una serie puede converger por cancelación controlada, aunque la serie de magnitudes diverja. La cota del resto cuantifica esta cancelación sin presuponer una suma infinita de cola. Las permutaciones estudiadas en §14.10 no deben confundirse con una teoría general de agrupaciones consecutivas, que no hemos introducido.
 
 El último asunto pendiente concierne a los criterios de crecimiento: ¿qué podemos concluir si las raíces de los términos no tienen límite ordinario? El límite superior finito desarrollado para sucesiones acotadas permitirá formular una respuesta exacta.
+
+[Demostraciones de §14.11 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C14.md#s14-11)

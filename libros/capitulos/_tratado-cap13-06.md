@@ -587,3 +587,5 @@ $$
 Ninguno de estos resultados utiliza todavía la completitud de $\mathbb R$. Hasta aquí hemos estudiado qué propiedades debe tener un límite, suponiendo que ya existe.
 
 La situación cambia en la sección siguiente. Introduciremos sucesiones monótonas y preguntaremos cuándo el orden y la acotación bastan para producir un límite. Allí aparecerá por primera vez de manera esencial la completitud de $\mathbb R$ mediante supremos e ínfimos.
+
+[Demostraciones de §13.6 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C13.md#s13-6)

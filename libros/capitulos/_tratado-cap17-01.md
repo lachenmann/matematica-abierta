@@ -65,6 +65,8 @@ La condición $a\in D$ hace legítimo escribir $f(a)$; la acumulación hace leg�
 
 **Límite $\Rightarrow$ continuidad.** Supongamos $\lim_{\substack{x\to a\\x\in D}}f(x)=f(a)$ y fijemos $\varepsilon>0$. Por la definición del límite existe $\delta>0$ tal que, para todo $x\in D$ con $0<|x-a|<\delta$, se cumple $|f(x)-f(a)|<\varepsilon$. Consideremos ahora cualquier $x\in D$ con $|x-a|<\delta$. Si $x\ne a$, la desigualdad anterior se aplica. Si $x=a$, obtenemos directamente $|f(a)-f(a)|=0<\varepsilon$. Se han cubierto todos los elementos del dominio comprendidos en la bola completa; la misma $\delta$ acredita continuidad en $a$. ∎
 
+El paso del límite a la continuidad exige incluir el punto $a$ en la estimación. Se distingue si $x=a$ o $x\ne a$, como en §16.4.4. El tercero excluido figura en esta dirección del argumento formal. En la otra dirección basta restringir la estimación al entorno perforado.
+
 **Contraejemplo: existencia del límite sin continuidad.** Sea $D=\mathbb R$ y definamos
 
 $$
@@ -85,3 +87,5 @@ Para una función $f:D\to\mathbb R$ y un punto $a\in D$, la continuidad en $a$ s
 Por la lógica clásica del contrato fundacional, $a$ pertenece a $\operatorname{Acc}(D)$ o no pertenece. En el primer caso aplicamos las dos implicaciones del Teorema 17.1.4; en el segundo, la Proposición 17.1.3. No se escribe ningún límite fuera de la rama en que la acumulación lo hace legítimo. ∎
 
 En un punto de acumulación podemos comparar el límite con $f(a)$. En un punto aislado basta escoger, para cada $\varepsilon$, un $\delta$ que deje al centro solo en su vecindad relativa. ¿Qué ocurre entonces con una sucesión del dominio que converge a $a$? La respuesta nos servirá para distinguir las dos implicaciones del criterio secuencial y las hipótesis de su recíproca.
+
+[Demostraciones de §17.1 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C17.md#s17-1)

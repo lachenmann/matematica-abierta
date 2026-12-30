@@ -127,6 +127,8 @@ $$
 
 Esto demuestra que $g$ tiene límite $L$. La implicación inversa se obtiene con idéntico argumento intercambiando $f$ y $g$, ya que la igualdad puntual es simétrica. Si ambas funciones difieren a lo sumo en $a$, coinciden automáticamente para todo $x\in D$ con $x\ne a$ y, en particular, cumplen la hipótesis con cualquier $r>0$. ∎
 
+Consideremos la función que vale $1$ en cero y $0$ en los demás puntos. En su definición por casos, la versión formal usa el tercero excluido para distinguir $x=0$ de $x\ne0$. Una vez dada la función, la prueba del límite solo compara sus valores con los de la función nula en el dominio perforado.
+
 **Ejemplo de lectura.** Sea $D=\mathbb R$ y definamos $g:D\to\mathbb R$ por $g(0)=1$ y $g(x)=0$ para $x\ne0$. La función está bien definida por una regla funcional por casos, y $0\in\operatorname{Acc}(\mathbb R)$: dado $r>0$, el punto $r/(1+1)$ es real, distinto de cero y de valor absoluto menor que $r$. Para cualquier $\varepsilon>0$, podemos tomar $\delta=1$, pues $0<|x|<\delta$ implica $|g(x)-0|=0<\varepsilon$. Por consiguiente,
 
 $$
@@ -136,3 +138,7 @@ $$
 La misma comprobación vale para la función constante cero: los valores cercanos, y no el valor en el centro, deciden el límite.
 
 Probemos a examinar el límite mediante sucesiones. La implicación «límite funcional $\Rightarrow$ mismo límite a lo largo de toda sucesión del dominio que tienda a $a$ sin alcanzarlo» se desprende de la definición. Para invertirla en un dominio arbitrario habrá que averiguar cómo escoger los términos de una sucesión. Mantendremos explícita cualquier hipótesis de elección numerable `CC(\mathbb R)`.
+
+La restricción conserva el valor en cada punto que permanece en el dominio. Si además conserva todos los puntos del dominio original en alguna vecindad perforada del punto de estudio, las desigualdades que definen el límite son las mismas en ambos problemas para radios suficientemente pequeños.
+
+[Demostraciones de §16.1 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C16.md#s16-1)

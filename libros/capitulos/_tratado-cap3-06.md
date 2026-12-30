@@ -79,6 +79,8 @@ $$
 
 Para cada $q$ del dominio, la existencia de un representante proporciona un valor $r$ y la comparación de dos representantes demuestra su unicidad. Así, $\langle\mathbb Q_{\neq0},\mathbb Q_{\neq0},G\rangle$ es una función con la propiedad enunciada. Cualquier otra función con el mismo dominio, el mismo codominio y esa propiedad coincide con ella en cada $q$ y, por la proposición [0.6.3](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-igualdad-funciones), es la misma función. En esta construcción basta la existencia de un representante para cada argumento considerado por separado. ∎
 
+En el par $(b,a)$ que representa el recíproco de $a/b$, la nueva segunda coordenada es admisible precisamente porque $a\ne0$. Una vez fijado el par inicial, sus dos coordenadas fijan sin ambigüedad las del par invertido. Queda aparte la independencia del representante.
+
 ### Notación 3.6.4 — Recíproco {#ta-reciproco-racional}
 
 Llamamos **recíproco** de $q\in\mathbb Q_{\neq0}$ al racional
@@ -181,3 +183,5 @@ $$
 Por [Proposición 3.6.1](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-criterio-nulidad-fraccion), se tiene $ac=0_{\mathbb Z}$. Como en $\mathbb Z$ no hay divisores de cero ([Proposición 2.8.3](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-ausencia-divisores-cero-enteros)), resulta $a=0_{\mathbb Z}$ o $c=0_{\mathbb Z}$. Una nueva aplicación de [Proposición 3.6.1](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-criterio-nulidad-fraccion) da $x=0_{\mathbb Q}$ en el primer caso e $y=0_{\mathbb Q}$ en el segundo. ∎
 
 *Consulta* · [racionales no nulos](../otros/tratado-de-analisis-glosario.md#gl-racionales-no-nulos) · [recíproco racional](../otros/tratado-de-analisis-glosario.md#gl-reciproco-racional) · [división racional](../otros/tratado-de-analisis-glosario.md#gl-division-racional) · [cuerpo](../otros/tratado-de-analisis-glosario.md#gl-cuerpo)
+
+[Demostraciones de §3.6 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C03.md#s3-6)

@@ -138,3 +138,5 @@ $$
 Por [Proposición 2.6.1](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-leyes-multiplicativas-distributivas-enteros), la unidad multiplicativa se puede suprimir en ambos miembros. Resultaría $0_{\mathbb Z}=1_{\mathbb Z}$, en contradicción con [Proposición 2.8.2](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-cero-uno-enteros-distintos). ∎
 
 *Consulta* · [multiplicación racional](../otros/tratado-de-analisis-glosario.md#gl-multiplicacion-racional) · [unidad racional](../otros/tratado-de-analisis-glosario.md#gl-unidad-racional)
+
+[Demostraciones de §3.4 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C03.md#s3-4)

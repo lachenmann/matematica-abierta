@@ -117,3 +117,5 @@ $$
 ∎
 
 > **Independencia lógica de §11.7.** Para establecer la compatibilidad con $\mathbb Q$ bastan la traza racional y las propiedades de las dos incrustaciones. La prueba prescinde de [Teorema 11.7.6](tratado-de-analisis-capitulo-11-dedekind-y-cauchy.md#ta-i-11-7-6) y [Corolario 11.7.7](tratado-de-analisis-capitulo-11-dedekind-y-cauchy.md#ta-i-11-7-7).
+
+[Demostraciones de §11.8 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C11.md#s11-8)

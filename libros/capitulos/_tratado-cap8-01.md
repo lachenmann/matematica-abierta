@@ -320,3 +320,5 @@ $$
 Así quedan probadas las cuatro identidades. ∎
 
 *Consulta* · [función](../otros/tratado-de-analisis-glosario.md#gl-funcion)
+
+[Demostraciones de §8.1 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C08.md#s8-1)

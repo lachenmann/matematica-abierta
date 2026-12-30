@@ -69,3 +69,5 @@ $$
 no es intervalo y, por [Corolario 18.7.6](tratado-de-analisis-capitulo-18-compacidad-y-conexidad-en-la-recta.md#ta-i-18-7-6), no es conexo. No invertiremos indebidamente el teorema de preservación.
 
 Si el dominio es $[a,b]$, la compacidad nos da dos valores extremos y la conexidad nos da todos los valores comprendidos entre ellos. Podemos aplicar el mismo argumento al intervalo que une dos puntos cualesquiera del dominio original, siempre que esté contenido en él.
+
+[Demostraciones de §18.8 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C18.md#s18-8)

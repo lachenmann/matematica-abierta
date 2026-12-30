@@ -203,3 +203,5 @@ $$
 **Ausencia de monotonía.** Tomemos $A=\{a\}$ y $B=\mathbb R$. Ciertamente $A\subseteq B$, pero acabamos de demostrar $\partial A=\{a\}$ y $\partial B=\varnothing$. La inclusión $\partial A\subseteq\partial B$ es falsa. ∎
 
 Estos ejemplos muestran por qué «frontera» no significa «puntos exteriores» ni «puntos de acumulación»: la frontera de un singleton contiene a su centro, aunque [Proposición 15.5.9](tratado-de-analisis-capitulo-15-topologia-de-la-recta-real.md#ta-i-15-5-9) prueba que dicho singleton no tiene puntos de acumulación. Asimismo, un intervalo abierto y su versión cerrada tienen idéntica frontera, aun cuando difieren en la pertenencia de los extremos. Más adelante estudiaremos las leyes de la frontera bajo operaciones de conjuntos y su relación con otras caracterizaciones de proximidad; ninguna de ellas ha sido supuesta en esta unidad.
+
+[Demostraciones de §15.6 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C15.md#s15-6)

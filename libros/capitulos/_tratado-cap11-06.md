@@ -86,3 +86,5 @@ Por la definición de inyectividad [Definición 0.6.6](tratado-de-analisis-capit
 > es un criterio extensional de igualdad y una prueba de inyectividad. No proporciona un algoritmo que decida igualdad ni en $\mathbb R_C$ ni en $\mathbb R_D$.
 
 Queda por averiguar si toda cortadura pertenece a la imagen de $\Phi$.
+
+[Demostraciones de §11.6 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C11.md#s11-6)

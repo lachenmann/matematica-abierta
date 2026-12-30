@@ -192,3 +192,5 @@ $$
 Con un testigo $a_0\in A$ disponemos directamente del testigo $-a_0\in -A$. El mismo traslado de testigos sirve en la implicación de (1) a (2). Junto con las dos equivalencias ya demostradas en sus versiones positivas, esto prueba también la equivalencia de las cuatro formulaciones con testigos. ∎
 
 Estas equivalencias se han obtenido sin recurrir a sucesiones ni a límites. El estudio de las sucesiones monótonas, de las sucesiones de Cauchy y de los intervalos encajados cuyas longitudes tienden a cero requerirá que precisemos antes qué entendemos por convergencia.
+
+[Demostraciones de §4.7 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C04.md#s4-7)

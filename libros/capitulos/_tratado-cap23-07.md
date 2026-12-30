@@ -193,3 +193,5 @@ $$
 El criterio de comparación directa [Teorema 14.5.2](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-5-2) implicaría que la convergencia de $\sum M_k$ fuerza la convergencia de la serie armónica $\sum1/\nu_{\mathbb R}(k+1)$; esto contradice [Proposición 14.2.7](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-2-7). Por lo tanto, el criterio $M$ no es una caracterización de la convergencia absoluta uniforme, aunque siempre la garantiza cuando sus hipótesis se cumplen. $\square$
 
 En una serie de potencias la distancia al centro interviene en cada sumando. Al acotar esa distancia podremos comparar los términos con los de una serie geométrica y aplicar el criterio $M$. Primero tendremos que averiguar qué distancias admiten tal comparación.
+
+[Demostraciones de §23.7 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C23.md#s23-7)

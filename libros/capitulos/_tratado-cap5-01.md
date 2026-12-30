@@ -31,6 +31,8 @@ En efecto, $u=r$ daría $u\in\alpha$, y $u<r$ daría la misma conclusión por cl
 >
 > La cuarta condición afirma que para cada $r\in\alpha$ existe un elemento mayor en $\alpha$. No pide una función que elija simultáneamente tales elementos. En particular, al formularla no se usa el axioma de elección.
 
+En una cortadura $\alpha$ conviene distinguir los dos testigos que usaremos al acotar. Uno es un racional $p\in\alpha$. El otro es un racional $q\notin\alpha$. Para obtener el segundo a partir de $\alpha\ne\mathbb Q$ podemos razonar clásicamente por contradicción. Si todos los racionales pertenecieran a $\alpha$, tendríamos la igualdad excluida.
+
 ### Proposición 5.1.2 — Existencia del conjunto de todas las cortaduras {#ta-i-5-1-2}
 
 Existe un conjunto cuyos elementos son exactamente las cortaduras de Dedekind de $\mathbb Q$.
@@ -70,3 +72,5 @@ $$
 Llamaremos **real de Dedekind** a cada uno de sus elementos. Por ahora solo disponemos del conjunto subyacente. Aún hemos de definir su orden y sus operaciones y demostrar que tiene la propiedad del supremo.
 
 *Consulta* · [cortadura de Dedekind](../otros/tratado-de-analisis-glosario.md#gl-cortadura-dedekind) · [real de Dedekind](../otros/tratado-de-analisis-glosario.md#gl-real-dedekind)
+
+[Demostraciones de §5.1 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C05.md#s5-1)

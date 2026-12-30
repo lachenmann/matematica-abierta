@@ -76,6 +76,8 @@ $$
 
 > En §10.1 sólo habíamos demostrado que dentro de toda escala positiva de $\mathbb R_C$ cabe una escala racional positiva. Ahora obtenemos la densidad global de la copia racional entre dos elementos arbitrarios del cuerpo. No es una hipótesis añadida a la construcción: es una consecuencia de haber alcanzado la estructura de completación ordenada.
 
+Cada elemento del cuerpo tiene un representante. Los términos racionales de ese representante, vistos en el cuerpo, convergen a su clase. Para hallar un racional en una vecindad dada basta tomar uno de esos términos una vez alcanzado el umbral correspondiente.
+
 ## Cierre del capítulo
 
 La segunda construcción de los números reales queda concluida.
@@ -139,3 +141,5 @@ $$
 cada uno de los cuales realiza una completación ordenada de $\mathbb Q$. Si nos dan un elemento mediante una sucesión racional de Cauchy, ¿cómo reconocer la cortadura que le corresponde?
 
 Ése será el objeto del Capítulo 11 — Dedekind y Cauchy.
+
+[Demostraciones de §10.6 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C10.md#s10-6)

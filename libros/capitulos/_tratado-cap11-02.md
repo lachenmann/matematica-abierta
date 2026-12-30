@@ -103,3 +103,5 @@ $$
 > **Elección.** La prueba no selecciona representantes ni testigos. Parte de dos representantes $a,b$ ya dados y utiliza solo la igualdad de sus clases, equivalencias lógicas y extensionalidad. `choice-use: none`.
 
 Así, $\Lambda_C$ es constante en cada clase de $\sim_C$.
+
+[Demostraciones de §11.2 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C11.md#s11-2)

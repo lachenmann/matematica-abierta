@@ -37,6 +37,8 @@ Llamamos **adición** a esta función y **suma** de $m$ y $n$ a su valor $m+n$.
 
 La primera ecuación dice que sumar cero por la derecha deja fijo cualquier natural. Veamos qué sucede cuando el cero ocupa el primer lugar.
 
+Leamos la recursión en el grafo de la suma. El par $((a,0),a)$ da el punto de partida. Si aparece $((a,n),b)$, el paso recursivo añade $((a,S(n)),S(b))$, donde $S$ denota el sucesor.
+
 ### Proposición 1.4.2 — Cero neutro por la izquierda {#ta-cero-neutro-izquierda-suma}
 
 Para todo $n\in\mathbb N$,
@@ -179,3 +181,5 @@ lo que contradice la proposición 1.2.4. Luego $b=0$ y, por la ecuación inicial
 Recíprocamente, si $a=b=0$, entonces $a+b=0+0=0$. ∎
 
 *Consulta* · [adición natural](../otros/tratado-de-analisis-glosario.md#gl-adicion-natural) · [asociatividad de la suma](../otros/tratado-de-analisis-glosario.md#gl-asociatividad-suma) · [conmutatividad de la suma](../otros/tratado-de-analisis-glosario.md#gl-conmutatividad-suma) · [cancelación aditiva](../otros/tratado-de-analisis-glosario.md#gl-cancelacion-aditiva) · [suma nula](../otros/tratado-de-analisis-glosario.md#gl-suma-nula)
+
+[Demostraciones de §1.4 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C01.md#s1-4)

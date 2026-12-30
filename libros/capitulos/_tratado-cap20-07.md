@@ -157,3 +157,5 @@ Dado cualquier radio $r>0$, la propiedad arquimediana permite tomar un índice $
 **Distinción esencial.** La propiedad de Darboux prohíbe los saltos que omiten valores intermedios, pero no fuerza continuidad. El ejemplo exhibe una función derivable en todos los puntos de $[-1,1]$ cuya derivada es discontinua en el punto interior $0$: por tanto, el teorema no puede ser una aplicación del valor intermedio basada en continuidad de la derivada.
 
 Para probar la propiedad de Darboux aplicamos Weierstrass y Fermat a una función auxiliar. También en la fórmula de Taylor elegiremos una función auxiliar, esta vez de modo que las anulaciones de sus derivadas nos permitan estimar el resto.
+
+[Demostraciones de §20.7 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C20.md#s20-7)

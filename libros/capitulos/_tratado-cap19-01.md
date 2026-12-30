@@ -72,6 +72,8 @@ $$
 
 Cada equivalencia vale para todo argumento admisible y los mismos $\varepsilon,\delta$. Al anteponer los cuantificadores del límite se obtiene la equivalencia afirmada. No se ha definido ni evaluado el cociente en $a$. $\square$
 
+La equivalencia cuantificada se obtiene al escribir la definición de límite para el cociente incremental. En cambio, para identificar dos derivadas se usa la unicidad del límite de ese cociente. La prueba formal de esta última afirmación recibe el tercero excluido.
+
 ### Notación 19.1.5 — Valor de la derivada {#ta-i-19-1-5}
 
 Cuando $f$ sea derivable en $a$, designaremos por $f'(a)$ el único número $L$ de la definición:
@@ -113,6 +115,10 @@ $$
 
 Luego el límite existe y vale $2a$, como se afirma. La cancelación $x-a$ se efectuó antes de tomar el límite y sólo para $x\ne a$; no se definió una división por cero en el centro. $\square$
 
+Hay dos órdenes posibles para estos cálculos. Aquí hemos partido del cociente incremental. En Lean se demuestran primero las reglas algebraicas de §19.4 y se aplican después a la identidad y a las funciones constantes. En ese orden la prueba hereda el tercero excluido empleado en la prolongación del cociente que describiremos en §19.2.
+
 **Lectura conceptual.** El límite de pendientes secantes aporta un número —cuando existe— que resume el comportamiento de primer orden de la función alrededor de $a$. En el caso afín no cambia con el punto; para $x^2$ depende de $a$. La caracterización mediante el error $f(x)-f(a)-L(x-a)$ anuncia la aproximación lineal que estudiaremos después, pero todavía no la empleamos como definición alternativa sin prueba.
 
 Si conocemos el límite del cociente incremental, podemos recuperar el incremento de la función multiplicando por el del argumento. ¿Qué nos dice ese producto sobre la continuidad?
+
+[Demostraciones de §19.1 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C19.md#s19-1)

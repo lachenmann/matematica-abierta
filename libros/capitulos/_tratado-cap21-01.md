@@ -72,6 +72,8 @@ La inducción natural ([Teorema 1.1.10](tratado-de-analisis-capitulo-1-los-numer
 
 Hay una manera de recuperar la lista de una partición si solo conservamos su conjunto de nodos. El primero es el mínimo del conjunto. Una vez retirado, el siguiente es el mínimo de los que quedan. La lista es finita y estrictamente creciente, de modo que al repetir el procedimiento recuperamos todos los nodos en su orden, y con ellos el número de subintervalos. Por eso dos particiones estrictas con el mismo conjunto de nodos son iguales. La agrupación que usemos para concatenar los subintervalos no cambia la partición.
 
+En la suma de las anchuras, cada nodo interior aparece con signo positivo al cerrar una celda y con signo negativo al abrir la siguiente. Solo quedan el último nodo y el opuesto del primero. La cancelación vale para cualquier lista estrictamente creciente de nodos, aunque las anchuras sean distintas.
+
 ### Definición 21.1.3 — Refinamiento {#ta-i-21-1-3}
 
 Sean $P,Q\in\operatorname{Part}[a,b]$. Diremos que $Q$ refina a $P$ y escribiremos
@@ -155,3 +157,5 @@ $$
 El procedimiento no escoge simultáneamente una partición para cada miembro de una familia infinita: $Q$ es fija, $m$ es finito y cada nuevo conjunto de nodos queda determinado por la igualdad. Las dos relaciones de refinamiento se deducen de las inclusiones de conjuntos. Si $P\preccurlyeq S$ y $Q\preccurlyeq S$, entonces $V(P)\cup V(Q)\subseteq V(S)$ por las reglas de inclusión, y (21.1.4) implica $R\preccurlyeq S$. $\square$
 
 Para comparar dos particiones basta reunir sus nodos, ordenarlos y conservar una sola copia de cada nodo común. Veamos cómo cambian las estimaciones por defecto y por exceso al introducir esos nuevos puntos de división.
+
+[Demostraciones de §21.1 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C21.md#s21-1)
