@@ -610,6 +610,7 @@ s^a_{n+1}=s^a_n+a_{n+1}.
 <blockquote class="blockquote">
 <p><strong>Hipótesis utilizadas.</strong> No hemos escogido una suma para cada índice mediante Choice: la recursión construye una única función completa. Tampoco afirmamos que, para una sucesión arbitraria dada sólo extensionalmente, exista un procedimiento computable capaz de evaluar sus términos. La recursión proporciona una definición matemática, no un algoritmo uniforme sin datos efectivos de entrada.</p>
 </blockquote>
+<p>Si dos sucesiones de sumas parciales corresponden a los mismos términos, coinciden en el primer índice. La coincidencia en un índice pasa al siguiente porque se añade el mismo término. Por inducción coinciden en todos. Podemos así considerar la asignación de sumas parciales como una función de la sucesión de partida.</p>
 </section>
 <section id="ta-i-14-1-2" class="level3">
 <h3 class="anchored" data-anchor-id="ta-i-14-1-2">Notación 14.1.2 — Suma finita de términos consecutivos</h3>
@@ -757,6 +758,7 @@ s_{N+(j+1)}=s_N+0=s_N.
 <p><strong>Dos controles cognitivos.</strong> Una serie puede converger porque sus sumas parciales llegan a estabilizarse exactamente; también puede divergir aunque cada suma parcial sea un número real. En los siguientes apartados estudiaremos criterios que permitan decidir entre ambas situaciones sin calcular explícitamente todas las sumas parciales.</p>
 </blockquote>
 <p>La definición de suma de serie transforma el problema en uno secuencial. En §14.2 aplicaremos primero el criterio de Cauchy del Capítulo 13 a las sumas parciales y deduciremos de él la condición necesaria de que los términos tiendan a cero. Ninguno de esos resultados ha sido supuesto en la presente construcción.</p>
+<p><a href="https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C14.md#s14-1">Demostraciones de §14.1 en Lean</a></p>
 </section>
 </section>
 <section id="sec-ta-14-2" class="level2">
@@ -851,6 +853,7 @@ s\text{ converge}
 <blockquote class="blockquote">
 <p><strong>Hipótesis utilizadas.</strong> La implicación «serie convergente <span class="math inline">\(\Rightarrow\)</span> bloques pequeños» utiliza sólo «convergente <span class="math inline">\(\Rightarrow\)</span> Cauchy», sin completitud. Para la recíproca importamos la completitud de <span class="math inline">\(\mathbb R\)</span> ya encapsulada en <a href="../../libros/capitulos/tratado-de-analisis-capitulo-13-sucesiones-reales.html#ta-i-13-8-8">Corolario 13.8.8</a> y su lógica clásica declarada. No usamos Choice: el criterio afirma un umbral por tolerancia, no una selección global de umbrales. Tampoco obtenemos un módulo computable de convergencia.</p>
 </blockquote>
+<p>Para aplicar este criterio a una serie dada por su grafo, se evalúan las sumas parciales en dos índices. Al restar sus valores desaparece el prefijo común y queda exactamente el bloque de términos que controla el criterio.</p>
 </section>
 <section id="ta-i-14-2-4" class="level3">
 <h3 class="anchored" data-anchor-id="ta-i-14-2-4">Teorema 14.2.4 — Condición necesaria de convergencia: el término general tiende a cero</h3>
@@ -885,6 +888,7 @@ k=(N+1)+j=(N+j)+1.
 <p>Si <span class="math inline">\(a_n\)</span> no converge a cero, entonces la serie <span class="math inline">\(\sum_{k=0}^{\infty}a_k\)</span> diverge. En particular, si <span class="math inline">\(a_n\to\ell\)</span> para algún <span class="math inline">\(\ell\in\mathbb R\)</span> con <span class="math inline">\(\ell\ne0\)</span>, la serie diverge.</p>
 <p><strong>Demostración.</strong></p>
 <p>Si la serie convergiera, <a href="../../libros/capitulos/tratado-de-analisis-capitulo-14-series-numericas.html#ta-i-14-2-4">Teorema 14.2.4</a> implicaría <span class="math inline">\(a_n\to0\)</span>, en contradicción con la hipótesis. Para la segunda afirmación, si además <span class="math inline">\(a_n\to\ell\)</span> y la serie convergiera, la unicidad del límite <a href="../../libros/capitulos/tratado-de-analisis-capitulo-13-sucesiones-reales.html#ta-i-13-3-5">Teorema 13.3.5</a> produciría <span class="math inline">\(\ell=0\)</span>, contra <span class="math inline">\(\ell\ne0\)</span>. ∎</p>
+<p>Si sabemos que los términos convergen a <span class="math inline">\(L\ne0\)</span>, la unicidad del límite excluye que converjan también a cero. Esta segunda aplicación del criterio hereda la hipótesis de tercero excluido de la prueba de unicidad usada en Lean. La primera aplicación, por contraposición de la condición necesaria, prescinde de ella.</p>
 <p>Por ejemplo, recuperamos inmediatamente la divergencia de la serie de términos constantes iguales a <span class="math inline">\(1_{\mathbb R}\)</span>, ya mostrada en §14.1. El corolario permite detectarla mirando los términos. No debemos, sin embargo, invertir esta regla lógica: para decidir si una sucesión de términos que sí tiende a cero genera una serie convergente, necesitamos información adicional.</p>
 </section>
 <section id="ta-i-14-2-6" class="level3">
@@ -990,6 +994,7 @@ h_k=\nu_{\mathbb R}(k+1)^{-1}
 <p><strong>Alcance.</strong> La prueba no usa logaritmos, potencias naturales generales, el criterio de comparación ni la condensación de Cauchy; todos ellos quedan fuera de esta unidad. Los recíprocos de numerales y la arquimedianidad se importan de <a href="../../libros/capitulos/tratado-de-analisis-capitulo-13-sucesiones-reales.html#ta-i-13-10-2">Lema 13.10.2</a>. No se presupone una suma infinita real para la serie armónica: precisamente demostramos que no existe.</p>
 </blockquote>
 <p>La sección nos deja una distinción operacional: la convergencia de una serie es una propiedad de sus sumas parciales; el criterio de Cauchy la mide mediante bloques enteros; y la anulación del término general es sólo una consecuencia necesaria. El siguiente apartado podrá estudiar series geométricas a partir de identidades finitas, sin confundir una fórmula para sumas parciales con una suma infinita ya existente.</p>
+<p><a href="https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C14.md#s14-2">Demostraciones de §14.2 en Lean</a></p>
 </section>
 </section>
 <section id="sec-ta-14-3" class="level2">
@@ -1275,6 +1280,7 @@ q^{n+1}=q^nq\ge q^n\cdot1=q^n\ge1.
 <p><strong>Interpretación.</strong> La fórmula <span class="math inline">\(1/(1-r)\)</span> sólo representa la suma de la serie cuando <span class="math inline">\(|r|&lt;1\)</span>. Para <span class="math inline">\(r=-1\)</span>, el denominador es no nulo y el cociente algebraico existe, pero la serie <span class="math inline">\(1-1+1-1+\cdots\)</span> diverge: no está permitido atribuirle ese cociente como suma ordinaria. Para <span class="math inline">\(r=1\)</span>, además de divergir, el cociente ni siquiera está definido.</p>
 </blockquote>
 <p>La serie geométrica nos ha permitido distinguir una fórmula finita, una condición de convergencia y el valor de la suma. En §14.4 pasaremos a las series de términos no negativos, donde la monotonía de las sumas parciales conducirá al primer criterio estructural de convergencia para una clase amplia de series.</p>
+<p><a href="https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C14.md#s14-3">Demostraciones de §14.3 en Lean</a></p>
 </section>
 </section>
 <section id="sec-ta-14-4" class="level2">
@@ -1335,6 +1341,8 @@ s_n\longrightarrow\sup S.
 <p><strong>Dependencias y fundamento.</strong> La monotonía se deduce de la recursión y del orden, sin completitud. La implicación de convergencia a acotación usa sólo la acotación de sucesiones convergentes. La recíproca y la identificación con el supremo importan exactamente la completitud y la lógica clásica documentadas en <a href="../../libros/capitulos/tratado-de-analisis-capitulo-13-sucesiones-reales.html#ta-i-13-7-3">Teorema 13.7.3</a>. No se seleccionan elementos, cotas o índices mediante Choice ni se afirma computabilidad del supremo.</p>
 </blockquote>
 <p>La convergencia queda así reducida, para términos no negativos, a una pregunta de orden. En §14.5 estudiaremos cómo usar cotas entre términos de dos series distintas para trasladar conclusiones de convergencia o divergencia: será el punto de partida de los criterios de comparación.</p>
+<p>El supremo de las sumas parciales, cuando existe, da la suma de la serie de términos no negativos. En efecto, alguna suma parcial supera el supremo menos la tolerancia pedida y todas las posteriores permanecen entre esa suma parcial y el supremo.</p>
+<p><a href="https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C14.md#s14-4">Demostraciones de §14.4 en Lean</a></p>
 </section>
 </section>
 <section id="sec-ta-14-5" class="level2">
@@ -1462,6 +1470,7 @@ s_m\le s_N+B-t_N=:K.
 \]</span></p>
 <p>Los primeros términos pueden alterar el valor total aunque no alteren la conclusión comparativa sobre convergencia. La prueba no ha necesitado definir sumas vacías, asignar un valor <span class="math inline">\(+\infty\)</span> a una serie divergente ni convertir una comparación eventual en una desigualdad global falsa.</p>
 <p>Las dos versiones del criterio permiten sustituir la búsqueda de una suma exacta por la comparación con una serie conocida. La serie geométrica del §14.3 proporciona ya una familia de referencia cuando su razón tiene módulo menor que uno; el criterio no autoriza, sin embargo, a inferir el resultado inverso a partir de una sola desigualdad. En §14.6 estudiaremos la comparación por límite, que exige precisar cómo una razón entre términos conserva —o deja de conservar— estas cotas.</p>
+<p><a href="https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C14.md#s14-5">Demostraciones de §14.5 en Lean</a></p>
 </section>
 </section>
 <section id="sec-ta-14-6" class="level2">
@@ -1620,6 +1629,8 @@ a_n b_n^{-1},&amp; b_n\ne0,\\
 <p><strong>Mapa lógico del criterio.</strong> Si el cociente tiende a un real estrictamente positivo, hay cotas <em>superior e inferior</em> por múltiplos positivos y se obtiene equivalencia. Si tiende a cero, sólo se deduce la comparación eventual <span class="math inline">\(a_n\le b_n\)</span> y queda una implicación de convergencia. Para términos no negativos y denominador eventualmente positivo, un límite real del cociente no puede ser negativo: los cocientes son eventualmente no negativos y el paso al límite conserva ese orden (<a href="../../libros/capitulos/tratado-de-analisis-capitulo-13-sucesiones-reales.html#ta-i-13-6-2">Teorema 13.6.2</a>). El caso de cocientes sin límite, o de crecimiento no acotado sin límite real, no entra en este teorema; no anticipamos límites infinitos.</p>
 </blockquote>
 <p>Esta distinción entre comparación bilateral y unilateral será esencial al elegir series de referencia. Hemos necesitado sólo el límite real de sucesiones, las reglas de orden y la comparación directa de §14.5. En §14.7 abordaremos la condensación de Cauchy, que organiza los términos de una serie monótona no negativa en bloques de longitud creciente y requiere justificar cuidadosamente la indexación de esos bloques antes de comparar sus sumas.</p>
+<p>Tomemos como denominador la sucesión constante de valor <span class="math inline">\(1\)</span>. El cociente coincide con el numerador. Tanto <span class="math inline">\((1/2)^n\)</span> como <span class="math inline">\(1/(n+1)\)</span> dan cocientes que tienden a cero, aunque la serie geométrica converge y la armónica diverge. Si la serie que usamos para comparar diverge, un límite nulo del cociente deja abiertas ambas posibilidades.</p>
+<p><a href="https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C14.md#s14-6">Demostraciones de §14.6 en Lean</a></p>
 </section>
 </section>
 <section id="sec-ta-14-7" class="level2">
@@ -1879,6 +1890,7 @@ d_j\ge d_{k+1}=d_k+d_k&gt;d_k+1,
 <p><strong>Alcance.</strong> La condensación no es un muestreo válido para cualquier sucesión no negativa. Sin monotonía se pueden ocultar términos grandes entre los índices diádicos: la condensada ve ceros, mientras que la serie original conserva infinitos términos de valor uno. La conclusión del criterio se aplica exclusivamente bajo sus hipótesis.</p>
 </blockquote>
 <p>Los bloques diádicos transforman un problema de suma infinita en dos familias de desigualdades finitas, y la completitud decide después la convergencia. Para avanzar convendrá distinguir otra forma de estabilidad: si los términos de una serie pueden cambiar de signo, la convergencia de sus valores absolutos ofrece un control que la mera convergencia no proporciona. Éste será el tema de §14.8, convergencia absoluta y condicional.</p>
+<p><a href="https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C14.md#s14-7">Demostraciones de §14.7 en Lean</a></p>
 </section>
 </section>
 <section id="sec-ta-14-8" class="level2">
@@ -2085,6 +2097,7 @@ H_k\le (1+1)^{-1}M\qquad(k\in\mathbb N),
 </blockquote>
 <p><strong>Un contraste adicional.</strong> La presencia de signos alternados tampoco basta para concluir que una serie es sólo condicionalmente convergente. Para <span class="math inline">\(r=-(1+1)^{-1}\)</span> tenemos <span class="math inline">\(|r|=(1+1)^{-1}&lt;1\)</span>. El teorema geométrico <a href="../../libros/capitulos/tratado-de-analisis-capitulo-14-series-numericas.html#ta-i-14-3-5">Teorema 14.3.5</a> prueba la convergencia de <span class="math inline">\(\sum r^n\)</span>, mientras que <a href="../../libros/capitulos/tratado-de-analisis-capitulo-14-series-numericas.html#ta-i-14-3-3">Lema 14.3.3</a> da <span class="math inline">\(|r^n|=|r|^n\)</span> y el mismo teorema prueba que la serie de magnitudes converge. Por tanto esta serie con signos alternados converge absolutamente. No se utiliza ninguna regla nueva de intercambio de sumas infinitas.</p>
 <p>La diferencia entre convergencia y convergencia absoluta puede expresarse también como una inclusión estricta. Toda serie absolutamente convergente pertenece al conjunto de las series convergentes. Para probar que sobra algún elemento en este último conjunto basta exhibir una serie convergente cuya serie de valores absolutos diverja, como muestra el teorema 14.8.6.</p>
+<p><a href="https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C14.md#s14-8">Demostraciones de §14.8 en Lean</a></p>
 </section>
 </section>
 <section id="sec-ta-14-9" class="level2">
@@ -2118,6 +2131,7 @@ v^{k+2}-u^{k+2}
 v^{k+2}=v^{k+1}v&gt;v^{k+1}u\ge u^{k+1}u=u^{k+2}.
 \]</span></p>
 <p>El principio de inducción concluye también este segundo aserto. ∎</p>
+<p>En sentido inverso, si <span class="math inline">\(0\le y\)</span> y <span class="math inline">\(x^{k+1}\le y^{k+1}\)</span>, no puede ocurrir <span class="math inline">\(y&lt;x\)</span>, pues la monotonía estricta daría la desigualdad contraria. Al pasar de la exclusión de <span class="math inline">\(y&lt;x\)</span> a <span class="math inline">\(x\le y\)</span>, la demostración formal usa el tercero excluido. La cota de variación y la monotonía estricta se obtienen antes de ese paso.</p>
 <blockquote class="blockquote">
 <p><strong>Uso de la cota.</strong> La desigualdad (14.9.1) controla una potencia al modificar ligeramente su base. No presupone continuidad de funciones, derivadas, un binomio general ni raíces previamente definidas. El exponente se escribe <span class="math inline">\(k+1\)</span> para no utilizar una resta natural que no hemos introducido como operación total.</p>
 </blockquote>
@@ -2182,6 +2196,7 @@ K:=\nu_{\mathbb R}(m)(r+1)^k&gt;0.
 \]</span></p>
 <p>Para cada índice positivo el radicando es no negativo y la raíz existe y es única; en <span class="math inline">\(n=0\)</span> se asigna expresamente <span class="math inline">\(0\)</span>, sin escribir una raíz de índice cero. El grafo de <span class="math inline">\(R(a)\)</span> existe por Separación dentro de <span class="math inline">\(\mathbb N\times\mathbb R\)</span> y es total y funcional. Asimismo existe el operador <span class="math inline">\(R:\mathbb R^{\mathbb N}\to\mathbb R^{\mathbb N}\)</span> por Separación en el producto de conjuntos de sucesiones.</p>
 <p>Todos los términos de <span class="math inline">\(R(a)\)</span> son no negativos. Su posible límite es, pues, no negativo por la preservación del orden al límite (<a href="../../libros/capitulos/tratado-de-analisis-capitulo-13-sucesiones-reales.html#ta-i-13-6-2">Teorema 13.6.2</a>). El valor convencional de <span class="math inline">\(R(a)_0\)</span> no afecta a la convergencia. No presupone que <span class="math inline">\(a_n\)</span> sea positivo ni que la serie de <span class="math inline">\(a\)</span> converja.</p>
+<p>Para un exponente natural fijo, el límite pasa a la potencia por multiplicación repetida. Cuando el índice de la raíz varía con el término conviene usar otra identidad. Si <span class="math inline">\(x,y\ge0\)</span> y <span class="math inline">\(n\ge1\)</span>, la raíz de índice <span class="math inline">\(n\)</span> de <span class="math inline">\(xy^n\)</span> es <span class="math inline">\(y\sqrt[n]{x}\)</span>. Basta elevar el candidato a la potencia <span class="math inline">\(n\)</span> y comprobar que es no negativo.</p>
 </section>
 <section id="ta-i-14-9-5" class="level3">
 <h3 class="anchored" data-anchor-id="ta-i-14-9-5">Lema 14.9.5 — Las raíces enésimas de una constante positiva tienden a uno</h3>
@@ -2359,6 +2374,7 @@ b_n=h_n-h_{n+1}.
 <p><strong>Diagnóstico pedagógico.</strong> El cociente mide un cambio <em>entre términos consecutivos</em>; la raíz compara la magnitud del término <em>con una escala geométrica desde el origen</em>. Que ambos límites den <span class="math inline">\(1\)</span> expresa la ausencia de una separación exponencial estricta respecto de esa escala; no significa que las sumas parciales se comporten igual.</p>
 </blockquote>
 <p>Los criterios de razón y raíz están ahora fundamentados sin notación de raíces anterior a su teorema de existencia, sin divisiones por cero y sin confundir la frontera <span class="math inline">\(1\)</span> con una conclusión de convergencia. El siguiente frente, §14.10 — Reordenamientos y estabilidad de la suma bajo convergencia absoluta, deberá distinguir expresamente una permutación de índices de una partición meramente finita: modificar el orden de una suma infinita exige un teorema, no una aplicación informal de la conmutatividad finita.</p>
+<p><a href="https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C14.md#s14-9">Demostraciones de §14.9 en Lean</a></p>
 </section>
 </section>
 <section id="sec-ta-14-10" class="level2">
@@ -2492,6 +2508,7 @@ s_n:=\sum_{k=0}^{n}a_k,
 <blockquote class="blockquote">
 <p>La absoluta convergencia garantiza una cota para la <em>masa completa</em> de cualquier cola. La biyección sólo asegura que cada prefijo finito acaba apareciendo. Al combinar ambos hechos, el nuevo orden se vuelve irrelevante para el límite.</p>
 </blockquote>
+<p>Una permutación dada por su grafo permite hacer la misma estimación. Cada índice del prefijo tiene una única preimagen. Como estas preimágenes son finitas en número, algún prefijo de la serie reordenada las contiene todas. En adelante, los términos que sobran están controlados por la cola de la serie de valores absolutos.</p>
 </section>
 <section id="ta-i-14-10-5" class="level3">
 <h3 class="anchored" data-anchor-id="ta-i-14-10-5">Proposición 14.10.5 — Una permutación de soporte finito preserva cualquier suma convergente</h3>
@@ -2555,6 +2572,7 @@ t_{3k+4}=D_k+h_{2k+2}+h_{2k+3}.
 <p><strong>Advertencia conceptual.</strong> Este ejemplo no cambia ni duplica términos: cambia únicamente el orden de aparición. La hipótesis de convergencia absoluta en <a href="../../libros/capitulos/tratado-de-analisis-capitulo-14-series-numericas.html#ta-i-14-10-4">Teorema 14.10.4</a> no puede omitirse de una afirmación universal de invariancia. Eso no significa que <em>toda</em> permutación de <em>toda</em> serie condicional cambie su suma; las de soporte finito siguen sometidas a la proposición anterior.</p>
 </blockquote>
 <p>La convergencia absoluta garantiza invariancia frente a permutaciones; la convergencia ordinaria, por sí sola, no. En §14.11 estudiaremos un mecanismo diferente de convergencia basado precisamente en la alternancia de signos y el decrecimiento de las magnitudes: el criterio de Leibniz y su estimación del resto.</p>
+<p><a href="https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C14.md#s14-10">Demostraciones de §14.10 en Lean</a></p>
 </section>
 </section>
 <section id="sec-ta-14-11" class="level2">
@@ -2731,6 +2749,7 @@ a_{2k}=h_k,\qquad a_{2k+1}=0.
 </blockquote>
 <p>El criterio de Leibniz completa un segundo mecanismo de convergencia junto a la convergencia absoluta: una serie puede converger por cancelación controlada, aunque la serie de magnitudes diverja. La cota del resto cuantifica esta cancelación sin presuponer una suma infinita de cola. Las permutaciones estudiadas en §14.10 no deben confundirse con una teoría general de agrupaciones consecutivas, que no hemos introducido.</p>
 <p>El último asunto pendiente concierne a los criterios de crecimiento: ¿qué podemos concluir si las raíces de los términos no tienen límite ordinario? El límite superior finito desarrollado para sucesiones acotadas permitirá formular una respuesta exacta.</p>
+<p><a href="https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C14.md#s14-11">Demostraciones de §14.11 en Lean</a></p>
 </section>
 </section>
 <section id="sec-ta-14-12" class="level2">
@@ -2788,6 +2807,7 @@ U_N(r)\ge L&gt;c.
 <p><strong>Alcance fundacional.</strong> Este resultado no atribuye un valor <span class="math inline">\(+\infty\)</span> a <span class="math inline">\(\limsup r_n\)</span> si <span class="math inline">\(r\)</span> no está acotada. Para sucesiones no acotadas siguen vigentes las versiones de cotas eventuales del criterio de §14.9; no extendemos aquí el dominio de <a href="../../libros/capitulos/tratado-de-analisis-capitulo-13-sucesiones-reales.html#ta-i-13-12-2">Definición 13.12.2</a>. Los supremos de las colas son únicos: no se realiza una elección de valores, y tampoco se obtiene un procedimiento efectivo general para decidir la convergencia.</p>
 </blockquote>
 <p>En el criterio de la raíz volvimos a una pregunta sobre colas. ¿Hasta qué punto importa que ciertos valores aparezcan arbitrariamente tarde? Para plantear una pregunta semejante sobre un conjunto de puntos de la recta, tendremos que sustituir el orden de los índices por una condición de proximidad.</p>
+<p><a href="https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C14.md#s14-12">Demostraciones de §14.12 en Lean</a></p>
 
 
 </section>
