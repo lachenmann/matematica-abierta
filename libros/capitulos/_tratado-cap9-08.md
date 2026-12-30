@@ -6,7 +6,7 @@ Por ejemplo, aunque dos sucesiones representen la misma clase, no hay razón par
 
 La idea será primero comparar representantes mediante una relación asintótica estable bajo perturbaciones nulas y sólo después hacerla descender a $\mathbb R_C$.
 
-### Definición 9.8.1 — Comparación asintótica de representantes
+### Definición 9.8.1 — Comparación asintótica de representantes {#ta-i-9-8-1}
 
 Sean
 
@@ -64,7 +64,7 @@ La presencia de toda tolerancia racional positiva es esencial. La condición no 
 > **Nota fundacional.** El preorder asintótico es una relación extensional bien definida, pero su
 > verdad no es decidible en general a partir de representantes arbitrarios.
 
-### Proposición 9.8.2 — Propiedades e invariancia de la comparación asintótica
+### Proposición 9.8.2 — Propiedades e invariancia de la comparación asintótica {#ta-i-9-8-2}
 
 Para $a,b,c,a',b'\in\mathcal C_{\mathbb Q}$:
 
@@ -176,7 +176,7 @@ $$
 |a_n-a'_n|<\eta.
 $$
 
-Por la caracterización epsilon-local Proposición 8.2.3 — Caracterización $\varepsilon$-local de la distancia racional,
+Por la caracterización epsilon-local [Proposición 8.2.3](tratado-de-analisis-capitulo-8-sucesiones-racionales-y-aproximacion.md#ta-i-8-2-3),
 
 $$
 a'_n<a_n+\eta.
@@ -247,7 +247,7 @@ $$
 b_n-\varepsilon<a_n<b_n+\varepsilon.
 $$
 
-Por Proposición 8.2.3 — Caracterización $\varepsilon$-local de la distancia racional,
+Por [Proposición 8.2.3](tratado-de-analisis-capitulo-8-sucesiones-racionales-y-aproximacion.md#ta-i-8-2-3),
 
 $$
 |a_n-b_n|<\varepsilon.
@@ -259,7 +259,7 @@ $$
 a-b\in\mathcal N_{\mathbb Q},
 $$
 
-y por Definición 9.3.1 — Equivalencia de Cauchy,
+y por [Definición 9.3.1](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-3-1),
 
 $$
 a\sim_C b.
@@ -267,7 +267,9 @@ $$
 
 ∎
 
-### Lema 9.8.3 — Dicotomía eventual de signo
+> **Elección.** En $2$, $3$ y $4$ sólo se combinan finitos índices ya obtenidos para una tolerancia fija. La totalidad del orden natural permite escoger explícitamente uno que domine a los demás. No se define una función que seleccione índices para todas las tolerancias.
+
+### Lema 9.8.3 — Dicotomía eventual de signo {#ta-i-9-8-3}
 
 Sea
 
@@ -299,7 +301,7 @@ Así, una sucesión racional de Cauchy que no es nula no puede seguir cambiando 
 
 **Demostración.**
 
-Por Lema 9.7.2 — Separación eventual respecto de cero existen $\delta>0$ y $N_0\in\mathbb N$ tales que
+Por [Lema 9.7.2](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-7-2) existen $\delta>0$ y $N_0\in\mathbb N$ tales que
 
 $$
 n\ge N_0
@@ -359,9 +361,9 @@ En consecuencia,
 
 $$
 a_N-a_n
->
+\gt
 \delta+\delta
->
+\gt
 \delta.
 $$
 
@@ -401,9 +403,9 @@ Por tanto
 
 $$
 a_n-a_N
->
+\gt
 \delta+\delta
->
+\gt
 \delta.
 $$
 
@@ -441,7 +443,7 @@ $$
 
 contradicción. Por tanto exactamente una de las dos alternativas ocurre. ∎
 
-### Definición 9.8.4 — Orden de Cauchy
+### Definición 9.8.4 — Orden de Cauchy {#ta-i-9-8-4}
 
 Definimos una relación $\le_C$ sobre $\mathbb R_C$ por
 
@@ -484,7 +486,7 @@ $$
 
 Este conjunto existe por separación.
 
-La invariancia demostrada en Proposición 9.8.2 — Propiedades e invariancia de la comparación asintótica (3) garantiza que la definición no depende de los representantes. En particular, para cualesquiera $a,b\in\mathcal C_{\mathbb Q}$,
+La invariancia demostrada en `TA-PRO-00132(3)` garantiza que la definición no depende de los representantes. En particular, para cualesquiera $a,b\in\mathcal C_{\mathbb Q}$,
 
 $$
 \boxed{
@@ -508,7 +510,7 @@ a_n<b_n+\varepsilon.
 }
 $$
 
-El orden estricto asociado, conforme a Definición 0.7.2 — Orden estricto asociado, se denotará por $<_C$:
+El orden estricto asociado, conforme a [Definición 0.7.2](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-orden-estricto), se denotará por $<_C$:
 
 $$
 \boxed{
@@ -522,7 +524,7 @@ $$
 
 No se define $<_C$ de manera independiente: es el orden estricto asociado a $\le_C$.
 
-### Teorema 9.8.5 — $\le_C$ es un orden total
+### Teorema 9.8.5 — $\le_C$ es un orden total {#ta-i-9-8-5}
 
 La relación $\le_C$ es reflexiva, antisimétrica, transitiva y total sobre $\mathbb R_C$. En consecuencia,
 
@@ -535,7 +537,7 @@ $$
 
 **Demostración.**
 
-**Reflexividad.** Sea $x\in\mathbb R_C$. Por Proposición 9.4.4 — Representantes y criterio de igualdad de clases de Cauchy, existe $a\in\mathcal C_{\mathbb Q}$ tal que $x=[a]_C$. Por Proposición 9.8.2 — Propiedades e invariancia de la comparación asintótica (1),
+**Reflexividad.** Sea $x\in\mathbb R_C$. Por [Proposición 9.4.4](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-4-4), existe $a\in\mathcal C_{\mathbb Q}$ tal que $x=[a]_C$. Por `TA-PRO-00132(1)`,
 
 $$
 a\preccurlyeq_C a,
@@ -563,7 +565,7 @@ x=[a]_C,
 y=[b]_C.
 $$
 
-Por el criterio de representantes de Definición 9.8.4 — Orden de Cauchy,
+Por el criterio de representantes de [Definición 9.8.4](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-8-4),
 
 $$
 a\preccurlyeq_C b
@@ -571,13 +573,13 @@ a\preccurlyeq_C b
 b\preccurlyeq_C a.
 $$
 
-Entonces Proposición 9.8.2 — Propiedades e invariancia de la comparación asintótica (4) da
+Entonces `TA-PRO-00132(4)` da
 
 $$
 a\sim_C b,
 $$
 
-y por Proposición 9.4.4 — Representantes y criterio de igualdad de clases de Cauchy,
+y por [Proposición 9.4.4](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-4-4),
 
 $$
 x=[a]_C=[b]_C=y.
@@ -599,7 +601,7 @@ a\preccurlyeq_C b,
 b\preccurlyeq_C c.
 $$
 
-Por Proposición 9.8.2 — Propiedades e invariancia de la comparación asintótica (2),
+Por `TA-PRO-00132(2)`,
 
 $$
 a\preccurlyeq_C c,
@@ -641,11 +643,11 @@ $$
 c:=b-a
 $$
 
-pertenece a $\mathcal C_{\mathbb Q}$: el opuesto de $a$ es de Cauchy por Proposición 9.6.3 — El opuesto término a término preserva Cauchy y respeta $\sim_C$ y la suma de dos sucesiones de Cauchy vuelve a ser de Cauchy por Proposición 9.5.1 — Estabilidad de $\mathcal C_{\mathbb Q}$ bajo suma y producto.
+pertenece a $\mathcal C_{\mathbb Q}$: el opuesto de $a$ es de Cauchy por [Proposición 9.6.3](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-6-3) y la suma de dos sucesiones de Cauchy vuelve a ser de Cauchy por [Proposición 9.5.1](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-5-1).
 
 Además $c$ no es nula. En efecto, si $b-a\in\mathcal N_{\mathbb Q}$, entonces $b\sim_C a$, y por simetría de $\sim_C$ tendríamos $a\sim_C b$, contradicción.
 
-Aplicamos Lema 9.8.3 — Dicotomía eventual de signo a $c$. Existen $\delta>0$ y $N$ tales que ocurre una de las dos alternativas.
+Aplicamos [Lema 9.8.3](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-8-3) a $c$. Existen $\delta>0$ y $N$ tales que ocurre una de las dos alternativas.
 
 Si
 
@@ -715,11 +717,12 @@ $$
 
 Hemos probado las cuatro propiedades de un orden total. ∎
 
+> **Hipótesis utilizadas.** La prueba usa directamente el tercero excluido para distinguir si $a\sim_C b$. En el caso no equivalente, la dicotomía eventual de signo hereda además el uso de lógica clásica del lema de separación respecto de cero. Los representantes de $x$ e $y$ son testigos locales para dos elementos fijos del cociente; no se selecciona simultáneamente un representante de cada clase.
 >
 > En particular,
 > $$ \boxed{ \text{preorder asintótico} \neq \text{orden total clásico} \neq \text{comparación decidible}. } $$
 
-### Proposición 9.8.6 — Criterio de separación eventual para el orden estricto
+### Proposición 9.8.6 — Criterio de separación eventual para el orden estricto {#ta-i-9-8-6}
 
 Para $a,b\in\mathcal C_{\mathbb Q}$ son equivalentes:
 
@@ -793,7 +796,7 @@ $$
 
 es de Cauchy por la clausura bajo opuesto y suma. Además no es nula: si $c\in\mathcal N_{\mathbb Q}$, entonces $b\sim_C a$ y las clases serían iguales.
 
-Aplicamos Lema 9.8.3 — Dicotomía eventual de signo. Existe $\delta>0$ y una cola en la que o bien
+Aplicamos [Lema 9.8.3](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-8-3). Existe $\delta>0$ y una cola en la que o bien
 
 $$
 \delta<c_n,
@@ -805,7 +808,7 @@ $$
 c_n<-\delta.
 $$
 
-La segunda alternativa implicaría, como en la prueba de Teorema 9.8.5 — $\le_C$ es un orden total, que
+La segunda alternativa implicaría, como en la prueba de [Teorema 9.8.5](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-8-5), que
 
 $$
 b\preccurlyeq_C a,
@@ -817,7 +820,7 @@ $$
 [b]_C\le_C[a]_C.
 $$
 
-Junto con $[a]_C\le_C[b]_C$, la antisimetría de Teorema 9.8.5 — $\le_C$ es un orden total daría
+Junto con $[a]_C\le_C[b]_C$, la antisimetría de [Teorema 9.8.5](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-8-5) daría
 
 $$
 [a]_C=[b]_C,
@@ -869,7 +872,7 @@ $$
 [a]_C=[b]_C,
 $$
 
-entonces Proposición 9.4.4 — Representantes y criterio de igualdad de clases de Cauchy daría
+entonces [Proposición 9.4.4](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-4-4) daría
 
 $$
 b-a\in\mathcal N_{\mathbb Q}.
@@ -912,7 +915,7 @@ $$
 > **Advertencia.** La condición meramente puntual «$a_n<b_n$ eventualmente» no se adopta como definición de $[a]_C<_C[b]_C$: puede perderse al cambiar de representantes mediante una perturbación nula. El margen racional positivo $\delta$ es precisamente lo que hace estable la comparación estricta.
 
 > **Nota fundacional.** La dirección desde $x<_Cy$ hacia un margen positivo eventual hereda la
-> clasicidad de Lema 9.8.3 — Dicotomía eventual de signo. La dirección inversa —margen positivo dado $\Rightarrow x<_Cy$—
+> clasicidad de [Lema 9.8.3](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-8-3). La dirección inversa —margen positivo dado $\Rightarrow x<_Cy$—
 > es constructivamente robusta. Este margen es el candidato natural para una futura relación de
 > apartness/orden positivo.
 

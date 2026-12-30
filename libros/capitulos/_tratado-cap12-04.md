@@ -8,7 +8,7 @@ $$
 (F,\iota_F)
 $$
 
-dos completaciones ordenadas de $\mathbb Q$. Por Corolario 12.2.9 — La copia racional de toda completación es la copia canónica, las incrustaciones que forman parte de esos datos coinciden necesariamente con las copias racionales canónicas:
+dos completaciones ordenadas de $\mathbb Q$. Por [Corolario 12.2.9](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-2-9), las incrustaciones que forman parte de esos datos coinciden necesariamente con las copias racionales canónicas:
 
 $$
 \iota_E=\jmath_{\mathbb Q}^{E},
@@ -20,7 +20,7 @@ No identificaremos por ello $\mathbb Q$ con un subconjunto literal de $E$ o de $
 
 La idea es asociar a cada elemento de un cuerpo ordenado la totalidad de los racionales que quedan estrictamente por debajo de él. En un cuerpo arquimediano, esa información forma una cortadura de Dedekind. Si después trasladamos la misma cortadura a otro cuerpo completo, su imagen racional tendrá un supremo. Ese supremo será el elemento correspondiente.
 
-### Definición 12.4.1 — Traza racional inferior de un elemento
+### Definición 12.4.1 — Traza racional inferior de un elemento {#ta-i-12-4-1}
 
 Sea $E$ un cuerpo ordenado. Para cada $x\in E$ definimos su traza racional inferior por
 
@@ -55,7 +55,7 @@ La definición tiene sentido en cualquier cuerpo ordenado. Para que $L_E(x)$ sea
 > $$ \boxed{ \text{traza extensional} \neq \text{membresía decidible}. } $$
 > Decidir $q\in L_E(x)$ equivale a decidir la comparación estricta $\jmath_{\mathbb Q}^{E}(q)<x$, algo que no está disponible uniformemente en un cuerpo ordenado completo arbitrario.
 
-### Proposición 12.4.2 — La traza racional de un cuerpo arquimediano es una cortadura
+### Proposición 12.4.2 — La traza racional de un cuerpo arquimediano es una cortadura {#ta-i-12-4-2}
 
 Sea $E$ un cuerpo ordenado arquimediano y sea $x\in E$. Entonces
 
@@ -67,7 +67,7 @@ Es decir, $L_E(x)$ es una cortadura de Dedekind de $\mathbb Q$.
 
 **Demostración.**
 
-Verificamos las cuatro condiciones de Definición 5.1.1 — Cortadura de Dedekind.
+Verificamos las cuatro condiciones de [Definición 5.1.1](tratado-de-analisis-capitulo-5-cortaduras-de-dedekind.md#ta-i-5-1-1).
 
 **No vaciedad.** En todo cuerpo ordenado,
 
@@ -81,7 +81,7 @@ $$
 x-1_E<x.
 $$
 
-Por Teorema 12.3.1 — Densidad de la copia racional canónica en un cuerpo arquimediano, existe $q_-\in\mathbb Q$ tal que
+Por [Teorema 12.3.1](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-3-1), existe $q_-\in\mathbb Q$ tal que
 
 $$
 x-1_E
@@ -131,7 +131,7 @@ $$
 \jmath_{\mathbb Q}^{E}(r)<x.
 $$
 
-Como Teorema 12.2.5 — La copia racional es una incrustación de cuerpos ordenados afirma que $\jmath_{\mathbb Q}^{E}$ preserva el orden estricto,
+Como [Teorema 12.2.5](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-2-5) afirma que $\jmath_{\mathbb Q}^{E}$ preserva el orden estricto,
 
 $$
 \jmath_{\mathbb Q}^{E}(s)
@@ -149,7 +149,7 @@ $$
 \jmath_{\mathbb Q}^{E}(r)<x.
 $$
 
-Aplicando otra vez Teorema 12.3.1 — Densidad de la copia racional canónica en un cuerpo arquimediano al intervalo abierto entre esos dos elementos, existe $s\in\mathbb Q$ tal que
+Aplicando otra vez [Teorema 12.3.1](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-3-1) al intervalo abierto entre esos dos elementos, existe $s\in\mathbb Q$ tal que
 
 $$
 \jmath_{\mathbb Q}^{E}(r)
@@ -159,7 +159,7 @@ $$
 x.
 $$
 
-La segunda desigualdad da $s\in L_E(x)$, y la reflexión del orden estricto de Teorema 12.2.5 — La copia racional es una incrustación de cuerpos ordenados da
+La segunda desigualdad da $s\in L_E(x)$, y la reflexión del orden estricto de [Teorema 12.2.5](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-2-5) da
 
 $$
 r<s.
@@ -167,7 +167,7 @@ $$
 
 Por tanto $L_E(x)$ no posee máximo.
 
-Se cumplen las cuatro condiciones de cortadura y, por Definición 5.1.3 — Conjunto subyacente del modelo de Dedekind,
+Se cumplen las cuatro condiciones de cortadura y, por [Definición 5.1.3](tratado-de-analisis-capitulo-5-cortaduras-de-dedekind.md#ta-i-5-1-3),
 
 $$
 L_E(x)\in\mathbb R_D.
@@ -175,7 +175,9 @@ $$
 
 ∎
 
-### Lema 12.4.3 — La imagen transportada de una traza es no vacía y acotada
+> **Elección.** Las dos primeras aplicaciones de densidad producen testigos para el elemento fijo $x$, y la última produce un testigo para un racional fijo $r\in L_E(x)$. No se construye una función que seleccione simultáneamente testigos para todos los $x$ o todos los $r$.
+
+### Lema 12.4.3 — La imagen transportada de una traza es no vacía y acotada {#ta-i-12-4-3}
 
 Sean $(E,\iota_E)$ y $(F,\iota_F)$ completaciones ordenadas de $\mathbb Q$, y sea $x\in E$. Entonces el subconjunto de $F$
 
@@ -189,7 +191,7 @@ es no vacío y está acotado superiormente en $F$.
 
 **Demostración.**
 
-Como $E$ es una completación ordenada, Corolario 12.3.2 — Densidad racional en todo cuerpo ordenado completo proporciona densidad de la copia racional canónica en $E$.
+Como $E$ es una completación ordenada, [Corolario 12.3.2](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-3-2) proporciona densidad de la copia racional canónica en $E$.
 
 Por los axiomas de cuerpo ordenado,
 
@@ -207,7 +209,7 @@ x-1_E
 x.
 $$
 
-Por Definición 12.4.1 — Traza racional inferior de un elemento,
+Por [Definición 12.4.1](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-4-1),
 
 $$
 r\in L_E(x).
@@ -239,7 +241,7 @@ $$
 \jmath_{\mathbb Q}^{E}(s)<x<\jmath_{\mathbb Q}^{E}(u).
 $$
 
-Como Teorema 12.2.5 — La copia racional es una incrustación de cuerpos ordenados refleja el orden estricto racional,
+Como [Teorema 12.2.5](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-2-5) refleja el orden estricto racional,
 
 $$
 s<u.
@@ -271,12 +273,13 @@ $$
 
 > **Nota fundacional.** La prueba usa testigos positivos producidos directamente por densidad para el elemento fijo $x$; ya no convierte las afirmaciones negativas
 > $$ L_E(x)\neq\varnothing, \qquad L_E(x)\neq\mathbb Q $$
-> en testigos. La clasicidad permanece exactamente donde corresponde: en la densidad abstracta heredada de Corolario 12.3.2 — Densidad racional en todo cuerpo ordenado completo.
+> en testigos. La clasicidad permanece exactamente donde corresponde: en la densidad abstracta heredada de [Corolario 12.3.2](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-3-2).
 >
+> **Elección.** Las dos aplicaciones de densidad son locales para $x$. No se forma una función que seleccione simultáneamente racionales para todos los elementos de $E$.
 
-### Definición 12.4.4 — Transporte canónico determinado por cortes racionales
+### Definición 12.4.4 — Transporte canónico determinado por cortes racionales {#ta-i-12-4-4}
 
-Sean $(E,\iota_E)$ y $(F,\iota_F)$ completaciones ordenadas de $\mathbb Q$. Para cada $x\in E$, Lema 12.4.3 — La imagen transportada de una traza es no vacía y acotada demuestra que
+Sean $(E,\iota_E)$ y $(F,\iota_F)$ completaciones ordenadas de $\mathbb Q$. Para cada $x\in E$, [Lema 12.4.3](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-4-3) demuestra que
 
 $$
 \jmath_{\mathbb Q}^{F}[L_E(x)]
@@ -302,14 +305,14 @@ $$
 }
 $$
 
-La notación $\sup$ es legítima por Corolario 0.7.9 — Notación legítima para supremo e ínfimo, y su valor es único por Proposición 0.7.8 — Unicidad de supremo e ínfimo. Por tanto, para cada $x\in E$ existe un único $y\in F$ que satisface la fórmula anterior. El grafo de $\Psi_{E,F}$ se obtiene entonces por Separación dentro de $E\times F$.
+La notación $\sup$ es legítima por [Corolario 0.7.9](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-notacion-sup-inf), y su valor es único por [Proposición 0.7.8](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-unicidad-supremo-infimo). Por tanto, para cada $x\in E$ existe un único $y\in F$ que satisface la fórmula anterior. El grafo de $\Psi_{E,F}$ se obtiene entonces por Separación dentro de $E\times F$.
 
 La definición no escoge un elemento de $F$ entre varios candidatos. El valor está determinado de manera única como un supremo.
 
 > **Nota fundacional.** Aquí «canónico» significa únicamente determinado por la estructura. La propiedad del supremo garantiza existencia y unicidad extensional, pero no proporciona un procedimiento uniforme para calcular el supremo a partir de una presentación arbitraria de la traza. Por tanto,
 > $$ \boxed{ \text{canónico por unicidad} \neq \text{computable}. } $$
 
-### Teorema 12.4.5 — El transporte reconstruye exactamente la misma traza racional
+### Teorema 12.4.5 — El transporte reconstruye exactamente la misma traza racional {#ta-i-12-4-5}
 
 Sean $(E,\iota_E)$ y $(F,\iota_F)$ completaciones ordenadas de $\mathbb Q$. Entonces, para todo $x\in E$,
 
@@ -369,7 +372,7 @@ $$
 \Psi_{E,F}(x).
 $$
 
-Por Definición 12.4.1 — Traza racional inferior de un elemento, esto significa
+Por [Definición 12.4.1](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-4-1), esto significa
 
 $$
 q\in L_F\bigl(\Psi_{E,F}(x)\bigr).
@@ -417,7 +420,7 @@ $$
 \Psi_{E,F}(x).
 $$
 
-Por Definición 12.4.1 — Traza racional inferior de un elemento,
+Por [Definición 12.4.1](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-4-1),
 
 $$
 q\notin L_F\bigl(\Psi_{E,F}(x)\bigr).
@@ -439,7 +442,7 @@ L_F\bigl(\Psi_{E,F}(x)\bigr)
 L_E(x).
 $$
 
-Las dos inclusiones y Teorema 0.2.4 — Criterio extensional por doble inclusión dan
+Las dos inclusiones y [Teorema 0.2.4](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-i-0-2-4) dan
 
 $$
 L_F\bigl(\Psi_{E,F}(x)\bigr)
@@ -448,6 +451,8 @@ L_E(x).
 $$
 
 ∎
+
+> **Elección.** El único testigo nuevo aparece al aplicar, para un $q$ fijo perteneciente a la cortadura, la condición «sin máximo». No se selecciona simultáneamente un sucesor racional para cada $q$. El elemento de $F$ correspondiente a $x$ es el supremo único de un conjunto definido canónicamente.
 
 > **Nota fundacional.** La segunda inclusión es una frontera clásica real, no sólo una elección estilística de prueba. Una demostración positiva a partir de
 > $$ \jmath_{\mathbb Q}^{F}(q)<\sup A $$

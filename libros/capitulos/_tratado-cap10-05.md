@@ -1,8 +1,8 @@
 ## 10.5. De la completitud secuencial a la propiedad del supremo {#sec-ta-10-5}
 
-La completitud secuencial obtenida en §10.4 todavía no es, por sí sola, la completitud de orden definida en Definición 4.6.1 — Propiedad del supremo y cuerpo ordenado completo. Debemos demostrar que todo subconjunto no vacío y acotado superiormente de $\mathbb R_C$ posee una menor cota superior.
+La completitud secuencial obtenida en §10.4 todavía no es, por sí sola, la completitud de orden definida en [Definición 4.6.1](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-propiedad-supremo-cuerpo-completo). Debemos demostrar que todo subconjunto no vacío y acotado superiormente de $\mathbb R_C$ posee una menor cota superior.
 
-El paso no será una apelación abstracta a una equivalencia conocida. En el tratado todavía no hemos demostrado que, en cualquier cuerpo ordenado, la completitud secuencial implique la propiedad del supremo; además, esa afirmación necesita una hipótesis arquimediana o una condición equivalente. Construiremos aquí el argumento necesario para el cuerpo concreto $\mathbb R_C$.
+El paso de la completitud secuencial a la propiedad del supremo requiere aquí la propiedad arquimediana. Veamos dónde interviene al construir una sucesión de intervalos en $\mathbb R_C$.
 
 La estrategia tiene cuatro etapas:
 
@@ -13,7 +13,7 @@ La estrategia tiene cuatro etapas:
 
 La construcción es deliberadamente funcional. En cada etapa de bisección la pregunta «¿es el punto medio una cota superior?» tiene una respuesta lógica determinada; no escogeremos un elemento de $A$ en cada paso ni construiremos una familia de elecciones.
 
-### Lema 10.5.1 — Compatibilidad de los numerales naturales con $\iota_C$
+### Lema 10.5.1 — Compatibilidad de los numerales naturales con $\iota_C$ {#ta-i-10-5-1}
 
 Sea
 
@@ -21,7 +21,7 @@ $$
 \nu_{\mathbb R_C}:\mathbb N\longrightarrow\mathbb R_C
 $$
 
-la aplicación canónica de numerales naturales de Definición 4.1.5 — Aplicación de numerales naturales en un cuerpo ordenado, especializada al cuerpo ordenado $\mathbb R_C$. Entonces, para todo $n\in\mathbb N$,
+la aplicación canónica de numerales naturales de [Definición 4.1.5](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-numerales-naturales-cuerpo-ordenado), especializada al cuerpo ordenado $\mathbb R_C$. Entonces, para todo $n\in\mathbb N$,
 
 $$
 \boxed{
@@ -33,7 +33,7 @@ $$
 
 **Demostración.**
 
-Por Proposición 4.4.3 — La formulación abstracta coincide con la arquimedianidad ya probada en $\mathbb Q$, la aplicación de numerales de $\mathbb Q$ coincide con $\nu_{\mathbb N}^{\mathbb Q}$. Demostraremos la igualdad por inducción sobre $n$.
+Por [Proposición 4.4.3](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-arquimedianidad-q-coincide), la aplicación de numerales de $\mathbb Q$ coincide con $\nu_{\mathbb N}^{\mathbb Q}$. Demostraremos la igualdad por inducción sobre $n$.
 
 Para $n=0$,
 
@@ -46,7 +46,7 @@ $$
 \iota_C\!\left(\nu_{\mathbb N}^{\mathbb Q}(0)\right),
 $$
 
-usando la preservación del cero de Proposición 9.9.3 — Preservación de la aritmética racional.
+usando la preservación del cero de [Proposición 9.9.3](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-9-3).
 
 Supongamos
 
@@ -71,15 +71,15 @@ $$
 
 La inducción concluye la afirmación. ∎
 
-> **Consecuencia tipológica.** Esta igualdad no identifica $\mathbb N$, $\mathbb Q$ y $\mathbb R_C$. Expresa la compatibilidad de las dos aplicaciones canónicas que conectan esos sistemas.
+> Esta igualdad no identifica $\mathbb N$, $\mathbb Q$ y $\mathbb R_C$. Expresa la compatibilidad de las dos aplicaciones canónicas que conectan esos sistemas.
 
-### Proposición 10.5.2 — El cuerpo de Cauchy es arquimediano
+### Proposición 10.5.2 — El cuerpo de Cauchy es arquimediano {#ta-i-10-5-2}
 
 El cuerpo ordenado $\mathbb R_C$ es arquimediano.
 
 **Demostración.**
 
-Usaremos la caracterización por recíprocos pequeños de Proposición 4.4.2 — Caracterización por recíprocos pequeños. Sea
+Usaremos la caracterización por recíprocos pequeños de [Proposición 4.4.2](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-arquimedianidad-reciprocos). Sea
 
 $$
 \varepsilon\in\mathbb R_C,
@@ -87,7 +87,7 @@ $$
 0_C<_C\varepsilon.
 $$
 
-Por Lema 10.1.2 — Escalas racionales positivas dentro de toda escala positiva de $\mathbb R_C$ existe $q\in\mathbb Q$ tal que
+Por [Lema 10.1.2](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-1-2) existe $q\in\mathbb Q$ tal que
 
 $$
 0<q
@@ -95,7 +95,7 @@ $$
 0_C<_C\iota_C(q)<_C\varepsilon.
 $$
 
-El cuerpo racional es arquimediano por Proposición 4.4.3 — La formulación abstracta coincide con la arquimedianidad ya probada en $\mathbb Q$. Aplicando Proposición 4.4.2 — Caracterización por recíprocos pequeños dentro de $\mathbb Q$ a la tolerancia $q$, existe $n\in\mathbb N$, $n\neq0$, tal que
+El cuerpo racional es arquimediano por [Proposición 4.4.3](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-arquimedianidad-q-coincide). Aplicando [Proposición 4.4.2](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-arquimedianidad-reciprocos) dentro de $\mathbb Q$ a la tolerancia $q$, existe $n\in\mathbb N$, $n\neq0$, tal que
 
 $$
 0_{\mathbb Q}
@@ -104,7 +104,7 @@ $$
 <q.
 $$
 
-La preservación del orden estricto por Proposición 9.9.5 — Preservación y reflexión del orden racional produce
+La preservación del orden estricto por [Proposición 9.9.5](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-9-5) produce
 
 $$
 0_C
@@ -114,7 +114,7 @@ $$
 \iota_C(q).
 $$
 
-Como $n\neq0$, Proposición 4.1.6 — Aritmética y orden de los numerales naturales aplicado a $\mathbb Q$ muestra que $\nu_{\mathbb N}^{\mathbb Q}(n)\neq0_{\mathbb Q}$. La compatibilidad de $\iota_C$ con recíprocos (Corolario 9.9.4 — Compatibilidad con los recíprocos racionales) y Lema 10.5.1 — Compatibilidad de los numerales naturales con $\iota_C$ dan
+Como $n\neq0$, [Proposición 4.1.6](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-aritmetica-orden-numerales) aplicado a $\mathbb Q$ muestra que $\nu_{\mathbb N}^{\mathbb Q}(n)\neq0_{\mathbb Q}$. La compatibilidad de $\iota_C$ con recíprocos ([Corolario 9.9.4](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-9-4)) y [Lema 10.5.1](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-5-1) dan
 
 $$
 \iota_C\!\left(\nu_{\mathbb N}^{\mathbb Q}(n)^{-1}\right)
@@ -136,11 +136,13 @@ $$
 \varepsilon.
 $$
 
-Hemos verificado la condición de recíprocos positivos arbitrariamente pequeños. Por la implicación recíproca de Proposición 4.4.2 — Caracterización por recíprocos pequeños, $\mathbb R_C$ es arquimediano. ∎
+Hemos verificado la condición de recíprocos positivos arbitrariamente pequeños. Por la implicación recíproca de [Proposición 4.4.2](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-arquimedianidad-reciprocos), $\mathbb R_C$ es arquimediano. ∎
+
+> **Elección.** Para una tolerancia $\varepsilon$ fija se usan un único racional $q$ y un único natural $n$, ambos como testigos locales de existencias previamente demostradas. No se define ninguna función de elección sobre las tolerancias.
 
 La arquimedianidad es la pieza que permite hacer cuantitativamente pequeña una bisección. Ahora fijaremos el mecanismo de bisección sin seleccionar puntos del conjunto en cada etapa.
 
-### Definición 10.5.3 — Operador de bisección respecto de las cotas superiores
+### Definición 10.5.3 — Operador de bisección respecto de las cotas superiores {#ta-i-10-5-3}
 
 Fijemos un subconjunto
 
@@ -186,7 +188,7 @@ $$
 }
 $$
 
-La condición «$m$ es cota superior de $A$» abrevia, conforme a Definición 0.7.4 — Cotas superiores e inferiores,
+La condición «$m$ es cota superior de $A$» abrevia, conforme a [Definición 0.7.4](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-cotas),
 
 $$
 \forall x\in A,\qquad x\le_C m.
@@ -215,7 +217,7 @@ La lógica clásica garantiza que exactamente una de las dos ramas se aplica y c
 > }
 > $$
 
-### Proposición 10.5.4 — Sucesiones de encajamiento asociadas a $A$
+### Proposición 10.5.4 — Sucesiones de encajamiento asociadas a $A$ {#ta-i-10-5-4}
 
 Sean $A\subseteq\mathbb R_C$, $a\in A$ y $u\in\mathbb R_C$ una cota superior de $A$. Existen sucesiones únicas
 
@@ -266,7 +268,7 @@ $$
 \beta_A:X\longrightarrow X.
 $$
 
-El teorema de recursión sobre $\mathbb N$, Teorema 1.3.7 — Teorema de recursión sobre $\mathbb N$, produce una única función
+El teorema de recursión sobre $\mathbb N$, [Teorema 1.3.7](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-teorema-recursion-naturales), produce una única función
 
 $$
 p:\mathbb N\longrightarrow X
@@ -284,9 +286,11 @@ Para cada $n$, el valor $p(n)$ es un único par de elementos de $\mathbb R_C$. D
 
 Las condiciones inicial y recursiva son exactamente las anunciadas. ∎
 
-### Lema 10.5.5 — Invariantes del encajamiento
+> **Elección.** Los elementos $a$ y $u$ son dos testigos fijos incluidos en las hipótesis. Una vez fijados, toda la sucesión de estados queda determinada por recursión. No se elige una rama ni un elemento de $A$ en cada índice.
 
-En la situación de Proposición 10.5.4 — Sucesiones de encajamiento asociadas a $A$, para todo $n\in\mathbb N$ se cumplen:
+### Lema 10.5.5 — Invariantes del encajamiento {#ta-i-10-5-5}
+
+En la situación de [Proposición 10.5.4](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-5-4), para todo $n\in\mathbb N$ se cumplen:
 
 1. $\ell_n$ no es cota superior de $A$;
 2. $r_n$ es cota superior de $A$;
@@ -346,7 +350,7 @@ $$
 \ell_n<_Cr_n,
 $$
 
-con $\ell_n$ no cota superior y $r_n$ cota superior. El teorema del punto medio Teorema 4.1.11 — Todo cuerpo ordenado es densamente ordenado aplicado al cuerpo ordenado $\mathbb R_C$ afirma que
+con $\ell_n$ no cota superior y $r_n$ cota superior. El teorema del punto medio [Teorema 4.1.11](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-cuerpo-ordenado-denso) aplicado al cuerpo ordenado $\mathbb R_C$ afirma que
 
 $$
 \ell_n<_Cm_n<_Cr_n,
@@ -450,7 +454,7 @@ $$
 
 Junto con $\ell_n<_Cr_n$ obtenemos la última fórmula. ∎
 
-### Lema 10.5.6 — Las anchuras se hacen arbitrariamente pequeñas
+### Lema 10.5.6 — Las anchuras se hacen arbitrariamente pequeñas {#ta-i-10-5-6}
 
 Con la notación
 
@@ -458,7 +462,7 @@ $$
 \delta_n:=r_n-\ell_n
 $$
 
-de Lema 10.5.5 — Invariantes del encajamiento, para todo $\varepsilon\in\mathbb R_C$ con $0_C<_C\varepsilon$, existe $N\in\mathbb N$ tal que, para todo $n\ge N$,
+de [Lema 10.5.5](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-5-5), para todo $\varepsilon\in\mathbb R_C$ con $0_C<_C\varepsilon$, existe $N\in\mathbb N$ tal que, para todo $n\ge N$,
 
 $$
 \boxed{
@@ -468,7 +472,7 @@ $$
 
 **Demostración.**
 
-La prueba generaliza el argumento utilizado para las anchuras racionales en Lema 8.7.5 — Las anchuras se hacen arbitrariamente pequeñas, pero ahora se realiza enteramente en $\mathbb R_C$.
+La prueba generaliza el argumento utilizado para las anchuras racionales en [Lema 8.7.5](tratado-de-analisis-capitulo-8-sucesiones-racionales-y-aproximacion.md#ta-i-8-7-5), pero ahora se realiza enteramente en $\mathbb R_C$.
 
 Primero probaremos
 
@@ -489,7 +493,7 @@ $$
 \qquad(k\in\mathbb N).
 $$
 
-Para $k=0$, Proposición 4.1.6 — Aritmética y orden de los numerales naturales da $\nu_{\mathbb R_C}(1)=1_C$, y Lema 10.5.5 — Invariantes del encajamiento da
+Para $k=0$, [Proposición 4.1.6](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-aritmetica-orden-numerales) da $\nu_{\mathbb R_C}(1)=1_C$, y [Lema 10.5.5](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-5-5) da
 
 $$
 \delta_1=\delta_0s_C^{-1}.
@@ -523,13 +527,13 @@ $$
 \nu_{\mathbb R_C}(r)\delta_r\le_C\delta_0
 $$
 
-para $r=S(k)$. Por Proposición 1.4.2 — Cero neutro por la izquierda, $0+k=k$; usando Definición 1.6.1 — Orden aritmético con testigo $k$ obtenemos
+para $r=S(k)$. Por [Proposición 1.4.2](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-cero-neutro-izquierda-suma), $0+k=k$; usando [Definición 1.6.1](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-orden-natural) con testigo $k$ obtenemos
 
 $$
 0\le k.
 $$
 
-Como Proposición 4.1.6 — Aritmética y orden de los numerales naturales preserva el orden natural,
+Como [Proposición 4.1.6](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-aritmetica-orden-numerales) preserva el orden natural,
 
 $$
 0_C
@@ -574,7 +578,7 @@ $$
 \end{aligned}
 $$
 
-La inducción queda cerrada, y Teorema 1.2.7 — Predecesor de todo natural no nulo extiende la estimación a todo natural no nulo.
+La inducción queda cerrada, y [Teorema 1.2.7](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-predecesor-natural) extiende la estimación a todo natural no nulo.
 
 Sea ahora $\varepsilon>_C0_C$. Como $\delta_0>_C0_C$ y $\varepsilon^{-1}>_C0_C$,
 
@@ -582,7 +586,7 @@ $$
 0_C<_C\delta_0\varepsilon^{-1}.
 $$
 
-La arquimedianidad de $\mathbb R_C$, Proposición 10.5.2 — El cuerpo de Cauchy es arquimediano, proporciona $N\in\mathbb N$ tal que
+La arquimedianidad de $\mathbb R_C$, [Proposición 10.5.2](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-5-2), proporciona $N\in\mathbb N$ tal que
 
 $$
 \delta_0\varepsilon^{-1}
@@ -614,7 +618,7 @@ $$
 \varepsilon\nu_{\mathbb R_C}(N).
 $$
 
-Como $N\neq0$, Proposición 4.1.6 — Aritmética y orden de los numerales naturales da
+Como $N\neq0$, [Proposición 4.1.6](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-aritmetica-orden-numerales) da
 
 $$
 0_C<_C\nu_{\mathbb R_C}(N),
@@ -626,7 +630,7 @@ $$
 \delta_N<_C\varepsilon.
 $$
 
-Finalmente, si $N\le n$, el encajamiento global de Lema 10.5.5 — Invariantes del encajamiento da
+Finalmente, si $N\le n$, el encajamiento global de [Lema 10.5.5](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-5-5) da
 
 $$
 \ell_N\le_C\ell_n<_Cr_n\le_Cr_N.
@@ -644,9 +648,11 @@ $$
 
 Esto prueba la afirmación. ∎
 
-### Teorema 10.5.7 — Los extremos encajados convergen a una frontera común
+> **Elección.** Para cada $\varepsilon$ se usa una sola instancia de la arquimedianidad. La prueba no selecciona índices simultáneamente para todas las tolerancias y no introduce potencias generales de $2$.
 
-En la situación de Proposición 10.5.4 — Sucesiones de encajamiento asociadas a $A$, manteniendo $\delta_n:=r_n-\ell_n$, existe un elemento $L\in\mathbb R_C$ tal que
+### Teorema 10.5.7 — Los extremos encajados convergen a una frontera común {#ta-i-10-5-7}
+
+En la situación de [Proposición 10.5.4](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-5-4), manteniendo $\delta_n:=r_n-\ell_n$, existe un elemento $L\in\mathbb R_C$ tal que
 
 $$
 \boxed{
@@ -658,7 +664,7 @@ $$
 
 **Demostración.**
 
-Demostraremos primero que $(\ell_n)$ es una sucesión de Cauchy en $\mathbb R_C$. Sea $\varepsilon>_C0_C$. Por Lema 10.5.6 — Las anchuras se hacen arbitrariamente pequeñas existe $N$ tal que
+Demostraremos primero que $(\ell_n)$ es una sucesión de Cauchy en $\mathbb R_C$. Sea $\varepsilon>_C0_C$. Por [Lema 10.5.6](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-5-6) existe $N$ tal que
 
 $$
 \delta_N<_C\varepsilon.
@@ -702,7 +708,7 @@ $$
 
 El caso $n\le m$ es simétrico. Así $(\ell_n)$ es de Cauchy.
 
-Por la completitud secuencial Corolario 10.4.8 — $\mathbb R_C$ es secuencialmente completo, existe $L\in\mathbb R_C$ tal que
+Por la completitud secuencial [Corolario 10.4.8](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-4-8), existe $L\in\mathbb R_C$ tal que
 
 $$
 \ell_n\to_C L.
@@ -726,7 +732,7 @@ $$
 \theta+\theta=\varepsilon.
 $$
 
-Por Lema 10.5.6 — Las anchuras se hacen arbitrariamente pequeñas, existe $N_0$ tal que
+Por [Lema 10.5.6](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-5-6), existe $N_0$ tal que
 
 $$
 n\ge N_0
@@ -758,7 +764,7 @@ $$
 \end{aligned}
 $$
 
-Por Definición 10.4.1 — Convergencia en $\mathbb R_C$,
+Por [Definición 10.4.1](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-4-1),
 
 $$
 r_n\to_C L.
@@ -766,7 +772,9 @@ $$
 
 Ambas sucesiones convergen, por tanto, a la misma frontera. ∎
 
-### Teorema 10.5.8 — Propiedad del supremo de $\mathbb R_C$
+> **Elección.** La completitud secuencial aporta un único límite para una única sucesión de Cauchy ya construida. Después sólo se combinan dos índices locales. No se selecciona una familia de límites ni de representantes.
+
+### Teorema 10.5.8 — Propiedad del supremo de $\mathbb R_C$ {#ta-i-10-5-8}
 
 Sea
 
@@ -784,13 +792,13 @@ En consecuencia, $\mathbb R_C$ tiene la propiedad del supremo.
 
 **Demostración.**
 
-Como $A$ es no vacío, fijemos un único elemento
+Como $A$ es no vacío, fijemos un elemento
 
 $$
 a\in A.
 $$
 
-Como $A$ está acotado superiormente, fijemos una única cota superior
+Como $A$ está acotado superiormente, fijemos una cota superior
 
 $$
 u\in\mathbb R_C.
@@ -798,7 +806,7 @@ $$
 
 > **Nota lógica.** En la interfaz clásica vigente, «$A$ no vacío» y «$A$ acotado superiormente» permiten instanciar localmente los testigos $a$ y $u$. Esto no es una elección de una familia, pero debe distinguirse de recibir esos testigos positivamente como parte de los datos de entrada.
 
-Aplicamos Proposición 10.5.4 — Sucesiones de encajamiento asociadas a $A$ a $A,a,u$. Obtenemos las sucesiones $(\ell_n)$ y $(r_n)$, y Lema 10.5.5 — Invariantes del encajamiento asegura para todo $n$ que
+Aplicamos [Proposición 10.5.4](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-5-4) a $A,a,u$. Obtenemos las sucesiones $(\ell_n)$ y $(r_n)$, y [Lema 10.5.5](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-5-5) asegura para todo $n$ que
 
 $$
 \ell_n\text{ no es cota superior de }A,
@@ -810,7 +818,7 @@ $$
 r_n\text{ sí es cota superior de }A.
 $$
 
-Por Teorema 10.5.7 — Los extremos encajados convergen a una frontera común existe $L\in\mathbb R_C$ con
+Por [Teorema 10.5.7](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-5-7) existe $L\in\mathbb R_C$ con
 
 $$
 \ell_n\to_C L,
@@ -838,7 +846,7 @@ $$
 |r_N-L|<_Cx-L.
 $$
 
-Por Proposición 4.2.2 — Propiedades elementales del valor absoluto,
+Por [Proposición 4.2.2](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-propiedades-elementales-valor-absoluto),
 
 $$
 r_N-L
@@ -886,7 +894,7 @@ $$
 |\ell_N-L|<_CL-c.
 $$
 
-Por simetría del valor absoluto y Proposición 4.2.2 — Propiedades elementales del valor absoluto,
+Por simetría del valor absoluto y [Proposición 4.2.2](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-propiedades-elementales-valor-absoluto),
 
 $$
 L-\ell_N
@@ -904,37 +912,13 @@ $$
 c<_C\ell_N.
 $$
 
-Ahora bien, $\ell_N$ no es cota superior de $A$. Por definición de cota superior,
+Como $c$ es cota superior, todo $x\in A$ satisface
 
 $$
-\neg\forall y\in A\;(y\le_C\ell_N).
+x\le_C c<_C\ell_N.
 $$
 
-Por lógica clásica existe $y\in A$ tal que
-
-$$
-\neg(y\le_C\ell_N).
-$$
-
-Como el orden es total,
-
-$$
-\ell_N<_Cy.
-$$
-
-Pero $c$ es cota superior y $y\in A$, por lo que
-
-$$
-y\le_Cc.
-$$
-
-Hemos obtenido
-
-$$
-c<_C\ell_N<_Cy\le_Cc,
-$$
-
-contradicción. Por tanto
+Por tanto $\ell_N$ también es cota superior de $A$, contra el invariante de la bisección. En consecuencia
 
 $$
 L\le_Cc
@@ -942,7 +926,7 @@ $$
 
 para toda cota superior $c$ de $A$.
 
-Hemos demostrado exactamente las dos condiciones de Definición 0.7.7 — Supremo e ínfimo: $L$ es cota superior de $A$ y no excede a ninguna otra cota superior. Luego
+Hemos demostrado exactamente las dos condiciones de [Definición 0.7.7](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-supremo-infimo): $L$ es cota superior de $A$ y no excede a ninguna otra cota superior. Luego
 
 $$
 L=\sup A.
@@ -963,7 +947,9 @@ $$
 > }
 > $$
 
-### Corolario 10.5.9 — $\mathbb R_C$ es un cuerpo ordenado completo
+> **Elección.** Se instancian dos existenciales una sola vez: un elemento $a\in A$ y una cota superior $u$. No se selecciona un elemento de $A$ para cada etapa de bisección. La sucesión completa es producida por el operador determinista en sentido extensional $\beta_A$ y recursión sobre $\mathbb N$.
+
+### Corolario 10.5.9 — $\mathbb R_C$ es un cuerpo ordenado completo {#ta-i-10-5-9}
 
 Se tiene
 
@@ -976,6 +962,6 @@ $$
 
 **Demostración.**
 
-Teorema 9.10.3 — $\mathbb R_C$ es un cuerpo ordenado demuestra que $\mathbb R_C$ es un cuerpo ordenado. Teorema 10.5.8 — Propiedad del supremo de $\mathbb R_C$ demuestra que todo subconjunto no vacío y acotado superiormente de $\mathbb R_C$ posee supremo. Ésta es exactamente la propiedad exigida por Definición 4.6.1 — Propiedad del supremo y cuerpo ordenado completo para ser un cuerpo ordenado completo. ∎
+[Teorema 9.10.3](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-10-3) demuestra que $\mathbb R_C$ es un cuerpo ordenado. [Teorema 10.5.8](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-5-8) demuestra que todo subconjunto no vacío y acotado superiormente de $\mathbb R_C$ posee supremo. Ésta es exactamente la propiedad exigida por [Definición 4.6.1](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-propiedad-supremo-cuerpo-completo) para ser un cuerpo ordenado completo. ∎
 
-> **Conclusión de la sección.** La construcción por Cauchy ha alcanzado ahora la misma propiedad estructural que se exigió abstractamente en el capítulo 4: $\mathbb R_C$ no sólo absorbe todas sus sucesiones de Cauchy, sino que tampoco contiene huecos de orden. La prueba se obtuvo desde su propia completitud secuencial y su propia estructura ordenada, sin utilizar cortaduras de Dedekind.
+> La construcción por Cauchy ha alcanzado ahora la misma propiedad estructural que se exigió abstractamente en el capítulo 4: $\mathbb R_C$ no sólo absorbe todas sus sucesiones de Cauchy, sino que tampoco contiene huecos de orden. La prueba se obtuvo desde su propia completitud secuencial y su propia estructura ordenada, sin utilizar cortaduras de Dedekind.

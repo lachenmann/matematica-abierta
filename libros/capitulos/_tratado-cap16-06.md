@@ -4,7 +4,8 @@ En un límite finito se fija un número real $L$ y se exige que las imágenes pe
 
 Una vez más, la disponibilidad de argumentos importa. Para evitar afirmaciones verdaderas por vacuidad, exigiremos acumulación del dominio en los puntos finitos y ausencia de cota en la dirección de aproximación cuando el argumento se aleja indefinidamente. La palabra «infinito» tendrá dos funciones sintácticas distintas: describir la dirección del argumento o describir que los valores no tienen cota en un sentido. Ninguna es una operación aritmética con $\infty$.
 
-### Definición 16.6.1 — Dominios no acotados en una dirección
+### Definición 16.6.1 — Dominios no acotados en una dirección {#ta-i-16-6-1}
+
 Sea $D\subseteq\mathbb R$. Diremos que $D$ es no acotado superiormente si
 
 $$
@@ -21,8 +22,8 @@ Estas condiciones están formuladas en términos del orden real y coinciden con 
 
 > **Distinción con la acumulación.** El conjunto $(0,1)$ acumula en $0$ pero está acotado superior e inferiormente. El conjunto de números naturales reales $\nu_{\mathbb R}[\mathbb N]$ no es acotado superiormente, pero no tiene por ello un punto real de acumulación dado. Acercarse a un punto y abandonar toda región acotada son condiciones diferentes.
 
+### Definición 16.6.2 — Límite infinito en un punto real {#ta-i-16-6-2}
 
-### Definición 16.6.2 — Límite infinito en un punto real
 Sean $D\subseteq\mathbb R$, $f:D\to\mathbb R$ y $a\in\operatorname{Acc}(D)$. Diremos que $f$ crece sin cota al aproximarse $x$ a $a$ a través de $D$ si
 
 $$
@@ -43,8 +44,8 @@ En las dos relaciones, $M$ es una cota real arbitraria, y $\delta$ puede depende
 
 Estas relaciones no tienen «valor» en $\mathbb R$. No se introduce la expresión $|f(x)-\infty|$ ni una supuesta distancia a infinito; la definición utiliza exclusivamente las desigualdades reales $f(x)>M$ o $f(x)<M$.
 
+### Definición 16.6.3 — Límite finito cuando el argumento tiende a infinito {#ta-i-16-6-3}
 
-### Definición 16.6.3 — Límite finito cuando el argumento tiende a infinito
 Sean $f:D\to\mathbb R$ y $L\in\mathbb R$. Si $D$ es no acotado superiormente, diremos que $f$ tiene límite finito $L$ cuando el argumento tiende a infinito positivo si
 
 $$
@@ -63,8 +64,8 @@ $$
 
 El umbral $R$ es un número real que depende de la precisión $\varepsilon$. No representa un índice natural y no ha de ser positivo: si conviene imponer además $R>0$ para el primer caso o $R<0$ para el segundo, podemos sustituirlo por un umbral más extremo sin perder la propiedad. La no acotación del dominio es una hipótesis previa indispensable: una función sobre un conjunto acotado superiormente satisfaría la implicación de (16.6F+) para todo $L$ eligiendo un umbral por encima del dominio, lo que destruye la unicidad.
 
+### Definición 16.6.4 — Límite infinito cuando el argumento tiende a infinito {#ta-i-16-6-4}
 
-### Definición 16.6.4 — Límite infinito cuando el argumento tiende a infinito
 Sea $f:D\to\mathbb R$. Si $D$ no es acotado superiormente, distinguimos las dos afirmaciones
 
 $$
@@ -95,8 +96,8 @@ $$
 
 Los signos asociados al argumento y a la salida son independientes. Por ejemplo, una función puede tener valores cada vez más negativos cuando su argumento crece positivamente. En cada fórmula todos los objetos cuantificados son números reales; no se ha formado un cuerpo ampliado ni se han definido operaciones de suma, resta, producto o cociente con símbolos infinitos.
 
+### Notación 16.6.5 — Escrituras de los límites en infinito {#ta-i-16-6-5}
 
-### Notación 16.6.5 — Escrituras de los límites en infinito
 Activamos, exclusivamente como abreviaturas de afirmaciones, las siguientes escrituras:
 
 $$
@@ -117,8 +118,8 @@ que significan (16.6F+) y (16.6F-), con la correspondiente no acotación de $D$.
 
 En estas expresiones, el signo «$=$» forma parte de una notación proposicional convencional: la fórmula entera afirma una propiedad cuantificada y no representa la igualdad entre un número real y un objeto $+\infty$ o $-\infty$. Cuando escribimos $\lim f=L$ con $L\in\mathbb R$, en cambio, invocamos las definiciones de límite finito. No admitiremos a partir de aquí operaciones formales como $+\infty-(+\infty)$, ni límites obtenidos aplicando reglas algebraicas de §16.3 a expresiones que no tienen límites reales.
 
+### Teorema 16.6.6 — Unicidad e incompatibilidad de los regímenes de límite {#ta-i-16-6-6}
 
-### Teorema 16.6.6 — Unicidad e incompatibilidad de los regímenes de límite
 Fijemos $f:D\to\mathbb R$ y uno de estos regímenes admisibles: $x\to a$ con $a\in\operatorname{Acc}(D)$; $x\to+\infty$ con $D$ no acotado superiormente; o $x\to-\infty$ con $D$ no acotado inferiormente. Entonces:
 
 1. En ese régimen puede existir a lo sumo un límite finito $L\in\mathbb R$.
@@ -128,7 +129,8 @@ Fijemos $f:D\to\mathbb R$ y uno de estos regímenes admisibles: $x\to a$ con $a\
 Estos enunciados comparan *afirmaciones*, no elementos de un supuesto conjunto de valores extendidos.
 
 **Demostración.**
-**Unicidad finita.** Para $x\to a$, es Teorema §16.1.4 — Unicidad del límite finito. Si el argumento tiende a $+\infty$ y suponemos dos límites finitos distintos $L,N$, definamos $d:=|L-N|>0$ y $\varepsilon:=d/3$. Cada límite proporciona un umbral, $R_L$ y $R_N$. Como $D$ no es acotado superiormente, existe un $x\in D$ con $x>\max\{R_L,R_N\}$. Aplicando las dos desigualdades a ese punto y usando la triangular,
+
+**Unicidad finita.** Para $x\to a$, es [Teorema 16.1.4](tratado-de-analisis-capitulo-16-limites-de-funciones.md#ta-i-16-1-4). Si el argumento tiende a $+\infty$ y suponemos dos límites finitos distintos $L,N$, definamos $d:=|L-N|>0$ y $\varepsilon:=d/3$. Cada límite proporciona un umbral, $R_L$ y $R_N$. Como $D$ no es acotado superiormente, existe un $x\in D$ con $x>\max\{R_L,R_N\}$. Aplicando las dos desigualdades a ese punto y usando la triangular,
 
 $$
 d=|L-N|\le |L-f(x)|+|f(x)-N|<2d/3<d,
@@ -140,21 +142,22 @@ contradicción. Si $x\to-\infty$, elegimos en cambio un solo $x<\min\{R_L,R_N\}$
 
 **Incompatibilidad de los dos signos infinitos.** Instanciemos las dos afirmaciones con el mismo umbral de salida $M=0$. Después de combinar las dos zonas como antes y elegir un único punto del dominio dentro de la zona común, deduciríamos a la vez $f(x)>0$ y $f(x)<0$. La contradicción concluye la prueba. Sólo se extrae un número finito de testigos para cada comparación; no hay selección numerable. ∎
 
-> **Alcance exacto.** Dos límites tomados en regímenes *distintos* no tienen por qué coincidir. Por ejemplo, una función puede crecer sin cota por un lado y decrecer sin cota por el otro; el teorema no compara relaciones con dominios de aproximación diferentes.
+> **Alcance.** Dos límites tomados en regímenes *distintos* no tienen por qué coincidir. Por ejemplo, una función puede crecer sin cota por un lado y decrecer sin cota por el otro; el teorema no compara relaciones con dominios de aproximación diferentes.
 
+### Proposición 16.6.7 — Localidad perforada y estabilidad en las colas {#ta-i-16-6-7}
 
-### Proposición 16.6.7 — Localidad perforada y estabilidad en las colas
 Sean $f,g:D\to\mathbb R$. Si existe $r>0$ tal que $f(x)=g(x)$ para cada $x\in D$ con $0<|x-a|<r$, entonces, siempre que $a\in\operatorname{Acc}(D)$, $f$ y $g$ satisfacen exactamente las mismas relaciones de límite finito y de límite $\pm\infty$ en $a$. Si $a\in D$, modificar sólo $f(a)$ no altera ninguna de esas afirmaciones.
 
 Si $D$ no es acotado superiormente y existe $R_0\in\mathbb R$ tal que $f(x)=g(x)$ para cada $x\in D$ con $x>R_0$, ambas funciones satisfacen exactamente las mismas afirmaciones de límite finito y de límite $\pm\infty$ cuando $x\to+\infty$. Para el sentido negativo basta sustituir $x>R_0$ por $x<R_0$ y exigir que $D$ no sea acotado inferiormente.
 
 **Demostración.**
-Para límites finitos en el punto $a$, la primera conclusión es Proposición §16.1.5 — Carácter local del límite y libertad en el valor puntual. Para límite $+\infty$ o $-\infty$ en $a$, fijemos un umbral real $M$. Supongamos que $f$ satisface la relación y tomemos un radio $\delta_f>0$ que funciona para $M$. Si $x\in D$ cumple $0<|x-a|<\min\{\delta_f,r\}$, entonces $g(x)=f(x)$, de modo que se transfiere la desigualdad $>M$ o $<M$. La implicación inversa intercambia los papeles de $f$ y $g$.
+
+Para límites finitos en el punto $a$, la primera conclusión es [Proposición 16.1.5](tratado-de-analisis-capitulo-16-limites-de-funciones.md#ta-i-16-1-5). Para límite $+\infty$ o $-\infty$ en $a$, fijemos un umbral real $M$. Supongamos que $f$ satisface la relación y tomemos un radio $\delta_f>0$ que funciona para $M$. Si $x\in D$ cumple $0<|x-a|<\min\{\delta_f,r\}$, entonces $g(x)=f(x)$, de modo que se transfiere la desigualdad $>M$ o $<M$. La implicación inversa intercambia los papeles de $f$ y $g$.
 
 Para $x\to+\infty$, fijemos una precisión $\varepsilon>0$ si la salida prevista es finita, o una cota $M\in\mathbb R$ si es infinita. La relación válida para $f$ proporciona un umbral $R_f$. Si $x\in D$ y $x>\max\{R_f,R_0\}$, se aplica la estimación para $f$ y, por la igualdad de las dos funciones en esa cola, también para $g$. El argumento es simétrico y sirve para las tres clases de salida. En el régimen $x\to-\infty$ se utiliza $\min\{R_f,R_0\}$, obteniendo idéntica conclusión. Ningún paso exige que el centro pertenezca al dominio ni que la coincidencia valga en todo $D$. ∎
 
+### Teorema 16.6.8 — Reducir un límite en infinito a un límite unilateral en cero {#ta-i-16-6-8}
 
-### Teorema 16.6.8 — Reducir un límite en infinito a un límite unilateral en cero
 **Caso positivo.** Sea $D\subseteq\mathbb R$ no acotado superiormente y $f:D\to\mathbb R$. Definamos por Separación
 
 $$
@@ -189,9 +192,10 @@ $$
 Entonces $0\in\operatorname{Acc}(E_-)$ y las mismas tres equivalencias valen sustituyendo, en los miembros izquierdos, $x\to+\infty$ por $x\to-\infty$ y, en los derechos, $E_+,h_+$ por $E_-,h_-$. Todos los límites de la derecha son límites laterales sobre dominios que efectivamente acumulan en cero.
 
 **Demostración.**
+
 Los conjuntos $D_+,E_+,D_-,E_-$ existen por Separación sobre $D$ o $\mathbb R$. Cada $t\in E_+$ es no nulo y tiene algún $x\in D_+$ con $tx=1$; por unicidad del inverso del cuerpo, $x=t^{-1}\in D_+$. De modo análogo, $t\in E_-$ implica $-t^{-1}\in D_-$. Así, $h_+$ está definida exactamente sobre $E_+$ y tiene codominio real; el grafo $\{\langle t,f(t^{-1})\rangle:t\in E_+\}$ existe como subconjunto funcional de $E_+\times\mathbb R$. Para el caso negativo se sustituye $t^{-1}$ por $-t^{-1}$; tampoco se divide por cero.
 
-**Acumulación en cero.** Dado $r>0$, el carácter no acotado superior de $D$ permite tomar un $x\in D$ con $x>\max\{1,r^{-1}\}$. En particular, $x\in D_+$ y $t:=x^{-1}\in E_+$ cumple $0<t<r$; por Lema §16.1.1 — Acumulación y aproximación perforada, $0\in\operatorname{Acc}(E_+)$. Para el caso negativo, la no acotación inferior permite un $x\in D$ con $x< -\max\{1,r^{-1}\}$; entonces $t:=-x^{-1}>0$, $-t^{-1}=x\in D_-$ y $0<t<r$. Concluimos asimismo $0\in\operatorname{Acc}(E_-)$, sin formar ninguna sucesión de testigos.
+**Acumulación en cero.** Dado $r>0$, el carácter no acotado superior de $D$ permite tomar un $x\in D$ con $x>\max\{1,r^{-1}\}$. En particular, $x\in D_+$ y $t:=x^{-1}\in E_+$ cumple $0<t<r$; por [Lema 16.1.1](tratado-de-analisis-capitulo-16-limites-de-funciones.md#ta-i-16-1-1), $0\in\operatorname{Acc}(E_+)$. Para el caso negativo, la no acotación inferior permite un $x\in D$ con $x< -\max\{1,r^{-1}\}$; entonces $t:=-x^{-1}>0$, $-t^{-1}=x\in D_-$ y $0<t<r$. Concluimos asimismo $0\in\operatorname{Acc}(E_-)$, sin formar ninguna sucesión de testigos.
 
 **Conversión para $+\infty$ en el argumento.** El esquema de condición sobre la salida es $P(y,\theta)$, donde, según el caso, $P(y,\varepsilon)$ significa $|y-L|<\varepsilon$, $P(y,M)$ significa $y>M$, o $P(y,M)$ significa $y<M$. Las tres afirmaciones comparten exactamente el orden $\forall\theta\ \exists\text{umbral}\ \forall\text{argumento}$; los parámetros son reales y cada cuantificador conserva las restricciones de su definición.
 
@@ -201,8 +205,8 @@ Supongamos que la correspondiente afirmación se verifica para $f$ en $x\to+\inf
 
 > **Interpretación.** El cambio $t=1/x$ para $x>0$ y $t=-1/x$ para $x<0$ transforma un extremo no acotado de la recta en un acercamiento por la derecha a cero. Se trata de una equivalencia entre relaciones con dominios precisos, no de asignar al «punto infinito» una coordenada real.
 
+### Corolario 16.6.9 — Los dos comportamientos elementales del recíproco {#ta-i-16-6-9}
 
-### Corolario 16.6.9 — Los dos comportamientos elementales del recíproco
 Definamos $D_+:=\{x\in\mathbb R:x>0\}$ y $D_-:=\{x\in\mathbb R:x<0\}$, y consideremos las funciones $p:D_+\to\mathbb R$ y $n:D_-\to\mathbb R$ dadas por $p(x)=x^{-1}$ y $n(x)=x^{-1}$. Sus dominios son semirrectas definidas por desigualdades reales; no se construyen intervalos con un extremo infinito añadido al cuerpo. Entonces
 
 $$
@@ -216,11 +220,11 @@ $$
 $$
 
 **Demostración.**
+
 Ambas semirrectas son subconjuntos de $\mathbb R$ por Separación. Dado $r>0$, los puntos $r/2$ y $-r/2$ prueban, respectivamente, acumulación por la derecha y por la izquierda en cero. Dado cualquier umbral real $R$, el punto $|R|+1$ pertenece a la semirrecta positiva y supera $R$, mientras que $-(|R|+1)$ pertenece a la negativa y es menor que $R$; por tanto sus dominios cumplen las respectivas condiciones de no acotación.
 
 Fijemos $M\in\mathbb R$ y tomemos $\delta:=(|M|+1)^{-1}>0$. Para $x>0$ con $x<\delta$, la compatibilidad del orden con los recíprocos positivos da $p(x)=x^{-1}>|M|+1>M$. Para $x<0$ con $-\delta<x<0$, tenemos $0<-x<\delta$, de donde $(-x)^{-1}>|M|+1$ y $n(x)=-(-x)^{-1}<-(|M|+1)<M$. Quedan demostrados los dos límites infinitos en cero.
 
 Finalmente, dada $\varepsilon>0$, tomemos $R:=\varepsilon^{-1}>0$. Si $x>R$, entonces $|p(x)-0|=x^{-1}<\varepsilon$. Si $x<-R$, entonces $|n(x)-0|=(-x)^{-1}<\varepsilon$. Son las dos relaciones definitorias de límite finito con argumentos no acotados. En todas estas expresiones se divide exclusivamente por reales no nulos. ∎
 
-
-Los límites finitos, laterales e infinitos quedan ahora caracterizados por condiciones sobre argumentos del dominio, con sus hipótesis de acumulación o no acotación. La comparación de límites, sus operaciones algebraicas y la composición se justificaron sin identificar los símbolos de infinito con números reales. El Capítulo 17 estudiará la continuidad, que vincula estas nociones de límite con el valor de una función en el punto cuando éste pertenece a su dominio.
+Al calcular un límite en un punto hemos dejado de lado el valor de la función en él. Si el punto pertenece al dominio, podemos volver a colocar ese valor. ¿Qué condiciones hacen que encaje con los valores vecinos?

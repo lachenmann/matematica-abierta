@@ -1,6 +1,6 @@
 ## 14.1. Serie, sumas parciales y convergencia {#sec-ta-14-1}
 
-### Definición 14.1.1 — Sucesión de sumas parciales y serie numérica
+### Definición 14.1.1 — Sucesión de sumas parciales y serie numérica {#ta-i-14-1-1}
 
 Sea $a=(a_n)_{n\in\mathbb N}$ una sucesión real. Definimos su sucesión de sumas parciales como la única sucesión real
 
@@ -33,7 +33,7 @@ H_a(\langle m,x\rangle):=
 \langle m+1,x+a_{m+1}\rangle.
 $$
 
-El grafo de $H_a$ se obtiene por Separación dentro de $X\times X$. Es funcional y total: $m+1\in\mathbb N$, $a_{m+1}\in\mathbb R$, y las operaciones natural y real utilizadas están definidas y son unívocas. Aplicamos exactamente Teorema 1.3.7 — Teorema de recursión sobre $\mathbb N$ al conjunto $X$, al estado inicial $\langle0,a_0\rangle$ y a la función $H_a$. Obtenemos una única función
+El grafo de $H_a$ se obtiene por Separación dentro de $X\times X$. Es funcional y total: $m+1\in\mathbb N$, $a_{m+1}\in\mathbb R$, y las operaciones natural y real utilizadas están definidas y son unívocas. Aplicamos exactamente [Teorema 1.3.7](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-teorema-recursion-naturales) al conjunto $X$, al estado inicial $\langle0,a_0\rangle$ y a la función $H_a$. Obtenemos una única función
 
 $$
 r:\mathbb N\longrightarrow X,
@@ -65,7 +65,9 @@ $$
 
 En efecto, su grafo se obtiene por Separación dentro de $\mathbb R^{\mathbb N}\times\mathbb R^{\mathbb N}$ imponiendo las ecuaciones recursivas anteriores. La existencia y unicidad para cada $a$ aseguran que se trata del grafo de una función.
 
-### Notación 14.1.2 — Suma finita de términos consecutivos
+> **Hipótesis utilizadas.** No hemos escogido una suma para cada índice mediante Choice: la recursión construye una única función completa. Tampoco afirmamos que, para una sucesión arbitraria dada sólo extensionalmente, exista un procedimiento computable capaz de evaluar sus términos. La recursión proporciona una definición matemática, no un algoritmo uniforme sin datos efectivos de entrada.
+
+### Notación 14.1.2 — Suma finita de términos consecutivos {#ta-i-14-1-2}
 
 Para todo $n\in\mathbb N$ escribiremos
 
@@ -86,7 +88,7 @@ $$
 
 El símbolo de suma finita abrevia la recursión ya legitimada; no es una operación primitiva ni presupone una suma infinita. La convención inicial es $k=0$ porque $\mathbb N$ contiene $0$. Todavía no utilizamos la notación para una suma vacía ni para límites inferiores arbitrarios: se definirán cuando resulten necesarios.
 
-### Proposición 14.1.3 — Recuperación de los términos y unicidad del proceso de sumación
+### Proposición 14.1.3 — Recuperación de los términos y unicidad del proceso de sumación {#ta-i-14-1-3}
 
 Sean $a,b$ sucesiones reales y escribamos $s=\operatorname{PS}(a)$. Entonces
 
@@ -109,7 +111,7 @@ $$
 
 **Demostración.**
 
-La ecuación inicial de Definición 14.1.1 — Sucesión de sumas parciales y serie numérica establece $s_0=a_0$. Para cada $n\in\mathbb N$, la segunda ecuación da
+La ecuación inicial de [Definición 14.1.1](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-1-1) establece $s_0=a_0$. Para cada $n\in\mathbb N$, la segunda ecuación da
 
 $$
 s_{n+1}=s_n+a_{n+1}.
@@ -121,15 +123,15 @@ $$
 s_{n+1}-s_n=a_{n+1}.
 $$
 
-Si $\operatorname{PS}(a)=\operatorname{PS}(b)=s$, las fórmulas anteriores dan $a_0=b_0$ y $a_{n+1}=b_{n+1}$ para todo $n$. Todo natural es $0$ o el sucesor de otro natural (Teorema 1.2.7 — Predecesor de todo natural no nulo, o directamente el principio de inducción Teorema 1.1.10 — Principio de inducción); por ello $a_n=b_n$ para todo $n\in\mathbb N$. Proposición 13.1.2 — Criterio término a término para la igualdad de sucesiones reales demuestra $a=b$. ∎
+Si $\operatorname{PS}(a)=\operatorname{PS}(b)=s$, las fórmulas anteriores dan $a_0=b_0$ y $a_{n+1}=b_{n+1}$ para todo $n$. Todo natural es $0$ o el sucesor de otro natural ([Teorema 1.2.7](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-predecesor-natural), o directamente el principio de inducción [Teorema 1.1.10](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-principio-induccion)); por ello $a_n=b_n$ para todo $n\in\mathbb N$. [Proposición 13.1.2](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-1-2) demuestra $a=b$. ∎
 
 > **Interpretación.** Los términos y las sumas parciales cumplen funciones distintas, aunque cada sucesión de sumas parciales determina inequívocamente los términos que la generaron. Una sucesión de valores no se transforma en una suma real por cambiarle el nombre: necesitamos todavía una condición de convergencia.
 
-### Definición 14.1.4 — Convergencia, divergencia y suma de una serie
+### Definición 14.1.4 — Convergencia, divergencia y suma de una serie {#ta-i-14-1-4}
 
 Sea $a\in\mathbb R^{\mathbb N}$ y sea $s=\operatorname{PS}(a)$.
 
-Diremos que la serie de términos $a$ converge si la sucesión real $s$ converge en el sentido de Definición 13.3.1 — Convergencia de una sucesión real; diremos que diverge si no es convergente. Es decir,
+Diremos que la serie de términos $a$ converge si la sucesión real $s$ converge en el sentido de [Definición 13.3.1](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-3-1); diremos que diverge si no es convergente. Es decir,
 
 $$
 \boxed{
@@ -139,7 +141,7 @@ $$
 }
 $$
 
-Cuando la serie converge, el teorema de unicidad del límite Teorema 13.3.5 — Unicidad del límite real garantiza que existe un único $\ell\in\mathbb R$ al que convergen las sumas parciales. Llamamos a ese número la suma de la serie y lo denotamos, cuando se necesite como función parcial, por
+Cuando la serie converge, el teorema de unicidad del límite [Teorema 13.3.5](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-3-5) garantiza que existe un único $\ell\in\mathbb R$ al que convergen las sumas parciales. Llamamos a ese número la suma de la serie y lo denotamos, cuando se necesite como función parcial, por
 
 $$
 \operatorname{sum}(a):=\lim_{n\to\infty}\operatorname{PS}(a)_n.
@@ -171,9 +173,9 @@ $$
 
 Si $a\notin\mathcal C_{\mathrm{ser}}$, la sucesión de sumas parciales sigue existiendo, pero $\operatorname{sum}(a)$ no está definida. En particular, no le asignamos por defecto los símbolos $+\infty$ o $-\infty$, que no son elementos del cuerpo real considerado.
 
-> **Prueba de estrés.** «La serie converge» no significa «cada término es una suma bien definida», porque esa propiedad se cumple para cualquier sucesión real. Significa que la sucesión completa de sumas parciales tiene un límite real. La definición tampoco exige que todos los términos sean no negativos o que la sucesión original sea convergente: esas serán cuestiones separadas, cuya relación precisa demostraremos más adelante.
+> «La serie converge» no significa «cada término es una suma bien definida», porque esa propiedad se cumple para cualquier sucesión real. Significa que la sucesión completa de sumas parciales tiene un límite real. La definición tampoco exige que todos los términos sean no negativos o que la sucesión original sea convergente: esas serán cuestiones separadas, cuya relación precisa demostraremos más adelante.
 
-### Notación 14.1.5 — Símbolo de serie y valor de una suma infinita
+### Notación 14.1.5 — Símbolo de serie y valor de una suma infinita {#ta-i-14-1-5}
 
 La expresión
 
@@ -199,7 +201,7 @@ $$
 
 No escribiremos una igualdad numérica con $\sum_{k=0}^{\infty}a_k$ si la convergencia no ha sido demostrada. La expresión puede nombrar una serie divergente, pero en ese caso no denota un número real.
 
-### Proposición 14.1.6 — Estabilización de sumas parciales cuando los términos tardíos son nulos
+### Proposición 14.1.6 — Estabilización de sumas parciales cuando los términos tardíos son nulos {#ta-i-14-1-6}
 
 Sea $a$ una sucesión real. Si existe $N\in\mathbb N$ tal que
 
@@ -234,13 +236,13 @@ s_{N+(j+1)}
 =s_{N+j}+a_{N+j+1}.
 $$
 
-Por asociatividad y conmutatividad de la suma natural (Teorema 1.4.4 — Asociatividad de la suma y Teorema 1.4.5 — Conmutatividad de la suma), $N+j+1=(N+1)+j$; por la definición del orden natural, $N+1\le (N+1)+j$. La hipótesis sobre los términos da entonces $a_{N+j+1}=0$. La hipótesis inductiva produce entonces
+Por asociatividad y conmutatividad de la suma natural ([Teorema 1.4.4](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-asociatividad-suma) y [Teorema 1.4.5](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-conmutatividad-suma)), $N+j+1=(N+1)+j$; por la definición del orden natural, $N+1\le (N+1)+j$. La hipótesis sobre los términos da entonces $a_{N+j+1}=0$. La hipótesis inductiva produce entonces
 
 $$
 s_{N+(j+1)}=s_N+0=s_N.
 $$
 
-Por el principio de inducción Teorema 1.1.10 — Principio de inducción, la igualdad vale para todo $j$. Si $n\ge N$, la definición del orden natural Definición 1.6.1 — Orden aritmético proporciona $j\in\mathbb N$ con $n=N+j$, y así $s_n=s_N$. La sucesión $s$ coincide eventualmente con la sucesión constante $\underline{s_N}$; esta converge a $s_N$ por Proposición 13.3.4 — Las sucesiones constantes convergen a su valor, y la coincidencia eventual preserva el límite por Proposición 13.3.7 — Invariancia de la convergencia bajo coincidencia eventual. De acuerdo con Definición 14.1.4 — Convergencia, divergencia y suma de una serie y las notaciones ya establecidas,
+Por el principio de inducción [Teorema 1.1.10](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-principio-induccion), la igualdad vale para todo $j$. Si $n\ge N$, la definición del orden natural [Definición 1.6.1](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-orden-natural) proporciona $j\in\mathbb N$ con $n=N+j$, y así $s_n=s_N$. La sucesión $s$ coincide eventualmente con la sucesión constante $\underline{s_N}$; esta converge a $s_N$ por [Proposición 13.3.4](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-3-4), y la coincidencia eventual preserva el límite por [Proposición 13.3.7](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-3-7). De acuerdo con [Definición 14.1.4](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-1-4) y las notaciones ya establecidas,
 
 $$
 \sum_{k=0}^{\infty}a_k
@@ -250,7 +252,7 @@ $$
 
 ∎
 
-Por ejemplo, si $a_0=c$, $a_1=d$ y $a_n=0$ para todo $n\ge2$, entonces las sumas parciales son $c,c+d,c+d,\ldots$ y la serie tiene suma $c+d$. En cambio, para la sucesión constante de términos $a_n=1_{\mathbb R}$, las ecuaciones recursivas y la aritmética de los numerales (Proposición 4.1.6 — Aritmética y orden de los numerales naturales) dan $s_n=\nu_{\mathbb R}(n+1)$. Esta sucesión es no acotada por la arquimedianidad de $\mathbb R$ (Teorema 4.6.3 — Todo cuerpo ordenado completo es arquimediano) y, por Teorema 13.4.5 — Toda sucesión real convergente es acotada, no puede converger. Por consiguiente, la serie de términos todos iguales a $1_{\mathbb R}$ diverge, aunque cada suma parcial está perfectamente definida.
+Por ejemplo, si $a_0=c$, $a_1=d$ y $a_n=0$ para todo $n\ge2$, entonces las sumas parciales son $c,c+d,c+d,\ldots$ y la serie tiene suma $c+d$. En cambio, para la sucesión constante de términos $a_n=1_{\mathbb R}$, las ecuaciones recursivas y la aritmética de los numerales ([Proposición 4.1.6](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-aritmetica-orden-numerales)) dan $s_n=\nu_{\mathbb R}(n+1)$. Esta sucesión es no acotada por la arquimedianidad de $\mathbb R$ ([Teorema 4.6.3](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-completo-implica-arquimediano)) y, por [Teorema 13.4.5](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-4-5), no puede converger. Por consiguiente, la serie de términos todos iguales a $1_{\mathbb R}$ diverge, aunque cada suma parcial está perfectamente definida.
 
 > **Dos controles cognitivos.** Una serie puede converger porque sus sumas parciales llegan a estabilizarse exactamente; también puede divergir aunque cada suma parcial sea un número real. En los siguientes apartados estudiaremos criterios que permitan decidir entre ambas situaciones sin calcular explícitamente todas las sumas parciales.
 

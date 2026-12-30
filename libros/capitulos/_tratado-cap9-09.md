@@ -20,9 +20,9 @@ $$
 
 La relación entre ambos sistemas debe, por tanto, construirse mediante una función. La elección canónica es la que ya sugiere la interpretación de una sucesión constante: representar el racional $q$ por el proceso que permanece siempre igual a $q$.
 
-### Definición 9.9.1 — Aplicación canónica de $\mathbb Q$ en $\mathbb R_C$
+### Definición 9.9.1 — Aplicación canónica de $\mathbb Q$ en $\mathbb R_C$ {#ta-i-9-9-1}
 
-Para cada $q\in\mathbb Q$, la sucesión constante $\underline q$ pertenece a $\mathcal C_{\mathbb Q}$ por Proposición 8.4.4 — Las sucesiones constantes son de Cauchy. Por tanto su clase $[\underline q]_C$ pertenece a $\mathbb R_C$.
+Para cada $q\in\mathbb Q$, la sucesión constante $\underline q$ pertenece a $\mathcal C_{\mathbb Q}$ por [Proposición 8.4.4](tratado-de-analisis-capitulo-8-sucesiones-racionales-y-aproximacion.md#ta-i-8-4-4). Por tanto su clase $[\underline q]_C$ pertenece a $\mathbb R_C$.
 
 Definimos
 
@@ -47,11 +47,11 @@ G_{\iota_C}
 \right\}.
 $$
 
-El producto cartesiano existe por Proposición 0.3.7 — Existencia del producto cartesiano y el subconjunto indicado existe por separación. Para cada $q\in\mathbb Q$ existe exactamente un $x\in\mathbb R_C$ que satisface la condición, a saber, la clase $[\underline q]_C$. Por la definición de función, $G_{\iota_C}$ es el grafo de una función con dominio $\mathbb Q$ y codominio $\mathbb R_C$.
+El producto cartesiano existe por [Proposición 0.3.7](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-i-0-3-7) y el subconjunto indicado existe por separación. Para cada $q\in\mathbb Q$ existe exactamente un $x\in\mathbb R_C$ que satisface la condición, a saber, la clase $[\underline q]_C$. Por la definición de función, $G_{\iota_C}$ es el grafo de una función con dominio $\mathbb Q$ y codominio $\mathbb R_C$.
 
 > **Nota fundacional.** No se selecciona un representante de cada clase de $\mathbb R_C$. A cada racional fijo se le asigna determinísticamente su propia sucesión constante y luego la clase de esa sucesión. No interviene Choice.
 
-### Proposición 9.9.2 — Igualdad de imágenes e inyectividad de $\iota_C$
+### Proposición 9.9.2 — Igualdad de imágenes e inyectividad de $\iota_C$ {#ta-i-9-9-2}
 
 Para cualesquiera $q,r\in\mathbb Q$,
 
@@ -79,7 +79,7 @@ $$
 [\underline q]_C=[\underline r]_C.
 $$
 
-El criterio de igualdad de clases Proposición 9.4.4 — Representantes y criterio de igualdad de clases de Cauchy implica
+El criterio de igualdad de clases [Proposición 9.4.4](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-4-4) implica
 
 $$
 \underline q-\underline r
@@ -87,7 +87,7 @@ $$
 \mathcal N_{\mathbb Q}.
 $$
 
-Por Proposición 8.1.5 — Compatibilidad de las sucesiones constantes con las operaciones puntuales,
+Por [Proposición 8.1.5](tratado-de-analisis-capitulo-8-sucesiones-racionales-y-aproximacion.md#ta-i-8-1-5),
 
 $$
 \underline q-\underline r
@@ -103,7 +103,7 @@ $$
 0_{\mathbb Q}.
 $$
 
-Pero toda sucesión constante converge racionalmente a su valor (Proposición 8.3.4 — Las sucesiones constantes convergen a su valor), de modo que también
+Pero toda sucesión constante converge racionalmente a su valor ([Proposición 8.3.4](tratado-de-analisis-capitulo-8-sucesiones-racionales-y-aproximacion.md#ta-i-8-3-4)), de modo que también
 
 $$
 \underline{q-r}{}_n
@@ -111,7 +111,7 @@ $$
 q-r.
 $$
 
-La unicidad del límite racional Teorema 8.3.5 — Unicidad del límite racional da
+La unicidad del límite racional [Teorema 8.3.5](tratado-de-analisis-capitulo-8-sucesiones-racionales-y-aproximacion.md#ta-i-8-3-5) da
 
 $$
 q-r=0_{\mathbb Q}.
@@ -137,9 +137,9 @@ $$
 
 La equivalencia queda demostrada, y su implicación directa es precisamente la inyectividad de $\iota_C$. ∎
 
-> **Consecuencia tipológica.** Desde ahora podemos hablar de la copia canónica $\iota_C[\mathbb Q]$ dentro de $\mathbb R_C$, pero todavía no escribiremos $\mathbb Q\subseteq\mathbb R_C$: los racionales y sus imágenes siguen siendo objetos conjuntistas distintos.
+> Desde ahora podemos hablar de la copia canónica $\iota_C[\mathbb Q]$ dentro de $\mathbb R_C$, pero todavía no escribiremos $\mathbb Q\subseteq\mathbb R_C$: los racionales y sus imágenes siguen siendo objetos conjuntistas distintos.
 
-### Proposición 9.9.3 — Preservación de la aritmética racional
+### Proposición 9.9.3 — Preservación de la aritmética racional {#ta-i-9-9-3}
 
 Para todos $q,r\in\mathbb Q$ se tiene
 
@@ -191,7 +191,7 @@ $$
 =1_C.
 $$
 
-Para la suma, Proposición 8.1.5 — Compatibilidad de las sucesiones constantes con las operaciones puntuales da
+Para la suma, [Proposición 8.1.5](tratado-de-analisis-capitulo-8-sucesiones-racionales-y-aproximacion.md#ta-i-8-1-5) da
 
 $$
 \underline{q+r}
@@ -251,7 +251,7 @@ $$
 
 Todas las identidades provienen de operaciones término a término ya construidas y de sus operaciones inducidas en el cociente. ∎
 
-### Corolario 9.9.4 — Compatibilidad con los recíprocos racionales
+### Corolario 9.9.4 — Compatibilidad con los recíprocos racionales {#ta-i-9-9-4}
 
 Si $q\in\mathbb Q$ y $q\neq0_{\mathbb Q}$, entonces
 
@@ -290,13 +290,13 @@ $$
 \end{aligned}
 $$
 
-Por otro lado, Proposición 9.7.9 — Ley del inverso multiplicativo en $\mathbb R_C$ da
+Por otro lado, [Proposición 9.7.9](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-7-9) da
 
 $$
 \iota_C(q)\,\iota_C(q)^{-1}=1_C.
 $$
 
-Usando asociatividad, conmutatividad y la unidad de Teorema 9.6.6 — $\mathbb R_C$ es un anillo conmutativo con identidad,
+Usando asociatividad, conmutatividad y la unidad de [Teorema 9.6.6](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-6-6),
 
 $$
 \begin{aligned}
@@ -312,7 +312,7 @@ $$
 
 ∎
 
-### Proposición 9.9.5 — Preservación y reflexión del orden racional
+### Proposición 9.9.5 — Preservación y reflexión del orden racional {#ta-i-9-9-5}
 
 Para cualesquiera $q,r\in\mathbb Q$,
 
@@ -376,7 +376,7 @@ $$
 \underline r_n.
 $$
 
-Tomando $N=0$, el criterio Proposición 9.8.6 — Criterio de separación eventual para el orden estricto produce
+Tomando $N=0$, el criterio [Proposición 9.8.6](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-8-6) produce
 
 $$
 [\underline q]_C
@@ -396,7 +396,7 @@ $$
 \iota_C(q)<_C\iota_C(r).
 $$
 
-Por Proposición 9.8.6 — Criterio de separación eventual para el orden estricto, existen $\delta\in\mathbb Q$ y $N\in\mathbb N$ tales que
+Por [Proposición 9.8.6](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-8-6), existen $\delta\in\mathbb Q$ y $N\in\mathbb N$ tales que
 
 $$
 0<\delta
@@ -444,7 +444,7 @@ q\le r
 (q<r\ \lor\ q=r).
 $$
 
-Del mismo modo, por Teorema 9.8.5 — $\le_C$ es un orden total,
+Del mismo modo, por [Teorema 9.8.5](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-8-5),
 
 $$
 \iota_C(q)\le_C\iota_C(r)
@@ -456,7 +456,7 @@ $$
 \bigr).
 $$
 
-La equivalencia estricta recién demostrada y Proposición 9.9.2 — Igualdad de imágenes e inyectividad de $\iota_C$ transforman miembro a miembro la primera disyunción en la segunda. Por tanto
+La equivalencia estricta recién demostrada y [Proposición 9.9.2](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-9-2) transforman miembro a miembro la primera disyunción en la segunda. Por tanto
 
 $$
 q\le r
@@ -465,6 +465,8 @@ q\le r
 $$
 
 ∎
+
+> **Elección.** En la implicación $q<r\Rightarrow\iota_C(q)<_C\iota_C(r)$ se utiliza un único racional intermedio $s$ para el par fijo $(q,r)$. Se trata de eliminación local de un cuantificador existencial proporcionado por densidad; no se define una función que elija simultáneamente un intermedio para todos los pares racionales.
 
 ### Lo que hemos ganado
 
@@ -492,6 +494,6 @@ $$
 
 Por ello, $\iota_C[\mathbb Q]$ es ya una copia algebraica y ordenada exacta de los racionales dentro del conjunto $\mathbb R_C$.
 
-Hay, sin embargo, una última cautela deductiva. La definición general de incrustación de cuerpos ordenados (Definición 4.8.1 — Incrustación de cuerpos ordenados) exige que tanto el dominio como el codominio sean cuerpos ordenados. Ya sabemos que $\mathbb Q$ lo es y que $\mathbb R_C$ es un cuerpo provisto de un orden total, pero todavía no hemos demostrado que las operaciones de $\mathbb R_C$ sean compatibles con $\le_C$. Por esa razón no aplicaremos todavía formalmente esa denominación a $\iota_C$.
+Hay, sin embargo, una última cautela deductiva. La definición general de incrustación de cuerpos ordenados ([Definición 4.8.1](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-incrustacion-cuerpos-ordenados)) exige que tanto el dominio como el codominio sean cuerpos ordenados. Ya sabemos que $\mathbb Q$ lo es y que $\mathbb R_C$ es un cuerpo provisto de un orden total, pero todavía no hemos demostrado que las operaciones de $\mathbb R_C$ sean compatibles con $\le_C$. Por esa razón no aplicaremos todavía formalmente esa denominación a $\iota_C$.
 
 La tarea de §9.10 queda así aislada con precisión: demostrar la compatibilidad de $\le_C$ con la suma y con el producto de elementos no negativos. Una vez hecho esto, $\mathbb R_C$ será un cuerpo ordenado y los resultados de esta sección convertirán inmediatamente a $\iota_C$ en una incrustación de cuerpos ordenados.

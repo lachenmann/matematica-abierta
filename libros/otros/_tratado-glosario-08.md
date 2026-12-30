@@ -1,3 +1,5 @@
+---
+
 ## Adición natural {#gl-adicion-natural}
 
 **Idea.** La operación que, fijado un natural $m$, parte de $m$ y aplica el sucesor tantas veces como indique un segundo natural.
@@ -91,5 +93,3 @@ $$
 **En el Tratado:** [Proposición 1.4.7 — Suma nula](../capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-suma-nula).
 
 **Véase también:** [Adición natural](#gl-adicion-natural), [Cero](#gl-cero), [Predecesor](#gl-predecesor).
-
----

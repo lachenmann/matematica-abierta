@@ -1,6 +1,6 @@
 ## 9.2. Sucesiones nulas {#sec-ta-9-2}
 
-### Definición 9.2.1 — Sucesión racional nula y conjunto $\mathcal N_{\mathbb Q}$
+### Definición 9.2.1 — Sucesión racional nula y conjunto $\mathcal N_{\mathbb Q}$ {#ta-i-9-2-1}
 
 Sea
 
@@ -31,7 +31,7 @@ $$
 
 Este conjunto existe por separación dentro de $\mathbb Q^{\mathbb N}$.
 
-Desplegando Definición 8.3.1 — Convergencia racional, la condición $q\in\mathcal N_{\mathbb Q}$ significa
+Desplegando [Definición 8.3.1](tratado-de-analisis-capitulo-8-sucesiones-racionales-y-aproximacion.md#ta-i-8-3-1), la condición $q\in\mathcal N_{\mathbb Q}$ significa
 
 $$
 \forall\varepsilon\in\mathbb Q\;
@@ -50,7 +50,7 @@ $$
 
 No hay aquí una nueva noción de convergencia: «nula» es el caso particular del límite racional igual a cero.
 
-### Proposición 9.2.2 — Toda sucesión nula es de Cauchy
+### Proposición 9.2.2 — Toda sucesión nula es de Cauchy {#ta-i-9-2-2}
 
 Se tiene
 
@@ -64,13 +64,13 @@ $$
 
 **Demostración.**
 
-Sea $q\in\mathcal N_{\mathbb Q}$. Por Definición 9.2.1 — Sucesión racional nula y conjunto $\mathcal N_{\mathbb Q}$,
+Sea $q\in\mathcal N_{\mathbb Q}$. Por [Definición 9.2.1](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-2-1),
 
 $$
 q_n\to_{\mathbb Q}0_{\mathbb Q}.
 $$
 
-El teorema Teorema 8.5.1 — Toda sucesión racionalmente convergente es de Cauchy afirma que toda sucesión racionalmente convergente es de Cauchy. Por tanto
+El teorema [Teorema 8.5.1](tratado-de-analisis-capitulo-8-sucesiones-racionales-y-aproximacion.md#ta-i-8-5-1) afirma que toda sucesión racionalmente convergente es de Cauchy. Por tanto
 
 $$
 q\in\mathcal C_{\mathbb Q}.
@@ -84,7 +84,7 @@ $$
 
 ∎
 
-### Proposición 9.2.3 — Estabilidad aditiva de las sucesiones nulas
+### Proposición 9.2.3 — Estabilidad aditiva de las sucesiones nulas {#ta-i-9-2-3}
 
 Para $u,v\in\mathbb Q^{\mathbb N}$:
 
@@ -95,7 +95,7 @@ Para $u,v\in\mathbb Q^{\mathbb N}$:
 
 **Demostración.**
 
-(1) Por Proposición 8.3.4 — Las sucesiones constantes convergen a su valor, toda sucesión constante converge racionalmente a su valor. En particular,
+(1) Por [Proposición 8.3.4](tratado-de-analisis-capitulo-8-sucesiones-racionales-y-aproximacion.md#ta-i-8-3-4), toda sucesión constante converge racionalmente a su valor. En particular,
 
 $$
 \underline{0_{\mathbb Q}}{}_n
@@ -127,7 +127,7 @@ $$
 \eta:=\frac{\varepsilon}{s}.
 $$
 
-Por Lema 4.1.3 — Cálculo elemental de signos en un cuerpo ordenado, Proposición 3.6.5 — Ley del inverso multiplicativo y las leyes del cuerpo racional, $s>0$, $\eta>0$ y
+Por [Lema 4.1.3](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-calculo-signos-cuerpo-ordenado), [Proposición 3.6.5](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-ley-inverso-multiplicativo-racional) y las leyes del cuerpo racional, $s>0$, $\eta>0$ y
 
 $$
 \eta+\eta=\varepsilon.
@@ -149,7 +149,7 @@ N_v\le n
 |v_n|<\eta.
 $$
 
-El orden natural es total (Teorema 1.6.5 — Orden total). Por tanto
+El orden natural es total ([Teorema 1.6.5](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-orden-natural-total)). Por tanto
 
 $$
 N_u\le N_v
@@ -173,7 +173,7 @@ $$
 |v_n|<\eta.
 $$
 
-La desigualdad triangular del valor absoluto (Teorema 4.2.3 — Desigualdad triangular) da
+La desigualdad triangular del valor absoluto ([Teorema 4.2.3](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-desigualdad-triangular)) da
 
 $$
 |u_n+v_n|
@@ -209,7 +209,7 @@ $$
 |u_n|<\varepsilon.
 $$
 
-Por la invariancia del valor absoluto frente al opuesto (Proposición 4.2.2 — Propiedades elementales del valor absoluto),
+Por la invariancia del valor absoluto frente al opuesto ([Proposición 4.2.2](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-propiedades-elementales-valor-absoluto)),
 
 $$
 |(-u)_n|
@@ -253,7 +253,9 @@ $$
 
 ∎
 
-### Lema 9.2.4 — Producto de una sucesión acotada por una sucesión nula
+> **Elección.** Los índices $N_u$ y $N_v$ son dos testigos locales para una precisión fija. Se comparan mediante la totalidad del orden natural; no se construye una función global que seleccione índices para todas las precisiones.
+
+### Lema 9.2.4 — Producto de una sucesión acotada por una sucesión nula {#ta-i-9-2-4}
 
 Sean
 
@@ -383,7 +385,7 @@ $$
 
 > **Nota fundacional.** De la acotación se utiliza un único testigo $M$ para la sucesión fija $u$, y de la nulidad un único índice para la precisión $\delta$ construida. No interviene Choice.
 
-### Corolario 9.2.5 — Producto de una sucesión de Cauchy por una sucesión nula
+### Corolario 9.2.5 — Producto de una sucesión de Cauchy por una sucesión nula {#ta-i-9-2-5}
 
 Si
 
@@ -407,9 +409,9 @@ $$
 
 **Demostración.**
 
-Por Teorema 8.6.3 — Toda sucesión racional de Cauchy es acotada, toda sucesión racional de Cauchy es acotada. Por tanto $u$ es acotada.
+Por [Teorema 8.6.3](tratado-de-analisis-capitulo-8-sucesiones-racionales-y-aproximacion.md#ta-i-8-6-3), toda sucesión racional de Cauchy es acotada. Por tanto $u$ es acotada.
 
-Aplicando Lema 9.2.4 — Producto de una sucesión acotada por una sucesión nula a $u$ y $v$ obtenemos
+Aplicando [Lema 9.2.4](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-2-4) a $u$ y $v$ obtenemos
 
 $$
 uv\in\mathcal N_{\mathbb Q}.
@@ -439,7 +441,7 @@ v\in\mathcal N_{\mathbb Q}
 uv\in\mathcal N_{\mathbb Q}.
 $$
 
-Con esta infraestructura ya podemos definir rigurosamente cuándo dos sucesiones de Cauchy representan la misma posición asintótica:
+¿Cuándo podrán dos sucesiones de Cauchy servir de representantes del mismo número? Probemos la regla que sugirió la bisección.
 
 $$
 a\sim_C b

@@ -8,7 +8,7 @@ $$
 
 Una desigualdad entre términos individuales no es todavía una comparación de series: debemos probar que se conserva al efectuar cada suma finita. Sólo después podremos emplear el criterio de §14.4. Además, distinguiremos una desigualdad válida desde el primer término de otra que comienza tras un número finito de términos.
 
-### Proposición 14.5.1 — Comparación de sumas finitas y de bloques
+### Proposición 14.5.1 — Comparación de sumas finitas y de bloques {#ta-i-14-5-1}
 
 Sean $a,b:\mathbb N\to\mathbb R$ sucesiones reales, y escribamos $s=\operatorname{PS}(a)$ y $t=\operatorname{PS}(b)$. Valen las afirmaciones siguientes, sin imponer todavía que los términos sean no negativos.
 
@@ -57,11 +57,11 @@ s_{m+1}-s_N
 \end{aligned}
 $$
 
-La inducción queda completa. Todo $m\ge N$ puede escribirse $m=N+j$ para algún $j\in\mathbb N$, por la definición del orden natural. Para $m>N$ aplicamos Notación 14.2.1 — Suma de un bloque finito posterior y obtenemos la comparación de bloques; no hemos usado una notación de bloque vacío en el caso $m=N$. ∎
+La inducción queda completa. Todo $m\ge N$ puede escribirse $m=N+j$ para algún $j\in\mathbb N$, por la definición del orden natural. Para $m>N$ aplicamos [Notación 14.2.1](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-2-1) y obtenemos la comparación de bloques; no hemos usado una notación de bloque vacío en el caso $m=N$. ∎
 
 > **Lo que se ha probado, y lo que no.** Las desigualdades entre términos se transfieren a las sumas finitas por inducción. La proposición no supone convergencia ni compara todavía valores de sumas infinitas. Tampoco usa completitud.
 
-### Teorema 14.5.2 — Criterio de comparación directa
+### Teorema 14.5.2 — Criterio de comparación directa {#ta-i-14-5-2}
 
 Sean $a,b:\mathbb N\to\mathbb R$ sucesiones tales que
 
@@ -81,21 +81,21 @@ Entonces:
 
 **Demostración.**
 
-Sean $s=\operatorname{PS}(a)$ y $t=\operatorname{PS}(b)$. La primera parte de Proposición 14.5.1 — Comparación de sumas finitas y de bloques da
+Sean $s=\operatorname{PS}(a)$ y $t=\operatorname{PS}(b)$. La primera parte de [Proposición 14.5.1](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-5-1) da
 
 $$
 \boxed{s_n\le t_n\qquad(n\in\mathbb N).}
 $$
 
-Además, todos los términos de ambas sucesiones son no negativos: $a_n\ge0$ por hipótesis y $b_n\ge a_n\ge0$. Por Proposición 14.4.1 — Monotonía de las sumas parciales de una serie no negativa, sus sumas parciales son no negativas y crecientes.
+Además, todos los términos de ambas sucesiones son no negativos: $a_n\ge0$ por hipótesis y $b_n\ge a_n\ge0$. Por [Proposición 14.4.1](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-4-1), sus sumas parciales son no negativas y crecientes.
 
-**Primera afirmación.** Supongamos que la serie de términos $b$ converge. El teorema Teorema 14.4.2 — Criterio de convergencia para series de términos no negativos afirma que el conjunto $t[\mathbb N]$ tiene supremo real y que éste es la suma $B:=\sum_{n=0}^{\infty}b_n$. En particular,
+**Primera afirmación.** Supongamos que la serie de términos $b$ converge. El teorema [Teorema 14.4.2](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-4-2) afirma que el conjunto $t[\mathbb N]$ tiene supremo real y que éste es la suma $B:=\sum_{n=0}^{\infty}b_n$. En particular,
 
 $$
 0\le s_n\le t_n\le B\qquad(n\in\mathbb N).
 $$
 
-Así, $B$ es una cota superior del conjunto no vacío $s[\mathbb N]$. Aplicamos nuevamente Teorema 14.4.2 — Criterio de convergencia para series de términos no negativos, esta vez a los términos $a$, y concluimos que su serie converge. Sólo ahora, estando definida su suma real, escribimos
+Así, $B$ es una cota superior del conjunto no vacío $s[\mathbb N]$. Aplicamos nuevamente [Teorema 14.4.2](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-4-2), esta vez a los términos $a$, y concluimos que su serie converge. Sólo ahora, estando definida su suma real, escribimos
 
 $$
 A:=\sum_{n=0}^{\infty}a_n=\sup s[\mathbb N].
@@ -107,7 +107,9 @@ Como $0\le s_n\le B$ para cada $n$, tanto $0$ como cota inferior de los valores 
 
 > **Direcciones de uso.** Una *cota superior por una serie convergente* prueba convergencia de la serie menor. Una *cota inferior por una serie divergente* prueba divergencia de la serie mayor. No cabe invertir esas flechas: saber que converge la serie menor o que diverge la mayor, sin otras hipótesis, no resuelve el comportamiento de la otra.
 
-### Corolario 14.5.3 — Comparación válida a partir de cierto índice
+> La transferencia de cotas es algebraica y de orden; la conclusión de convergencia utiliza la completitud real exclusivamente a través de [Teorema 14.4.2](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-4-2). La divergencia se obtiene por contraposición. Ningún paso requiere Choice ni proporciona automáticamente un procedimiento computable para determinar las sumas.
+
+### Corolario 14.5.3 — Comparación válida a partir de cierto índice {#ta-i-14-5-3}
 
 Sean $a,b:\mathbb N\to\mathbb R$ sucesiones de términos no negativos, y supongamos que existe $N\in\mathbb N$ para el cual
 
@@ -139,7 +141,7 @@ La comparación eventual no implica, sin una condición adicional sobre los tér
 
 Fijemos un testigo $N$ de la hipótesis; esta instanciación de un cuantificador existencial no constituye una selección simultánea ni utiliza Choice. Pongamos $s=\operatorname{PS}(a)$ y $t=\operatorname{PS}(b)$.
 
-Supongamos primero que la serie de términos $b$ converge y llamemos $B$ a su suma real. Puesto que $b$ es no negativa, Teorema 14.4.2 — Criterio de convergencia para series de términos no negativos asegura $t_m\le B$ para todo $m$. Por la segunda parte de Proposición 14.5.1 — Comparación de sumas finitas y de bloques, para $m\ge N$,
+Supongamos primero que la serie de términos $b$ converge y llamemos $B$ a su suma real. Puesto que $b$ es no negativa, [Teorema 14.4.2](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-4-2) asegura $t_m\le B$ para todo $m$. Por la segunda parte de [Proposición 14.5.1](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-5-1), para $m\ge N$,
 
 $$
 s_m-s_N\le t_m-t_N,
@@ -151,11 +153,11 @@ $$
 s_m\le s_N+B-t_N=:K.
 $$
 
-Como $t_N\le B$, tenemos $s_N\le K$. Para los índices $m\le N$, la monotonía Proposición 14.4.1 — Monotonía de las sumas parciales de una serie no negativa de $s$ proporciona $s_m\le s_N\le K$. Si $m\ge N$, ya establecimos $s_m\le K$. La totalidad del orden natural cubre todos los casos: por tanto $K\in\mathbb R$ es una cota superior global de $s[\mathbb N]$. El criterio Teorema 14.4.2 — Criterio de convergencia para series de términos no negativos demuestra que la serie de términos $a$ converge.
+Como $t_N\le B$, tenemos $s_N\le K$. Para los índices $m\le N$, la monotonía [Proposición 14.4.1](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-4-1) de $s$ proporciona $s_m\le s_N\le K$. Si $m\ge N$, ya establecimos $s_m\le K$. La totalidad del orden natural cubre todos los casos: por tanto $K\in\mathbb R$ es una cota superior global de $s[\mathbb N]$. El criterio [Teorema 14.4.2](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-4-2) demuestra que la serie de términos $a$ converge.
 
 Si la serie de términos $a$ diverge, la convergencia de la de términos $b$ contradiría la implicación recién probada. Se obtiene la segunda afirmación por contraposición. ∎
 
-**Por qué no se comparan directamente las sumas.** Consideremos las sucesiones definidas por $a_0=1$, $b_0=0$ y $a_n=b_n=0$ para todo $n\ge1$. Existen como funciones mediante separación de los grafos determinados por esos valores. Son no negativas, y la desigualdad $a_n\le b_n$ se cumple para $n\ge1$. Por Proposición 14.1.6 — Estabilización de sumas parciales cuando los términos tardíos son nulos, ambas series convergen, pero
+**Por qué no se comparan directamente las sumas.** Consideremos las sucesiones definidas por $a_0=1$, $b_0=0$ y $a_n=b_n=0$ para todo $n\ge1$. Existen como funciones mediante separación de los grafos determinados por esos valores. Son no negativas, y la desigualdad $a_n\le b_n$ se cumple para $n\ge1$. Por [Proposición 14.1.6](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-1-6), ambas series convergen, pero
 
 $$
 \sum_{n=0}^{\infty}a_n=1>0=\sum_{n=0}^{\infty}b_n.

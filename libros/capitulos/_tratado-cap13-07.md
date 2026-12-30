@@ -4,7 +4,7 @@ Hasta ahora la convergencia ha aparecido siempre como una hipótesis: suponíamo
 
 La idea central será sencilla pero profunda. Si una sucesión avanza siempre en una misma dirección y no puede escapar más allá de una cota, el extremo de su recorrido —su supremo o su ínfimo— será el único candidato posible a límite. La completitud garantiza que ese extremo existe; la monotonía obliga después a toda la cola a acercarse a él.
 
-### Definición 13.7.1 — Sucesiones monótonas
+### Definición 13.7.1 — Sucesiones monótonas {#ta-i-13-7-1}
 
 Sea $a=(a_n)$ una sucesión real.
 
@@ -34,9 +34,9 @@ Diremos que $a$ es monótona si es creciente o decreciente.
 
 Una sucesión constante es simultáneamente creciente y decreciente. La definición, por tanto, describe una dirección de orden, no un cambio obligatorio de valor entre términos consecutivos.
 
-> **Lectura conceptual.** La monotonía es una condición global sobre pares de índices. No afirma todavía que exista límite. Lo que impide a una sucesión creciente escapar hacia arriba no es la monotonía, sino la presencia adicional de una cota superior; dualmente, una sucesión decreciente necesitará una cota inferior.
+> La monotonía es una condición global sobre pares de índices. No afirma todavía que exista límite. Lo que impide a una sucesión creciente escapar hacia arriba no es la monotonía, sino la presencia adicional de una cota superior; dualmente, una sucesión decreciente necesitará una cota inferior.
 
-### Proposición 13.7.2 — La acotación pertinente de una sucesión monótona es unilateral
+### Proposición 13.7.2 — La acotación pertinente de una sucesión monótona es unilateral {#ta-i-13-7-2}
 
 Sea $a=(a_n)$ una sucesión real.
 
@@ -60,7 +60,7 @@ Sea $a=(a_n)$ una sucesión real.
 
 **Demostración.**
 
-La implicación desde la acotación global hacia cualquiera de las dos cotas unilaterales es inmediata por Definición 13.4.1 — Sucesiones acotadas superiormente, inferiormente y acotadas.
+La implicación desde la acotación global hacia cualquiera de las dos cotas unilaterales es inmediata por [Definición 13.4.1](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-4-1).
 
 Supongamos ahora que $a$ es creciente y está acotada superiormente. Para cada $n\in\mathbb N$ se cumple
 
@@ -68,7 +68,7 @@ $$
 0\le n.
 $$
 
-En efecto, por Definición 1.6.1 — Orden aritmético basta exhibir $k\in\mathbb N$ tal que $n=0+k$; tomamos $k=n$ y usamos Proposición 1.4.2 — Cero neutro por la izquierda.
+En efecto, por [Definición 1.6.1](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-orden-natural) basta exhibir $k\in\mathbb N$ tal que $n=0+k$; tomamos $k=n$ y usamos [Proposición 1.4.2](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-cero-neutro-izquierda-suma).
 
 La monotonía da entonces
 
@@ -76,7 +76,7 @@ $$
 a_0\le a_n
 $$
 
-para todo $n$. Así, $a_0$ es una cota inferior del recorrido $a[\mathbb N]$. Junto con la cota superior supuesta, Definición 13.4.1 — Sucesiones acotadas superiormente, inferiormente y acotadas muestra que $a$ es acotada.
+para todo $n$. Así, $a_0$ es una cota inferior del recorrido $a[\mathbb N]$. Junto con la cota superior supuesta, [Definición 13.4.1](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-4-1) muestra que $a$ es acotada.
 
 El caso decreciente es dual. De $0\le n$ y la monotonía se obtiene
 
@@ -86,9 +86,9 @@ $$
 
 para todo $n$; por tanto $a_0$ es una cota superior. Si además existe una cota inferior, la sucesión es acotada. ∎
 
-> **Consecuencia estructural.** En presencia de monotonía, una de las dos cotas viene gratis del primer término. El problema auténtico de existencia del límite queda reducido a impedir el escape en la dirección en que la sucesión se mueve.
+> En presencia de monotonía, una de las dos cotas viene gratis del primer término. El problema auténtico de existencia del límite queda reducido a impedir el escape en la dirección en que la sucesión se mueve.
 
-### Teorema 13.7.3 — Teorema de convergencia monótona
+### Teorema 13.7.3 — Teorema de convergencia monótona {#ta-i-13-7-3}
 
 Sea $a=(a_n)$ una sucesión real.
 
@@ -120,7 +120,7 @@ $$
 a_0\in A.
 $$
 
-Por hipótesis, $A$ está acotado superiormente. Como $\mathbb R$ es un cuerpo ordenado completo, Definición 4.6.1 — Propiedad del supremo y cuerpo ordenado completo garantiza la existencia de
+Por hipótesis, $A$ está acotado superiormente. Como $\mathbb R$ es un cuerpo ordenado completo, [Definición 4.6.1](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-propiedad-supremo-cuerpo-completo) garantiza la existencia de
 
 $$
 s:=\sup A.
@@ -203,7 +203,7 @@ $$
 s-\varepsilon<a_n<s+\varepsilon
 $$
 
-para todo índice suficientemente grande. Por la formulación en ventanas de Proposición 13.3.3 — Formulaciones equivalentes de la convergencia,
+para todo índice suficientemente grande. Por la formulación en ventanas de [Proposición 13.3.3](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-3-3),
 
 $$
 a_n\to s.
@@ -217,7 +217,7 @@ $$
 A:=a[\mathbb N].
 $$
 
-El conjunto está habitado por $a_0$ y, por hipótesis, está acotado inferiormente. La propiedad del ínfimo disponible en Proposición 4.6.2 — La propiedad del supremo implica la propiedad del ínfimo garantiza la existencia de
+El conjunto está habitado por $a_0$ y, por hipótesis, está acotado inferiormente. La propiedad del ínfimo disponible en [Proposición 4.6.2](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-supremo-implica-infimo) garantiza la existencia de
 
 $$
 i:=\inf A.
@@ -277,7 +277,7 @@ i-\varepsilon
 <i+\varepsilon.
 $$
 
-De nuevo Proposición 13.3.3 — Formulaciones equivalentes de la convergencia concluye
+De nuevo [Proposición 13.3.3](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-3-3) concluye
 
 $$
 a_n\to i.
@@ -285,7 +285,7 @@ $$
 
 Quedan demostradas ambas afirmaciones. ∎
 
-> **Arquitectura de la prueba.** El argumento combina exactamente tres piezas:
+> **Idea de la prueba.** El argumento combina exactamente tres piezas:
 >
 > $$
 > \boxed{
@@ -303,9 +303,9 @@ Quedan demostradas ambas afirmaciones. ∎
 
 > **Nota fundacional.** Éste es el primer resultado del Capítulo 13 que utiliza esencialmente la completitud de $\mathbb R$. No usa Choice: para cada $\varepsilon>0$ se demuestra la existencia de algún umbral $N$, pero no se selecciona simultáneamente una función global $\varepsilon\mapsto N$. Bajo la interfaz actual de supremo/ínfimo, el paso «no es cota $\Rightarrow$ existe un elemento que la viola» usa negación clásica de cuantificadores. Tampoco se afirma que $\sup A$, $\inf A$ o los umbrales obtenidos sean computables.
 
-> **Prueba de estrés.** La acotación y la monotonía cumplen funciones distintas. La cota produce un extremo dentro de $\mathbb R$; la monotonía impide que, después de alcanzar una zona próxima a ese extremo, la sucesión vuelva a alejarse de ella. Quitar cualquiera de las dos hipótesis destruye el mecanismo de la prueba.
+> La acotación y la monotonía cumplen funciones distintas. La cota produce un extremo dentro de $\mathbb R$; la monotonía impide que, después de alcanzar una zona próxima a ese extremo, la sucesión vuelva a alejarse de ella. Quitar cualquiera de las dos hipótesis destruye el mecanismo de la prueba.
 
-### Corolario 13.7.4 — Criterio de convergencia para sucesiones monótonas
+### Corolario 13.7.4 — Criterio de convergencia para sucesiones monótonas {#ta-i-13-7-4}
 
 Sea $a=(a_n)$ una sucesión real monótona. Entonces
 
@@ -319,12 +319,12 @@ $$
 
 **Demostración.**
 
-Si $a$ converge, entonces es acotada por Teorema 13.4.5 — Toda sucesión real convergente es acotada.
+Si $a$ converge, entonces es acotada por [Teorema 13.4.5](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-4-5).
 
-Recíprocamente, supongamos que $a$ es acotada. Como es monótona, por Definición 13.7.1 — Sucesiones monótonas es creciente o decreciente.
+Recíprocamente, supongamos que $a$ es acotada. Como es monótona, por [Definición 13.7.1](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-7-1) es creciente o decreciente.
 
-- Si es creciente, la acotación proporciona en particular una cota superior, y Teorema 13.7.3 — Teorema de convergencia monótona (1) garantiza su convergencia.
-- Si es decreciente, la acotación proporciona una cota inferior, y Teorema 13.7.3 — Teorema de convergencia monótona (2) garantiza su convergencia.
+- Si es creciente, la acotación proporciona en particular una cota superior, y `TA-THM-00089(1)` garantiza su convergencia.
+- Si es decreciente, la acotación proporciona una cota inferior, y `TA-THM-00089(2)` garantiza su convergencia.
 
 Por tanto toda sucesión real monótona y acotada converge. ∎
 
@@ -358,4 +358,4 @@ $$
 }
 $$
 
-El siguiente paso será abandonar la monotonía y buscar una condición interna sobre la propia sucesión que detecte convergencia sin conocer previamente el límite. Esa condición será la condición de Cauchy. En §13.8 definiremos sucesiones de Cauchy en $\mathbb R$ y demostraremos el criterio de Cauchy usando la completitud ya disponible.
+La monotonía nos dijo dónde buscar el límite. Para una sucesión que cambia de dirección, intentemos comparar entre sí los términos de cada cola. Veremos que la completitud de $\mathbb R$ permite decidir así si la sucesión converge aun cuando desconozcamos el límite.

@@ -1,3 +1,5 @@
+---
+
 ## Densidad del orden racional {#gl-densidad-orden-racional}
 
 **Idea.** Un orden es denso cuando entre dos elementos distintos siempre puede encontrarse un tercero estrictamente intermedio.
@@ -68,5 +70,3 @@ El caso $F=\mathbb Q$ recupera exactamente la propiedad arquimediana demostrada 
 **En el Tratado:** [Definición 4.4.1 — Cuerpo ordenado arquimediano](../capitulos/tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-cuerpo-ordenado-arquimediano), [Proposición 4.4.2 — Caracterización por recíprocos pequeños](../capitulos/tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-arquimedianidad-reciprocos) y [Teorema 3.8.5 — $\mathbb Q$ es arquimediano](../capitulos/tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-q-arquimediano).
 
 **Véase también:** [Aplicación canónica de numerales naturales](#gl-numerales-naturales-cuerpo-ordenado), [Cuerpo ordenado](#gl-cuerpo-ordenado), [Orden racional](#gl-orden-racional).
-
----

@@ -1,3 +1,5 @@
+---
+
 ## Principio de definición sobre clases {#gl-definicion-sobre-clases}
 
 **Idea.** Una regla definida sobre representantes desciende al cociente exactamente cuando no cambia al sustituir un representante por otro equivalente.
@@ -264,5 +266,3 @@ $$
 **En el Tratado:** [Definición 0.4.6 — Propiedades de una relación](../capitulos/tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-propiedades-relacion).
 
 **Véase también:** [Relación binaria](#gl-relacion-binaria), [Antisimetría](#gl-antisimetria), [Transitividad](#gl-transitividad).
-
----

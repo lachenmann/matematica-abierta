@@ -1,8 +1,8 @@
 ## 0.5. Clases de equivalencia, particiones y cocientes {#sec-ta-0-5}
 
-Una de las ideas constructivas centrales de este tratado aparece aquí por primera vez. Con frecuencia un objeto que deseamos construir admite muchas representaciones. En lugar de escoger arbitrariamente una de ellas, declaramos equivalentes las representaciones que expresan el mismo contenido y hacemos del conjunto de todas ellas un único objeto nuevo.
+Un mismo objeto puede admitir varias representaciones. Para trabajar con todas ellas a la vez, fijamos una relación de equivalencia que exprese cuándo dos representaciones dan cuenta del mismo objeto. Reunimos entonces, en una sola clase, todas las representaciones equivalentes a una dada.
 
-El esquema es
+El paso de las representaciones al cociente se resume así.
 
 $$
 \text{representaciones}
@@ -14,13 +14,11 @@ $$
 \text{cociente}.
 $$
 
-No se trata de una preparación ornamental. Los enteros se construirán a partir de pares de naturales, los racionales a partir de pares de enteros y una de nuestras construcciones de los reales a partir de sucesiones de Cauchy. En cada caso, el paso decisivo será exactamente éste: identificar representaciones distintas sin escoger un representante privilegiado.
+Volveremos a encontrar este procedimiento al construir los enteros con pares de naturales, los racionales con pares de enteros cuyo segundo componente sea distinto de cero y los reales de Cauchy con sucesiones racionales de Cauchy. En cada caso podremos trabajar con la clase entera sin privilegiar a ninguno de sus representantes.
 
 En toda esta sección, $\sim$ denota una relación de equivalencia sobre un conjunto $A$.
 
 ### Definición 0.5.1 — Clase de equivalencia {#ta-clase-equivalencia}
-
-*Glosario: [clase de equivalencia](../otros/tratado-de-analisis-glosario.md#gl-clase-equivalencia) · [representante](../otros/tratado-de-analisis-glosario.md#gl-representante)*
 
 Para $a\in A$, definimos la clase de equivalencia de $a$ por
 
@@ -32,23 +30,15 @@ $$
 
 Cuando no haya riesgo de ambigüedad, escribiremos simplemente $[a]$.
 
----
-
 ### Proposición 0.5.2 — Existencia y pertenencia del representante {#ta-representante-clase}
-
-*Glosario: [representante](../otros/tratado-de-analisis-glosario.md#gl-representante)*
 
 Para todo $a\in A$, la clase $[a]$ es un conjunto, satisface $[a]\subseteq A$ y contiene a $a$.
 
 **Demostración.**
 
-La existencia y la inclusión $[a]\subseteq A$ se siguen de la definición por separación. Como $\sim$ es reflexiva, $a\sim a$; por Definición 0.5.1, $a\in[a]$. ∎
-
----
+La clase $[a]$ existe por separación en $A$ y, por construcción, es un subconjunto de $A$. Como $\sim$ es reflexiva, $a\sim a$. Por [Definición 0.5.1](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-clase-equivalencia), $a\in[a]$. ∎
 
 ### Lema 0.5.3 — Igualdad de clases {#ta-igualdad-clases}
-
-*Glosario: [igualdad de clases](../otros/tratado-de-analisis-glosario.md#gl-igualdad-clases)*
 
 Para $a,b\in A$,
 
@@ -60,20 +50,19 @@ $$
 
 **Demostración.**
 
-Si $[a]=[b]$, entonces $a\in[a]=[b]$ por Proposición 0.5.2; por la definición de $[b]$, $a\sim b$.
+Si $[a]=[b]$, la pertenencia $a\in[a]$ de [Proposición 0.5.2](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-representante-clase) da $a\in[b]$. Por definición de $[b]$, $a\sim b$.
 
-Recíprocamente, supongamos $a\sim b$. Sea $x\in[a]$. Entonces $x\sim a$. Como $a\sim b$ y $\sim$ es transitiva, $x\sim b$, luego $x\in[b]$. Por tanto $[a]\subseteq[b]$.
+Recíprocamente, supongamos $a\sim b$. Si $x\in[a]$, entonces $x\sim a$. Por transitividad, $x\sim b$ y, por tanto, $x\in[b]$. Hemos obtenido $[a]\subseteq[b]$.
 
-Por simetría, $b\sim a$, y el mismo argumento da $[b]\subseteq[a]$. Aplicando Teorema 0.2.4, $[a]=[b]$. ∎
+Por simetría, $b\sim a$, y el mismo argumento da $[b]\subseteq[a]$. Aplicando [Teorema 0.2.4](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-i-0-2-4), $[a]=[b]$. ∎
 
----
+### Proposición 0.5.4 — Clases iguales o disjuntas {#ta-i-0-5-4}
 
-### Proposición 0.5.4 — Clases iguales o disjuntas
 Para $a,b\in A$, o bien $[a]=[b]$, o bien $[a]$ y $[b]$ son disjuntas.
 
 **Demostración.**
 
-Supongamos que $[a]\cap[b]\neq\varnothing$. Entonces existe $x$ con $x\in[a]$ y $x\in[b]$. Por definición,
+Probemos primero que dos clases distintas son disjuntas. Supongamos $[a]\neq[b]$. Si algún $x$ perteneciera a $[a]\cap[b]$, tendríamos
 
 $$
 x\sim a,
@@ -81,25 +70,20 @@ x\sim a,
 x\sim b.
 $$
 
-Por simetría, $a\sim x$; por transitividad con $x\sim b$, $a\sim b$. Por Lema 0.5.3, $[a]=[b]$.
+Por simetría, $a\sim x$ y, por transitividad, $a\sim b$. De [Lema 0.5.3](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-igualdad-clases) se seguiría $[a]=[b]$, en contradicción con la hipótesis. La intersección carece, pues, de elementos y por la unicidad del conjunto vacío es igual a $\varnothing$.
 
-La contrapositiva afirma que, si $[a]\neq[b]$, entonces $[a]\cap[b]=\varnothing$. ∎
-
----
+Por el principio del tercero excluido, $[a]=[b]$ o $[a]\neq[b]$. En este último caso, las clases son disjuntas por lo que acabamos de probar. ∎
 
 ### Definición 0.5.5 — Partición {#ta-particion}
 
-*Glosario: [partición](../otros/tratado-de-analisis-glosario.md#gl-particion)*
+Una partición de $A$ es un conjunto $\mathscr P$ de subconjuntos de $A$ que cumple las tres condiciones siguientes.
 
-Una partición de un conjunto $A$ es un conjunto $\mathscr P$ de subconjuntos de $A$ tal que:
+1. $\varnothing\notin\mathscr P$.
+2. Si $C,D\in\mathscr P$ y $C\neq D$, entonces $C\cap D=\varnothing$.
+3. Todo $a\in A$ pertenece a algún $C\in\mathscr P$.
 
-1. $\varnothing\notin\mathscr P$;
-2. si $C,D\in\mathscr P$ y $C\neq D$, entonces $C\cap D=\varnothing$;
-3. todo $a\in A$ pertenece a algún $C\in\mathscr P$.
+### Teorema 0.5.6 — Las clases de equivalencia forman una partición {#ta-i-0-5-6}
 
----
-
-### Teorema 0.5.6 — Las clases de equivalencia forman una partición
 El conjunto de todas las clases de equivalencia de $\sim$ forma una partición de $A$.
 
 **Demostración.**
@@ -112,23 +96,21 @@ $$
 \{C\in\mathcal P(A):\exists a\in A\;(C=[a])\}.
 $$
 
-Existe por conjunto potencia y separación.
+Este conjunto existe por los axiomas del conjunto potencia y de separación.
 
-Por Proposición 0.5.2, cada $[a]$ contiene a $a$, luego ninguna clase es vacía.
+Por [Proposición 0.5.2](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-representante-clase), cada clase $[a]$ contiene a $a$. Así, ninguna clase es vacía.
 
-Por Proposición 0.5.4, dos clases distintas son disjuntas.
+Para dos clases distintas basta la primera parte de la demostración de [Proposición 0.5.4](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-i-0-5-4), que establece directamente que son disjuntas.
 
-Finalmente, para cada $a\in A$, el propio $a$ pertenece a $[a]$, y $[a]\in\mathscr P_{\sim}$.
+Finalmente, si $a\in A$, entonces $[a]\subseteq A$ y $a\in[a]$. El propio $a$ da testimonio de que $[a]\in\mathscr P_{\sim}$.
 
-Por Definición 0.5.5, $\mathscr P_{\sim}$ es una partición de $A$. ∎
+Por [Definición 0.5.5](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-particion), $\mathscr P_{\sim}$ es una partición de $A$. ∎
 
----
+El argumento también vale si $A=\varnothing$. En ese caso no hay clases y la partición es el conjunto vacío. La condición que excluye el vacío como bloque se cumple igualmente.
 
-Las proposiciones anteriores muestran que las clases no se solapan parcialmente: dos de ellas son iguales o disjuntas, y juntas recubren $A$. Estamos, por tanto, en condiciones de dejar de mirar las representaciones individuales y considerar el conjunto de las clases mismas. Ese nuevo conjunto es el cociente.
+El conjunto que acabamos de formar admite dos lecturas. Como partición, describe cómo se distribuyen los elementos de $A$ en bloques disjuntos. Como cociente, nos permite tratar cada bloque como un solo objeto.
 
 ### Definición 0.5.7 — Conjunto cociente {#ta-conjunto-cociente}
-
-*Glosario: [conjunto cociente](../otros/tratado-de-analisis-glosario.md#gl-conjunto-cociente)*
 
 Definimos el conjunto cociente de $A$ por $\sim$ mediante
 
@@ -144,13 +126,10 @@ $$
 A/{\sim}=\{[a]:a\in A\}.
 $$
 
-La primera forma será considerada la definición conjuntista canónica; la segunda es notación descriptiva.
+La primera expresión exhibe el conjunto ambiente en el que se efectúa la separación. La segunda abrevia la misma construcción.
 
----
+### Proposición 0.5.8 — Existencia del cociente {#ta-i-0-5-8}
 
-<span id="ta-pro-00010"></span>
-
-### Proposición 0.5.8 — Existencia del cociente
 $A/{\sim}$ existe como conjunto y satisface
 
 $$
@@ -159,4 +138,6 @@ $$
 
 **Demostración.**
 
-Por Definición 0.5.7, $A/{\sim}$ se obtiene por separación dentro de $\mathcal P(A)$. ∎
+Por [Definición 0.5.7](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-conjunto-cociente), $A/{\sim}$ se obtiene por separación dentro de $\mathcal P(A)$. ∎
+
+*Consulta* · [clase de equivalencia](../otros/tratado-de-analisis-glosario.md#gl-clase-equivalencia) · [representante](../otros/tratado-de-analisis-glosario.md#gl-representante) · [igualdad de clases](../otros/tratado-de-analisis-glosario.md#gl-igualdad-clases) · [partición](../otros/tratado-de-analisis-glosario.md#gl-particion) · [conjunto cociente](../otros/tratado-de-analisis-glosario.md#gl-conjunto-cociente)

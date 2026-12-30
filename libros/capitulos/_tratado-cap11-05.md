@@ -1,10 +1,10 @@
 ## 11.5. Preservación del orden {#sec-ta-11-5}
 
-La aritmética ya ha sido transportada por $\Phi$, pero la comparación entre los dos modelos no estará estructuralmente completa mientras no sepamos que una desigualdad en $\mathbb R_C$ se traduce exactamente en la desigualdad correspondiente entre cortaduras.
+Para comparar los órdenes basta volver a la traza racional. Si $x<_Cy$, todo racional cuya imagen queda por debajo de $x$ queda también por debajo de $y$. La densidad proporciona, además, un racional cuya imagen está estrictamente entre ambos. Ese racional pertenece a $\Phi(y)$ y queda fuera de $\Phi(x)$.
 
-El lema de traza racional de §11.4 permite demostrarlo sin recurrir a las operaciones. La idea es puramente ordinal: si $x<_Cy$, todo racional situado bajo $x$ está también bajo $y$; y la densidad de la copia racional proporciona además un racional situado estrictamente entre ambos, que pertenece a $\Phi(y)$ pero no a $\Phi(x)$. Recíprocamente, si las cortaduras están estrictamente incluidas en el orden contrario al que permitiría $x$ y $y$, la totalidad de $\le_C$ produce una contradicción.
+Para el recíproco usaremos la totalidad del orden. Si $y\le_C x$, la misma descripción de la traza da $\Phi(y)\subseteq\Phi(x)$, lo que excluye la inclusión propia en sentido inverso.
 
-### Proposición 11.5.1 — Preservación y reflexión del orden estricto
+### Proposición 11.5.1 — Preservación y reflexión del orden estricto {#ta-i-11-5-1}
 
 Para cualesquiera $x,y\in\mathbb R_C$,
 
@@ -40,7 +40,7 @@ $$
 \Phi(x)\subsetneq\Phi(y).
 $$
 
-Sea $q\in\Phi(x)$. Por Lema 11.4.1 — Traza racional de $\Phi(x)$,
+Sea $q\in\Phi(x)$. Por [Lema 11.4.1](tratado-de-analisis-capitulo-11-dedekind-y-cauchy.md#ta-i-11-4-1),
 
 $$
 \iota_C(q)<_Cx.
@@ -52,7 +52,7 @@ $$
 \iota_C(q)<_Cy.
 $$
 
-Aplicando de nuevo Lema 11.4.1 — Traza racional de $\Phi(x)$, obtenemos
+Aplicando de nuevo [Lema 11.4.1](tratado-de-analisis-capitulo-11-dedekind-y-cauchy.md#ta-i-11-4-1), obtenemos
 
 $$
 q\in\Phi(y).
@@ -64,13 +64,13 @@ $$
 \Phi(x)\subseteq\Phi(y).
 $$
 
-Falta probar que la inclusión es propia. Como $x<_Cy$ y la copia racional es densa en $\mathbb R_C$ por Corolario 10.6.2 — Densidad de la copia racional en $\mathbb R_C$, existe $r\in\mathbb Q$ tal que
+Falta probar que la inclusión es propia. Como $x<_Cy$ y la copia racional es densa en $\mathbb R_C$ por [Corolario 10.6.2](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-6-2), existe $r\in\mathbb Q$ tal que
 
 $$
 x<_C\iota_C(r)<_Cy.
 $$
 
-La segunda desigualdad y Lema 11.4.1 — Traza racional de $\Phi(x)$ implican
+La segunda desigualdad y [Lema 11.4.1](tratado-de-analisis-capitulo-11-dedekind-y-cauchy.md#ta-i-11-4-1) implican
 
 $$
 r\in\Phi(y).
@@ -94,7 +94,7 @@ $$
 \Phi(x)\subsetneq\Phi(y),
 $$
 
-y Corolario 5.4.3 — El orden estricto es inclusión propia proporciona
+y [Corolario 5.4.3](tratado-de-analisis-capitulo-5-cortaduras-de-dedekind.md#ta-i-5-4-3) proporciona
 
 $$
 \Phi(x)<_D\Phi(y).
@@ -112,7 +112,7 @@ $$
 \neg(x<_Cy).
 $$
 
-Como $\le_C$ es un orden total por Teorema 9.8.5 — $\le_C$ es un orden total, las propiedades del orden estricto asociado (Proposición 0.7.3 — Propiedades del orden estricto asociado) dan
+Como $\le_C$ es un orden total por [Teorema 9.8.5](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-8-5), las propiedades del orden estricto asociado ([Proposición 0.7.3](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-propiedades-orden-estricto)) dan
 
 $$
 y\le_Cx.
@@ -136,7 +136,7 @@ $$
 \iota_C(q)<_Cx,
 $$
 
-y una nueva aplicación de Lema 11.4.1 — Traza racional de $\Phi(x)$ da
+y una nueva aplicación de [Lema 11.4.1](tratado-de-analisis-capitulo-11-dedekind-y-cauchy.md#ta-i-11-4-1) da
 
 $$
 q\in\Phi(x).
@@ -148,7 +148,7 @@ $$
 \Phi(y)\subseteq\Phi(x).
 $$
 
-Pero la hipótesis $\Phi(x)<_D\Phi(y)$ equivale por Corolario 5.4.3 — El orden estricto es inclusión propia a
+Pero la hipótesis $\Phi(x)<_D\Phi(y)$ equivale por [Corolario 5.4.3](tratado-de-analisis-capitulo-5-cortaduras-de-dedekind.md#ta-i-5-4-3) a
 
 $$
 \Phi(x)\subsetneq\Phi(y),
@@ -160,13 +160,13 @@ $$
 \Phi(x)\subseteq\Phi(y).
 $$
 
-Las dos inclusiones implican por Teorema 0.2.4 — Criterio extensional por doble inclusión
+Las dos inclusiones implican por [Teorema 0.2.4](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-i-0-2-4)
 
 $$
 \Phi(x)=\Phi(y),
 $$
 
-contradiciendo que la primera inclusión fuese propia. Por tanto,
+en contradicción con $\Phi(x)\subsetneq\Phi(y)$. Por tanto,
 
 $$
 x<_Cy.
@@ -176,9 +176,11 @@ Queda demostrada la equivalencia.
 
 ∎
 
-La proposición anterior es más fuerte que una mera monotonía: $\Phi$ refleja también el orden estricto. Por tanto ninguna desigualdad estricta puede perderse al pasar de un modelo al otro.
+> **Elección.** Para $x<_Cy$ fijos, la densidad proporciona un racional intermedio. La implicación recíproca solo usa la totalidad del orden y una inclusión demostrada elemento a elemento. Ninguna de las dos requiere el axioma de elección.
 
-### Corolario 11.5.2 — Preservación y reflexión del orden no estricto
+En particular, una desigualdad estricta entre las imágenes permite recuperar la desigualdad estricta entre los elementos de partida.
+
+### Corolario 11.5.2 — Preservación y reflexión del orden no estricto {#ta-i-11-5-2}
 
 Para cualesquiera $x,y\in\mathbb R_C$,
 
@@ -210,7 +212,7 @@ $$
 x<_Cy.
 $$
 
-Por Proposición 11.5.1 — Preservación y reflexión del orden estricto,
+Por [Proposición 11.5.1](tratado-de-analisis-capitulo-11-dedekind-y-cauchy.md#ta-i-11-5-1),
 
 $$
 \Phi(x)<_D\Phi(y),
@@ -252,7 +254,7 @@ $$
 \Phi(y)\neq\Phi(x).
 $$
 
-Pero, junto con $\Phi(x)\le_D\Phi(y)$, la antisimetría del orden de Dedekind (Teorema 5.4.2 — La inclusión ordena totalmente las cortaduras) obliga a
+Pero, junto con $\Phi(x)\le_D\Phi(y)$, la antisimetría del orden de Dedekind ([Teorema 5.4.2](tratado-de-analisis-capitulo-5-cortaduras-de-dedekind.md#ta-i-5-4-2)) obliga a
 
 $$
 \Phi(x)=\Phi(y),
@@ -266,4 +268,6 @@ $$
 
 ∎
 
-Es importante mantener todavía separado este resultado de la inyectividad formal. La equivalencia de órdenes contiene ya toda la información necesaria para demostrarla, pero la arquitectura del capítulo reserva esa consecuencia como una unidad propia, de modo que preservación de estructura e inyectividad no queden fusionadas en un único paso.
+> **Elección.** El paso del orden estricto al no estricto solo usa una separación finita de casos y la totalidad de los órdenes ya construidos. No se introduce ningún testigo ni selección adicional.
+
+La equivalencia que acabamos de probar permite recuperar también la igualdad.

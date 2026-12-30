@@ -8,7 +8,7 @@ La dirección estricta es positiva: si dos límites satisfacen $\alpha<\beta$, e
 
 Esta distinción será visible en las demostraciones.
 
-### Proposición 13.6.1 — Límites estrictamente ordenados separan eventualmente las sucesiones
+### Proposición 13.6.1 — Límites estrictamente ordenados separan eventualmente las sucesiones {#ta-i-13-6-1}
 
 Sean $x=(x_n)$ e $y=(y_n)$ sucesiones reales tales que
 
@@ -83,7 +83,7 @@ $$
 \eta+\eta=\delta.
 $$
 
-Aplicando la formulación por ventanas de Proposición 13.3.3 — Formulaciones equivalentes de la convergencia a la convergencia de $x$ y de $y$, valen eventualmente
+Aplicando la formulación por ventanas de [Proposición 13.3.3](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-3-3) a la convergencia de $x$ y de $y$, valen eventualmente
 
 $$
 \alpha-\eta<x_n<\alpha+\eta
@@ -95,7 +95,7 @@ $$
 \beta-\eta<y_n<\beta+\eta.
 $$
 
-Por Proposición 13.2.5 — Reglas elementales de eventualidad (3) ambas propiedades valen simultáneamente en un mismo tramo final. Para todo índice de ese tramo,
+Por `TA-PRO-00176(3)` ambas propiedades valen simultáneamente en un mismo tramo final. Para todo índice de ese tramo,
 
 $$
 x_n<\alpha+\eta
@@ -137,7 +137,7 @@ para todo índice suficientemente grande. ∎
 
 > **Nota fundacional.** No intervienen completitud, Choice ni lógica clásica sustantiva. El inverso $s^{-1}$ es el inverso ordinario de un real no nulo ya disponible en la estructura de cuerpo; no se está introduciendo todavía el recíproco de una sucesión.
 
-### Teorema 13.6.2 — Preservación del orden en el paso al límite
+### Teorema 13.6.2 — Preservación del orden en el paso al límite {#ta-i-13-6-2}
 
 Sean $x=(x_n)$ e $y=(y_n)$ sucesiones reales tales que
 
@@ -170,7 +170,7 @@ $$
 \beta<\alpha,
 $$
 
-la proposición Proposición 13.6.1 — Límites estrictamente ordenados separan eventualmente las sucesiones, aplicada a $y_n\to\beta$ y $x_n\to\alpha$, daría
+la proposición [Proposición 13.6.1](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-6-1), aplicada a $y_n\to\beta$ y $x_n\to\alpha$, daría
 
 $$
 y_n<x_n
@@ -183,7 +183,7 @@ $$
 x_n\le y_n.
 $$
 
-Proposición 13.2.5 — Reglas elementales de eventualidad (3) permite pasar a un tramo final común en el que ambas desigualdades son verdaderas. Allí tendríamos
+`TA-PRO-00176(3)` permite pasar a un tramo final común en el que ambas desigualdades son verdaderas. Allí tendríamos
 
 $$
 y_n<x_n\le y_n,
@@ -237,6 +237,8 @@ $$
 
 ∎
 
+> **Lógica.** El contenido cuantitativo de la prueba establece sin lógica clásica sustantiva que el orden eventual impide la desigualdad opuesta entre los límites: $\neg(\beta<\alpha)$. En la interfaz abstracta de cuerpo ordenado adoptada por el tratado no hemos identificado esa negación con $\alpha\le\beta$ por definición. El último paso usa, por tanto, eliminación clásica de doble negación. No se está suponiendo que el orden de $\mathbb R$ sea decidible.
+
 Como casos particulares, si $x_n\to\alpha$ y $x_n\le c$ eventualmente, entonces
 
 $$
@@ -253,7 +255,7 @@ pues la sucesión constante $\underline c$ converge a $c$.
 
 La hipótesis no estricta sólo permite una conclusión no estricta: incluso cuando todos los términos satisfacen una cota, el límite puede situarse exactamente sobre ella.
 
-### Proposición 13.6.3 — Estabilidad eventual del signo estricto
+### Proposición 13.6.3 — Estabilidad eventual del signo estricto {#ta-i-13-6-3}
 
 Sea $x=(x_n)$ una sucesión real con
 
@@ -280,9 +282,9 @@ Entonces:
 
 **Demostración.**
 
-La sucesión constante $\underline 0$ converge a $0$ por Proposición 13.3.4 — Las sucesiones constantes convergen a su valor.
+La sucesión constante $\underline 0$ converge a $0$ por [Proposición 13.3.4](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-3-4).
 
-Si $0<\alpha$, aplicamos Proposición 13.6.1 — Límites estrictamente ordenados separan eventualmente las sucesiones a
+Si $0<\alpha$, aplicamos [Proposición 13.6.1](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-6-1) a
 
 $$
 \underline 0_n\to0
@@ -322,7 +324,7 @@ eventualmente. ∎
 
 > **Interpretación.** Un límite estrictamente positivo no permite que la sucesión siga visitando valores no positivos arbitrariamente lejos; un límite estrictamente negativo impone el comportamiento simétrico. El signo estricto del límite acaba dominando el signo de la cola.
 
-### Corolario 13.6.4 — Un límite no nulo fuerza no anulación eventual
+### Corolario 13.6.4 — Un límite no nulo fuerza no anulación eventual {#ta-i-13-6-4}
 
 Sea $x=(x_n)$ una sucesión real. Si
 
@@ -361,13 +363,13 @@ $$
 \alpha<0.
 $$
 
-Por Proposición 13.6.3 — Estabilidad eventual del signo estricto, la desigualdad
+Por [Proposición 13.6.3](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-6-3), la desigualdad
 
 $$
 x_n<0
 $$
 
-vale eventualmente. Todo término estrictamente negativo es distinto de cero; por estabilidad de la eventualidad bajo implicación, Proposición 13.2.5 — Reglas elementales de eventualidad (5), se sigue que
+vale eventualmente. Todo término estrictamente negativo es distinto de cero; por estabilidad de la eventualidad bajo implicación, `TA-PRO-00176(5)`, se sigue que
 
 $$
 x_n\ne0
@@ -381,7 +383,7 @@ $$
 0<\alpha.
 $$
 
-Proposición 13.6.3 — Estabilidad eventual del signo estricto da ahora
+[Proposición 13.6.3](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-6-3) da ahora
 
 $$
 0<x_n
@@ -391,7 +393,7 @@ eventualmente, lo que nuevamente implica $x_n\ne0$ eventualmente. ∎
 
 > **Puente hacia los cocientes.** Esta es exactamente la pieza que faltaba al final de §13.5: si el límite del denominador es no nulo, entonces el denominador es no nulo desde algún índice. Todavía no definimos aquí el recíproco de una sucesión; sólo hemos demostrado que, bajo la hipótesis correcta, la cola necesaria para hacerlo existe sin ninguna elección.
 
-### Teorema 13.6.5 — Teorema del sándwich
+### Teorema 13.6.5 — Teorema del sándwich {#ta-i-13-6-5}
 
 Sean $x=(x_n)$, $y=(y_n)$ y $z=(z_n)$ sucesiones reales. Supongamos que
 
@@ -425,7 +427,7 @@ $$
 
 Sea $\varepsilon>0$.
 
-De $x_n\to\ell$ y Proposición 13.3.3 — Formulaciones equivalentes de la convergencia obtenemos que
+De $x_n\to\ell$ y [Proposición 13.3.3](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-3-3) obtenemos que
 
 $$
 \ell-\varepsilon<x_n
@@ -451,7 +453,7 @@ $$
 y_n\le z_n.
 $$
 
-Aplicando repetidamente Proposición 13.2.5 — Reglas elementales de eventualidad (3), existe un único tramo final en el que las cuatro desigualdades valen simultáneamente. En todo índice de ese tramo,
+Aplicando repetidamente `TA-PRO-00176(3)`, existe un único tramo final en el que las cuatro desigualdades valen simultáneamente. En todo índice de ese tramo,
 
 $$
 \ell-\varepsilon
@@ -467,7 +469,7 @@ $$
 \ell-\varepsilon<y_n<\ell+\varepsilon.
 $$
 
-Por tanto esa ventana alrededor de $\ell$ contiene eventualmente a $y_n$. Como $\varepsilon>0$ era arbitrario, la equivalencia Proposición 13.3.3 — Formulaciones equivalentes de la convergencia concluye
+Por tanto esa ventana alrededor de $\ell$ contiene eventualmente a $y_n$. Como $\varepsilon>0$ era arbitrario, la equivalencia [Proposición 13.3.3](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-3-3) concluye
 
 $$
 y_n\to\ell.
@@ -475,7 +477,7 @@ $$
 
 ∎
 
-> **Arquitectura de la prueba.** El teorema no calcula el error de $y_n$ directamente. Transfiere dos controles unilaterales desde las sucesiones exteriores:
+> **Idea de la prueba.** El teorema no calcula el error de $y_n$ directamente. Transfiere dos controles unilaterales desde las sucesiones exteriores:
 >
 > $$
 > \boxed{
@@ -487,7 +489,7 @@ $$
 
 > **Nota fundacional.** No se usa completitud, Choice ni lógica clásica sustantiva. El teorema del sándwich es una consecuencia directa del significado cuantificado de convergencia y de la transitividad del orden.
 
-### Corolario 13.6.6 — Criterio absoluto de sándwich
+### Corolario 13.6.6 — Criterio absoluto de sándwich {#ta-i-13-6-6}
 
 Sean $x=(x_n)$ e $y=(y_n)$ sucesiones reales. Si
 
@@ -512,7 +514,7 @@ $$
 
 **Demostración.**
 
-Por Proposición 4.2.2 — Propiedades elementales del valor absoluto (4), para todo $n$,
+Por `TA-PRO-00071(4)`, para todo $n$,
 
 $$
 -|y_n|\le y_n\le|y_n|.
@@ -536,9 +538,9 @@ $$
 -x_n\le y_n\le x_n.
 $$
 
-La propiedad anterior vale eventualmente por Proposición 13.2.5 — Reglas elementales de eventualidad (5).
+La propiedad anterior vale eventualmente por `TA-PRO-00176(5)`.
 
-De $x_n\to0$, la proposición Proposición 13.5.2 — Límite del opuesto y de una diferencia da
+De $x_n\to0$, la proposición [Proposición 13.5.2](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-5-2) da
 
 $$
 -x_n\to-0=0.
@@ -550,7 +552,7 @@ $$
 -x_n\le y_n\le x_n.
 $$
 
-Aplicando Teorema 13.6.5 — Teorema del sándwich,
+Aplicando [Teorema 13.6.5](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-6-5),
 
 $$
 y_n\to0.

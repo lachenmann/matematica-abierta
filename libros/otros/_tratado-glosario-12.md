@@ -1,3 +1,5 @@
+---
+
 ## Clase entera {#gl-clase-entera}
 
 **Idea.** El entero representado por una diferencia formal, considerado no como un par aislado sino como toda su clase de representantes equivalentes.
@@ -39,5 +41,3 @@ y un número entero es, por definición, un elemento de $\mathbb Z$. Por tanto, 
 **En el Tratado:** [Definición 2.2.2 — Conjunto de los números enteros](../capitulos/tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-conjunto-enteros).
 
 **Véase también:** [Clase entera](#gl-clase-entera), [Conjunto cociente](#gl-conjunto-cociente), [Diferencia formal](#gl-diferencia-formal), [Relación de equivalencia entera](#gl-relacion-equivalencia-entera).
-
----

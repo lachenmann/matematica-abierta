@@ -1,3 +1,5 @@
+---
+
 ## Diferencia formal {#gl-diferencia-formal}
 
 **Idea.** Un par de números naturales usado para representar de manera provisional una diferencia antes de que la resta haya sido construida como operación.

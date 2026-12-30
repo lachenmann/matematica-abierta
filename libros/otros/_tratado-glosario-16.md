@@ -1,3 +1,5 @@
+---
+
 ## Anillo {#gl-anillo}
 
 **Idea.** Una estructura con suma y multiplicación en la que la suma forma un grupo abeliano, la multiplicación es asociativa y distribuye sobre la suma, y existe una unidad multiplicativa.

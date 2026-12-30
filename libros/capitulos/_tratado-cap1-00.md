@@ -1,13 +1,11 @@
 ## 1.0. Propósito y posición deductiva {#sec-ta-1-0}
 
-Este capítulo construye el primer sistema numérico del tratado. No se presupone la existencia de los números naturales: partimos del axioma de infinito, construimos un conjunto canónico $\omega$, adoptamos $\mathbb N:=\omega$, demostramos en él las propiedades de Peano y establecemos el teorema de recursión antes de definir suma y producto.
+Tomemos el vacío y formemos su sucesor. Al repetir la operación unas cuantas veces obtenemos los primeros naturales. Por muchas veces que la repitamos, queda pendiente una pregunta. ¿Qué nos permite reunir en un conjunto todas las etapas y excluir de él cuanto sea ajeno a la construcción?
 
-La cadena principal es
+El axioma de infinito nos dará un conjunto de partida. Veremos cómo obtener de él el menor conjunto inductivo y cómo la minimalidad se traduce en el principio de inducción. Las propiedades de Peano y el teorema de recursión nos permitirán pasar de la construcción conjuntista a la aritmética.
 
 $$
 \text{infinito}\to\omega\to\text{inducción}\to\text{Peano}\to\text{recursión}\to +\to\cdot\to\leq.
 $$
 
-Las leyes conmutativas y asociativas serán teoremas. No se utiliza ninguna forma del axioma de elección.
-
----
+Definiremos la suma y el producto por recursión y demostraremos sus leyes asociativas y conmutativas. Para introducir el orden bastará la suma. En ninguna de estas construcciones se usará el axioma de elección.

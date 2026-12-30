@@ -1,12 +1,7 @@
 ## 3.11. Notas bibliográficas {#sec-ta-3-11}
 
-Este capítulo no importa ningún teorema externo; todas las demostraciones son internas al desarrollo del tratado.
+La construcción de las fracciones puede compararse con las exposiciones de Landau y de Tao. Al leerlas conviene distinguir dos preguntas. ¿Cuándo representan dos pares el mismo número? ¿Por qué las operaciones respetan esa igualdad al sustituir cualquiera de los pares?
 
-- Landau sirve como contraste para la extensión de $\mathbb Z$ a $\mathbb Q$ y para la disciplina algebraica de las fracciones.
-- Tao sirve como contraste para la construcción de racionales como clases de equivalencia, para las pruebas de buena definición y para la transición hacia completitud.
-- Garling orienta la continuidad estructural entre cuerpos ordenados, propiedad arquimediana y análisis real.
-- Conway permanece especialmente relevante para la próxima etapa de completitud y, más adelante, para la construcción de Dedekind.
+Para el paso de la aritmética racional al estudio de los cuerpos ordenados y de la propiedad arquimediana puede consultarse a Garling. La exposición de Conway ofrece una lectura complementaria para la construcción de los reales mediante cortaduras de Dedekind.
 
-Las demostraciones y la arquitectura local son propias. No se utiliza el axioma de elección.
-
----
+Las demostraciones del capítulo se apoyan en los resultados desarrollados en el tratado. En particular, para operar con las clases basta probar que el resultado es independiente de los representantes. La construcción prescinde del axioma de elección.

@@ -20,7 +20,7 @@ $$
 
 Falta demostrar que esa clase realiza efectivamente la aproximación que motivó su construcción. Antes de hacerlo debemos formular la convergencia en $\mathbb R_C$ sin apelar a ningún modelo externo de los reales.
 
-### Definición 10.4.1 — Convergencia en $\mathbb R_C$
+### Definición 10.4.1 — Convergencia en $\mathbb R_C$ {#ta-i-10-4-1}
 
 Sean
 
@@ -49,9 +49,9 @@ $$
 
 La definición utiliza únicamente la estructura de cuerpo ordenado ya construida en $\mathbb R_C$. No presupone completitud y no menciona $\mathbb R_D$.
 
-### Notación 10.4.2 — Convergencia en el modelo de Cauchy
+### Notación 10.4.2 — Convergencia en el modelo de Cauchy {#ta-i-10-4-2}
 
-Cuando se cumpla Definición 10.4.1 — Convergencia en $\mathbb R_C$ escribiremos
+Cuando se cumpla [Definición 10.4.1](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-4-1) escribiremos
 
 $$
 \boxed{
@@ -61,7 +61,7 @@ $$
 
 El subíndice $C$ recuerda que la convergencia se está formulando dentro del cuerpo $\mathbb R_C$. No introducimos todavía la notación $\lim$, que permanece reservada para una etapa posterior.
 
-### Proposición 10.4.3 — Criterio racional para la convergencia en $\mathbb R_C$
+### Proposición 10.4.3 — Criterio racional para la convergencia en $\mathbb R_C$ {#ta-i-10-4-3}
 
 Sean $x=(x_n)\in\mathbb R_C^{\mathbb N}$ y $L\in\mathbb R_C$. Son equivalentes:
 
@@ -99,7 +99,7 @@ $$
 0_C<_C\iota_C(r).
 $$
 
-Aplicando Definición 10.4.1 — Convergencia en $\mathbb R_C$ a la tolerancia $\iota_C(r)$ obtenemos $N\in\mathbb N$ tal que
+Aplicando [Definición 10.4.1](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-4-1) a la tolerancia $\iota_C(r)$ obtenemos $N\in\mathbb N$ tal que
 
 $$
 n\ge N
@@ -113,7 +113,7 @@ $$
 0_C<_C\varepsilon.
 $$
 
-Por Lema 10.1.2 — Escalas racionales positivas dentro de toda escala positiva de $\mathbb R_C$ existe $r\in\mathbb Q$ tal que
+Por [Lema 10.1.2](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-1-2) existe $r\in\mathbb Q$ tal que
 
 $$
 0<r
@@ -138,7 +138,9 @@ $$
 
 Así $x_n\to_C L$. ∎
 
-### Teorema 10.4.4 — Unicidad del límite en $\mathbb R_C$
+> **Elección.** Para cada tolerancia real positiva se usa un único racional testigo suministrado localmente por [Lema 10.1.2](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-1-2). No se construye una función que escoja simultáneamente un racional para todas las tolerancias.
+
+### Teorema 10.4.4 — Unicidad del límite en $\mathbb R_C$ {#ta-i-10-4-4}
 
 Si una sucesión $x=(x_n)\in\mathbb R_C^{\mathbb N}$ satisface
 
@@ -162,7 +164,7 @@ $$
 \delta:=|L-M|
 $$
 
-es no nulo por Proposición 4.2.2 — Propiedades elementales del valor absoluto (2) y no negativo por Proposición 4.2.2 — Propiedades elementales del valor absoluto (1). Por tanto
+es no nulo por `TA-PRO-00071(2)` y no negativo por `TA-PRO-00071(1)`. Por tanto
 
 $$
 0_C<_C\delta.
@@ -235,9 +237,11 @@ $$
 
 contradicción con la irreflexividad del orden estricto. Luego $L=M$. ∎
 
+> **Elección.** Sólo se combinan dos testigos locales $N_0,N_1$ mediante la totalidad del orden natural. No se realiza ninguna selección infinita.
+
 > **Nota lógica.** La prueba parte de $L\neq M$ y, tras obtener contradicción, concluye $L=M$. Como la igualdad en $\mathbb R_C$ no es decidible en general, este cierre se clasifica como reductio/DNE clásico. No hay, sin embargo, ningún uso de Choice.
 
-### Lema 10.4.5 — Un representante de Cauchy converge a su propia clase
+### Lema 10.4.5 — Un representante de Cauchy converge a su propia clase {#ta-i-10-4-5}
 
 Sea
 
@@ -261,7 +265,7 @@ $$
 
 **Demostración.**
 
-Aplicaremos el criterio racional Proposición 10.4.3 — Criterio racional para la convergencia en $\mathbb R_C$. Fijemos $\varepsilon\in\mathbb Q$ con $0<\varepsilon$. Pongamos
+Aplicaremos el criterio racional [Proposición 10.4.3](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-4-3). Fijemos $\varepsilon\in\mathbb Q$ con $0<\varepsilon$. Pongamos
 
 $$
 s:=1_{\mathbb Q}+1_{\mathbb Q}
@@ -285,7 +289,7 @@ $$
 d_{\mathbb Q}(q_k,q_n)<\theta.
 $$
 
-Por Proposición 8.2.3 — Caracterización $\varepsilon$-local de la distancia racional, esto equivale a
+Por [Proposición 8.2.3](tratado-de-analisis-capitulo-8-sucesiones-racionales-y-aproximacion.md#ta-i-8-2-3), esto equivale a
 
 $$
 -\theta<q_k-q_n<\theta.
@@ -315,7 +319,7 @@ $$
 \varepsilon.
 $$
 
-El criterio de separación eventual Proposición 9.8.6 — Criterio de separación eventual para el orden estricto, aplicado a $q-\underline{q_n}$ y $\underline\varepsilon$ con margen $\theta>0$, da
+El criterio de separación eventual [Proposición 9.8.6](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-8-6), aplicado a $q-\underline{q_n}$ y $\underline\varepsilon$ con margen $\theta>0$, da
 
 $$
 L-\iota_C(q_n)
@@ -333,7 +337,7 @@ $$
 q_k-q_n.
 $$
 
-Aplicando de nuevo Proposición 9.8.6 — Criterio de separación eventual para el orden estricto, ahora a $\underline{-\varepsilon}$ y $q-\underline{q_n}$, obtenemos
+Aplicando de nuevo [Proposición 9.8.6](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-8-6), ahora a $\underline{-\varepsilon}$ y $q-\underline{q_n}$, obtenemos
 
 $$
 -\iota_C(\varepsilon)
@@ -410,7 +414,9 @@ $$
 
 ∎
 
-### Teorema 10.4.6 — Convergencia al elemento diagonal canónico
+> **Elección.** El representante $q$ forma parte de la hipótesis del lema; no se escoge dentro de una familia de clases. Para cada $\varepsilon$ se usa un único índice $N$ suministrado por la condición de Cauchy de $q$.
+
+### Teorema 10.4.6 — Convergencia al elemento diagonal canónico {#ta-i-10-4-6}
 
 Sea
 
@@ -437,7 +443,7 @@ Además, $L$ es el único elemento de $\mathbb R_C$ con esta propiedad.
 
 **Demostración.**
 
-Por Teorema 10.3.5 — La diagonal de una sucesión de Cauchy es racionalmente de Cauchy,
+Por [Teorema 10.3.5](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-3-5),
 
 $$
 q\in\mathcal C_{\mathbb Q}
@@ -451,13 +457,13 @@ $$
 \iota_C(\lambda_n).
 $$
 
-El mismo teorema legitima por tanto la clase $L=[q]_C$. Por Lema 10.4.5 — Un representante de Cauchy converge a su propia clase,
+El mismo teorema legitima por tanto la clase $L=[q]_C$. Por [Lema 10.4.5](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-4-5),
 
 $$
 \iota_C(q_n)\to_C L.
 $$
 
-Demostraremos $x_n\to_C L$ mediante Proposición 10.4.3 — Criterio racional para la convergencia en $\mathbb R_C$. Sea $\varepsilon\in\mathbb Q$ con $0<\varepsilon$. Definamos
+Demostraremos $x_n\to_C L$ mediante [Proposición 10.4.3](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-4-3). Sea $\varepsilon\in\mathbb Q$ con $0<\varepsilon$. Definamos
 
 $$
 s:=1_{\mathbb Q}+1_{\mathbb Q},
@@ -479,7 +485,7 @@ n\ge N_0
 \lambda_n<\theta.
 $$
 
-Por la convergencia $\iota_C(q_n)\to_C L$ y el criterio racional Proposición 10.4.3 — Criterio racional para la convergencia en $\mathbb R_C$, existe $N_1\in\mathbb N$ tal que
+Por la convergencia $\iota_C(q_n)\to_C L$ y el criterio racional [Proposición 10.4.3](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-4-3), existe $N_1\in\mathbb N$ tal que
 
 $$
 n\ge N_1
@@ -521,15 +527,17 @@ $$
 |x_n-L|<_C\iota_C(\varepsilon).
 $$
 
-Por Proposición 10.4.3 — Criterio racional para la convergencia en $\mathbb R_C$,
+Por [Proposición 10.4.3](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-4-3),
 
 $$
 x_n\to_C L.
 $$
 
-La unicidad se sigue de Teorema 10.4.4 — Unicidad del límite en $\mathbb R_C$. ∎
+La unicidad se sigue de [Teorema 10.4.4](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-4-4). ∎
 
-### Definición 10.4.7 — Completitud secuencial de $\mathbb R_C$
+> **Elección.** Tanto $q=\operatorname{diag}_C(x)$ como $L=[q]_C$ están determinados canónicamente. Los únicos índices utilizados en la prueba son testigos locales de dos propiedades de convergencia y se combinan mediante una comparación finita. No se escoge ningún representante de los $x_n$.
+
+### Definición 10.4.7 — Completitud secuencial de $\mathbb R_C$ {#ta-i-10-4-7}
 
 Diremos que $\mathbb R_C$ es secuencialmente completo si toda sucesión de Cauchy
 
@@ -543,15 +551,15 @@ $$
 x_n\to_C L.
 $$
 
-Esta definición es el análogo, dentro del modelo de Cauchy, de Definición 8.7.1 — Completitud secuencial de $\mathbb Q$ para $\mathbb Q$.
+Esta definición es el análogo, dentro del modelo de Cauchy, de [Definición 8.7.1](tratado-de-analisis-capitulo-8-sucesiones-racionales-y-aproximacion.md#ta-i-8-7-1) para $\mathbb Q$.
 
-### Corolario 10.4.8 — $\mathbb R_C$ es secuencialmente completo
+### Corolario 10.4.8 — $\mathbb R_C$ es secuencialmente completo {#ta-i-10-4-8}
 
 El cuerpo ordenado $\mathbb R_C$ es secuencialmente completo.
 
 **Demostración.**
 
-Sea $x$ una sucesión de Cauchy en $\mathbb R_C$. El teorema Teorema 10.4.6 — Convergencia al elemento diagonal canónico construye el elemento canónico
+Sea $x$ una sucesión de Cauchy en $\mathbb R_C$. El teorema [Teorema 10.4.6](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-4-6) construye el elemento canónico
 
 $$
 L
@@ -566,8 +574,12 @@ $$
 x_n\to_C L.
 $$
 
-Esto verifica exactamente Definición 10.4.7 — Completitud secuencial de $\mathbb R_C$. ∎
+Esto verifica exactamente [Definición 10.4.7](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-4-7). ∎
 
-> **Conclusión de la sección.** La insuficiencia secuencial detectada en $\mathbb Q$ ha desaparecido en $\mathbb R_C$: todo proceso de Cauchy de elementos del nuevo cuerpo posee un límite en el propio cuerpo. La demostración no eligió una familia de representantes; el límite se obtuvo mediante la diagonal canónica construida en §§10.2–10.3.
+> La insuficiencia secuencial detectada en $\mathbb Q$ ha desaparecido en $\mathbb R_C$: todo proceso de Cauchy de elementos del nuevo cuerpo posee un límite en el propio cuerpo. La demostración no eligió una familia de representantes; el límite se obtuvo mediante la diagonal canónica construida en §§10.2–10.3.
 
-> **Nota fundacional.** Ésta es una completitud secuencial clásica sin $AC_\omega$. El límite queda canónicamente determinado por la diagonal, pero la diagonal usa el selector clásico Definición 10.2.8 — Selector canónico de aproximantes racionales; por ello la conclusión no debe leerse como un algoritmo general de límite. Bajo nombres uniformemente computables y un módulo computable de Cauchy exterior, la misma estrategia admite una versión efectiva paralela.
+> **Nota fundacional.** Ésta es una completitud secuencial clásica sin $AC_\omega$. El límite queda canónicamente determinado por la diagonal, pero la diagonal usa el selector clásico [Definición 10.2.8](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-2-8); por ello la conclusión no debe leerse como un algoritmo general de límite. Bajo nombres uniformemente computables y un módulo computable de Cauchy exterior, podemos calcular tanto las aproximaciones diagonales como un módulo para ellas.
+
+**Cómo obtener un módulo para la diagonal.** Supongamos que, dados un índice y una tolerancia racional positiva, sabemos producir una fracción que aproxime el término correspondiente con ese error. Supongamos también que podemos calcular un índice a partir del cual dos términos de la sucesión exterior distan menos que la tolerancia que indiquemos. Para el término de índice $n$ de la diagonal tomemos una aproximación con el error diádico del paso $n$.
+
+Dado $\varepsilon>0$ racional, busquemos el primer índice a partir del cual el error diádico sea menor que $\varepsilon/4$. Pidamos además al módulo exterior un índice para $\varepsilon/2$ y tomemos el mayor de los dos índices. Al comparar dos aproximaciones posteriores, la desigualdad triangular da una distancia menor que $\varepsilon/4+\varepsilon/2+\varepsilon/4=\varepsilon$. Así obtenemos un módulo de Cauchy para la diagonal racional. Si cambiamos las aproximaciones por las usadas en la construcción anterior, la diferencia tiende a cero porque ambos errores tienden a cero. Las dos diagonales representan, por tanto, la misma clase.

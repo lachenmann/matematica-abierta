@@ -4,7 +4,7 @@ La política de selección de §10.2 elimina el problema fundacional de escoger 
 
 No basta elegir una tolerancia positiva fija. Para que una sucesión racional reconstruya el comportamiento asintótico de una sucesión de Cauchy en $\mathbb R_C$, el error permitido debe tender a cero. Fijaremos por ello una escala racional canónica, independiente de la sucesión que queramos aproximar.
 
-### Definición 10.3.1 — Escala racional canónica
+### Definición 10.3.1 — Escala racional canónica {#ta-i-10-3-1}
 
 Para $n\in\mathbb N$ definimos
 
@@ -48,7 +48,7 @@ $$
 
 expresada mediante la copia canónica de $\mathbb N$ en $\mathbb Q$.
 
-### Proposición 10.3.2 — Positividad y nulidad de la escala canónica
+### Proposición 10.3.2 — Positividad y nulidad de la escala canónica {#ta-i-10-3-2}
 
 Para todo $n\in\mathbb N$,
 
@@ -80,7 +80,7 @@ $$
 0<\varepsilon.
 $$
 
-Entonces $\varepsilon^{-1}>0$. Como $\mathbb Q$ es arquimediano (Teorema 3.8.5 — $\mathbb Q$ es arquimediano), existe $N\in\mathbb N$ tal que
+Entonces $\varepsilon^{-1}>0$. Como $\mathbb Q$ es arquimediano ([Teorema 3.8.5](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-q-arquimediano)), existe $N\in\mathbb N$ tal que
 
 $$
 \varepsilon^{-1}
@@ -142,7 +142,7 @@ $$
 |\lambda_n-0_{\mathbb Q}|=\lambda_n,
 $$
 
-y la caracterización de la convergencia racional de Proposición 8.3.3 — Formulaciones equivalentes de la convergencia racional concluye
+y la caracterización de la convergencia racional de [Proposición 8.3.3](tratado-de-analisis-capitulo-8-sucesiones-racionales-y-aproximacion.md#ta-i-8-3-3) concluye
 
 $$
 \lambda_n\to_{\mathbb Q}0_{\mathbb Q}.
@@ -150,7 +150,9 @@ $$
 
 ∎
 
-### Lema 10.3.3 — La incrustación racional preserva el valor absoluto
+> **Elección.** Para una precisión $\varepsilon$ fija, la arquimedianidad proporciona un único testigo existencial local $N$. No se escoge una familia de índices para todas las precisiones. `choice-use: none`.
+
+### Lema 10.3.3 — La incrustación racional preserva el valor absoluto {#ta-i-10-3-3}
 
 Para todo $r\in\mathbb Q$,
 
@@ -214,7 +216,7 @@ $$
 
 ∎
 
-### Definición 10.3.4 — Operador diagonal de aproximación
+### Definición 10.3.4 — Operador diagonal de aproximación {#ta-i-10-3-4}
 
 Sea
 
@@ -264,7 +266,7 @@ La definición existe para toda sucesión en $\mathbb R_C$; sólo cuando la suce
 > $$
 > Bajo nombres uniformemente computables y un procedimiento efectivo de aproximación racional, puede construirse una diagonal efectiva sin exigir el mínimo clásico usado por $A_C$.
 
-### Teorema 10.3.5 — La diagonal de una sucesión de Cauchy es racionalmente de Cauchy
+### Teorema 10.3.5 — La diagonal de una sucesión de Cauchy es racionalmente de Cauchy {#ta-i-10-3-5}
 
 Sea
 
@@ -300,7 +302,7 @@ $$
 
 **Demostración.**
 
-Por Proposición 10.3.2 — Positividad y nulidad de la escala canónica, $\lambda_n>0$ para todo $n$. La definición de $q$ y Proposición 10.2.9 — Corrección y selección simultánea sin Choice dan inmediatamente
+Por [Proposición 10.3.2](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-3-2), $\lambda_n>0$ para todo $n$. La definición de $q$ y [Proposición 10.2.9](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-2-9) dan inmediatamente
 
 $$
 |x_n-\iota_C(q_n)|
@@ -349,7 +351,7 @@ n\ge N_0
 \lambda_n<\theta.
 $$
 
-Por otro lado, como $x$ es de Cauchy en $\mathbb R_C$, el criterio racional Proposición 10.1.3 — Criterio racional para las sucesiones de Cauchy en $\mathbb R_C$, aplicado a $\theta>0$, proporciona $N_1\in\mathbb N$ tal que
+Por otro lado, como $x$ es de Cauchy en $\mathbb R_C$, el criterio racional [Proposición 10.1.3](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-1-3), aplicado a $\theta>0$, proporciona $N_1\in\mathbb N$ tal que
 
 $$
 m,n\ge N_1
@@ -423,7 +425,7 @@ $$
 \iota_C(\varepsilon).
 $$
 
-Ahora, Proposición 9.9.3 — Preservación de la aritmética racional y Lema 10.3.3 — La incrustación racional preserva el valor absoluto dan
+Ahora, [Proposición 9.9.3](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-9-3) y [Lema 10.3.3](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-3-3) dan
 
 $$
 \begin{aligned}
@@ -447,13 +449,15 @@ $$
 d_{\mathbb Q}(q_m,q_n)<\varepsilon.
 $$
 
-Como $\varepsilon>0$ era arbitraria, $q$ satisface Definición 8.4.1 — Sucesión racional de Cauchy; por Definición 8.4.2 — Conjunto de las sucesiones racionales de Cauchy,
+Como $\varepsilon>0$ era arbitraria, $q$ satisface [Definición 8.4.1](tratado-de-analisis-capitulo-8-sucesiones-racionales-y-aproximacion.md#ta-i-8-4-1); por [Definición 8.4.2](tratado-de-analisis-capitulo-8-sucesiones-racionales-y-aproximacion.md#ta-i-8-4-2),
 
 $$
 q\in\mathcal C_{\mathbb Q}.
 $$
 
 ∎
+
+> **Elección.** La sucesión $q$ no se obtiene escogiendo representantes de los $x_n$: está dada por la función $\operatorname{diag}_C$. Para cada $\varepsilon$ se obtienen sólo dos índices locales, $N_0$ y $N_1$, que se combinan mediante una comparación finita en el orden total de $\mathbb N$. No se usa elección numerable ni ninguna forma de Choice.
 
 El teorema produce ya un elemento legítimo de $\mathbb R_C$:
 

@@ -4,9 +4,9 @@ Las operaciones binarias ya han descendido al cociente. El siguiente paso consis
 
 Hay, sin embargo, una precaución que conviene mantener visible. Los símbolos $0_{\mathbb Q}$ y $1_{\mathbb Q}$ designan racionales; sus sucesiones constantes $\underline{0_{\mathbb Q}}$ y $\underline{1_{\mathbb Q}}$ son elementos de $\mathcal C_{\mathbb Q}$; y sólo sus clases serán los elementos distinguidos de $\mathbb R_C$. No identificaremos ninguno de estos tres niveles.
 
-### Definición 9.6.1 — Cero y unidad de Cauchy
+### Definición 9.6.1 — Cero y unidad de Cauchy {#ta-i-9-6-1}
 
-Por Proposición 8.4.4 — Las sucesiones constantes son de Cauchy, las sucesiones constantes
+Por [Proposición 8.4.4](tratado-de-analisis-capitulo-8-sucesiones-racionales-y-aproximacion.md#ta-i-8-4-4), las sucesiones constantes
 
 $$
 \underline{0_{\mathbb Q}},
@@ -44,7 +44,7 @@ $$
 
 Estas definiciones no identifican $0_{\mathbb Q}$ con $0_C$, ni $1_{\mathbb Q}$ con $1_C$. Los primeros son racionales; los segundos son clases de equivalencia de sucesiones racionales de Cauchy.
 
-### Proposición 9.6.2 — Leyes del cero y de la unidad
+### Proposición 9.6.2 — Leyes del cero y de la unidad {#ta-i-9-6-2}
 
 Para todo $x\in\mathbb R_C$,
 
@@ -70,7 +70,7 @@ $$
 
 **Demostración.**
 
-Sea $x\in\mathbb R_C$. Por Proposición 9.4.4 — Representantes y criterio de igualdad de clases de Cauchy, existe una sucesión
+Sea $x\in\mathbb R_C$. Por [Proposición 9.4.4](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-4-4), existe una sucesión
 
 $$
 a\in\mathcal C_{\mathbb Q}
@@ -82,7 +82,7 @@ $$
 x=[a]_C.
 $$
 
-Para cada $n\in\mathbb N$, las leyes del grupo aditivo racional (Proposición 3.3.8 — Leyes del grupo aditivo racional) dan
+Para cada $n\in\mathbb N$, las leyes del grupo aditivo racional ([Proposición 3.3.8](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-grupo-aditivo-racional)) dan
 
 $$
 (a+\underline{0_{\mathbb Q}})_n
@@ -92,13 +92,13 @@ a_n+0_{\mathbb Q}
 a_n.
 $$
 
-Por igualdad término a término (Proposición 8.1.2 — Criterio término a término para la igualdad de sucesiones),
+Por igualdad término a término ([Proposición 8.1.2](tratado-de-analisis-capitulo-8-sucesiones-racionales-y-aproximacion.md#ta-i-8-1-2)),
 
 $$
 a+\underline{0_{\mathbb Q}}=a.
 $$
 
-Usando Definición 9.5.4 — Suma y producto en $\mathbb R_C$ y Definición 9.6.1 — Cero y unidad de Cauchy,
+Usando [Definición 9.5.4](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-5-4) y [Definición 9.6.1](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-6-1),
 
 $$
 \begin{aligned}
@@ -112,7 +112,7 @@ $$
 
 La identidad $0_C+x=x$ se demuestra del mismo modo, o bien usando la conmutatividad racional término a término.
 
-Para la unidad, Proposición 3.4.5 — Leyes multiplicativas y distributivas da para todo $n$,
+Para la unidad, [Proposición 3.4.5](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-leyes-multiplicativas-distributivas-racionales) da para todo $n$,
 
 $$
 (a\,\underline{1_{\mathbb Q}})_n
@@ -139,7 +139,7 @@ $$
 
 y análogamente $1_Cx=x$.
 
-Finalmente, derivamos la absorción racional del cero de las leyes ya disponibles. Para cada $n$, la distributividad de Proposición 3.4.5 — Leyes multiplicativas y distributivas da
+Finalmente, derivamos la absorción racional del cero de las leyes ya disponibles. Para cada $n$, la distributividad de [Proposición 3.4.5](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-leyes-multiplicativas-distributivas-racionales) da
 
 $$
 a_n0_{\mathbb Q}
@@ -149,7 +149,7 @@ a_n(0_{\mathbb Q}+0_{\mathbb Q})
 a_n0_{\mathbb Q}+a_n0_{\mathbb Q}.
 $$
 
-Cancelando aditivamente $a_n0_{\mathbb Q}$ mediante las leyes de grupo de Proposición 3.3.8 — Leyes del grupo aditivo racional, obtenemos
+Cancelando aditivamente $a_n0_{\mathbb Q}$ mediante las leyes de grupo de [Proposición 3.3.8](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-grupo-aditivo-racional), obtenemos
 
 $$
 a_n0_{\mathbb Q}=0_{\mathbb Q}.
@@ -181,7 +181,9 @@ $$
 
 El caso $0_Cx=0_C$ es análogo. ∎
 
-### Proposición 9.6.3 — El opuesto término a término preserva Cauchy y respeta $\sim_C$
+> **Elección.** Para el elemento fijo $x$ se utiliza un único representante local $a$, cuya existencia proporciona el cociente. No se selecciona una familia de representantes para todos los elementos de $\mathbb R_C$.
+
+### Proposición 9.6.3 — El opuesto término a término preserva Cauchy y respeta $\sim_C$ {#ta-i-9-6-3}
 
 Se cumplen las dos afirmaciones siguientes:
 
@@ -199,7 +201,7 @@ $$
 |a_m-a_n|<\varepsilon.
 $$
 
-Para esos mismos $m,n$, usando las leyes aditivas racionales y la invariancia del valor absoluto frente al opuesto (Proposición 4.2.2 — Propiedades elementales del valor absoluto),
+Para esos mismos $m,n$, usando las leyes aditivas racionales y la invariancia del valor absoluto frente al opuesto ([Proposición 4.2.2](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-propiedades-elementales-valor-absoluto)),
 
 $$
 \begin{aligned}
@@ -212,7 +214,7 @@ $$
 \end{aligned}
 $$
 
-Por Definición 8.4.1 — Sucesión racional de Cauchy, $-a$ es de Cauchy; por tanto
+Por [Definición 8.4.1](tratado-de-analisis-capitulo-8-sucesiones-racionales-y-aproximacion.md#ta-i-8-4-1), $-a$ es de Cauchy; por tanto
 
 $$
 -a\in\mathcal C_{\mathbb Q}.
@@ -224,13 +226,13 @@ $$
 a\sim_C b.
 $$
 
-Por Definición 9.3.1 — Equivalencia de Cauchy,
+Por [Definición 9.3.1](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-3-1),
 
 $$
 a-b\in\mathcal N_{\mathbb Q}.
 $$
 
-La estabilidad de las sucesiones nulas bajo opuesto (Proposición 9.2.3 — Estabilidad aditiva de las sucesiones nulas) da
+La estabilidad de las sucesiones nulas bajo opuesto ([Proposición 9.2.3](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-2-3)) da
 
 $$
 -(a-b)\in\mathcal N_{\mathbb Q}.
@@ -247,7 +249,7 @@ $$
 \end{aligned}
 $$
 
-De Proposición 8.1.2 — Criterio término a término para la igualdad de sucesiones se sigue
+De [Proposición 8.1.2](tratado-de-analisis-capitulo-8-sucesiones-racionales-y-aproximacion.md#ta-i-8-1-2) se sigue
 
 $$
 (-a)-(-b)=-(a-b).
@@ -267,7 +269,7 @@ $$
 
 ∎
 
-### Proposición 9.6.4 — Existencia y unicidad de la operación de opuesto
+### Proposición 9.6.4 — Existencia y unicidad de la operación de opuesto {#ta-i-9-6-4}
 
 Existe una única función
 
@@ -305,7 +307,7 @@ G_{\nu}
 \right\}.
 $$
 
-Sea $x\in\mathbb R_C$. Por Proposición 9.4.4 — Representantes y criterio de igualdad de clases de Cauchy, existe $a\in\mathcal C_{\mathbb Q}$ con $x=[a]_C$. Por Proposición 9.6.3 — El opuesto término a término preserva Cauchy y respeta $\sim_C$, $-a\in\mathcal C_{\mathbb Q}$, de modo que
+Sea $x\in\mathbb R_C$. Por [Proposición 9.4.4](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-4-4), existe $a\in\mathcal C_{\mathbb Q}$ con $x=[a]_C$. Por [Proposición 9.6.3](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-6-3), $-a\in\mathcal C_{\mathbb Q}$, de modo que
 
 $$
 [-a]_C\in\mathbb R_C.
@@ -325,19 +327,19 @@ $$
 [a]_C=[b]_C,
 $$
 
-por lo que Proposición 9.4.4 — Representantes y criterio de igualdad de clases de Cauchy implica
+por lo que [Proposición 9.4.4](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-4-4) implica
 
 $$
 a\sim_C b.
 $$
 
-La compatibilidad demostrada en Proposición 9.6.3 — El opuesto término a término preserva Cauchy y respeta $\sim_C$ da
+La compatibilidad demostrada en [Proposición 9.6.3](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-6-3) da
 
 $$
 -a\sim_C-b,
 $$
 
-y nuevamente por Proposición 9.4.4 — Representantes y criterio de igualdad de clases de Cauchy,
+y nuevamente por [Proposición 9.4.4](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-4-4),
 
 $$
 [-a]_C=[-b]_C.
@@ -349,9 +351,11 @@ $$
 \nu_C:\mathbb R_C\to\mathbb R_C.
 $$
 
-La unicidad de la función sigue de Proposición 0.6.3 — Criterio de igualdad de funciones, pues su valor queda forzado en toda clase $[a]_C$. ∎
+La unicidad de la función sigue de [Proposición 0.6.3](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-igualdad-funciones), pues su valor queda forzado en toda clase $[a]_C$. ∎
 
-### Definición 9.6.5 — Opuesto y sustracción en $\mathbb R_C$
+> **Elección.** La definición no selecciona un representante para cada clase. El grafo contiene exactamente los pares cuyo segundo componente está forzado por cualquier representante local del primero; la compatibilidad con $\sim_C$ garantiza que todos esos representantes producen la misma clase.
+
+### Definición 9.6.5 — Opuesto y sustracción en $\mathbb R_C$ {#ta-i-9-6-5}
 
 Para $x\in\mathbb R_C$ definimos su opuesto aditivo por
 
@@ -387,7 +391,7 @@ $$
 
 No se introduce una nueva operación primitiva: la sustracción queda definida a partir de la suma y del opuesto, exactamente como en los sistemas numéricos anteriores.
 
-### Teorema 9.6.6 — $\mathbb R_C$ es un anillo conmutativo con identidad
+### Teorema 9.6.6 — $\mathbb R_C$ es un anillo conmutativo con identidad {#ta-i-9-6-6}
 
 Con las operaciones y elementos distinguidos ya definidos,
 
@@ -407,7 +411,7 @@ $$
 x,y,z\in\mathbb R_C.
 $$
 
-Por Proposición 9.4.4 — Representantes y criterio de igualdad de clases de Cauchy, existen representantes locales
+Por [Proposición 9.4.4](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-4-4), existen representantes locales
 
 $$
 a,b,c\in\mathcal C_{\mathbb Q}
@@ -434,7 +438,7 @@ $$
 =(a+(b+c))_n.
 $$
 
-Por Proposición 8.1.2 — Criterio término a término para la igualdad de sucesiones,
+Por [Proposición 8.1.2](tratado-de-analisis-capitulo-8-sucesiones-racionales-y-aproximacion.md#ta-i-8-1-2),
 
 $$
 (a+b)+c=a+(b+c).
@@ -463,7 +467,7 @@ $$
 x+y=y+x.
 $$
 
-**Neutro e inversos aditivos.** Las leyes del cero ya fueron probadas en Proposición 9.6.2 — Leyes del cero y de la unidad. Además,
+**Neutro e inversos aditivos.** Las leyes del cero ya fueron probadas en [Proposición 9.6.2](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-6-2). Además,
 
 $$
 \begin{aligned}
@@ -503,7 +507,7 @@ $$
 
 Por tanto $(\mathbb R_C,+_C,0_C)$ es un grupo abeliano.
 
-**Asociatividad y conmutatividad del producto.** Las identidades racionales de Proposición 3.4.5 — Leyes multiplicativas y distributivas dan término a término
+**Asociatividad y conmutatividad del producto.** Las identidades racionales de [Proposición 3.4.5](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-leyes-multiplicativas-distributivas-racionales) dan término a término
 
 $$
 (ab)c=a(bc)
@@ -527,7 +531,7 @@ $$
 xy=yx.
 $$
 
-La ley de la unidad fue establecida en Proposición 9.6.2 — Leyes del cero y de la unidad.
+La ley de la unidad fue establecida en [Proposición 9.6.2](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-6-2).
 
 **Distributividad.** Para cada $n\in\mathbb N$,
 
@@ -557,11 +561,11 @@ $$
 (x+y)z=xz+yz.
 $$
 
-Hemos probado las leyes de grupo abeliano para la suma, de monoide conmutativo para el producto y las dos leyes distributivas. Según la convención algebraica Convención 2.6.2 — Terminología algebraica, esto demuestra que $\mathbb R_C$ es un anillo conmutativo con identidad. ∎
+Hemos probado las leyes de grupo abeliano para la suma, de monoide conmutativo para el producto y las dos leyes distributivas. Según la convención algebraica [Convención 2.6.2](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-terminologia-algebraica), esto demuestra que $\mathbb R_C$ es un anillo conmutativo con identidad. ∎
 
 > **Nota estructural.** La prueba no «transfiere» informalmente las leyes desde $\mathbb Q$. Cada igualdad en el cociente se reduce primero a una identidad entre sucesiones representantes y ésta, a su vez, se verifica término a término en $\mathbb Q$.
 
-### Proposición 9.6.7 — Distinción entre cero y unidad
+### Proposición 9.6.7 — Distinción entre cero y unidad {#ta-i-9-6-7}
 
 En $\mathbb R_C$,
 
@@ -579,7 +583,7 @@ $$
 0_C=1_C.
 $$
 
-Por Definición 9.6.1 — Cero y unidad de Cauchy, esto significa
+Por [Definición 9.6.1](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-6-1), esto significa
 
 $$
 [\underline{0_{\mathbb Q}}]_C
@@ -587,7 +591,7 @@ $$
 [\underline{1_{\mathbb Q}}]_C.
 $$
 
-El criterio de igualdad de clases Proposición 9.4.4 — Representantes y criterio de igualdad de clases de Cauchy implica entonces
+El criterio de igualdad de clases [Proposición 9.4.4](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-4-4) implica entonces
 
 $$
 \underline{0_{\mathbb Q}}
@@ -597,7 +601,7 @@ $$
 \mathcal N_{\mathbb Q}.
 $$
 
-Por la compatibilidad de las sucesiones constantes con la sustracción (Proposición 8.1.5 — Compatibilidad de las sucesiones constantes con las operaciones puntuales),
+Por la compatibilidad de las sucesiones constantes con la sustracción ([Proposición 8.1.5](tratado-de-analisis-capitulo-8-sucesiones-racionales-y-aproximacion.md#ta-i-8-1-5)),
 
 $$
 \underline{0_{\mathbb Q}}
@@ -613,19 +617,19 @@ $$
 r:=0_{\mathbb Q}-1_{\mathbb Q}.
 $$
 
-La pertenencia anterior a $\mathcal N_{\mathbb Q}$ y Definición 9.2.1 — Sucesión racional nula y conjunto $\mathcal N_{\mathbb Q}$ muestran que
+La pertenencia anterior a $\mathcal N_{\mathbb Q}$ y [Definición 9.2.1](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-2-1) muestran que
 
 $$
 \underline r_n\to_{\mathbb Q}0_{\mathbb Q}.
 $$
 
-Pero Proposición 8.3.4 — Las sucesiones constantes convergen a su valor, aplicado a la sucesión constante $\underline r$, da también
+Pero [Proposición 8.3.4](tratado-de-analisis-capitulo-8-sucesiones-racionales-y-aproximacion.md#ta-i-8-3-4), aplicado a la sucesión constante $\underline r$, da también
 
 $$
 \underline r_n\to_{\mathbb Q}r.
 $$
 
-Por unicidad del límite racional (Teorema 8.3.5 — Unicidad del límite racional),
+Por unicidad del límite racional ([Teorema 8.3.5](tratado-de-analisis-capitulo-8-sucesiones-racionales-y-aproximacion.md#ta-i-8-3-5)),
 
 $$
 r=0_{\mathbb Q}.
@@ -637,13 +641,13 @@ $$
 0_{\mathbb Q}-1_{\mathbb Q}=0_{\mathbb Q}.
 $$
 
-Las leyes del grupo aditivo racional (Proposición 3.3.8 — Leyes del grupo aditivo racional) permiten sumar $1_{\mathbb Q}$ a ambos miembros y concluir
+Las leyes del grupo aditivo racional ([Proposición 3.3.8](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-grupo-aditivo-racional)) permiten sumar $1_{\mathbb Q}$ a ambos miembros y concluir
 
 $$
 0_{\mathbb Q}=1_{\mathbb Q},
 $$
 
-contradiciendo Proposición 3.4.6 — Distinción entre cero y uno. Por tanto
+contradiciendo [Proposición 3.4.6](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-cero-uno-racionales-distintos). Por tanto
 
 $$
 0_C\ne1_C.

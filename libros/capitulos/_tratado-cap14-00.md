@@ -1,6 +1,6 @@
 ## 14.0. De una sucesión de términos a una sucesión de sumas {#sec-ta-14-0}
 
-En el capítulo anterior estudiamos cuándo una sucesión real tiene límite. Podemos ahora preguntar qué ocurre al sumar, en orden, los términos de una sucesión
+Si sumamos los términos de una sucesión, ¿qué propiedad de esas sumas nos permitirá asignar un valor a la serie? Escribamos los términos en su orden natural.
 
 $$
 a=(a_n)_{n\in\mathbb N},\qquad a:\mathbb N\longrightarrow\mathbb R.
@@ -12,9 +12,9 @@ $$
 a_0,\qquad a_0+a_1,\qquad a_0+a_1+a_2,\quad\ldots
 $$
 
-Estas expresiones no constituyen todavía una «suma infinita». Constituyen, para cada índice natural, una operación finita, cuya existencia se obtiene de la aritmética real. La cuestión propiamente analítica consiste en estudiar la sucesión formada por esos resultados.
+Cada una de estas sumas requiere un número finito de operaciones. A medida que incorporamos términos obtenemos una nueva sucesión. Es su comportamiento el que decidirá si podemos hablar de la suma de la serie.
 
-La arquitectura conceptual del capítulo comienza con tres niveles diferentes:
+Conviene distinguir en la notación los términos, las sumas parciales y el posible límite.
 
 $$
 \boxed{
@@ -26,8 +26,8 @@ $$
 }
 $$
 
-Los términos $a_n$ son los datos; los números $s_n$ son sumas finitas; el número $\ell$ sólo podrá llamarse suma de la serie después de demostrar que $s_n\to\ell$. Si no hay convergencia, los dos primeros niveles siguen estando perfectamente definidos, pero no aparece una suma real.
+A partir de los términos $a_n$ siempre podemos calcular las sumas finitas $s_n$. Para llamar a un número $\ell$ suma de la serie tendremos que demostrar que $s_n\to\ell$. Si la serie diverge, seguimos disponiendo de todas sus sumas parciales.
 
-> **Pregunta de lectura.** Que todas las sumas parciales existan no significa que exista su límite. ¿En cuál de los tres niveles se formula la convergencia? La respuesta será siempre: en la sucesión de sumas parciales, no en la mera existencia de cada suma finita.
+> Que todas las sumas parciales existan no significa que exista su límite. ¿En cuál de los tres niveles se formula la convergencia? La respuesta será siempre: en la sucesión de sumas parciales, no en la mera existencia de cada suma finita.
 
 Trabajaremos con la realización estructural de $\mathbb R$ fijada en §12.9 y con la noción de sucesión real cerrada en el Capítulo 13. No identificaremos el conjunto $\mathbb Q$ con un subconjunto literal de $\mathbb R$ ni confundiremos una sucesión de términos con su sucesión de sumas parciales.

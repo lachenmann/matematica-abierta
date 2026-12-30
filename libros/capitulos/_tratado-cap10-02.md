@@ -18,7 +18,7 @@ La estrategia será distinta:
 
 El buen orden de $\mathbb N$ convertirá así una existencia local en una función canónica, sin utilizar ningún principio de elección.
 
-### Definición 10.2.1 — Código natural de pares
+### Definición 10.2.1 — Código natural de pares {#ta-i-10-2-1}
 
 Definimos
 
@@ -41,7 +41,7 @@ $$
 
 No pretendemos que $\kappa_2$ recorra consecutivamente todos los naturales. Sólo necesitamos que pares distintos reciban códigos distintos.
 
-### Lema 10.2.2 — Inyectividad del código de pares
+### Lema 10.2.2 — Inyectividad del código de pares {#ta-i-10-2-2}
 
 La función $\kappa_2$ es inyectiva.
 
@@ -157,7 +157,7 @@ $$
 
 y $\kappa_2$ es inyectiva. ∎
 
-### Definición 10.2.3 — Decodificador canónico de pares
+### Definición 10.2.3 — Decodificador canónico de pares {#ta-i-10-2-3}
 
 Definimos
 
@@ -187,9 +187,9 @@ d_2(n)
 }
 $$
 
-La primera rama determina a lo sumo un par por Lema 10.2.2 — Inyectividad del código de pares; la segunda determina explícitamente el valor cuando $n$ no es código de ningún par. El grafo de $d_2$ se obtiene por separación, de modo que $d_2$ es una función total y definible.
+La primera rama determina a lo sumo un par por [Lema 10.2.2](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-2-2); la segunda determina explícitamente el valor cuando $n$ no es código de ningún par. El grafo de $d_2$ se obtiene por separación, de modo que $d_2$ es una función total y definible.
 
-### Proposición 10.2.4 — Sobreyectividad del decodificador
+### Proposición 10.2.4 — Sobreyectividad del decodificador {#ta-i-10-2-4}
 
 La función
 
@@ -207,7 +207,7 @@ $$
 n:=\kappa_2(a,b).
 $$
 
-Por definición, existe un par cuyo código es $n$, a saber $(a,b)$. La primera rama de Definición 10.2.3 — Decodificador canónico de pares se aplica, y la unicidad garantizada por Lema 10.2.2 — Inyectividad del código de pares da
+Por definición, existe un par cuyo código es $n$, a saber $(a,b)$. La primera rama de [Definición 10.2.3](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-2-3) se aplica, y la unicidad garantizada por [Lema 10.2.2](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-2-2) da
 
 $$
 d_2(n)=(a,b).
@@ -217,7 +217,7 @@ Todo par natural aparece, por tanto, como valor de $d_2$. ∎
 
 > **Nota.** $d_2$ puede repetir el par $(0,0)$ en los naturales que no son códigos. Esto es irrelevante: lo que necesitaremos es sobreyectividad, no biyectividad.
 
-### Definición 10.2.5 — Enumeración racional canónica
+### Definición 10.2.5 — Enumeración racional canónica {#ta-i-10-2-5}
 
 A partir de $d_2$ construiremos una función fija
 
@@ -249,7 +249,7 @@ $$
 \end{cases}
 $$
 
-Como $d_2$ es una función y cada par determina una única clase entera, $\zeta$ es una función $\mathbb N\to\mathbb Z$. Por Proposición 2.8.2 — $0_{\mathbb Z}\neq1_{\mathbb Z}$,
+Como $d_2$ es una función y cada par determina una única clase entera, $\zeta$ es una función $\mathbb N\to\mathbb Z$. Por [Proposición 2.8.2](tratado-de-analisis-capitulo-2-los-numeros-enteros.md#ta-cero-uno-enteros-distintos),
 
 $$
 1_{\mathbb Z}\neq0_{\mathbb Z},
@@ -283,7 +283,7 @@ La fracción de la derecha es una clase racional legítima porque su denominador
 
 Esta función queda fijada desde ahora para todo el tratado. La palabra enumeración se usa en el sentido de aplicación sobreyectiva; no se exige ausencia de repeticiones.
 
-### Proposición 10.2.6 — La enumeración racional es sobreyectiva
+### Proposición 10.2.6 — La enumeración racional es sobreyectiva {#ta-i-10-2-6}
 
 La función
 
@@ -307,7 +307,7 @@ $$
 z=[(a,b)]_{\mathbb Z}.
 $$
 
-Por Proposición 10.2.4 — Sobreyectividad del decodificador, existe $i\in\mathbb N$ con
+Por [Proposición 10.2.4](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-2-4), existe $i\in\mathbb N$ con
 
 $$
 d_2(i)=(a,b).
@@ -375,7 +375,9 @@ $$
 
 Así todo racional aparece en la enumeración. ∎
 
-### Proposición 10.2.7 — Aproximación racional de todo real de Cauchy
+> **Elección.** Los índices $i,j,n$ son testigos locales en la prueba de sobreyectividad para un racional fijo. La función $e_{\mathbb Q}$ ya ha sido definida explícitamente; no se obtiene eligiendo una enumeración entre muchas posibles.
+
+### Proposición 10.2.7 — Aproximación racional de todo real de Cauchy {#ta-i-10-2-7}
 
 Para todo $x\in\mathbb R_C$ y todo $\eta\in\mathbb Q$ con $0<\eta$, existe $q\in\mathbb Q$ tal que
 
@@ -391,7 +393,7 @@ $$
 
 Fijemos $x\in\mathbb R_C$ y $\eta\in\mathbb Q$ con $0<\eta$.
 
-Por Proposición 9.4.4 — Representantes y criterio de igualdad de clases de Cauchy, existe un representante
+Por [Proposición 9.4.4](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-4-4), existe un representante
 
 $$
 a=(a_n)_{n\in\mathbb N}\in\mathcal C_{\mathbb Q}
@@ -429,7 +431,7 @@ $$
 \rho+\rho=\eta.
 $$
 
-Como $a$ es de Cauchy, aplicando Proposición 8.4.3 — Formulaciones equivalentes de la condición de Cauchy a la tolerancia $\rho$ existe $N\in\mathbb N$ tal que, para todo $n\ge N$,
+Como $a$ es de Cauchy, aplicando [Proposición 8.4.3](tratado-de-analisis-capitulo-8-sucesiones-racionales-y-aproximacion.md#ta-i-8-4-3) a la tolerancia $\rho$ existe $N\in\mathbb N$ tal que, para todo $n\ge N$,
 
 $$
 |a_n-a_N|<\rho.
@@ -453,7 +455,7 @@ $$
 y=[a-\underline q]_C.
 $$
 
-Para $n\ge N$, Proposición 8.2.3 — Caracterización $\varepsilon$-local de la distancia racional transforma
+Para $n\ge N$, [Proposición 8.2.3](tratado-de-analisis-capitulo-8-sucesiones-racionales-y-aproximacion.md#ta-i-8-2-3) transforma
 
 $$
 |a_n-q|<\rho
@@ -485,7 +487,7 @@ $$
 \eta.
 $$
 
-El criterio de separación eventual Proposición 9.8.6 — Criterio de separación eventual para el orden estricto, aplicado a los representantes $a-\underline q$ y $\underline\eta$, produce
+El criterio de separación eventual [Proposición 9.8.6](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-8-6), aplicado a los representantes $a-\underline q$ y $\underline\eta$, produce
 
 $$
 y<_C\iota_C(\eta).
@@ -509,7 +511,7 @@ $$
 -\eta+\delta<-\rho<a_n-q
 $$
 
-para todo $n\ge N$. Aplicando nuevamente Proposición 9.8.6 — Criterio de separación eventual para el orden estricto, ahora a $\underline{-\eta}$ y $a-\underline q$, obtenemos
+para todo $n\ge N$. Aplicando nuevamente [Proposición 9.8.6](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-8-6), ahora a $\underline{-\eta}$ y $a-\underline q$, obtenemos
 
 $$
 \iota_C(-\eta)<_C y.
@@ -539,7 +541,7 @@ $$
 0_C<_C\iota_C(\eta)
 $$
 
-por Proposición 9.9.5 — Preservación y reflexión del orden racional. Si $0_C\le_C y$, la definición del valor absoluto da $|y|=y$; si $y<_C0_C$, entonces $|y|=-y$, y la desigualdad izquierda anterior, al tomar opuestos, da nuevamente $|y|<_C\iota_C(\eta)$.
+por [Proposición 9.9.5](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-9-5). Si $0_C\le_C y$, la definición del valor absoluto da $|y|=y$; si $y<_C0_C$, entonces $|y|=-y$, y la desigualdad izquierda anterior, al tomar opuestos, da nuevamente $|y|<_C\iota_C(\eta)$.
 
 Así, en ambos casos,
 
@@ -557,9 +559,11 @@ $$
 
 ∎
 
+> **Elección.** La prueba usa un representante de un único $x$ fijo y un único índice $N$ para una tolerancia fija. Esto demuestra existencia de aproximantes; todavía no se ha escogido simultáneamente un aproximante para una familia de reales.
+
 El resultado anterior establece la densidad que necesitamos en forma operativa. La siguiente definición es la que elimina el posible uso de elección cuando debamos aproximar una sucesión entera de reales de Cauchy.
 
-### Definición 10.2.8 — Selector canónico de aproximantes racionales
+### Definición 10.2.8 — Selector canónico de aproximantes racionales {#ta-i-10-2-8}
 
 Para $x\in\mathbb R_C$ y $\eta\in\mathbb Q$ definimos
 
@@ -578,13 +582,13 @@ x-\iota_C(e_{\mathbb Q}(n))
 \right\}.
 $$
 
-Si $0<\eta$, Proposición 10.2.7 — Aproximación racional de todo real de Cauchy proporciona algún racional suficientemente próximo a $x$, y Proposición 10.2.6 — La enumeración racional es sobreyectiva garantiza que ese racional aparece como $e_{\mathbb Q}(n)$ para algún $n$. Por tanto,
+Si $0<\eta$, [Proposición 10.2.7](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-2-7) proporciona algún racional suficientemente próximo a $x$, y [Proposición 10.2.6](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-2-6) garantiza que ese racional aparece como $e_{\mathbb Q}(n)$ para algún $n$. Por tanto,
 
 $$
 I(x,\eta)\neq\varnothing.
 $$
 
-El principio de buen orden Teorema 1.6.13 — Principio de buen orden proporciona entonces un único mínimo
+El principio de buen orden [Teorema 1.6.13](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-principio-buen-orden-naturales) proporciona entonces un único mínimo
 
 $$
 \mu(x,\eta):=\min I(x,\eta).
@@ -631,7 +635,7 @@ La importancia fundacional de esta definición es que $A_C(x,\eta)$ no es «un r
 > $$
 > $A_C$ resuelve el problema de selección simultánea en ZF clásico; no convierte una clase de Cauchy arbitraria en un objeto algorítmico.
 
-### Proposición 10.2.9 — Corrección y selección simultánea sin Choice
+### Proposición 10.2.9 — Corrección y selección simultánea sin Choice {#ta-i-10-2-9}
 
 Se cumplen las siguientes propiedades.
 
@@ -750,3 +754,5 @@ x_n-\iota_C(q_n)
 $$
 
 ∎
+
+> **Elección.** Éste es el punto fundacional central de §10.2. La existencia local de muchos aproximantes no se convierte en una familia mediante elección numerable. Se define primero una única función global $A_C$ por mínimos naturales; después cualquier familia de aproximantes se obtiene simplemente por composición. `choice-use: none`.

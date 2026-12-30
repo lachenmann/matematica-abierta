@@ -1,3 +1,5 @@
+---
+
 ## Principio de definición binaria sobre clases {#gl-definicion-binaria-clases}
 
 **Idea.** Una regla de dos variables definida sobre representantes puede descender a pares de clases si su valor no cambia al sustituir cualquiera de los representantes por otro equivalente.

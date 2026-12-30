@@ -1,3 +1,5 @@
+---
+
 ## Cero racional {#gl-cero-racional}
 
 **Idea.** Es el elemento neutro de la suma racional.
@@ -89,5 +91,3 @@ $$
 **En el Tratado:** [Definición 3.3.9 — Sustracción racional](../capitulos/tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-sustraccion-racional).
 
 **Véase también:** [Suma racional](#gl-suma-racional), [Opuesto racional](#gl-opuesto-racional), [Sustracción entera](#gl-sustraccion-entera).
-
----

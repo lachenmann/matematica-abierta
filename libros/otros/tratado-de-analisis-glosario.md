@@ -7,7 +7,7 @@ content-type: book-chapter
 book-id: MA-BOK-0003
 status: published
 date-created: 2026-09-09
-date-modified: 2026-09-21
+date-modified: 2026-12-30
 areas:
   - fundamentos
   - analisis
@@ -92,172 +92,14 @@ license: GFDL-1.3-or-later
 [**Capítulo 20**](../capitulos/tratado-de-analisis-capitulo-20-teoremas-fundamentales-del-calculo-diferencial.md) ·
 [**Capítulo 21**](../capitulos/tratado-de-analisis-capitulo-21-integral-de-riemann.md) ·
 [**Capítulo 22**](../capitulos/tratado-de-analisis-capitulo-22-teorema-fundamental-del-calculo.md) ·
-[**Capítulo 23**](../capitulos/tratado-de-analisis-capitulo-23-sucesiones-y-series-de-funciones.md)
+[**Capítulo 23**](../capitulos/tratado-de-analisis-capitulo-23-sucesiones-y-series-de-funciones.md) ·
+[**Capítulo 24**](../capitulos/tratado-de-analisis-capitulo-24-series-de-potencias.md)
 
-Este glosario acompaña la publicación progresiva del *Tratado de análisis*. **No se adelanta al texto**: una entrada se incorpora cuando la noción correspondiente ya ha sido definida, construida o fijada en la edición pública.
-
-Cada entrada distingue dos niveles:
-
-- **Idea:** una orientación conceptual breve para recuperar rápidamente la intuición;
-- **En este tratado:** la acepción precisa adoptada en la obra.
-
-El enlace **En el Tratado** conduce al punto exacto donde la noción se introduce o queda justificada.
+El glosario reúne 172 entradas del primer volumen. Los enlaces de cada entrada llevan a las definiciones, las pruebas y las nociones relacionadas.
 
 ## Índice actual
 
-[Acotado inferiormente](#gl-acotado-inferiormente) ·
-[Acotado superiormente](#gl-acotado-superiormente) ·
-[Adición natural](#gl-adicion-natural) ·
-[Alcanzabilidad aditiva](#gl-alcanzabilidad-aditiva) ·
-[Anillo](#gl-anillo) ·
-[Anillo conmutativo](#gl-anillo-conmutativo) ·
-[Antisimetría](#gl-antisimetria) ·
-[Aplicación canónica de numerales naturales](#gl-numerales-naturales-cuerpo-ordenado) ·
-[Aproximación finita de una recursión](#gl-aproximacion-finita-recursion) ·
-[Asociatividad de la suma](#gl-asociatividad-suma) ·
-[Asociatividad del producto](#gl-asociatividad-producto) ·
-[Axioma de infinito](#gl-axioma-infinito) ·
-[Biyectividad](#gl-biyectividad) ·
-[Buen orden](#gl-buen-orden) ·
-[Cancelación aditiva](#gl-cancelacion-aditiva) ·
-[Cancelación multiplicativa](#gl-cancelacion-multiplicativa) ·
-[Cero](#gl-cero) ·
-[Cero entero](#gl-cero-entero) ·
-[Cero racional](#gl-cero-racional) ·
-[Clase de equivalencia](#gl-clase-equivalencia) ·
-[Clase entera](#gl-clase-entera) ·
-[Clase racional](#gl-clase-racional) ·
-[Codominio](#gl-codominio) ·
-[Composición de funciones](#gl-composicion-funciones) ·
-[Composición de relaciones](#gl-composicion-relaciones) ·
-[Conjunto cociente](#gl-conjunto-cociente) ·
-[Conjunto de funciones](#gl-conjunto-funciones) ·
-[Conjunto de representantes racionales](#gl-conjunto-representantes-racionales) ·
-[Conjunto inductivo](#gl-conjunto-inductivo) ·
-[Conjunto potencia](#gl-conjunto-potencia) ·
-[Conjunto transitivo](#gl-conjunto-transitivo) ·
-[Conjunto vacío](#gl-conjunto-vacio) ·
-[Conjuntos disjuntos](#gl-conjuntos-disjuntos) ·
-[Conmutatividad de la suma](#gl-conmutatividad-suma) ·
-[Conmutatividad del producto](#gl-conmutatividad-producto) ·
-[Cota inferior](#gl-cota-inferior) ·
-[Cota superior](#gl-cota-superior) ·
-[Cuerpo](#gl-cuerpo) ·
-[Cuerpo ordenado](#gl-cuerpo-ordenado) ·
-[Cuerpo ordenado completo](#gl-cuerpo-ordenado-completo) ·
-[Densidad del orden racional](#gl-densidad-orden-racional) ·
-[Desigualdad triangular](#gl-desigualdad-triangular) ·
-[Desigualdad triangular inversa](#gl-desigualdad-triangular-inversa) ·
-[Diferencia conjuntista](#gl-diferencia-conjuntista) ·
-[Diferencia formal](#gl-diferencia-formal) ·
-[Distributividad](#gl-distributividad-producto) ·
-[División racional](#gl-division-racional) ·
-[Dominio de integridad](#gl-dominio-integridad) ·
-[Dominio de una función](#gl-dominio-funcion) ·
-[Dominio de una relación](#gl-dominio-relacion) ·
-[Enteros no nulos](#gl-enteros-no-nulos) ·
-[Extensionalidad](#gl-extensionalidad) ·
-[Familia indexada](#gl-familia-indexada) ·
-[Forma normal con signo](#gl-forma-normal-signo) ·
-[Función](#gl-funcion) ·
-[Función identidad](#gl-funcion-identidad) ·
-[Función inversa](#gl-funcion-inversa) ·
-[Grafo de una función](#gl-grafo-funcion) ·
-[Grupo abeliano](#gl-grupo-abeliano) ·
-[Igualdad de clases](#gl-igualdad-clases) ·
-[Imagen directa](#gl-imagen-directa) ·
-[Incompletitud de $\mathbb Q$](#gl-incompletitud-racionales) ·
-[Incrustación canónica](#gl-incrustacion-canonica) ·
-[Inducción fuerte](#gl-induccion-fuerte) ·
-[Ínfimo](#gl-infimo) ·
-[Intersección](#gl-interseccion) ·
-[Intervalos acotados](#gl-intervalos-acotados) ·
-[Intervalos centrados](#gl-intervalos-centrados) ·
-[Inyectividad](#gl-inyectividad) ·
-[Lógica clásica](#gl-logica-clasica) ·
-[Máximo](#gl-maximo) ·
-[Metanivel](#gl-metanivel) ·
-[Mínimo](#gl-minimo) ·
-[Multiplicación entera](#gl-multiplicacion-entera) ·
-[Multiplicación natural](#gl-multiplicacion-natural) ·
-[Multiplicación racional](#gl-multiplicacion-racional) ·
-[Nivel objeto](#gl-nivel-objeto) ·
-[Notación fraccionaria](#gl-notacion-fraccionaria) ·
-[Núcleo inductivo](#gl-nucleo-inductivo) ·
-[Número entero](#gl-numero-entero) ·
-[Número racional](#gl-numero-racional) ·
-[Números naturales](#gl-numeros-naturales) ·
-[$\omega$](#gl-omega) ·
-[Opuesto entero](#gl-opuesto-entero) ·
-[Opuesto racional](#gl-opuesto-racional) ·
-[Orden entero](#gl-orden-entero) ·
-[Orden estricto](#gl-orden-estricto) ·
-[Orden natural](#gl-orden-natural) ·
-[Orden parcial](#gl-orden-parcial) ·
-[Orden racional](#gl-orden-racional) ·
-[Orden total](#gl-orden-total) ·
-[Par de Kuratowski](#gl-par-kuratowski) ·
-[Par no ordenado](#gl-par-no-ordenado) ·
-[Par ordenado](#gl-par-ordenado) ·
-[Paridad natural](#gl-paridad-natural) ·
-[Partición](#gl-particion) ·
-[Predecesor](#gl-predecesor) ·
-[Preimagen](#gl-preimagen) ·
-[Preorden](#gl-preorden) ·
-[Principio de definición binaria sobre clases](#gl-definicion-binaria-clases) ·
-[Principio de definición sobre clases](#gl-definicion-sobre-clases) ·
-[Principio de inducción](#gl-principio-induccion) ·
-[Principio de intersección de intervalos cerrados](#gl-principio-interseccion-intervalos-cerrados) ·
-[Producto cartesiano](#gl-producto-cartesiano) ·
-[Producto nulo](#gl-producto-nulo) ·
-[Propiedad arquimediana](#gl-propiedad-arquimediana) ·
-[Propiedad de separación](#gl-propiedad-separacion) ·
-[Propiedad del supremo](#gl-propiedad-supremo) ·
-[Propiedades de Peano](#gl-propiedades-peano) ·
-[Proyección canónica](#gl-proyeccion-canonica) ·
-[Racionales no nulos](#gl-racionales-no-nulos) ·
-[Recíproco racional](#gl-reciproco-racional) ·
-[Recorrido de una relación](#gl-recorrido-relacion) ·
-[Recursión](#gl-recursion) ·
-[Recursión con parámetros](#gl-recursion-parametros) ·
-[Reflexividad](#gl-reflexividad) ·
-[Relación binaria](#gl-relacion-binaria) ·
-[Relación de equivalencia](#gl-relacion-equivalencia) ·
-[Relación de equivalencia entera](#gl-relacion-equivalencia-entera) ·
-[Relación de equivalencia racional](#gl-relacion-equivalencia-racional) ·
-[Relación inversa](#gl-relacion-inversa) ·
-[Representante](#gl-representante) ·
-[Representante fraccionario](#gl-representante-fraccionario) ·
-[Restricción de una función](#gl-restriccion-funcion) ·
-[Separación restringida](#gl-separacion-restringida) ·
-[Simetría](#gl-simetria) ·
-[Singleton](#gl-singleton) ·
-[Sobreyectividad](#gl-sobreyectividad) ·
-[Subconjunto](#gl-subconjunto) ·
-[Subcuerpo](#gl-subcuerpo) ·
-[Subcuerpo primo](#gl-subcuerpo-primo) ·
-[Sucesor](#gl-sucesor) ·
-[Suma entera](#gl-suma-entera) ·
-[Suma nula](#gl-suma-nula) ·
-[Suma racional](#gl-suma-racional) ·
-[Supremo](#gl-supremo) ·
-[Sustracción entera](#gl-sustraccion-entera) ·
-[Sustracción racional](#gl-sustraccion-racional) ·
-[Totalidad (conexidad)](#gl-totalidad) ·
-[Transitividad](#gl-transitividad) ·
-[Tricotomía](#gl-tricotomia) ·
-[Tupla finita](#gl-tupla-finita) ·
-[Unidad entera](#gl-unidad-entera) ·
-[Unidad multiplicativa](#gl-unidad-multiplicativa) ·
-[Unidad racional](#gl-unidad-racional) ·
-[Unión](#gl-union) ·
-[Uno](#gl-uno) ·
-[Valor absoluto](#gl-valor-absoluto) ·
-[ZF](#gl-zf)
-
-## Nociones incorporadas en los capítulos 5–15
-
-[Cortadura de Dedekind](#gl-cortadura-dedekind) · [Real de Dedekind](#gl-real-dedekind) · [Orden de Dedekind](#gl-orden-dedekind) · [Sucesión racional de Cauchy](#gl-sucesion-racional-cauchy) · [Equivalencia de Cauchy](#gl-equivalencia-cauchy) · [Real de Cauchy](#gl-real-cauchy) · [Completitud secuencial de los reales de Cauchy](#gl-completitud-secuencial-cauchy) · [Isomorfismo de cuerpos ordenados](#gl-isomorfismo-cuerpos-ordenados) · [Sucesión real](#gl-sucesion-real) · [Serie numérica](#gl-serie-numerica) · [Convergencia absoluta](#gl-convergencia-absoluta) · [Bola abierta en la recta](#gl-bola-abierta-recta) · [Punto de acumulación](#gl-punto-acumulacion) · [Subconjunto denso de la recta](#gl-subconjunto-denso-recta).
+[$\omega$](#gl-omega) · [Acotado inferiormente](#gl-acotado-inferiormente) · [Acotado superiormente](#gl-acotado-superiormente) · [Adición natural](#gl-adicion-natural) · [Alcanzabilidad aditiva](#gl-alcanzabilidad-aditiva) · [Anillo](#gl-anillo) · [Anillo conmutativo](#gl-anillo-conmutativo) · [Antisimetría](#gl-antisimetria) · [Aplicación canónica de numerales naturales](#gl-numerales-naturales-cuerpo-ordenado) · [Aproximación finita de una recursión](#gl-aproximacion-finita-recursion) · [Asociatividad de la suma](#gl-asociatividad-suma) · [Asociatividad del producto](#gl-asociatividad-producto) · [Axioma de infinito](#gl-axioma-infinito) · [Biyectividad](#gl-biyectividad) · [Bola abierta en la recta](#gl-bola-abierta-recta) · [Buen orden](#gl-buen-orden) · [Cancelación aditiva](#gl-cancelacion-aditiva) · [Cancelación multiplicativa](#gl-cancelacion-multiplicativa) · [Cero](#gl-cero) · [Cero entero](#gl-cero-entero) · [Cero racional](#gl-cero-racional) · [Clase de equivalencia](#gl-clase-equivalencia) · [Clase entera](#gl-clase-entera) · [Clase racional](#gl-clase-racional) · [Codominio](#gl-codominio) · [Compacidad](#gl-compacidad) · [Completitud secuencial de los reales de Cauchy](#gl-completitud-secuencial-cauchy) · [Composición de funciones](#gl-composicion-funciones) · [Composición de relaciones](#gl-composicion-relaciones) · [Conjunto cociente](#gl-conjunto-cociente) · [Conjunto de funciones](#gl-conjunto-funciones) · [Conjunto de representantes racionales](#gl-conjunto-representantes-racionales) · [Conjunto inductivo](#gl-conjunto-inductivo) · [Conjunto potencia](#gl-conjunto-potencia) · [Conjunto transitivo](#gl-conjunto-transitivo) · [Conjunto vacío](#gl-conjunto-vacio) · [Conjuntos disjuntos](#gl-conjuntos-disjuntos) · [Conmutatividad de la suma](#gl-conmutatividad-suma) · [Conmutatividad del producto](#gl-conmutatividad-producto) · [Continuidad](#gl-continuidad) · [Convergencia absoluta](#gl-convergencia-absoluta) · [Convergencia uniforme](#gl-convergencia-uniforme) · [Cortadura de Dedekind](#gl-cortadura-dedekind) · [Cota inferior](#gl-cota-inferior) · [Cota superior](#gl-cota-superior) · [Cuerpo](#gl-cuerpo) · [Cuerpo ordenado](#gl-cuerpo-ordenado) · [Cuerpo ordenado completo](#gl-cuerpo-ordenado-completo) · [Densidad del orden racional](#gl-densidad-orden-racional) · [Derivada](#gl-derivada) · [Desigualdad triangular](#gl-desigualdad-triangular) · [Desigualdad triangular inversa](#gl-desigualdad-triangular-inversa) · [Diferencia conjuntista](#gl-diferencia-conjuntista) · [Diferencia formal](#gl-diferencia-formal) · [Distributividad](#gl-distributividad-producto) · [División racional](#gl-division-racional) · [Dominio de integridad](#gl-dominio-integridad) · [Dominio de una función](#gl-dominio-funcion) · [Dominio de una relación](#gl-dominio-relacion) · [Enteros no nulos](#gl-enteros-no-nulos) · [Equivalencia de Cauchy](#gl-equivalencia-cauchy) · [Extensionalidad](#gl-extensionalidad) · [Familia indexada](#gl-familia-indexada) · [Forma normal con signo](#gl-forma-normal-signo) · [Función](#gl-funcion) · [Función identidad](#gl-funcion-identidad) · [Función inversa](#gl-funcion-inversa) · [Función real analítica en un centro](#gl-funcion-real-analitica) · [Grafo de una función](#gl-grafo-funcion) · [Grupo abeliano](#gl-grupo-abeliano) · [Igualdad de clases](#gl-igualdad-clases) · [Imagen directa](#gl-imagen-directa) · [Incompletitud de $\mathbb Q$](#gl-incompletitud-racionales) · [Incrustación canónica](#gl-incrustacion-canonica) · [Inducción fuerte](#gl-induccion-fuerte) · [Integral de Riemann](#gl-integral-riemann) · [Intersección](#gl-interseccion) · [Intervalos acotados](#gl-intervalos-acotados) · [Intervalos centrados](#gl-intervalos-centrados) · [Inyectividad](#gl-inyectividad) · [Isomorfismo de cuerpos ordenados](#gl-isomorfismo-cuerpos-ordenados) · [Ínfimo](#gl-infimo) · [Límite de una función](#gl-limite-funcion) · [Lógica clásica](#gl-logica-clasica) · [Máximo](#gl-maximo) · [Metanivel](#gl-metanivel) · [Mínimo](#gl-minimo) · [Multiplicación entera](#gl-multiplicacion-entera) · [Multiplicación natural](#gl-multiplicacion-natural) · [Multiplicación racional](#gl-multiplicacion-racional) · [Nivel objeto](#gl-nivel-objeto) · [Notación fraccionaria](#gl-notacion-fraccionaria) · [Núcleo inductivo](#gl-nucleo-inductivo) · [Número entero](#gl-numero-entero) · [Número racional](#gl-numero-racional) · [Números naturales](#gl-numeros-naturales) · [Opuesto entero](#gl-opuesto-entero) · [Opuesto racional](#gl-opuesto-racional) · [Orden de Dedekind](#gl-orden-dedekind) · [Orden entero](#gl-orden-entero) · [Orden estricto](#gl-orden-estricto) · [Orden natural](#gl-orden-natural) · [Orden parcial](#gl-orden-parcial) · [Orden racional](#gl-orden-racional) · [Orden total](#gl-orden-total) · [Par de Kuratowski](#gl-par-kuratowski) · [Par no ordenado](#gl-par-no-ordenado) · [Par ordenado](#gl-par-ordenado) · [Paridad natural](#gl-paridad-natural) · [Partición](#gl-particion) · [Predecesor](#gl-predecesor) · [Preimagen](#gl-preimagen) · [Preorden](#gl-preorden) · [Principio de definición binaria sobre clases](#gl-definicion-binaria-clases) · [Principio de definición sobre clases](#gl-definicion-sobre-clases) · [Principio de inducción](#gl-principio-induccion) · [Principio de intersección de intervalos cerrados](#gl-principio-interseccion-intervalos-cerrados) · [Producto cartesiano](#gl-producto-cartesiano) · [Producto nulo](#gl-producto-nulo) · [Propiedad arquimediana](#gl-propiedad-arquimediana) · [Propiedad de separación](#gl-propiedad-separacion) · [Propiedad del supremo](#gl-propiedad-supremo) · [Propiedades de Peano](#gl-propiedades-peano) · [Proyección canónica](#gl-proyeccion-canonica) · [Punto de acumulación](#gl-punto-acumulacion) · [Racionales no nulos](#gl-racionales-no-nulos) · [Radio de convergencia](#gl-radio-convergencia) · [Real de Cauchy](#gl-real-cauchy) · [Real de Dedekind](#gl-real-dedekind) · [Recíproco racional](#gl-reciproco-racional) · [Recorrido de una relación](#gl-recorrido-relacion) · [Recursión](#gl-recursion) · [Recursión con parámetros](#gl-recursion-parametros) · [Reflexividad](#gl-reflexividad) · [Relación binaria](#gl-relacion-binaria) · [Relación de equivalencia](#gl-relacion-equivalencia) · [Relación de equivalencia entera](#gl-relacion-equivalencia-entera) · [Relación de equivalencia racional](#gl-relacion-equivalencia-racional) · [Relación inversa](#gl-relacion-inversa) · [Representante](#gl-representante) · [Representante fraccionario](#gl-representante-fraccionario) · [Restricción de una función](#gl-restriccion-funcion) · [Separación restringida](#gl-separacion-restringida) · [Serie de potencias](#gl-serie-potencias) · [Serie numérica](#gl-serie-numerica) · [Simetría](#gl-simetria) · [Singleton](#gl-singleton) · [Sobreyectividad](#gl-sobreyectividad) · [Subconjunto](#gl-subconjunto) · [Subconjunto denso de la recta](#gl-subconjunto-denso-recta) · [Subcuerpo](#gl-subcuerpo) · [Subcuerpo primo](#gl-subcuerpo-primo) · [Sucesión racional de Cauchy](#gl-sucesion-racional-cauchy) · [Sucesión real](#gl-sucesion-real) · [Sucesor](#gl-sucesor) · [Suma entera](#gl-suma-entera) · [Suma nula](#gl-suma-nula) · [Suma racional](#gl-suma-racional) · [Supremo](#gl-supremo) · [Sustracción entera](#gl-sustraccion-entera) · [Sustracción racional](#gl-sustraccion-racional) · [Totalidad (conexidad)](#gl-totalidad) · [Transitividad](#gl-transitividad) · [Tricotomía](#gl-tricotomia) · [Tupla finita](#gl-tupla-finita) · [Unidad entera](#gl-unidad-entera) · [Unidad multiplicativa](#gl-unidad-multiplicativa) · [Unidad racional](#gl-unidad-racional) · [Unión](#gl-union) · [Uno](#gl-uno) · [Valor absoluto](#gl-valor-absoluto) · [ZF](#gl-zf)
 
 {{< include _tratado-glosario-01.md >}}
 

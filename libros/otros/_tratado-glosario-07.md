@@ -1,3 +1,5 @@
+---
+
 ## Aproximación finita de una recursión {#gl-aproximacion-finita-recursion}
 
 **Idea.** Una solución parcial de una definición recursiva, válida sólo sobre un segmento inicial finito de los naturales.
@@ -101,5 +103,3 @@ La restricción permite comparar aproximaciones recursivas de distintas longitud
 **En el Tratado:** [Definición 1.3.1 — Restricción de una función](../capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-restriccion-funcion) y [Proposición 1.3.2 — Existencia y unicidad](../capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-unicidad-restriccion).
 
 **Véase también:** [Función](#gl-funcion), [Aproximación finita de una recursión](#gl-aproximacion-finita-recursion), [Recursión](#gl-recursion).
-
----

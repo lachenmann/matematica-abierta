@@ -4,7 +4,7 @@ La comparación directa exige desigualdades entre los términos de dos series. A
 
 Hay tres precauciones previas. El cociente $a_n/b_n$ sólo existe cuando $b_n\ne0$; su límite, si se utiliza como número real, debe estar justificado; y la comparación de términos no equivale a una igualdad de las sumas. Separaremos estas cuestiones antes de formular el teorema.
 
-### Proposición 14.6.1 — Multiplicación de una serie por un escalar no nulo
+### Proposición 14.6.1 — Multiplicación de una serie por un escalar no nulo {#ta-i-14-6-1}
 
 Sea $a:\mathbb N\to\mathbb R$ una sucesión y sea $c\in\mathbb R$. Denotemos por $ca$ la sucesión real definida término a término por $(ca)_n:=ca_n$. Entonces, para todo $n\in\mathbb N$,
 
@@ -21,7 +21,7 @@ $$
 
 **Demostración.**
 
-La definición de operaciones puntuales Definición 13.1.3 — Operaciones puntuales sobre sucesiones reales garantiza que $ca$ es una sucesión real. Escribamos $s=\operatorname{PS}(a)$ y $u=\operatorname{PS}(ca)$. Demostraremos por inducción que $u_n=cs_n$ para todo $n$. En $n=0$ tenemos
+La definición de operaciones puntuales [Definición 13.1.3](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-1-3) garantiza que $ca$ es una sucesión real. Escribamos $s=\operatorname{PS}(a)$ y $u=\operatorname{PS}(ca)$. Demostraremos por inducción que $u_n=cs_n$ para todo $n$. En $n=0$ tenemos
 
 $$
 u_0=(ca)_0=ca_0=cs_0.
@@ -37,7 +37,7 @@ u_{n+1}&=u_n+(ca)_{n+1}\\
 \end{aligned}
 $$
 
-La identidad finita queda probada, incluso para $c=0$. Supongamos ahora que $c\ne0$. Si la serie de términos $a$ converge a la suma real $A$, entonces $s_n\to A$ y la compatibilidad del límite con la multiplicación por una constante (Corolario 13.5.4 — Compatibilidad con la multiplicación por una constante) da
+La identidad finita queda probada, incluso para $c=0$. Supongamos ahora que $c\ne0$. Si la serie de términos $a$ converge a la suma real $A$, entonces $s_n\to A$ y la compatibilidad del límite con la multiplicación por una constante ([Corolario 13.5.4](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-5-4)) da
 
 $$
 u_n=cs_n\longrightarrow cA.
@@ -47,7 +47,7 @@ Por la definición de suma de una serie y la unicidad del límite, la serie de t
 
 > **Lectura del alcance.** Para $c=0$ sigue siendo correcta la identidad entre sumas parciales, y la serie de términos nulos converge; no es válida la equivalencia de convergencia: multiplicar por cero borra toda información sobre la serie inicial. Utilizaremos únicamente escalares estrictamente positivos al comparar términos no negativos, para conservar la dirección de las desigualdades.
 
-### Definición 14.6.2 — Cociente secuencial totalizado y cociente eventual
+### Definición 14.6.2 — Cociente secuencial totalizado y cociente eventual {#ta-i-14-6-2}
 
 Para dos sucesiones reales $a,b\in\mathbb R^{\mathbb N}$ definimos su cociente totalizado $\operatorname{quo}_0(a,b)\in\mathbb R^{\mathbb N}$, con valores
 
@@ -75,11 +75,11 @@ $$
 \lim_{n\to\infty}\frac{a_n}{b_n}=\ell
 $$
 
-significará exclusivamente que la sucesión real total $\operatorname{quo}_0(a,b)$ converge a $\ell$. La convención $0$ en los índices anteriores a $N_0$ no afecta a la convergencia: cualquier otra sucesión real que coincida con esos cocientes desde $N_0$ es eventualmente igual a $\operatorname{quo}_0(a,b)$, y Proposición 13.3.7 — Invariancia de la convergencia bajo coincidencia eventual conserva exactamente su límite. No se interpreta esta notación cuando el denominador pueda anularse arbitrariamente tarde sin una hipótesis adicional que legitime los cocientes.
+significará exclusivamente que la sucesión real total $\operatorname{quo}_0(a,b)$ converge a $\ell$. La convención $0$ en los índices anteriores a $N_0$ no afecta a la convergencia: cualquier otra sucesión real que coincida con esos cocientes desde $N_0$ es eventualmente igual a $\operatorname{quo}_0(a,b)$, y [Proposición 13.3.7](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-3-7) conserva exactamente su límite. No se interpreta esta notación cuando el denominador pueda anularse arbitrariamente tarde sin una hipótesis adicional que legitime los cocientes.
 
-> **Control de tipos.** $a$, $b$ y $\operatorname{quo}_0(a,b)$ son funciones $\mathbb N\to\mathbb R$; $a_n/b_n$ es un número real únicamente si $b_n\ne0$. La función totalizada facilita formular límites sin dejar indefinido el objeto secuencial, pero no sustituye la condición de denominador eventualmente positivo del criterio que sigue.
+> **Dominios.** $a$, $b$ y $\operatorname{quo}_0(a,b)$ son funciones $\mathbb N\to\mathbb R$; $a_n/b_n$ es un número real únicamente si $b_n\ne0$. La función totalizada facilita formular límites sin dejar indefinido el objeto secuencial, pero no sustituye la condición de denominador eventualmente positivo del criterio que sigue.
 
-### Lema 14.6.3 — Un límite positivo proporciona dos cotas multiplicativas
+### Lema 14.6.3 — Un límite positivo proporciona dos cotas multiplicativas {#ta-i-14-6-3}
 
 Sean $a,b:\mathbb N\to\mathbb R$ sucesiones reales. Supongamos que existe $N_0$ tal que $b_n>0$ para todo $n\ge N_0$, y que
 
@@ -126,7 +126,7 @@ Las desigualdades no estrictas requeridas se deducen inmediatamente. Como $\ell>
 
 > **Por qué importa $\ell>0$.** La cota inferior útil procede de una vecindad del límite que no alcance el cero. Si el límite fuese cero, no existiría por este argumento una constante $c>0$ que garantizase $cb_n\le a_n$; sólo se conservaría la cota superior.
 
-### Teorema 14.6.4 — Criterio de comparación por límite positivo
+### Teorema 14.6.4 — Criterio de comparación por límite positivo {#ta-i-14-6-4}
 
 Sean $a,b:\mathbb N\to\mathbb R$ sucesiones cuyos términos son no negativos. Supongamos que $b_n>0$ para todo $n$ suficientemente grande y que, en el sentido preciso de la definición anterior,
 
@@ -148,7 +148,7 @@ Por negación de ambas condiciones equivalentes, las dos series también diverge
 
 **Demostración.**
 
-Aplicamos Lema 14.6.3 — Un límite positivo proporciona dos cotas multiplicativas a la hipótesis de límite positivo. Obtenemos un índice $N$ y constantes reales positivas $c,C$ tales que
+Aplicamos [Lema 14.6.3](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-6-3) a la hipótesis de límite positivo. Obtenemos un índice $N$ y constantes reales positivas $c,C$ tales que
 
 $$
 \boxed{0\le cb_n\le a_n\le Cb_n
@@ -157,15 +157,15 @@ $$
 
 Las desigualdades son válidas entre términos no negativos; no intentaremos deducir de ellas el orden de las sumas totales, pues sólo sabemos que se cumplen desde cierto índice.
 
-**Si converge la serie de términos $b$.** Por Proposición 14.6.1 — Multiplicación de una serie por un escalar no nulo, multiplicarla por el escalar no nulo $C$ conserva su convergencia: $\sum Cb_n$ converge. Como $0\le a_n\le Cb_n$ para $n\ge N$, el corolario de comparación eventual Corolario 14.5.3 — Comparación válida a partir de cierto índice establece que converge $\sum a_n$.
+**Si converge la serie de términos $b$.** Por [Proposición 14.6.1](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-6-1), multiplicarla por el escalar no nulo $C$ conserva su convergencia: $\sum Cb_n$ converge. Como $0\le a_n\le Cb_n$ para $n\ge N$, el corolario de comparación eventual [Corolario 14.5.3](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-5-3) establece que converge $\sum a_n$.
 
-**Si converge la serie de términos $a$.** Usamos ahora la cota inferior $0\le cb_n\le a_n$ para $n\ge N$. El mismo corolario demuestra que converge $\sum cb_n$. Puesto que $c>0$ es no nulo, Proposición 14.6.1 — Multiplicación de una serie por un escalar no nulo permite recuperar la convergencia de $\sum b_n$ multiplicando por $c^{-1}$.
+**Si converge la serie de términos $a$.** Usamos ahora la cota inferior $0\le cb_n\le a_n$ para $n\ge N$. El mismo corolario demuestra que converge $\sum cb_n$. Puesto que $c>0$ es no nulo, [Proposición 14.6.1](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-6-1) permite recuperar la convergencia de $\sum b_n$ multiplicando por $c^{-1}$.
 
 Se han demostrado ambas implicaciones. Si una serie divergiese mientras la otra convergiese, contradiría la equivalencia; por tanto la divergencia también se comparte. ∎
 
 > **Qué no afirma el teorema.** El límite $\ell$ compara *términos*, no determina la razón entre las sumas de las series. Tampoco decide por sí solo cuál de las dos series converge: suministra una equivalencia y requiere una serie de referencia cuyo comportamiento ya esté establecido. En particular, si $a_n=b_n=1$ ambas divergen con cociente igual a $1$; si $a_n=b_n=(1/2)^n$, ambas convergen con el mismo cociente, por el criterio geométrico de §14.3.
 
-### Corolario 14.6.5 — Límite nulo y comparación unilateral
+### Corolario 14.6.5 — Límite nulo y comparación unilateral {#ta-i-14-6-5}
 
 Sean $a,b$ sucesiones de términos no negativos y supongamos que $b_n>0$ eventualmente. Si
 
@@ -192,15 +192,15 @@ $$
 0\le q_n=\frac{a_n}{b_n}<1,
 $$
 
-pues $a_n\ge0$ y $b_n>0$. La multiplicación por $b_n$ produce $0\le a_n<b_n$. En particular, $0\le a_n\le b_n$ eventualmente, de modo que Corolario 14.5.3 — Comparación válida a partir de cierto índice demuestra la implicación de convergencia. La afirmación sobre divergencia de $a$ es su contraposición.
+pues $a_n\ge0$ y $b_n>0$. La multiplicación por $b_n$ produce $0\le a_n<b_n$. En particular, $0\le a_n\le b_n$ eventualmente, de modo que [Corolario 14.5.3](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-5-3) demuestra la implicación de convergencia. La afirmación sobre divergencia de $a$ es su contraposición.
 
-Para comprobar que no existe una conclusión recíproca general, fijemos $b_n=1$ para todos los índices. Su serie diverge porque sus términos constantes no tienden a cero (Corolario 14.2.5 — Criterio de divergencia por el término general). Construyamos dos sucesiones no negativas diferentes:
+Para comprobar que no existe una conclusión recíproca general, fijemos $b_n=1$ para todos los índices. Su serie diverge porque sus términos constantes no tienden a cero ([Corolario 14.2.5](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-2-5)). Construyamos dos sucesiones no negativas diferentes:
 
-* **Primera:** $a_n=(1/2)^n$. Por Teorema 14.3.7 — Clasificación completa de la serie geométrica, la serie de $a$ converge. Como $b_n=1$, el cociente es $(1/2)^n\to0$ por Teorema 14.3.4 — Las potencias de una base de módulo menor que uno tienden a cero.
-* **Segunda:** $a_n=(\nu_{\mathbb R}(n+1))^{-1}$, cuyos términos constituyen la serie armónica de §14.2. Ésta diverge por Proposición 14.2.7 — La condición $a_n\to0$ no es suficiente: la serie armónica, aunque $a_n\to0$ por Lema 13.10.2 — Los recíprocos de los numerales positivos tienden a cero. Nuevamente, $a_n/b_n=a_n\to0$.
+* **Primera:** $a_n=(1/2)^n$. Por [Teorema 14.3.7](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-3-7), la serie de $a$ converge. Como $b_n=1$, el cociente es $(1/2)^n\to0$ por [Teorema 14.3.4](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-3-4).
+* **Segunda:** $a_n=(\nu_{\mathbb R}(n+1))^{-1}$, cuyos términos constituyen la serie armónica de §14.2. Ésta diverge por [Proposición 14.2.7](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-2-7), aunque $a_n\to0$ por [Lema 13.10.2](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-10-2). Nuevamente, $a_n/b_n=a_n\to0$.
 
 Las dos parejas cumplen las mismas hipótesis del corolario, incluida la divergencia de la serie $b$, pero en un caso la de $a$ converge y en el otro diverge. La afirmación de que no se puede concluir ninguno de los dos comportamientos queda verificada. ∎
 
-> **Mapa lógico del criterio.** Si el cociente tiende a un real estrictamente positivo, hay cotas *superior e inferior* por múltiplos positivos y se obtiene equivalencia. Si tiende a cero, sólo se deduce la comparación eventual $a_n\le b_n$ y queda una implicación de convergencia. Para términos no negativos y denominador eventualmente positivo, un límite real del cociente no puede ser negativo: los cocientes son eventualmente no negativos y el paso al límite conserva ese orden (Teorema 13.6.2 — Preservación del orden en el paso al límite). El caso de cocientes sin límite, o de crecimiento no acotado sin límite real, no entra en este teorema; no anticipamos límites infinitos.
+> **Mapa lógico del criterio.** Si el cociente tiende a un real estrictamente positivo, hay cotas *superior e inferior* por múltiplos positivos y se obtiene equivalencia. Si tiende a cero, sólo se deduce la comparación eventual $a_n\le b_n$ y queda una implicación de convergencia. Para términos no negativos y denominador eventualmente positivo, un límite real del cociente no puede ser negativo: los cocientes son eventualmente no negativos y el paso al límite conserva ese orden ([Teorema 13.6.2](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-6-2)). El caso de cocientes sin límite, o de crecimiento no acotado sin límite real, no entra en este teorema; no anticipamos límites infinitos.
 
 Esta distinción entre comparación bilateral y unilateral será esencial al elegir series de referencia. Hemos necesitado sólo el límite real de sucesiones, las reglas de orden y la comparación directa de §14.5. En §14.7 abordaremos la condensación de Cauchy, que organiza los términos de una serie monótona no negativa en bloques de longitud creciente y requiere justificar cuidadosamente la indexación de esos bloques antes de comparar sus sumas.

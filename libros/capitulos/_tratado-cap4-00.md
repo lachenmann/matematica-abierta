@@ -1,35 +1,17 @@
 ## 4.0. Del caso racional al problema estructural {#sec-ta-4-0}
 
-El capítulo anterior terminó con una situación que conviene separar cuidadosamente en dos partes.
+Entre dos racionales distintos siempre podemos intercalar otro. ¿Qué ocurre si, en lugar de fijar los dos extremos, nos dan un conjunto de racionales y nos piden la menor de sus cotas superiores?
 
-Por una parte, hemos construido en $\mathbb Q$ una estructura algebraica y de orden extraordinariamente rica: es un cuerpo, su orden es total y compatible con las operaciones, entre dos racionales distintos existe siempre otro racional y la copia canónica de $\mathbb N$ no está acotada superiormente. Por otra parte, el conjunto
-
-$$
-S_2
-=
-\{q\in\mathbb Q:0\leq q,\ q^2<2\}
-$$
-
-es no vacío y está acotado superiormente, pero no posee supremo racional.
-
-La dificultad que obliga a pasar de $\mathbb Q$ a $\mathbb R$ no es, por tanto, una deficiencia de las operaciones ni una falta de densidad del orden. Es un defecto global: ciertas familias ordenadas determinan fronteras que el propio sistema no contiene.
-
-Antes de construir esas fronteras por cortaduras o por sucesiones de Cauchy, abstraeremos la estructura que ya conocemos en $\mathbb Q$. Esto permitirá distinguir con precisión qué propiedades pertenecen a todo cuerpo ordenado, cuáles dependen de la arquimedianidad y cuál es la propiedad adicional de completitud que los racionales no poseen.
-
-La secuencia conceptual del capítulo será
+Recordemos el conjunto del capítulo anterior,
 
 $$
-\text{cuerpo ordenado}
-\longrightarrow
-|\cdot|
-\longrightarrow
-\text{intervalos}
-\longrightarrow
-\text{arquimedianidad}
-\longrightarrow
-\text{densidad racional}
-\longrightarrow
-\text{completitud}.
+S_2=\{q\in\mathbb Q:0\leq q,\ q^2<2\}.
 $$
 
-No construiremos todavía ningún número real.
+Contiene a $1$ y tiene a $2$ por cota superior. Sin embargo, dada cualquier cota superior racional de $S_2$, encontramos otra estrictamente menor. La densidad del orden deja abierta la cuestión de la existencia del supremo.
+
+En $\mathbb Q$ disponemos de las operaciones de un cuerpo y de un orden total compatible con ellas. Veremos qué se puede deducir de estas solas hipótesis. Así obtendremos las reglas de los signos, el valor absoluto y una descripción de los intervalos. También podremos intercalar un elemento entre dos elementos distintos de cualquier cuerpo ordenado.
+
+La pregunta se vuelve más exigente si pedimos que el elemento intermedio pertenezca a un subcuerpo determinado. Para responderla estudiaremos la propiedad arquimediana, que en $\mathbb Q$ se manifiesta en la posibilidad de superar cada racional con la imagen de un natural.
+
+Volveremos entonces al problema de las cotas superiores. Formularemos la propiedad de completitud y precisaremos qué significa completar $\mathbb Q$. La construcción de los números reales queda para los capítulos siguientes.

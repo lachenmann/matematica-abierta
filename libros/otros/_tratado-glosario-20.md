@@ -1,3 +1,5 @@
+---
+
 ## Cancelación multiplicativa {#gl-cancelacion-multiplicativa}
 
 **Idea.** En un sistema sin divisores de cero, un factor no nulo puede cancelarse de ambos lados de una igualdad multiplicativa.
@@ -69,5 +71,3 @@ se llama **representante fraccionario**. Dos representantes fraccionarios determ
 **En el Tratado:** [Definición 3.1.6 — Conjunto de representantes racionales](../capitulos/tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-conjunto-representantes-racionales) y [Definición 3.2.1 — Relación de equivalencia racional](../capitulos/tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-relacion-equivalencia-racional).
 
 **Véase también:** [Representante](#gl-representante), [Conjunto de representantes racionales](#gl-conjunto-representantes-racionales), [Enteros no nulos](#gl-enteros-no-nulos), [Relación de equivalencia racional](#gl-relacion-equivalencia-racional), [Clase racional](#gl-clase-racional).
-
----

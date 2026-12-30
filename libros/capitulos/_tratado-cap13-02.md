@@ -16,7 +16,7 @@ $$
 
 Antes de usarlo en la definición de convergencia, lo aislaremos y estudiaremos por sí mismo.
 
-### Definición 13.2.1 — Segmento final de los naturales
+### Definición 13.2.1 — Segmento final de los naturales {#ta-i-13-2-1}
 
 Sea $N\in\mathbb N$. Definimos el segmento final de $\mathbb N$ a partir de $N$ por
 
@@ -40,7 +40,7 @@ de modo que todo segmento final es no vacío.
 
 La expresión «para todo $n$ suficientemente grande» significará precisamente «para todo $n$ perteneciente a algún segmento final $\mathbb N_{\ge N}$». No introduce una noción métrica de tamaño: sólo utiliza el orden ya construido en $\mathbb N$.
 
-### Proposición 13.2.2 — Monotonía de los segmentos finales
+### Proposición 13.2.2 — Monotonía de los segmentos finales {#ta-i-13-2-2}
 
 Si $N,M\in\mathbb N$ y
 
@@ -60,13 +60,13 @@ $$
 
 **Demostración.**
 
-Sea $n\in\mathbb N_{\ge M}$. Por Definición 13.2.1 — Segmento final de los naturales,
+Sea $n\in\mathbb N_{\ge M}$. Por [Definición 13.2.1](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-2-1),
 
 $$
 M\le n.
 $$
 
-La hipótesis da $N\le M$, y la transitividad del orden natural de Proposición 1.6.2 — Reflexividad y transitividad produce
+La hipótesis da $N\le M$, y la transitividad del orden natural de [Proposición 1.6.2](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-orden-natural-reflexividad-transitividad) produce
 
 $$
 N\le n.
@@ -82,7 +82,7 @@ $$
 
 La dirección de la inclusión merece atención: cuanto mayor es el umbral, menor es el segmento final. Pedir una propiedad desde $M$ con $N\le M$ permite descartar al menos tantos términos iniciales como pedirla desde $N$.
 
-### Definición 13.2.3 — Cola reindexada de una sucesión
+### Definición 13.2.3 — Cola reindexada de una sucesión {#ta-i-13-2-3}
 
 Sea
 
@@ -119,11 +119,11 @@ $$
 
 que existe por Separación. Para cada $k\in\mathbb N$, la suma natural $N+k$ pertenece a $\mathbb N$, y como $a:\mathbb N\to\mathbb R$, el valor $a_{N+k}$ es un único número real. Por tanto el grafo determina una función $\mathbb N\to\mathbb R$.
 
-La reindexación es deliberada. La familia restringida a $\mathbb N_{\ge N}$ tendría dominio $\mathbb N_{\ge N}$, no $\mathbb N$; en cambio $a^{\langle N\rangle}$ vuelve a ser una sucesión real en el sentido exacto de Definición 13.1.1 — Sucesión real.
+La reindexación es deliberada. La familia restringida a $\mathbb N_{\ge N}$ tendría dominio $\mathbb N_{\ge N}$, no $\mathbb N$; en cambio $a^{\langle N\rangle}$ vuelve a ser una sucesión real en el sentido exacto de [Definición 13.1.1](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-1-1).
 
-> **Lectura conceptual.** Tomar una cola no significa reemplazar la sucesión por el conjunto de sus valores tardíos. Conservamos el orden de aparición y las repeticiones; únicamente desplazamos el origen de los índices.
+> Tomar una cola no significa reemplazar la sucesión por el conjunto de sus valores tardíos. Conservamos el orden de aparición y las repeticiones; únicamente desplazamos el origen de los índices.
 
-### Definición 13.2.4 — Conjunto eventual y propiedad eventual
+### Definición 13.2.4 — Conjunto eventual y propiedad eventual {#ta-i-13-2-4}
 
 Sea $E\subseteq\mathbb N$. Diremos que $E$ es eventual si contiene algún segmento final de los naturales; es decir, si
 
@@ -166,7 +166,7 @@ Esta definición distingue dos ideas que no deben confundirse:
 
 Sólo la segunda es eventualidad.
 
-### Proposición 13.2.5 — Reglas elementales de eventualidad
+### Proposición 13.2.5 — Reglas elementales de eventualidad {#ta-i-13-2-5}
 
 Sean $E,F\subseteq\mathbb N$.
 
@@ -224,7 +224,7 @@ $$
 \mathbb N_{\ge M}\subseteq F.
 $$
 
-Como el orden de $\mathbb N$ es total por Teorema 1.6.5 — Orden total, se cumple
+Como el orden de $\mathbb N$ es total por [Teorema 1.6.5](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-orden-natural-total), se cumple
 
 $$
 N\le M
@@ -232,7 +232,7 @@ N\le M
 M\le N.
 $$
 
-Si $N\le M$, Proposición 13.2.2 — Monotonía de los segmentos finales da
+Si $N\le M$, [Proposición 13.2.2](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-2-2) da
 
 $$
 \mathbb N_{\ge M}\subseteq\mathbb N_{\ge N}\subseteq E,
@@ -248,9 +248,11 @@ El caso $M\le N$ es simétrico, tomando $N$ como umbral común. Así $E\cap F$ e
 
 Las dos formulaciones en lenguaje de propiedades son traducciones directas de (2) y (3) mediante los conjuntos de verdad correspondientes. ∎
 
+> **Elección.** En la intersección de dos propiedades eventuales sólo intervienen dos testigos concretos $N$ y $M$. La totalidad del orden decide cuál sirve como umbral común. No se selecciona simultáneamente una familia infinita de umbrales y no se usa Choice.
+
 La tercera regla es el mecanismo que más adelante permitirá combinar varias estimaciones: si una desigualdad vale desde un índice y otra desde quizá otro índice, podemos pasar a un único umbral después del cual ambas son verdaderas.
 
-### Definición 13.2.6 — Coincidencia eventual de sucesiones reales
+### Definición 13.2.6 — Coincidencia eventual de sucesiones reales {#ta-i-13-2-6}
 
 Sobre el conjunto $\mathbb R^{\mathbb N}$ definimos la relación
 
@@ -286,7 +288,7 @@ $$
 
 La coincidencia eventual es estrictamente más débil que la igualdad de sucesiones. La igualdad exige coincidencia en todo índice; $a\sim_{\mathrm{ev}}b$ permite discrepancias antes de algún umbral.
 
-### Proposición 13.2.7 — La coincidencia eventual es una relación de equivalencia
+### Proposición 13.2.7 — La coincidencia eventual es una relación de equivalencia {#ta-i-13-2-7}
 
 La relación $\sim_{\mathrm{ev}}$ es una relación de equivalencia sobre $\mathbb R^{\mathbb N}$.
 
@@ -298,7 +300,7 @@ $$
 a_n=a_n.
 $$
 
-Por Proposición 13.2.5 — Reglas elementales de eventualidad (1), la propiedad vale eventualmente. Luego
+Por `TA-PRO-00176(1)`, la propiedad vale eventualmente. Luego
 
 $$
 a\sim_{\mathrm{ev}}a.
@@ -332,21 +334,21 @@ a_n=b_n
 b_n=c_n
 $$
 
-valen eventualmente. Por Proposición 13.2.5 — Reglas elementales de eventualidad (3), ambas valen simultáneamente desde algún umbral común. En esos índices, la transitividad de la igualdad da
+valen eventualmente. Por `TA-PRO-00176(3)`, ambas valen simultáneamente desde algún umbral común. En esos índices, la transitividad de la igualdad da
 
 $$
 a_n=c_n.
 $$
 
-Por Proposición 13.2.5 — Reglas elementales de eventualidad (2), esta última propiedad es eventual. Luego
+Por `TA-PRO-00176(2)`, esta última propiedad es eventual. Luego
 
 $$
 a\sim_{\mathrm{ev}}c.
 $$
 
-Se satisfacen las tres condiciones de Definición 0.4.7 — Relación de equivalencia. ∎
+Se satisfacen las tres condiciones de [Definición 0.4.7](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-relacion-equivalencia). ∎
 
-### Proposición 13.2.8 — Caracterización por igualdad de colas
+### Proposición 13.2.8 — Caracterización por igualdad de colas {#ta-i-13-2-8}
 
 Sean $a,b\in\mathbb R^{\mathbb N}$. Entonces
 
@@ -368,7 +370,7 @@ $$
 a\sim_{\mathrm{ev}}b.
 $$
 
-Por Definición 13.2.6 — Coincidencia eventual de sucesiones reales, existe $N\in\mathbb N$ tal que
+Por [Definición 13.2.6](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-2-6), existe $N\in\mathbb N$ tal que
 
 $$
 N\le n
@@ -378,7 +380,7 @@ $$
 
 para todo $n\in\mathbb N$.
 
-Sea $k\in\mathbb N$. Por la definición del orden natural Definición 1.6.1 — Orden aritmético,
+Sea $k\in\mathbb N$. Por la definición del orden natural [Definición 1.6.1](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-orden-natural),
 
 $$
 N\le N+k,
@@ -396,7 +398,7 @@ $$
 a_{N+k}=b_{N+k}.
 $$
 
-Por Definición 13.2.3 — Cola reindexada de una sucesión, esto equivale a
+Por [Definición 13.2.3](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-2-3), esto equivale a
 
 $$
 a^{\langle N\rangle}_k
@@ -404,7 +406,7 @@ a^{\langle N\rangle}_k
 b^{\langle N\rangle}_k.
 $$
 
-Como vale para todo $k\in\mathbb N$, el criterio término a término Proposición 13.1.2 — Criterio término a término para la igualdad de sucesiones reales produce
+Como vale para todo $k\in\mathbb N$, el criterio término a término [Proposición 13.1.2](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-1-2) produce
 
 $$
 a^{\langle N\rangle}=b^{\langle N\rangle}.
@@ -416,7 +418,7 @@ $$
 a^{\langle N\rangle}=b^{\langle N\rangle}.
 $$
 
-Sea $n\in\mathbb N$ con $N\le n$. Por Definición 1.6.1 — Orden aritmético, existe $k\in\mathbb N$ tal que
+Sea $n\in\mathbb N$ con $N\le n$. Por [Definición 1.6.1](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-orden-natural), existe $k\in\mathbb N$ tal que
 
 $$
 N+k=n.
@@ -444,6 +446,6 @@ $$
 
 La proposición expresa con exactitud la intuición que necesitábamos: dos sucesiones coinciden eventualmente si, después de eliminar un tramo inicial adecuado y reindexar, se vuelven literalmente la misma sucesión.
 
-> **Prueba de estrés conceptual.** «Eventualmente» no significa «para muchos índices», «para infinitos índices» ni «cada vez con mayor frecuencia». Significa que existe un único umbral tras el cual ya no aparecen excepciones. Esta diferencia será decisiva cuando cuantifiquemos sobre tolerancias en la definición de convergencia.
+> «Eventualmente» no significa «para muchos índices», «para infinitos índices» ni «cada vez con mayor frecuencia». Significa que existe un único umbral tras el cual ya no aparecen excepciones. Esta diferencia será decisiva cuando cuantifiquemos sobre tolerancias en la definición de convergencia.
 
-La infraestructura lógica está ahora preparada. En la sección siguiente podremos formular rigurosamente qué significa que los términos de una sucesión real permanezcan eventualmente dentro de cada tolerancia positiva alrededor de un número real, conservando visible el orden de los cuantificadores.
+Una vez fijada una tolerancia, podemos preguntar si todos los términos de alguna cola distan del candidato a límite menos que esa tolerancia. ¿Qué cambia si pedimos que una misma cola sirva para todas las tolerancias?

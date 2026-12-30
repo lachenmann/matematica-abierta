@@ -2,7 +2,7 @@
 
 Dos sucesiones de Cauchy no deben representar números distintos si su diferencia se hace asintóticamente despreciable. La noción de sucesión nula construida en §9.2 permite expresar esta idea sin invocar ningún número real previamente existente.
 
-### Definición 9.3.1 — Equivalencia de Cauchy
+### Definición 9.3.1 — Equivalencia de Cauchy {#ta-i-9-3-1}
 
 Definimos una relación sobre $\mathcal C_{\mathbb Q}$ por
 
@@ -29,7 +29,7 @@ a-b\in\mathcal N_{\mathbb Q}
 }
 $$
 
-El producto cartesiano $\mathcal C_{\mathbb Q}\times\mathcal C_{\mathbb Q}$ existe por Proposición 0.3.7 — Existencia del producto cartesiano, y el subconjunto indicado existe por separación. Como $a,b\in\mathcal C_{\mathbb Q}\subseteq\mathbb Q^{\mathbb N}$, la diferencia puntual $a-b$ está definida por Definición 8.1.3 — Operaciones puntuales sobre sucesiones racionales. Por tanto $\sim_C$ es una relación binaria bien formada sobre $\mathcal C_{\mathbb Q}$.
+El producto cartesiano $\mathcal C_{\mathbb Q}\times\mathcal C_{\mathbb Q}$ existe por [Proposición 0.3.7](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-i-0-3-7), y el subconjunto indicado existe por separación. Como $a,b\in\mathcal C_{\mathbb Q}\subseteq\mathbb Q^{\mathbb N}$, la diferencia puntual $a-b$ está definida por [Definición 8.1.3](tratado-de-analisis-capitulo-8-sucesiones-racionales-y-aproximacion.md#ta-i-8-1-3). Por tanto $\sim_C$ es una relación binaria bien formada sobre $\mathcal C_{\mathbb Q}$.
 
 Desplegando las definiciones, para $a,b\in\mathcal C_{\mathbb Q}$ tenemos
 
@@ -66,7 +66,7 @@ $$
 
 Así, $a\sim_C b$ significa exactamente que ambas sucesiones se hacen mutuamente arbitrariamente próximas en sentido racional.
 
-### Proposición 9.3.2 — $\sim_C$ es una relación de equivalencia
+### Proposición 9.3.2 — $\sim_C$ es una relación de equivalencia {#ta-i-9-3-2}
 
 La relación $\sim_C$ es reflexiva, simétrica y transitiva sobre $\mathcal C_{\mathbb Q}$. En consecuencia, es una relación de equivalencia.
 
@@ -84,13 +84,13 @@ a_n-a_n
 \underline{0_{\mathbb Q}}{}_n.
 $$
 
-Por el criterio término a término Proposición 8.1.2 — Criterio término a término para la igualdad de sucesiones,
+Por el criterio término a término [Proposición 8.1.2](tratado-de-analisis-capitulo-8-sucesiones-racionales-y-aproximacion.md#ta-i-8-1-2),
 
 $$
 a-a=\underline{0_{\mathbb Q}}.
 $$
 
-La proposición Proposición 9.2.3 — Estabilidad aditiva de las sucesiones nulas (1) da
+La proposición `TA-PRO-00117(1)` da
 
 $$
 \underline{0_{\mathbb Q}}\in\mathcal N_{\mathbb Q}.
@@ -120,7 +120,7 @@ $$
 a-b\in\mathcal N_{\mathbb Q}.
 $$
 
-Por la estabilidad bajo opuestos de Proposición 9.2.3 — Estabilidad aditiva de las sucesiones nulas,
+Por la estabilidad bajo opuestos de [Proposición 9.2.3](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-2-3),
 
 $$
 -(a-b)\in\mathcal N_{\mathbb Q}.
@@ -138,7 +138,7 @@ b_n-a_n
 (b-a)_n.
 $$
 
-Por Proposición 8.1.2 — Criterio término a término para la igualdad de sucesiones,
+Por [Proposición 8.1.2](tratado-de-analisis-capitulo-8-sucesiones-racionales-y-aproximacion.md#ta-i-8-1-2),
 
 $$
 b-a=-(a-b).
@@ -172,7 +172,7 @@ a-b\in\mathcal N_{\mathbb Q},
 b-c\in\mathcal N_{\mathbb Q}.
 $$
 
-Por la estabilidad bajo suma de Proposición 9.2.3 — Estabilidad aditiva de las sucesiones nulas,
+Por la estabilidad bajo suma de [Proposición 9.2.3](tratado-de-analisis-capitulo-9-el-cuerpo-de-cauchy.md#ta-i-9-2-3),
 
 $$
 (a-b)+(b-c)\in\mathcal N_{\mathbb Q}.
@@ -207,7 +207,9 @@ $$
 a\sim_C c.
 $$
 
-Hemos verificado reflexividad, simetría y transitividad. Por Definición 0.4.7 — Relación de equivalencia, $\sim_C$ es una relación de equivalencia sobre $\mathcal C_{\mathbb Q}$. ∎
+Hemos verificado reflexividad, simetría y transitividad. Por [Definición 0.4.7](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-relacion-equivalencia), $\sim_C$ es una relación de equivalencia sobre $\mathcal C_{\mathbb Q}$. ∎
+
+> **Hipótesis utilizadas.** La prueba no selecciona representantes ni índices dependientes de infinitas precisiones. Utiliza únicamente identidades algebraicas término a término y la estabilidad de $\mathcal N_{\mathbb Q}$ ya demostrada. `choice-use: none`.
 
 ### Lo que hemos ganado
 
@@ -221,7 +223,7 @@ a-b\in\mathcal N_{\mathbb Q}.
 }
 $$
 
-La relación está definida como un conjunto y ha sido demostrada equivalente en el sentido formal de Definición 0.4.7 — Relación de equivalencia. Por tanto, el siguiente objeto está ahora legitimado conjuntistamente:
+La relación está definida como un conjunto y ha sido demostrada equivalente en el sentido formal de [Definición 0.4.7](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-relacion-equivalencia). Por tanto, el siguiente objeto está ahora legitimado conjuntistamente:
 
 $$
 \mathcal C_{\mathbb Q}/{\sim_C}.

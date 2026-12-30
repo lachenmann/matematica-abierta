@@ -1,3 +1,5 @@
+---
+
 ## Supremo {#gl-supremo}
 
 **Idea.** La menor de todas las cotas superiores de un subconjunto.
@@ -159,5 +161,3 @@ En particular, $x\in S(x)$. Esta operación permite formular la noción de conju
 **En el Tratado:** [Definición 1.1.2 — Sucesor](../capitulos/tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-sucesor).
 
 **Véase también:** [Cero](#gl-cero), [Conjunto inductivo](#gl-conjunto-inductivo), [Números naturales](#gl-numeros-naturales).
-
----

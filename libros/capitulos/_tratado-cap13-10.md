@@ -10,9 +10,9 @@ $$
 \underbrace{a_{\phi(k)}\to x}_{\text{converge una extracción}}.
 $$
 
-La primera implica la segunda para cualquier selector, por Teorema 13.9.5 — Toda subsucesión de una sucesión convergente converge al mismo límite; la recíproca no está autorizada. Precisaremos ahora qué reales pueden alcanzarse por una extracción y cómo reconocerlos sin adivinar previamente el selector.
+La primera implica la segunda para cualquier selector, por [Teorema 13.9.5](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-9-5); la recíproca no está autorizada. Precisaremos ahora qué reales pueden alcanzarse por una extracción y cómo reconocerlos sin adivinar previamente el selector.
 
-### Definición 13.10.1 — Punto límite secuencial
+### Definición 13.10.1 — Punto límite secuencial {#ta-i-13-10-1}
 
 Sea $a=(a_n)_{n\in\mathbb N}$ una sucesión real. Un real $x$ es un punto límite secuencial de $a$ si existe un selector estrictamente creciente $\phi:\mathbb N\to\mathbb N$ tal que
 
@@ -22,11 +22,11 @@ $$
 
 Equivalentemente, $x$ es el límite de alguna subsucesión de $a$. El cuantificador existencial se refiere a un selector que testimonia una extracción concreta; no presupone una elección simultánea de selectores para distintos reales.
 
-> **Lectura de la definición.** El real $x$ no necesita aparecer como término de $a$: puede ser sólo el destino de valores extraídos. Recíprocamente, que $x=a_j$ para algún índice aislado no lo convierte en punto límite; la extracción debe contener términos con índices estrictamente crecientes y, por tanto, arbitrariamente tardíos.
+> El real $x$ no necesita aparecer como término de $a$: puede ser sólo el destino de valores extraídos. Recíprocamente, que $x=a_j$ para algún índice aislado no lo convierte en punto límite; la extracción debe contener términos con índices estrictamente crecientes y, por tanto, arbitrariamente tardíos.
 
-Para caracterizar la definición necesitamos una escala positiva que tienda a cero. No identificaremos el natural $n$ con su numeral real: utilizaremos la aplicación $\nu_{\mathbb R}:\mathbb N\to\mathbb R$ de Definición 4.1.5 — Aplicación de numerales naturales en un cuerpo ordenado.
+Para caracterizar la definición necesitamos una escala positiva que tienda a cero. No identificaremos el natural $n$ con su numeral real: utilizaremos la aplicación $\nu_{\mathbb R}:\mathbb N\to\mathbb R$ de [Definición 4.1.5](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-numerales-naturales-cuerpo-ordenado).
 
-### Lema 13.10.2 — Los recíprocos de los numerales positivos tienden a cero
+### Lema 13.10.2 — Los recíprocos de los numerales positivos tienden a cero {#ta-i-13-10-2}
 
 Para cada $k\in\mathbb N$, sea
 
@@ -42,27 +42,27 @@ $$
 
 **Demostración.**
 
-Como $0<S(k)$ en el orden natural, Proposición 4.1.6 — Aritmética y orden de los numerales naturales implica
+Como $0<S(k)$ en el orden natural, [Proposición 4.1.6](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-aritmetica-orden-numerales) implica
 
 $$
 0=\nu_{\mathbb R}(0)<\nu_{\mathbb R}(S(k)).
 $$
 
-Cada numeral posee, pues, recíproco positivo por Lema 4.1.3 — Cálculo elemental de signos en un cuerpo ordenado (6). Los valores están determinados unívocamente por operaciones de $\mathbb R$; su grafo se obtiene por Separación dentro de $\mathbb N\times\mathbb R$. Esto define la sucesión $r$ sin elección.
+Cada numeral posee, pues, recíproco positivo por `TA-LEM-00020(6)`. Los valores están determinados unívocamente por operaciones de $\mathbb R$; su grafo se obtiene por Separación dentro de $\mathbb N\times\mathbb R$. Esto define la sucesión $r$ sin elección.
 
-Sea $\varepsilon>0$. Como $\mathbb R$ es completo, Teorema 4.6.3 — Todo cuerpo ordenado completo es arquimediano garantiza que es arquimediano. La caracterización Proposición 4.4.2 — Caracterización por recíprocos pequeños proporciona un natural $N\ne0$ tal que
+Sea $\varepsilon>0$. Como $\mathbb R$ es completo, [Teorema 4.6.3](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-completo-implica-arquimediano) garantiza que es arquimediano. La caracterización [Proposición 4.4.2](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-arquimedianidad-reciprocos) proporciona un natural $N\ne0$ tal que
 
 $$
 0<\nu_{\mathbb R}(N)^{-1}<\varepsilon.
 $$
 
-Si $k\ge N$, entonces $N\le k<S(k)$; por Proposición 4.1.6 — Aritmética y orden de los numerales naturales,
+Si $k\ge N$, entonces $N\le k<S(k)$; por [Proposición 4.1.6](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-aritmetica-orden-numerales),
 
 $$
 0<\nu_{\mathbb R}(N)<\nu_{\mathbb R}(S(k)).
 $$
 
-Al invertir el orden entre positivos mediante Lema 4.1.3 — Cálculo elemental de signos en un cuerpo ordenado (7),
+Al invertir el orden entre positivos mediante `TA-LEM-00020(7)`,
 
 $$
 0<r_k
@@ -73,9 +73,9 @@ $$
 
 Por la definición de convergencia, $r_k\to0$. ∎
 
-> **Control fundacional.** La escala se define mediante numerales reales, no por una identificación conjuntista $\mathbb N\subseteq\mathbb R$. La prueba no usa Choice; sí hereda la lógica clásica con la que Teorema 4.6.3 — Todo cuerpo ordenado completo es arquimediano dedujo la arquimedianidad de la completitud. No se afirma que los umbrales obtenidos sean calculables para una presentación arbitraria de los reales.
+> **Control fundacional.** La escala se define mediante numerales reales, no por una identificación conjuntista $\mathbb N\subseteq\mathbb R$. La prueba no usa Choice; sí hereda la lógica clásica con la que [Teorema 4.6.3](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-completo-implica-arquimediano) dedujo la arquimedianidad de la completitud. No se afirma que los umbrales obtenidos sean calculables para una presentación arbitraria de los reales.
 
-### Proposición 13.10.3 — Criterio de visitas arbitrariamente tardías
+### Proposición 13.10.3 — Criterio de visitas arbitrariamente tardías {#ta-i-13-10-3}
 
 Sea $a=(a_n)$ una sucesión real y sea $x\in\mathbb R$. Son equivalentes:
 
@@ -95,7 +95,7 @@ $$
 k\ge K\Longrightarrow |a_{\phi(k)}-x|<\varepsilon.
 $$
 
-Por totalidad del orden natural, uno de $K,N$ es mayor o igual que el otro. Tomemos $k$ igual al mayor; así $k\ge K,N$. Según Proposición 13.9.2 — Crecimiento, inyectividad y cofinalidad de los selectores de índices,
+Por totalidad del orden natural, uno de $K,N$ es mayor o igual que el otro. Tomemos $k$ igual al mayor; así $k\ge K,N$. Según [Proposición 13.9.2](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-9-2),
 
 $$
 \phi(k)\ge k\ge N.
@@ -112,7 +112,7 @@ A_{k,t}:=
 \{n\in\mathbb N:S(t)\le n\ \text{y}\ |a_n-x|<r_{S(k)}\}.
 $$
 
-Existe por Separación dentro de $\mathbb N$. Aplicando la hipótesis $2$ a la precisión positiva $r_{S(k)}$ y al umbral $S(t)$, obtenemos un elemento de $A_{k,t}$: el conjunto es no vacío. Por el buen orden Teorema 1.6.13 — Principio de buen orden posee un único elemento mínimo, que denotamos $H(k,t)$. La regla $H:\mathbb N\times\mathbb N\to\mathbb N$ determina una función genuina: su grafo se obtiene por Separación dentro de $(\mathbb N\times\mathbb N)\times\mathbb N$, exigiendo pertenencia a $A_{k,t}$ y minimalidad. No elegimos mínimos arbitrariamente; están unívocamente determinados.
+Existe por Separación dentro de $\mathbb N$. Aplicando la hipótesis $2$ a la precisión positiva $r_{S(k)}$ y al umbral $S(t)$, obtenemos un elemento de $A_{k,t}$: el conjunto es no vacío. Por el buen orden [Teorema 1.6.13](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-principio-buen-orden-naturales) posee un único elemento mínimo, que denotamos $H(k,t)$. La regla $H:\mathbb N\times\mathbb N\to\mathbb N$ determina una función genuina: su grafo se obtiene por Separación dentro de $(\mathbb N\times\mathbb N)\times\mathbb N$, exigiendo pertenencia a $A_{k,t}$ y minimalidad. No elegimos mínimos arbitrariamente; están unívocamente determinados.
 
 De manera semejante, el conjunto
 
@@ -122,7 +122,7 @@ $$
 
 es no vacío al aplicar $2$ con umbral $0$, y posee un mínimo único $p_0$.
 
-Aplicaremos el teorema de recursión Teorema 1.3.7 — Teorema de recursión sobre $\mathbb N$ al conjunto $X=\mathbb N\times\mathbb N$, con estado inicial y transición
+Aplicaremos el teorema de recursión [Teorema 1.3.7](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-teorema-recursion-naturales) al conjunto $X=\mathbb N\times\mathbb N$, con estado inicial y transición
 
 $$
 s_0:=\langle0,p_0\rangle,
@@ -160,7 +160,7 @@ $$
 
 En efecto, vale para $k=0$ por $p_0\in A_0$; si pasamos al sucesor, $H(k,\phi(k))\in A_{k,\phi(k)}$ impone la cota $r_{S(k)}$ para el nuevo índice.
 
-Finalmente, dado $\varepsilon>0$, Lema 13.10.2 — Los recíprocos de los numerales positivos tienden a cero proporciona $K$ tal que $k\ge K$ implica $0<r_k<\varepsilon$. Por la estimación anterior,
+Finalmente, dado $\varepsilon>0$, [Lema 13.10.2](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-10-2) proporciona $K$ tal que $k\ge K$ implica $0<r_k<\varepsilon$. Por la estimación anterior,
 
 $$
 k\ge K
@@ -170,10 +170,11 @@ $$
 
 Así $a_{\phi(k)}\to x$, y $x$ es un punto límite secuencial. ∎
 
-> **Arquitectura de la extracción.** Visitas tardías para cada par $(\varepsilon,N)$ $\to$ conjuntos no vacíos de índices admisibles $\to$ mínimo único de cada conjunto $\to$ recursión de un selector estrictamente creciente $\to$ convergencia por $r_k\to0$.
+> **Extracción.** Visitas tardías para cada par $(\varepsilon,N)$ $\to$ conjuntos no vacíos de índices admisibles $\to$ mínimo único de cada conjunto $\to$ recursión de un selector estrictamente creciente $\to$ convergencia por $r_k\to0$.
 >
+> **Lógica.** La minimización usa [Teorema 1.6.13](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-principio-buen-orden-naturales), cuyo enunciado general y demostración vigente son clásicos; también se hereda la clasicidad de la arquimedianidad deducida de completitud. Ninguna de esas aplicaciones es Choice: cada conjunto no vacío tiene un mínimo *único*, y las asignaciones se construyen como funciones por Separación y recursión. La comparación real $|a_n-x|<r_k$ no se ha demostrado decidible: la extracción es formalmente canónica, no un algoritmo certificado.
 
-### Definición 13.10.4 — Conjunto de puntos límite secuenciales
+### Definición 13.10.4 — Conjunto de puntos límite secuenciales {#ta-i-13-10-4}
 
 Para toda sucesión real $a$, definimos
 
@@ -186,7 +187,7 @@ $$
 
 El conjunto existe por Separación dentro de $\mathbb R$: la propiedad cuantifica sobre funciones y límites previamente definidos. No presupone que exista algún punto límite, por lo que $\operatorname{LimSub}(a)$ puede ser vacío. Esta notación designa un conjunto de reales, no una sucesión y tampoco el límite de $a$.
 
-La condición equivalente de Proposición 13.10.3 — Criterio de visitas arbitrariamente tardías permite leer
+La condición equivalente de [Proposición 13.10.3](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-10-3) permite leer
 
 $$
 x\in\operatorname{LimSub}(a)
@@ -195,9 +196,9 @@ x\in\operatorname{LimSub}(a)
 \exists n\ge N:\ |a_n-x|<\varepsilon.
 $$
 
-> **Distinción editorial.** $\operatorname{LimSub}(a)$ no redefine las envolventes $L_N(a),U_N(a)$ de §13.8 ni introduce todavía $\liminf$ o $\limsup$, que serán números determinados por otras definiciones cuando corresponda.
+> **Notación.** $\operatorname{LimSub}(a)$ no redefine las envolventes $L_N(a),U_N(a)$ de §13.8 ni introduce todavía $\liminf$ o $\limsup$, que serán números determinados por otras definiciones cuando corresponda.
 
-### Proposición 13.10.5 — Puntos límite de una sucesión convergente
+### Proposición 13.10.5 — Puntos límite de una sucesión convergente {#ta-i-13-10-5}
 
 Si $a_n\to\ell$, entonces
 
@@ -207,13 +208,13 @@ $$
 
 **Demostración.**
 
-La sucesión $a$ es subsucesión de sí misma, como se probó en Corolario 13.9.7 — Caracterización de la convergencia mediante subsucesiones mediante el selector identidad. Su convergencia a $\ell$ muestra que $\ell\in\operatorname{LimSub}(a)$.
+La sucesión $a$ es subsucesión de sí misma, como se probó en [Corolario 13.9.7](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-9-7) mediante el selector identidad. Su convergencia a $\ell$ muestra que $\ell\in\operatorname{LimSub}(a)$.
 
-Recíprocamente, sea $x\in\operatorname{LimSub}(a)$. Existe una subsucesión $b$ con $b_k\to x$. Por Teorema 13.9.5 — Toda subsucesión de una sucesión convergente converge al mismo límite, la convergencia original también implica $b_k\to\ell$. La unicidad Teorema 13.3.5 — Unicidad del límite real da $x=\ell$. Ambas inclusiones y el criterio extensional Teorema 0.2.4 — Criterio extensional por doble inclusión prueban la igualdad. ∎
+Recíprocamente, sea $x\in\operatorname{LimSub}(a)$. Existe una subsucesión $b$ con $b_k\to x$. Por [Teorema 13.9.5](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-9-5), la convergencia original también implica $b_k\to\ell$. La unicidad [Teorema 13.3.5](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-3-5) da $x=\ell$. Ambas inclusiones y el criterio extensional [Teorema 0.2.4](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-i-0-2-4) prueban la igualdad. ∎
 
 El resultado es unidireccional. La afirmación de que tener un solo punto límite basta para converger no se ha demostrado y no se utilizará como recíproca.
 
-### Proposición 13.10.6 — Invariancia frente a cambios iniciales finitos
+### Proposición 13.10.6 — Invariancia frente a cambios iniciales finitos {#ta-i-13-10-6}
 
 Si las sucesiones reales $a$ y $b$ coinciden eventualmente, entonces
 
@@ -223,7 +224,7 @@ $$
 
 **Demostración.**
 
-Existe $T\in\mathbb N$ tal que $a_n=b_n$ para $n\ge T$. Sea $x\in\operatorname{LimSub}(a)$, y fijemos $\varepsilon>0$, $N\in\mathbb N$. Por la tricotomía natural, tomemos como umbral $M$ el mayor de $N$ y $T$. El criterio Proposición 13.10.3 — Criterio de visitas arbitrariamente tardías proporciona $n\ge M$ con
+Existe $T\in\mathbb N$ tal que $a_n=b_n$ para $n\ge T$. Sea $x\in\operatorname{LimSub}(a)$, y fijemos $\varepsilon>0$, $N\in\mathbb N$. Por la tricotomía natural, tomemos como umbral $M$ el mayor de $N$ y $T$. El criterio [Proposición 13.10.3](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-10-3) proporciona $n\ge M$ con
 
 $$
 |a_n-x|<\varepsilon.
@@ -233,9 +234,9 @@ Como $n\ge T$, $a_n=b_n$; y como $n\ge N$, ese mismo índice muestra que $b$ sat
 
 No se confunde aquí un término inicial excepcional con un comportamiento que puede seguir observándose arbitrariamente tarde.
 
-> **Ejemplos para contrastar.** Si $a_0=100$ y $a_n=0$ para $n\ge1$, entonces $a$ coincide eventualmente con la sucesión constante nula; por la proposición y Proposición 13.10.5 — Puntos límite de una sucesión convergente, su único punto límite secuencial es $0$, no $100$. Por otra parte, definamos recursivamente $c_0=0$ y $c_{S(n)}=1-c_n$. Por inducción, $c_{k+k}=0$ y $c_{S(k+k)}=1$; los selectores $k\mapsto k+k$ y $k\mapsto S(k+k)$ dan subsucesiones constantes de límites distintos. La sucesión $c$ no converge, pues la unicidad del límite y Teorema 13.9.5 — Toda subsucesión de una sucesión convergente converge al mismo límite impedirían esos dos límites. Así, una sucesión puede admitir varios puntos límite aunque carezca de límite ordinario.
+> **Ejemplos para contrastar.** Si $a_0=100$ y $a_n=0$ para $n\ge1$, entonces $a$ coincide eventualmente con la sucesión constante nula; por la proposición y [Proposición 13.10.5](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-10-5), su único punto límite secuencial es $0$, no $100$. Por otra parte, definamos recursivamente $c_0=0$ y $c_{S(n)}=1-c_n$. Por inducción, $c_{k+k}=0$ y $c_{S(k+k)}=1$; los selectores $k\mapsto k+k$ y $k\mapsto S(k+k)$ dan subsucesiones constantes de límites distintos. La sucesión $c$ no converge, pues la unicidad del límite y [Teorema 13.9.5](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-9-5) impedirían esos dos límites. Así, una sucesión puede admitir varios puntos límite aunque carezca de límite ordinario.
 
-### Proposición 13.10.7 — Los puntos límite de una sucesión acotada están acotados
+### Proposición 13.10.7 — Los puntos límite de una sucesión acotada están acotados {#ta-i-13-10-7}
 
 Si $a$ es una sucesión real acotada, existe $M\in\mathbb R$, $M\ge0$, tal que
 
@@ -245,14 +246,14 @@ $$
 
 **Demostración.**
 
-Por Proposición 13.4.2 — Caracterización de la acotación mediante el valor absoluto, la acotación de $a$ proporciona $M\ge0$ con $|a_n|\le M$ para todo $n$. Sea $x\in\operatorname{LimSub}(a)$ y tomemos una subsucesión $b$ convergente a $x$. Por Proposición 13.9.6 — Acotación y condición de Cauchy pasan a las subsucesiones, y directamente por la fórmula $b_k=a_{\phi(k)}$,
+Por [Proposición 13.4.2](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-4-2), la acotación de $a$ proporciona $M\ge0$ con $|a_n|\le M$ para todo $n$. Sea $x\in\operatorname{LimSub}(a)$ y tomemos una subsucesión $b$ convergente a $x$. Por [Proposición 13.9.6](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-9-6), y directamente por la fórmula $b_k=a_{\phi(k)}$,
 
 $$
 -M\le b_k\le M
 \qquad(k\in\mathbb N).
 $$
 
-Las sucesiones constantes de valores $-M$ y $M$ convergen a esos valores por Proposición 13.3.4 — Las sucesiones constantes convergen a su valor. Aplicando dos veces el teorema de orden de los límites Teorema 13.6.2 — Preservación del orden en el paso al límite obtenemos
+Las sucesiones constantes de valores $-M$ y $M$ convergen a esos valores por [Proposición 13.3.4](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-3-4). Aplicando dos veces el teorema de orden de los límites [Teorema 13.6.2](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-6-2) obtenemos
 
 $$
 -M\le x\le M.

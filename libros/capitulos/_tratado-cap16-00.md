@@ -1,6 +1,6 @@
 ## 16.0. Del acercamiento de puntos al comportamiento de sus imágenes {#sec-ta-16-0}
 
-En el Capítulo 13 definimos la convergencia de una sucesión: el índice natural avanza y los términos se aproximan a un número real. En el Capítulo 15 describimos la proximidad entre puntos de la recta sin recurrir necesariamente a sucesiones. Ahora estudiaremos otra situación: una función $f$ asigna un valor $f(x)$ a cada $x$ de su dominio y preguntamos qué ocurre con esos valores cuando $x$ se aproxima a un punto $a$.
+Al estudiar una función $f$ podemos observar los valores $f(x)$ que corresponden a los puntos $x$ de su dominio próximos a un punto dado. ¿Se aproximan esos valores a un mismo número al acercarse $x$ a $a$ sin alcanzarlo?
 
 La pregunta no presupone que $f$ esté definida en $a$. Tampoco presupone que el valor $f(a)$, si existe, coincida con el número al que se aproximan las imágenes. Por ello distinguiremos tres datos: el dominio $D$, el punto de aproximación $a$ y el posible límite $L$.
 

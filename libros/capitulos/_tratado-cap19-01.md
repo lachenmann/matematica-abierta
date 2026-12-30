@@ -2,7 +2,8 @@
 
 Para $x\ne a$, los puntos $(a,f(a))$ y $(x,f(x))$ determinan una pendiente secante. Su expresión algebraica tiene sentido sin suponer previamente que exista una tangente. La derivada, si existe, será el límite de esas pendientes; no se asignará valor al cociente en $x=a$ para fabricar artificialmente ese límite.
 
-### Definición 19.1.1 — Cociente incremental en un punto
+### Definición 19.1.1 — Cociente incremental en un punto {#ta-i-19-1-1}
+
 Sean $D\subseteq\mathbb R$, $f:D\to\mathbb R$ y $a\in D$. Pongamos $D_a:=D\setminus\{a\}$. El cociente incremental de $f$ en $a$ es la función tipada
 
 $$
@@ -14,7 +15,8 @@ Su grafo es el subconjunto de $D_a\times\mathbb R$ de los pares $\langle x,y\ran
 
 La abreviatura $D_a$ y el nombre $q_{f,a}$ se emplean únicamente respecto de los datos $D,f,a$ fijados. La igualdad del cociente exige $x\ne a$; escribir $q_{f,a}(a)$ sería una evaluación fuera del dominio, no un cociente igual a cero.
 
-### Lema 19.1.2 — Perforar el dominio preserva la acumulación en el centro
+### Lema 19.1.2 — Perforar el dominio preserva la acumulación en el centro {#ta-i-19-1-2}
+
 Con las hipótesis de la definición anterior, se cumple
 
 $$
@@ -23,9 +25,11 @@ $$
 $$
 
 **Demostración.**
-Por Lema §16.1.1 — Acumulación y aproximación perforada, la primera pertenencia equivale a que, para todo $r>0$, exista $x\in D$ tal que $0<|x-a|<r$. La desigualdad estricta $0<|x-a|$ equivale a $x\ne a$ por Proposición §4.2.2 — Propiedades elementales del valor absoluto. Por tanto, esos mismos testigos pertenecen exactamente a $D\setminus\{a\}=D_a$. Aplicando de nuevo Lema §16.1.1 — Acumulación y aproximación perforada, ahora a $D_a$, se obtiene la segunda pertenencia. La equivalencia no selecciona una sucesión de testigos: compara dos condiciones existenciales para cada radio considerado. $\square$
 
-### Definición 19.1.3 — Derivabilidad en un punto
+Por [Lema 16.1.1](tratado-de-analisis-capitulo-16-limites-de-funciones.md#ta-i-16-1-1), la primera pertenencia equivale a que, para todo $r>0$, exista $x\in D$ tal que $0<|x-a|<r$. La desigualdad estricta $0<|x-a|$ equivale a $x\ne a$ por [Proposición 4.2.2](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-propiedades-elementales-valor-absoluto). Por tanto, esos mismos testigos pertenecen exactamente a $D\setminus\{a\}=D_a$. Aplicando de nuevo [Lema 16.1.1](tratado-de-analisis-capitulo-16-limites-de-funciones.md#ta-i-16-1-1), ahora a $D_a$, se obtiene la segunda pertenencia. La equivalencia no selecciona una sucesión de testigos: compara dos condiciones existenciales para cada radio considerado. $\square$
+
+### Definición 19.1.3 — Derivabilidad en un punto {#ta-i-19-1-3}
+
 Sean $f:D\to\mathbb R$ y $a\in D\cap\operatorname{Acc}(D)$. Diremos que $f$ es derivable en $a$, relativamente al dominio $D$, si existe $L\in\mathbb R$ tal que
 
 $$
@@ -42,7 +46,8 @@ $$
 
 El lema anterior garantiza que $a$ es punto de acumulación de $D_a$, requisito de la definición de límite del capítulo 16. La función ha de estar definida en $a$ para calcular $f(a)$ y debe admitir otros puntos del dominio arbitrariamente próximos: ambas condiciones son necesarias. La definición no exige que $D$ sea abierto ni que existan puntos a ambos lados de $a$. En un extremo de intervalo puede estudiarse esta derivada relativa al dominio; las derivadas laterales recibirán tratamiento explícito más adelante.
 
-### Proposición 19.1.4 — Unicidad y criterio cuantificado de la derivada
+### Proposición 19.1.4 — Unicidad y criterio cuantificado de la derivada {#ta-i-19-1-4}
+
 Sean $f:D\to\mathbb R$ y $a\in D\cap\operatorname{Acc}(D)$. Existe a lo sumo un $L\in\mathbb R$ que satisface la condición de derivabilidad. Para un $L$ dado, dicha condición equivale a
 
 $$
@@ -52,7 +57,8 @@ $$
 $$
 
 **Demostración.**
-Por Lema §19.1.2 — Perforar el dominio preserva la acumulación en el centro, $a\in\operatorname{Acc}(D_a)$; el cociente $q_{f,a}$ tiene el tipo requerido por Definición §16.1.2 — Límite real finito de una función relativo a su dominio. Si dos números $L,M$ cumplen la relación de límite para esa misma función y ese mismo dominio, el teorema de unicidad Teorema §16.1.4 — Unicidad del límite finito impone $L=M$.
+
+Por [Lema 19.1.2](tratado-de-analisis-capitulo-19-diferenciacion.md#ta-i-19-1-2), $a\in\operatorname{Acc}(D_a)$; el cociente $q_{f,a}$ tiene el tipo requerido por [Definición 16.1.2](tratado-de-analisis-capitulo-16-limites-de-funciones.md#ta-i-16-1-2). Si dos números $L,M$ cumplen la relación de límite para esa misma función y ese mismo dominio, el teorema de unicidad [Teorema 16.1.4](tratado-de-analisis-capitulo-16-limites-de-funciones.md#ta-i-16-1-4) impone $L=M$.
 
 Para demostrar el criterio, fijemos $x\in D$ con $0<|x-a|<\delta$. Entonces $x-a\ne0$ y $|x-a|>0$. Las propiedades del valor absoluto y las identidades del cuerpo permiten multiplicar una desigualdad estricta por este número positivo sin cambiar su sentido:
 
@@ -66,7 +72,8 @@ $$
 
 Cada equivalencia vale para todo argumento admisible y los mismos $\varepsilon,\delta$. Al anteponer los cuantificadores del límite se obtiene la equivalencia afirmada. No se ha definido ni evaluado el cociente en $a$. $\square$
 
-### Notación 19.1.5 — Valor de la derivada
+### Notación 19.1.5 — Valor de la derivada {#ta-i-19-1-5}
+
 Cuando $f$ sea derivable en $a$, designaremos por $f'(a)$ el único número $L$ de la definición:
 
 $$
@@ -76,10 +83,12 @@ $$
 
 Esta notación no declara todavía una función derivada $f'$ sobre todo $D$: el valor $f'(a)$ sólo está definido en puntos donde hemos comprobado la derivabilidad. Más adelante podremos formar, por Separación, el conjunto de esos puntos y construir una función con ese dominio y codominio $\mathbb R$. La prima en $f'(a)$ se refiere a la función; el conjunto derivado de §15.5 continúa escrito $\operatorname{Acc}(A)$ y nunca se denotará $A'$ en este tratado.
 
-### Proposición 19.1.6 — Primeros cálculos: funciones afines y función cuadrática
+### Proposición 19.1.6 — Primeros cálculos: funciones afines y función cuadrática {#ta-i-19-1-6}
+
 Si $m,b\in\mathbb R$ y $f:\mathbb R\to\mathbb R$ está dada por $f(x)=mx+b$, entonces $f$ es derivable en cada $a\in\mathbb R$ y $f'(a)=m$. Si $g:\mathbb R\to\mathbb R$ está dada por $g(x)=x^2$, entonces $g$ es derivable en cada $a\in\mathbb R$ y $g'(a)=2a$, donde $2=1+1$ es el numeral real.
 
 **Demostración.**
+
 Las expresiones algebraicas determinan funciones $\mathbb R\to\mathbb R$ mediante grafos funcionales obtenidos por Separación dentro de $\mathbb R\times\mathbb R$. Fijemos $a\in\mathbb R$. La propiedad arquimediana de la recta, o simplemente la posibilidad de tomar $a+r/2$ con $r>0$, demuestra que $a\in\operatorname{Acc}(\mathbb R)$: para cada $r>0$, el punto $x=a+r/2$ satisface $0<|x-a|<r$. No hace falta elegir tales puntos para todos los radios simultáneamente.
 
 **Caso afín.** Para todo $x\ne a$, la distributividad y la cancelación en el cuerpo real dan
@@ -106,4 +115,4 @@ Luego el límite existe y vale $2a$, como se afirma. La cancelación $x-a$ se ef
 
 **Lectura conceptual.** El límite de pendientes secantes aporta un número —cuando existe— que resume el comportamiento de primer orden de la función alrededor de $a$. En el caso afín no cambia con el punto; para $x^2$ depende de $a$. La caracterización mediante el error $f(x)-f(a)-L(x-a)$ anuncia la aproximación lineal que estudiaremos después, pero todavía no la empleamos como definición alternativa sin prueba.
 
-**Transición.** La siguiente cuestión es si la existencia de esta pendiente límite obliga a la función a ser continua en el punto. Demostraremos esa implicación en §19.2 directamente a partir del cociente incremental, sin usar Rolle ni los teoremas del valor medio.
+Si conocemos el límite del cociente incremental, podemos recuperar el incremento de la función multiplicando por el del argumento. ¿Qué nos dice ese producto sobre la continuidad?

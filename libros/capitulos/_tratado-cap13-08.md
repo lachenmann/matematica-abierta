@@ -16,7 +16,7 @@ $$
 
 La dirección de izquierda a derecha utilizará sólo la desigualdad triangular. La recíproca será el segundo mecanismo fundamental del capítulo en el que la completitud produce existencia de un límite.
 
-### Definición 13.8.1 — Sucesión real de Cauchy
+### Definición 13.8.1 — Sucesión real de Cauchy {#ta-i-13-8-1}
 
 Sea $a=(a_n)$ una sucesión real. Diremos que $a$ es una sucesión de Cauchy si para todo $\varepsilon>0$ existe $N\in\mathbb N$ tal que, para cualesquiera $m,n\in\mathbb N$,
 
@@ -65,7 +65,7 @@ La definición no menciona ningún candidato a límite. Toda la información es 
 
 > **Nota fundacional.** La definición afirma la existencia de un umbral $N$ para cada precisión positiva. No proporciona por sí sola una función $\varepsilon\mapsto N$, y mucho menos un procedimiento computable para producirla. Como en el Capítulo 8, un módulo de Cauchy sería información adicional y no forma parte de la definición extensional.
 
-### Teorema 13.8.2 — Toda sucesión real convergente es de Cauchy
+### Teorema 13.8.2 — Toda sucesión real convergente es de Cauchy {#ta-i-13-8-2}
 
 Sea $a=(a_n)$ una sucesión real y sea $\ell\in\mathbb R$. Si
 
@@ -83,13 +83,13 @@ $$
 s:=1+1.
 $$
 
-Por Lema 4.1.3 — Cálculo elemental de signos en un cuerpo ordenado (3) se tiene $0<1$; sumando $1$ obtenemos
+Por `TA-LEM-00020(3)` se tiene $0<1$; sumando $1$ obtenemos
 
 $$
 1<s,
 $$
 
-y por tanto $0<s$. En particular $s^{-1}>0$ por Lema 4.1.3 — Cálculo elemental de signos en un cuerpo ordenado (6).
+y por tanto $0<s$. En particular $s^{-1}>0$ por `TA-LEM-00020(6)`.
 
 Definamos
 
@@ -129,7 +129,7 @@ $$
 |a_m-\ell|+|\ell-a_n|.
 $$
 
-Por Proposición 4.2.2 — Propiedades elementales del valor absoluto (3),
+Por `TA-PRO-00071(3)`,
 
 $$
 |\ell-a_n|=|a_n-\ell|.
@@ -145,11 +145,13 @@ $$
 \varepsilon.
 $$
 
-Hemos encontrado un mismo umbral $N$ que sirve simultáneamente para todos los pares $m,n\ge N$. Por Definición 13.8.1 — Sucesión real de Cauchy, $a$ es de Cauchy. ∎
+Hemos encontrado un mismo umbral $N$ que sirve simultáneamente para todos los pares $m,n\ge N$. Por [Definición 13.8.1](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-8-1), $a$ es de Cauchy. ∎
 
-> **Arquitectura de la prueba.** La convergencia coloca todos los términos tardíos en una misma ventana de radio $\eta$, con $\eta+\eta=\varepsilon$, alrededor de $\ell$; la desigualdad triangular convierte esa ventana común en proximidad mutua menor que $\varepsilon$.
+> **Idea de la prueba.** La convergencia coloca todos los términos tardíos en una misma ventana de radio $\eta$, con $\eta+\eta=\varepsilon$, alrededor de $\ell$; la desigualdad triangular convierte esa ventana común en proximidad mutua menor que $\varepsilon$.
 
-### Teorema 13.8.3 — Toda sucesión real de Cauchy es acotada
+> **Hipótesis utilizadas.** No intervienen completitud, Choice ni lógica clásica sustantiva. Para la precisión fija $\eta$ se utiliza un único testigo de convergencia. Si se dispusiera además de un módulo efectivo de convergencia, esta misma prueba produciría un módulo de Cauchy mediante la transformación $\varepsilon\mapsto\varepsilon(1+1)^{-1}$.
+
+### Teorema 13.8.3 — Toda sucesión real de Cauchy es acotada {#ta-i-13-8-3}
 
 Toda sucesión real de Cauchy es acotada.
 
@@ -197,9 +199,9 @@ $$
 0\le 1+|a_N|.
 $$
 
-La proposición Proposición 13.4.4 — Una cota eventual se extiende a una cota global extiende toda cota eventual de los valores absolutos a una cota global. Por tanto $a$ es acotada. ∎
+La proposición [Proposición 13.4.4](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-4-4) extiende toda cota eventual de los valores absolutos a una cota global. Por tanto $a$ es acotada. ∎
 
-> **Economía deductiva.** En el Capítulo 8 fue necesario controlar por separado la cola racional y el prefijo finito. Aquí esa infraestructura ya está encapsulada en Proposición 13.4.4 — Una cota eventual se extiende a una cota global. La idea matemática sigue siendo la misma:
+> En el Capítulo 8 fue necesario controlar por separado la cola racional y el prefijo finito. Aquí podemos aplicar directamente [Proposición 13.4.4](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-4-4). La idea matemática sigue siendo la misma:
 > $$
 > \boxed{
 > \text{Cauchy controla una cola}
@@ -210,7 +212,9 @@ La proposición Proposición 13.4.4 — Una cota eventual se extiende a una cota
 > }
 > $$
 
-### Definición 13.8.4 — Envolventes inferior y superior de las colas
+> **Hipótesis utilizadas.** Se extrae un único umbral para la precisión fija $1$ y se utiliza el término determinado $a_N$ como centro de la cola. No se forma ninguna familia de elecciones. Tampoco se utiliza completitud.
+
+### Definición 13.8.4 — Envolventes inferior y superior de las colas {#ta-i-13-8-4}
 
 Sea $a=(a_n)$ una sucesión real acotada y sea $N\in\mathbb N$. Definimos el conjunto de valores de la cola desde $N$ por
 
@@ -275,7 +279,7 @@ G_L
 \right\}.
 $$
 
-El conjunto existe por Separación. Para cada $N\in\mathbb N$, la existencia del ínfimo está garantizada por la completitud y su unicidad por Proposición 0.7.8 — Unicidad de supremo e ínfimo; por tanto existe un único $x\in\mathbb R$ con $\langle N,x\rangle\in G_L$. Así $G_L$ es el grafo de una función
+El conjunto existe por Separación. Para cada $N\in\mathbb N$, la existencia del ínfimo está garantizada por la completitud y su unicidad por [Proposición 0.7.8](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-unicidad-supremo-infimo); por tanto existe un único $x\in\mathbb R$ con $\langle N,x\rangle\in G_L$. Así $G_L$ es el grafo de una función
 
 $$
 L(a):\mathbb N\longrightarrow\mathbb R.
@@ -283,9 +287,11 @@ $$
 
 El mismo argumento produce $U(a)$.
 
+> **Elección.** Aunque para cada $N$ aparece un extremo de la cola, no estamos eligiendo arbitrariamente un elemento entre varios. Supremo e ínfimo, cuando existen, son únicos; los grafos anteriores quedan determinados por una propiedad funcional y se obtienen por Separación dentro de $\mathbb N\times\mathbb R$. No interviene Choice.
+
 > **Contenido efectivo.** La existencia extensional de $L_N(a)$ y $U_N(a)$ no proporciona algoritmos para calcularlos a partir de una descripción de $a$. La construcción usa la completitud de orden de $\mathbb R$ en su sentido clásico actual.
 
-### Proposición 13.8.5 — Monotonía y encajamiento de las envolventes de colas
+### Proposición 13.8.5 — Monotonía y encajamiento de las envolventes de colas {#ta-i-13-8-5}
 
 Sea $a=(a_n)$ una sucesión real acotada. Entonces:
 
@@ -315,7 +321,7 @@ En particular, $L(a)$ es creciente y acotada superiormente, mientras que $U(a)$ 
 
 **Demostración.**
 
-Supongamos $N\le M$. Por Proposición 13.2.2 — Monotonía de los segmentos finales,
+Supongamos $N\le M$. Por [Proposición 13.2.2](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-2-2),
 
 $$
 \mathbb N_{\ge M}
@@ -379,7 +385,7 @@ y en particular la cadena anunciada. ∎
 > $$
 > Sus ínfimos sólo pueden subir y sus supremos sólo pueden bajar. Las dos envolventes forman así un corredor ordenado que contiene al término $a_N$.
 
-### Lema 13.8.6 — En una sucesión de Cauchy la anchura de las envolventes tiende a cero
+### Lema 13.8.6 — En una sucesión de Cauchy la anchura de las envolventes tiende a cero {#ta-i-13-8-6}
 
 Sea $a=(a_n)$ una sucesión real de Cauchy. Entonces, para sus envolventes de colas,
 
@@ -391,9 +397,9 @@ $$
 
 **Demostración.**
 
-Por Teorema 13.8.3 — Toda sucesión real de Cauchy es acotada, $a$ es acotada, de modo que $L(a)$ y $U(a)$ están definidos.
+Por [Teorema 13.8.3](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-8-3), $a$ es acotada, de modo que $L(a)$ y $U(a)$ están definidos.
 
-Sea $\varepsilon>0$. Como en Teorema 13.8.2 — Toda sucesión real convergente es de Cauchy, pongamos
+Sea $\varepsilon>0$. Como en [Teorema 13.8.2](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-8-2), pongamos
 
 $$
 s:=1+1,
@@ -485,7 +491,7 @@ $$
 U_N(a)-L_N(a)\le\eta.
 $$
 
-Por Proposición 13.8.5 — Monotonía y encajamiento de las envolventes de colas,
+Por [Proposición 13.8.5](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-8-5),
 
 $$
 L_N(a)\le U_N(a),
@@ -503,7 +509,7 @@ $$
 |U_N(a)-L_N(a)|=U_N(a)-L_N(a)<\varepsilon.
 $$
 
-Hemos demostrado que para todo $N\ge N_0$ la anchura de la envolvente está a distancia menor que $\varepsilon$ de $0$. Por Definición 13.3.1 — Convergencia de una sucesión real,
+Hemos demostrado que para todo $N\ge N_0$ la anchura de la envolvente está a distancia menor que $\varepsilon$ de $0$. Por [Definición 13.3.1](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-3-1),
 
 $$
 U_N(a)-L_N(a)\to0.
@@ -520,15 +526,15 @@ $$
 > }
 > $$
 
-### Teorema 13.8.7 — Toda sucesión real de Cauchy converge
+### Teorema 13.8.7 — Toda sucesión real de Cauchy converge {#ta-i-13-8-7}
 
 Toda sucesión real de Cauchy converge a un número real.
 
 **Demostración.**
 
-Sea $a=(a_n)$ una sucesión real de Cauchy. Por Teorema 13.8.3 — Toda sucesión real de Cauchy es acotada, $a$ es acotada. Consideremos sus envolventes $L(a)$ y $U(a)$.
+Sea $a=(a_n)$ una sucesión real de Cauchy. Por [Teorema 13.8.3](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-8-3), $a$ es acotada. Consideremos sus envolventes $L(a)$ y $U(a)$.
 
-Por Proposición 13.8.5 — Monotonía y encajamiento de las envolventes de colas, la sucesión $L(a)$ es creciente y acotada superiormente. El teorema de convergencia monótona Teorema 13.7.3 — Teorema de convergencia monótona garantiza, por tanto, la existencia de un real $\ell$ tal que
+Por [Proposición 13.8.5](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-8-5), la sucesión $L(a)$ es creciente y acotada superiormente. El teorema de convergencia monótona [Teorema 13.7.3](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-7-3) garantiza, por tanto, la existencia de un real $\ell$ tal que
 
 $$
 L_N(a)\to\ell.
@@ -540,7 +546,7 @@ $$
 U_N(a)\to u.
 $$
 
-La proposición Proposición 13.5.2 — Límite del opuesto y de una diferencia sobre diferencias de límites da
+La proposición [Proposición 13.5.2](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-5-2) sobre diferencias de límites da
 
 $$
 U_N(a)-L_N(a)
@@ -548,7 +554,7 @@ U_N(a)-L_N(a)
 u-\ell.
 $$
 
-Pero Lema 13.8.6 — En una sucesión de Cauchy la anchura de las envolventes tiende a cero demuestra también
+Pero [Lema 13.8.6](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-8-6) demuestra también
 
 $$
 U_N(a)-L_N(a)
@@ -556,13 +562,13 @@ U_N(a)-L_N(a)
 0.
 $$
 
-Por unicidad del límite real, Teorema 13.3.5 — Unicidad del límite real,
+Por unicidad del límite real, [Teorema 13.3.5](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-3-5),
 
 $$
 u-\ell=0.
 $$
 
-Sumando $\ell$ a ambos miembros y usando las leyes de cuerpo fijadas en Convención 3.6.7 — Terminología de cuerpo,
+Sumando $\ell$ a ambos miembros y usando las leyes de cuerpo fijadas en [Convención 3.6.7](tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-convencion-cuerpo),
 
 $$
 u=\ell.
@@ -576,7 +582,7 @@ $$
 
 este límite común.
 
-Para todo $N\in\mathbb N$, Proposición 13.8.5 — Monotonía y encajamiento de las envolventes de colas da
+Para todo $N\in\mathbb N$, [Proposición 13.8.5](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-8-5) da
 
 $$
 L_N(a)\le a_N\le U_N(a).
@@ -590,7 +596,7 @@ L_N(a)\to r,
 U_N(a)\to r.
 $$
 
-El teorema del sándwich Teorema 13.6.5 — Teorema del sándwich implica entonces
+El teorema del sándwich [Teorema 13.6.5](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-6-5) implica entonces
 
 $$
 \boxed{
@@ -600,7 +606,7 @@ $$
 
 Por tanto $a$ converge en $\mathbb R$. ∎
 
-> **Arquitectura de la prueba.** El mecanismo completo es
+> **Idea de la prueba.** El mecanismo completo es
 > $$
 > \boxed{
 > \begin{aligned}
@@ -618,7 +624,9 @@ Por tanto $a$ converge en $\mathbb R$. ∎
 
 > **Dónde entra la completitud.** La condición de Cauchy por sí sola sólo estrecha las colas. La completitud de $\mathbb R$ garantiza que los extremos de esas colas existen y que las dos envolventes monótonas poseen límites reales. Éste es exactamente el paso que falla en $\mathbb Q$.
 
-### Corolario 13.8.8 — Criterio de Cauchy en $\mathbb R$
+> **Hipótesis utilizadas.** No interviene Choice. Las envolventes están determinadas de manera única; los límites de las sucesiones monótonas existen por completitud. La prueba sí hereda la lógica clásica ya declarada en la interfaz actual de ínfimo, en el teorema de convergencia monótona y en la unicidad del límite. Tampoco proporciona, a partir de una sucesión de Cauchy dada extensionalmente, un algoritmo para calcular su límite.
+
+### Corolario 13.8.8 — Criterio de Cauchy en $\mathbb R$ {#ta-i-13-8-8}
 
 Para toda sucesión real $a=(a_n)$,
 
@@ -640,7 +648,7 @@ a\text{ converge}
 a\text{ es de Cauchy}
 $$
 
-es Teorema 13.8.2 — Toda sucesión real convergente es de Cauchy. La recíproca
+es [Teorema 13.8.2](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-8-2). La recíproca
 
 $$
 a\text{ es de Cauchy}
@@ -648,7 +656,7 @@ a\text{ es de Cauchy}
 a\text{ converge}
 $$
 
-es Teorema 13.8.7 — Toda sucesión real de Cauchy converge. ∎
+es [Teorema 13.8.7](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-8-7). ∎
 
 El contraste con los racionales queda ahora completamente identificado:
 
@@ -681,4 +689,4 @@ $$
 }
 $$
 
-El siguiente paso será estudiar subsucesiones. Dejaremos de exigir que toda la cola posea un único comportamiento y aprenderemos a extraer procesos parciales conservando el orden de los índices. Esta infraestructura permitirá después formular puntos límite secuenciales y preparar el teorema de Bolzano--Weierstrass.
+Si una sucesión oscila entre dos valores, podemos seguir uno de ellos escogiendo solo una parte de los índices. Al hacer la selección conservaremos su orden. Así podremos estudiar los puntos límite de una sucesión incluso cuando la sucesión completa diverge.

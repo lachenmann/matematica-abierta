@@ -1,3 +1,5 @@
+---
+
 ## Clase racional {#gl-clase-racional}
 
 **Idea.** Un racional no es uno de sus pares representantes, sino la clase completa de representantes fraccionarios que expresan el mismo cociente.
@@ -97,5 +99,3 @@ Esta relación es reflexiva, simétrica y transitiva, y por tanto permite formar
 **En el Tratado:** [Definición 3.2.1 — Relación de equivalencia racional](../capitulos/tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-relacion-equivalencia-racional) y [Proposición 3.2.2](../capitulos/tratado-de-analisis-capitulo-3-los-numeros-racionales.md#ta-equivalencia-racional-es-equivalencia).
 
 **Véase también:** [Relación de equivalencia](#gl-relacion-equivalencia), [Conjunto de representantes racionales](#gl-conjunto-representantes-racionales), [Número racional](#gl-numero-racional).
-
----
