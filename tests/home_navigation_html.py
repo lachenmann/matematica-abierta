@@ -15,11 +15,15 @@ class Page(HTMLParser):
         self.brand_links = []
         self.logos = {}
         self.headings = []
+        self.ids = set()
+        self.fragments = set()
         self.feed((site / filename).read_text(encoding="utf-8"))
         self.close()
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if "id" in attrs:
+            self.ids.add(attrs["id"])
         if tag == "nav" and "navbar" in attrs.get("class", "").split():
             self.region = "nav"
         if tag in ("main", "footer"):
@@ -34,6 +38,8 @@ class Page(HTMLParser):
         if tag != "a" or "href" not in attrs:
             return
         href = attrs["href"]
+        if self.region == "main" and href.startswith("#") and len(href) > 1:
+            self.fragments.add(href[1:])
         if href.startswith("#") or urlsplit(href).scheme:
             return
         path = urlsplit(urljoin("/" + self.filename, href)).path.lstrip("/")
@@ -62,8 +68,21 @@ def check(site):
         logo = ElementTree.parse(site / "assets" / "brand" / name)
         assert [t.text for t in logo.findall(".//{*}text")] == ["Matemátic", "biertA"], name
         assert len(logo.findall(".//{*}circle")) == 1, name
-    for filename in nav + ["cursos/rutas/index.html", "arithmonomicon/1296.html"]:
+    sections = {
+        "cursos/index.html": {"programa-inaugural", "otras-formas-de-estudiar", "de-estudio-a-clase-publica"},
+        "cursos/calculo-i/index.html": {"clase-01", "clase-02", "fichas"},
+        "problemas/index.html": {"explorar-el-banco", "publicados", "regla-editorial"},
+        "teoria/index.html": {"subsecciones", "como-recorrer"},
+        "conceptos/index.html": {"fundamentos", "funciones", "limites", "analisis-real", "ruta", "mapa-de-relaciones"},
+        "explorar/index.html": {"recorrer-el-corpus", "referencias-transversales"},
+        "proyecto/index.html": {"marco-editorial", "sobre-y-desarrollo"},
+    }
+    for filename in sorted(set(nav) | sections.keys() | {"cursos/rutas/index.html", "arithmonomicon/1296.html"}):
         page = Page(site, filename)
+        if filename in sections:
+            assert page.headings.count("h1") == 1, filename
+            missing = (sections[filename] | page.fragments) - page.ids
+            assert not missing, (filename, missing)
         assert page.brand_links == ["index.html"], (filename, page.brand_links)
         assert page.logos == logos, (filename, page.logos)
         assert page.links["nav"] == nav, (filename, page.links["nav"])
@@ -75,7 +94,8 @@ def check(site):
     assert len(set(routes)) == len(routes) == 9, routes
     assert home.headings == ["h1", "h2", "h2", "h3", "h3", "h3"], home.headings
     assert home.links["main"] == ["libros/index.html", "arithmonomicon/1296.html", *routes]
-    for path in set(nav) | footer | set(home.links["main"]) | {"assets/inicio.css"}:
+    assets = {"assets/inicio.css", "assets/secciones.css", "assets/filtrar.js"}
+    for path in set(nav) | footer | set(home.links["main"]) | assets:
         assert (site / path).is_file(), path
     print("Inicio: 6 secciones, 7 enlaces de pie y 9 pasos de estudio verificados.")
 

@@ -1,7 +1,7 @@
 /*-- scss:rules --*/
 
-/* Paleta de las dos portadas. */
-body:has(#biblioteca, #ma-inicio) {
+/* Paleta compartida por las portadas y los índices de consulta. */
+body:has(#biblioteca, #ma-inicio, .ma-portal), body.ma-indice {
   --ma-page-bg: #faf9f4;
   --ma-panel-bg: var(--ma-page-bg);
   --ink: #102a4b;
@@ -12,7 +12,7 @@ body:has(#biblioteca, #ma-inicio) {
   --box: #fffefa;
   --gold: #a85b23;
 }
-body.quarto-dark:has(#biblioteca, #ma-inicio) {
+body.quarto-dark:has(#biblioteca, #ma-inicio, .ma-portal), body.quarto-dark.ma-indice {
   --ma-page-bg: #050709;
   --ink: #edf3fb;
   --blue: #8ec6ff;
@@ -21,6 +21,48 @@ body.quarto-dark:has(#biblioteca, #ma-inicio) {
   --fill: #17293a;
   --box: #10151a;
   --gold: #ffbd84;
+}
+
+/* Los índices de lectura conservan el ancho de texto y el índice lateral de Quarto. */
+body.ma-indice main.content {
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  overflow-wrap: anywhere;
+  h1, h2, h3 {
+    font: 400 2rem/1.12 Georgia, serif;
+    letter-spacing: -.025em;
+    text-wrap: balance;
+    color: inherit;
+    border: 0;
+  }
+  h1 { font-size: clamp(2.45rem, 5vw, 4.4rem); letter-spacing: -.05em; }
+  h2 { padding-top: 1rem; border-top: 1px solid var(--rule); }
+  h3 { font-size: 1.55rem; }
+  a { color: var(--blue); text-underline-offset: 4px; }
+  a:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  li { margin-block: .45em; }
+  li::marker { color: var(--blue); }
+  #title-block-header .description { display: none; }
+  .ma-reader-tools { color: var(--muted); gap: .65rem; margin: .5rem 0 1.2rem; }
+  .ma-reader-tools > span { opacity: 1; }
+  .ma-reader-tools button { border: 0; color: var(--blue); }
+  .ma-reader-tools button:hover { text-decoration: underline; }
+}
+
+body.ma-areas main.content > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  column-gap: 2rem;
+  padding: 0;
+  list-style: none;
+  li { margin: 0; border-top: 1px solid var(--rule); }
+  a { display: block; font: 1.3em/1.3 Georgia, serif; padding: .7em 0; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+}
+body.ma-numeros #numeros > section {
+  border-bottom: 1px solid var(--rule);
+  h3 { margin: 1.4rem 0 .5rem; }
+  p { color: var(--muted); }
 }
 
 /* Cabecera y pie comunes. El menú y la búsqueda siguen a cargo de Quarto. */
