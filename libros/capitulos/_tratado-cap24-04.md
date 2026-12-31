@@ -111,7 +111,7 @@ La sucesión de términos no tiende a cero, así que la serie diverge fuera del 
 
 La lógica clásica separa acotación y no acotación. Cuando hay acotación, $L\ge0$ es un real y se distingue exhaustivamente entre $L=0$ y $L>0$. Los cuatro pasos prueban las tres filas de (24.4.3) sin adoptar Choice. $\square$
 
-**Lectura de la fórmula.** Raíces eventualmente pequeñas fuerzan convergencia por comparación geométrica; raíces suficientemente grandes en todas las colas impiden que el término general tienda a cero. La igualdad $dL=1$ queda deliberadamente indecidida por esta prueba: los ejemplos de §24.3 muestran por qué ninguna conclusión uniforme sobre los extremos es correcta.
+**Lectura de la fórmula.** Raíces eventualmente pequeñas fuerzan convergencia por comparación geométrica; raíces suficientemente grandes en todas las colas impiden que el término general tienda a cero. La igualdad $dL=1$ queda deliberadamente indecidida por esta prueba: los ejemplos de §24.3 muestran que el valor de $L$ por sí solo no determina la convergencia ordinaria en ninguno de los dos extremos.
 
 **Ejemplo: la raíz no necesita tener límite ordinario.** Definamos $a_0=0$ y, para $n\ge1$,
 
@@ -130,7 +130,7 @@ Para una misma sucesión de coeficientes $a$, el radio no depende del centro: si
 
 En (24.4.3), las condiciones de las tres filas dependen exclusivamente de $\rho_n=\sqrt[n]{|a_n|}$ para $n\ge1$ y, por tanto, exclusivamente de $a$, nunca del centro. Esto demuestra la primera afirmación.
 
-Para la segunda, supongamos $a_n=b_n$ cuando $n\ge N_0$. Sus sucesiones de raíces coinciden entonces para todos esos índices positivos. Ambas son acotadas a la vez: si una lo es, su cota en la cola es también cota para la otra, y el prefijo finito restante tiene un máximo obtenido mediante inducción; la recíproca es idéntica. Si son no acotadas, la tercera fila de (24.4.3) les asigna radio cero. Si son acotadas, [Proposición 13.12.8](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-12-8) garantiza que sus límites superiores finitos coinciden, por igualdad eventual; se aplica la misma fila primera o segunda del teorema. De este modo sus radios coinciden en todos los casos. $\square$
+Para la segunda, supongamos $a_n=b_n$ cuando $n\ge N_0$, aumentando $N_0$ hasta al menos $1$ si es necesario. Sus sucesiones de raíces coinciden entonces para todos esos índices positivos. Ambas son acotadas a la vez: si una lo es, su cota en la cola es también cota para la otra, y el prefijo finito restante tiene un máximo obtenido mediante inducción; la recíproca es idéntica. Si son no acotadas, la tercera fila de (24.4.3) les asigna radio cero. Si son acotadas, [Proposición 13.12.8](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-12-8) garantiza que sus límites superiores finitos coinciden, por igualdad eventual; se aplica la misma fila primera o segunda del teorema. De este modo sus radios coinciden en todos los casos. $\square$
 
 Fijemos $0\le r<R$ si el radio es finito y positivo, o cualquier $r\ge0$ si es infinito. Elijamos una distancia admitida estrictamente mayor que $r$. Al comparar con ella las distancias de los puntos $x\in[c-r,c+r]$ obtendremos una razón geométrica menor que uno, común a todo el intervalo. Esa será la clave para aplicar el criterio $M$ de Weierstrass.
 

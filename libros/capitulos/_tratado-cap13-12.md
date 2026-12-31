@@ -233,7 +233,7 @@ $$
 \qquad n\ge N,
 $$
 
-lo que equivale a $|a_n-\alpha|<\varepsilon$. El criterio de visitas prueba $\alpha\in\operatorname{LimSub}(a)$.
+de modo que existe $n\ge N$ con $|a_n-\alpha|<\varepsilon$. El criterio de visitas prueba $\alpha\in\operatorname{LimSub}(a)$.
 
 **El extremo superior.** Con los mismos $\varepsilon,N,s,\eta$, ahora de $U_K(a)\to\beta$ obtenemos un umbral $K_0$ tal que $|U_K(a)-\beta|<\eta$ para todo $K\ge K_0$. Tomamos de nuevo $K\ge K_0,N$. El lema [Lema 13.12.3](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-12-3) proporciona $n\ge K$ con
 

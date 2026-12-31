@@ -452,11 +452,9 @@ $$
 
 ∎
 
-> **Elección.** El único testigo nuevo aparece al aplicar, para un $q$ fijo perteneciente a la cortadura, la condición «sin máximo». No se selecciona simultáneamente un sucesor racional para cada $q$. El elemento de $F$ correspondiente a $x$ es el supremo único de un conjunto definido canónicamente.
+> **Elección.** Se obtiene un testigo local al aplicar, para un $q$ fijo perteneciente a la cortadura, la condición «sin máximo». No se selecciona simultáneamente un sucesor racional para cada $q$. El elemento de $F$ correspondiente a $x$ es el supremo único de un conjunto definido canónicamente.
 
-> **Nota fundacional.** La segunda inclusión es una frontera clásica real, no sólo una elección estilística de prueba. Una demostración positiva a partir de
-> $$ \jmath_{\mathbb Q}^{F}(q)<\sup A $$
-> necesitaría producir algún $a\in A$ con $\jmath_{\mathbb Q}^{F}(q)<a$. La completitud clásica garantiza el supremo, pero no incorpora ese testigo de aproximación desde abajo. La prueba actual evita esa extracción trabajando por contrapositiva; obtener el testigo directamente requeriría información positiva adicional sobre la completitud o una negación clásica de cuantificadores.
+> **Nota fundacional.** La última contraposición usa lógica clásica. También podemos probar directamente la segunda inclusión a partir de la totalidad del orden de $E$. Supongamos que $\jmath_{\mathbb Q}^{F}(q)<\sup A$. Si $x\le\jmath_{\mathbb Q}^{E}(q)$, entonces cada $r\in L_E(x)$ cumple $r<q$ y $\jmath_{\mathbb Q}^{F}(q)$ es cota superior de $A$, lo que contradice la desigualdad estricta. Queda descartada también la igualdad. Por totalidad, $\jmath_{\mathbb Q}^{E}(q)\le x$ y, por tanto, $\jmath_{\mathbb Q}^{E}(q)<x$. Esta deducción local evita extraer un elemento de $A$ por encima de la imagen de $q$.
 
 El teorema expresa el núcleo de la construcción. El elemento $\Psi_{E,F}(x)$ no se ha obtenido intentando copiar la codificación conjuntista de $x$; se ha reconstruido exclusivamente a partir de su posición racional. La completitud del cuerpo de llegada interviene exactamente una vez: garantiza que esa posición racional tiene una frontera interna.
 

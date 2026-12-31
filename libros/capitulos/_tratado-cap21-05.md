@@ -174,6 +174,8 @@ $$
 
 Esto vale para cualquier $\varepsilon>0$. Si $H\ne F+G$, tomar $\varepsilon=|H-(F+G)|/2>0$ da una contradicción. Queda probada (21.5.10). La igualdad integral es una conclusión, no una hipótesis introducida al construir la suma. $\square$
 
+Para dos pares auxiliares $(l,u)$ de $f$ y $(s,t)$ de $g$, se reúnen los cortes y se conservan las alturas al subdividir. Sumando las dos cotas inferiores y las dos superiores en cada celda se obtiene para $f+g$ el par auxiliar $(l+s,u+t)$, aun si las listas iniciales eran distintas.
+
 ### Lema 21.5.5 — Efecto exacto de un escalar sobre las cotas y las sumas {#ta-i-21-5-5}
 
 Sean $f:I\to\mathbb R$ acotada, $\lambda\in\mathbb R$, $J\subseteq I$ no vacío y $P$ una partición. Si $\lambda\ge0$, entonces
@@ -188,7 +190,7 @@ $$
 \tag{21.5.12}
 $$
 
-Si $\lambda<0$, se intercambian el mínimo y el máximo:
+Si $\lambda<0$, se intercambian el ínfimo y el supremo:
 
 $$
 \boxed{m(\lambda f,J)=\lambda M(f,J),\quad M(\lambda f,J)=\lambda m(f,J),}
@@ -257,6 +259,8 @@ $$
 **Demostración.**
 
 Por [Teorema 21.5.6](tratado-de-analisis-capitulo-21-integral-de-riemann.md#ta-i-21-5-6), las funciones $\alpha f$ y $\beta g$ son integrables y sus integrales valen $\alpha\int_a^b f$ y $\beta\int_a^b g$. Aplicamos [Teorema 21.5.4](tratado-de-analisis-capitulo-21-integral-de-riemann.md#ta-i-21-5-4) a su suma. El tipado de la combinación puntual procede de [Proposición 16.3.2](tratado-de-analisis-capitulo-16-limites-de-funciones.md#ta-i-16-3-2); no hay una suma formal de funciones con dominios diferentes. La sustitución de las dos identidades demuestra (21.5.17). $\square$
+
+En particular, con $\alpha=1$ y $\beta=-1$ se obtiene la integrabilidad de $f-g$ y la igualdad $\int_a^b(f-g)=\int_a^b f-\int_a^b g$.
 
 ### Corolario 21.5.8 — Positividad y estimaciones por cotas constantes {#ta-i-21-5-8}
 

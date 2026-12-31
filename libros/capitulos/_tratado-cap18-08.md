@@ -46,7 +46,7 @@ $$
 
 Aquí las preimágenes se calculan respecto de la función $h:E\to\mathbb R$. Por el criterio global de continuidad [Teorema 17.3.4](tratado-de-analisis-capitulo-17-continuidad.md#ta-i-17-3-4), $P$ y $Q$ son abiertos relativos a $E$. No afirmamos que sean abiertos de toda la recta.
 
-Son disjuntos: un $x$ común produciría $h(x)\in A\cap B=\varnothing$. Cubren $E$: para cualquier $x\in E$ tenemos $h(x)\in H=A\cup B$, luego $x\in P\cup Q$. Finalmente, ambos son no vacíos. En efecto, $A\ne\varnothing$ proporciona un único $y_A\in A\subseteq H$ y, por la definición de imagen, un $x_A\in E$ con $h(x_A)=y_A$, por lo que $x_A\in P$. Del mismo modo, $B\ne\varnothing$ proporciona un $x_B\in Q$. Sólo se necesitan dos testigos concretos de fibras, no una función $y\mapsto x_y$ definida sobre $H$.
+Son disjuntos: un $x$ común produciría $h(x)\in A\cap B=\varnothing$. Cubren $E$: para cualquier $x\in E$ tenemos $h(x)\in H=A\cup B$, luego $x\in P\cup Q$. Finalmente, ambos son no vacíos. En efecto, $A\ne\varnothing$ proporciona un punto $y_A\in A\subseteq H$ y, por la definición de imagen, un $x_A\in E$ con $h(x_A)=y_A$, por lo que $x_A\in P$. Del mismo modo, $B\ne\varnothing$ proporciona un $x_B\in Q$. Sólo se necesitan dos testigos concretos de fibras, no una función $y\mapsto x_y$ definida sobre $H$.
 
 Así $P,Q$ satisfacen todas las condiciones de una separación de $E$, contradiciendo su conexidad. La supuesta separación de $H$ es imposible; $f[E]$ es conexo. $\square$
 
@@ -60,7 +60,7 @@ Sea $f:D\to\mathbb R$ continua en $D$ y sea $I\subseteq D$ un intervalo, en el s
 
 Por [Corolario 18.7.6](tratado-de-analisis-capitulo-18-compacidad-y-conexidad-en-la-recta.md#ta-i-18-7-6), el intervalo $I$ es conexo. El Teorema 18.8.1, aplicado a $f$ e $I\subseteq D$, afirma que $f[I]$ es conexo. La otra dirección de [Corolario 18.7.6](tratado-de-analisis-capitulo-18-compacidad-y-conexidad-en-la-recta.md#ta-i-18-7-6) establece que $f[I]$ es intervalo. La imagen existe por [Definición 0.6.9](tratado-de-analisis-capitulo-0-fundamento-logico-y-conjuntista.md#ta-imagen-preimagen) y se entiende como subconjunto de $\mathbb R$; no se modifican los tipos de $f$. Si $I=\varnothing$, su imagen es vacía; si $I$ es singleton, su imagen es singleton, y ambos satisfacen la definición de intervalo. $\square$
 
-**Precisión sobre la dirección de la implicación.** La preimagen de un conjunto conexo no tiene por qué ser conexa, aunque la función y su dominio lo sean. Por ejemplo, sea $p:[-2,2]\to\mathbb R$, $p(x)=x^2$, restricción de una función polinomial continua por §17.5. Entonces $\{1\}$ es conexo, mientras que
+**Precisión sobre la dirección de la implicación.** La preimagen de un conjunto conexo no tiene por qué ser conexa, aunque la función sea continua y su dominio sea conexo. Por ejemplo, sea $p:[-2,2]\to\mathbb R$, $p(x)=x^2$, restricción de una función polinomial continua por §17.5. Entonces $\{1\}$ es conexo, mientras que
 
 $$
 p^{-1}[\{1\}]=\{-1,1\}
@@ -68,6 +68,6 @@ $$
 
 no es intervalo y, por [Corolario 18.7.6](tratado-de-analisis-capitulo-18-compacidad-y-conexidad-en-la-recta.md#ta-i-18-7-6), no es conexo. No invertiremos indebidamente el teorema de preservación.
 
-Si el dominio es $[a,b]$, la compacidad nos da dos valores extremos y la conexidad nos da todos los valores comprendidos entre ellos. Podemos aplicar el mismo argumento al intervalo que une dos puntos cualesquiera del dominio original, siempre que esté contenido en él.
+Si el dominio es $[a,b]$ con $a\le b$, la compacidad y la continuidad nos dan un mínimo y un máximo y la conexidad nos da todos los valores comprendidos entre ellos. Podemos aplicar el mismo argumento al intervalo que une dos puntos cualesquiera del dominio original, siempre que esté contenido en él.
 
 [Demostraciones de §18.8 en Lean](https://github.com/lachenmann/tratado-analisis-lean/blob/main/docs/pruebas/C18.md#s18-8)

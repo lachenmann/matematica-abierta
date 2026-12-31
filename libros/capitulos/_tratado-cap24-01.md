@@ -97,7 +97,7 @@ La segunda igualdad se entiende como convergencia de la serie numérica en el pu
 
 **Demostración.**
 
-Al evaluar en $x=c$, tenemos $x-c=0$. La cláusula inicial de las potencias da $0^0=1$; por tanto, el término de índice cero es $a_0$, y no cero ni una expresión indefinida. Para $n\ge1$, la recursión de potencias da $0^n=0$, lo que se verifica por inducción a partir de $0^1=0^0\cdot0=0$. En consecuencia,
+Al evaluar en $x=c$, tenemos $x-c=0$. La cláusula inicial de las potencias da $0^0=1$. Por tanto, el término de índice cero vale $a_0\cdot 1=a_0$, incluso cuando $a_0=0$. Para $n\ge1$, la recursión de potencias da $0^n=0$, lo que se verifica por inducción a partir de $0^1=0^0\cdot0=0$. En consecuencia,
 
 $$
 p_0^{a,c}(c)=a_0,

@@ -435,7 +435,7 @@ $$
 \varepsilon.
 $$
 
-Por `TA-PRO-00176(5)`, esta última propiedad también vale eventualmente. Por definición de convergencia,
+Por `TA-PRO-00176(2)`, esta última propiedad también vale eventualmente. Por definición de convergencia,
 
 $$
 |x_n|\to|\alpha|.

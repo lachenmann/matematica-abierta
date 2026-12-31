@@ -1,6 +1,6 @@
 ## 18.6. Heine–Cantor: la compacidad uniformiza la continuidad {#sec-ta-18-6}
 
-En §17.6 distinguimos dos órdenes de cuantificadores: la continuidad puntual permite un radio diferente en cada centro, mientras que la continuidad uniforme exige un único radio para todos los pares de puntos del dominio. La compacidad permite pasar de la primera condición a la segunda. La dificultad fundacional consiste en que no podemos escoger sin más un radio para cada punto de un conjunto arbitrario. En lugar de postular una función de radios, reuniremos todos los pares centro-radio que satisfacen la condición local; esa familia existe mediante Separación y será una cubierta abierta indexada. La compacidad reducirá la familia a una cantidad finita de pares, cuyos radios sí tienen un mínimo positivo.
+En §17.6 distinguimos dos órdenes de cuantificadores: la continuidad puntual permite un radio diferente en cada centro, mientras que la continuidad uniforme exige, para cada tolerancia, un radio que sirva para todos los pares de puntos del dominio. La compacidad permite pasar de la primera condición a la segunda. La dificultad fundacional consiste en que no podemos escoger sin más un radio para cada punto de un conjunto arbitrario. En lugar de postular una función de radios, reuniremos todos los pares centro-radio que satisfacen la condición local; esa familia existe mediante Separación y será una cubierta abierta indexada. Si el dominio no es vacío, la compacidad proporcionará una subcubierta finita no vacía cuyos radios tendrán un mínimo positivo.
 
 ### Teorema 18.6.1 — Heine–Cantor en la recta {#ta-i-18-6-1}
 
@@ -49,7 +49,7 @@ $$
 
 Se ha demostrado $\forall a\in K\ \exists r>0$ en una relación ya definida; no se ha convertido esta afirmación en una función global que seleccione radios. Además, como $K\ne\varnothing$, toda subcubierta de $K$ debe tener algún índice.
 
-**4. Finitud y mínimo positivo.** Por compacidad ([Definición 18.1.4](tratado-de-analisis-capitulo-18-compacidad-y-conexidad-en-la-recta.md#ta-i-18-1-4)), existe un solo subconjunto finito $J\subseteq I_\varepsilon$ tal que
+**4. Finitud y mínimo positivo.** Por compacidad ([Definición 18.1.4](tratado-de-analisis-capitulo-18-compacidad-y-conexidad-en-la-recta.md#ta-i-18-1-4)), existe un subconjunto finito $J\subseteq I_\varepsilon$ tal que
 
 $$
 K\subseteq\bigcup_{i\in J}U_i.

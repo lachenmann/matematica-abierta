@@ -138,7 +138,7 @@ $$
 
 Hemos verificado la condición de recíprocos positivos arbitrariamente pequeños. Por la implicación recíproca de [Proposición 4.4.2](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-arquimedianidad-reciprocos), $\mathbb R_C$ es arquimediano. ∎
 
-> **Elección.** Para una tolerancia $\varepsilon$ fija se usan un único racional $q$ y un único natural $n$, ambos como testigos locales de existencias previamente demostradas. No se define ninguna función de elección sobre las tolerancias.
+> **Elección.** Para una tolerancia $\varepsilon$ fija se usan un racional $q$ y un natural $n$, ambos como testigos locales de existencias previamente demostradas. No se define ninguna función de elección sobre las tolerancias.
 
 La arquimedianidad es la pieza que permite hacer cuantitativamente pequeña una bisección. Ahora fijaremos el mecanismo de bisección sin seleccionar puntos del conjunto en cada etapa.
 

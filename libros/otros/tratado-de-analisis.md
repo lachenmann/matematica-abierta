@@ -81,7 +81,7 @@ Edición A4 en blanco y negro, compuesta en Palatino, Optima y Euler.
 
 [Concordancia con Lean](tratado-de-analisis-concordancia.zip){download="tratado-de-analisis-concordancia.zip"}
 
-La descarga incluye el índice en ambos sentidos y el lector *Demostraciones.html*. Abra el lector para comparar cada una de las 830 demostraciones con las declaraciones de Lean, sus hipótesis y sus pruebas. Las notas sobre los pasos auxiliares se leen en los capítulos correspondientes.
+La descarga incluye el índice en ambos sentidos y el lector *Demostraciones.html*. Abra el lector para comparar cada una de las 830 demostraciones con las declaraciones de Lean, sus hipótesis y sus pruebas. Cada ficha incluye el dictamen de la revisión matemática asistida por agentes. Lean verifica las pruebas formales. El dictamen explica la relación con el argumento en español.
 
 [Formalización y verificación en PowerShell](https://github.com/lachenmann/tratado-analisis-lean)
 

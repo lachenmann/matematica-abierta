@@ -181,7 +181,7 @@ $$
 
 El caso $0_Cx=0_C$ es análogo. ∎
 
-> **Elección.** Para el elemento fijo $x$ se utiliza un único representante local $a$, cuya existencia proporciona el cociente. No se selecciona una familia de representantes para todos los elementos de $\mathbb R_C$.
+> **Elección.** Para el elemento fijo $x$ se utiliza un representante local $a$, cuya existencia proporciona el cociente. No se selecciona una familia de representantes para todos los elementos de $\mathbb R_C$.
 
 ### Proposición 9.6.3 — El opuesto término a término preserva Cauchy y respeta $\sim_C$ {#ta-i-9-6-3}
 

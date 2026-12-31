@@ -63,7 +63,7 @@ $$
 
 En efecto, negamos sucesivamente $\forall\varepsilon$, $\exists\delta$ y la implicación universal; la negación de $|f(x)-L|<\varepsilon_0$ es $|f(x)-L|\ge\varepsilon_0$ en el orden total real. Dado ese $\varepsilon_0$, cada $\eta_n$ es positivo, por lo que basta instanciar $\delta=\eta_n$ para concluir $E_n\ne\varnothing$.
 
-Inversamente, supongamos que un $\varepsilon_0>0$ hace no vacíos todos los $E_n$. Fijado cualquier $\delta>0$, [Lema 15.8.1](tratado-de-analisis-capitulo-15-topologia-de-la-recta-real.md#ta-i-15-8-1) proporciona $n$ con $0<\eta_n<\delta$. La no vaciedad de este único $E_n$ entrega un $x\in D$ tal que
+Inversamente, supongamos que un $\varepsilon_0>0$ hace no vacíos todos los $E_n$. Fijado cualquier $\delta>0$, [Lema 15.8.1](tratado-de-analisis-capitulo-15-topologia-de-la-recta-real.md#ta-i-15-8-1) proporciona $n$ con $0<\eta_n<\delta$. Para el índice fijado, la no vaciedad de $E_n$ proporciona un $x\in D$ tal que
 
 $$
 0<|x-a|<\eta_n<\delta,

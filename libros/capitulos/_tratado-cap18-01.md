@@ -18,7 +18,7 @@ Sean $F,G$ conjuntos finitos, $H\subseteq F$ y $z$ un conjunto cualquiera. Enton
 
 **Demostración.**
 
-**Adjunción de un punto.** Sea $e:n\to F$ una biyección, cuya existencia constituye un único dato fijado. Si $z\in F$, entonces $F\cup\{z\}=F$. Si $z\notin F$, definimos $e':n+1\to F\cup\{z\}$ conservando $e'(k)=e(k)$ para $k\in n$ y poniendo $e'(n)=z$. El grafo se obtiene añadiendo a $G_e$ el par $\langle n,z\rangle$; es funcional, inyectivo y sobreyectivo porque $n\notin n$ y $z\notin F$. En ambos casos el conjunto resultante es finito.
+**Adjunción de un punto.** Sea $e:n\to F$ una biyección, que fijamos para este conjunto finito. Si $z\in F$, entonces $F\cup\{z\}=F$. Si $z\notin F$, definimos $e':n+1\to F\cup\{z\}$ conservando $e'(k)=e(k)$ para $k\in n$ y poniendo $e'(n)=z$. El grafo se obtiene añadiendo a $G_e$ el par $\langle n,z\rangle$; es funcional, inyectivo y sobreyectivo porque $n\notin n$ y $z\notin F$. En ambos casos el conjunto resultante es finito.
 
 **Herencia.** Probemos por inducción en $n$ que, para toda biyección $e:n\to F$ y todo $H\subseteq F$, el conjunto $H$ es finito. Si $n=0$, también $F=H=\varnothing$, y sirve la biyección vacía. Para el paso, dada $e:n+1\to F$, su restricción a $n$ es una biyección sobre $F':=e[n]$. Por la hipótesis inductiva, $H':=H\cap F'$ es finito. Si $e(n)\in H$, entonces $H=H'\cup\{e(n)\}$, finito por la adjunción ya probada; si $e(n)\notin H$, entonces $H=H'$. La inducción de [Teorema 1.1.10](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-principio-induccion) concluye el resultado para todo $n$ y, por tanto, para todo $F$ finito.
 
@@ -71,7 +71,7 @@ El conjunto vacío es compacto. Para todo $a\in\mathbb R$, el conjunto $\{a\}$ e
 
 Fijemos una cubierta abierta $U:I\to\mathcal P(\mathbb R)$ de $\varnothing$. El subconjunto $J=\varnothing\subseteq I$ es finito por [Definición 18.1.1](tratado-de-analisis-capitulo-18-compacidad-y-conexidad-en-la-recta.md#ta-i-18-1-1) y cumple $\varnothing\subseteq\bigcup_{i\in J}U_i=\varnothing$. Así, $\varnothing$ es compacto, también cuando la cubierta tiene índice vacío.
 
-Fijemos ahora $a\in\mathbb R$ y una cubierta abierta $U$ de $\{a\}$. La inclusión $a\in\bigcup_{i\in I}U_i$ suministra un índice $i_0\in I$ con $a\in U_{i_0}$. El conjunto $J=\{i_0\}$ es finito porque la función de dominio $1$ que envía $0$ a $i_0$ es biyectiva sobre él; además $\{a\}\subseteq U_{i_0}=\bigcup_{i\in J}U_i$. Como la cubierta inicial era arbitraria, el singleton es compacto. Se eligió un índice para una única cubierta de un único punto, no una familia simultánea de índices. ∎
+Fijemos ahora $a\in\mathbb R$ y una cubierta abierta $U$ de $\{a\}$. La inclusión $a\in\bigcup_{i\in I}U_i$ suministra un índice $i_0\in I$ con $a\in U_{i_0}$. El conjunto $J=\{i_0\}$ es finito porque la función de dominio $1$ que envía $0$ a $i_0$ es biyectiva sobre él; además $\{a\}\subseteq U_{i_0}=\bigcup_{i\in J}U_i$. Como la cubierta inicial era arbitraria, el singleton es compacto. Basta fijar un índice para la cubierta dada del singleton. ∎
 
 ### Proposición 18.1.6 — La unión de dos compactos es compacta {#ta-i-18-1-6}
 
@@ -83,7 +83,7 @@ Sea $U:I\to\mathcal P(\mathbb R)$ una cubierta abierta de $K\cup L$. Como $K\sub
 
 ### Corolario 18.1.7 — Todo conjunto finito de reales es compacto {#ta-i-18-1-7}
 
-Todo subconjunto finito $F\subseteq\mathbb R$ es compacto. En particular, una unión finita de compactos es compacta.
+Todo subconjunto finito $F\subseteq\mathbb R$ es compacto. Más generalmente, una unión finita de compactos es compacta.
 
 **Demostración.**
 

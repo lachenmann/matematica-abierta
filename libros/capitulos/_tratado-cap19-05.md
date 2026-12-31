@@ -77,7 +77,7 @@ q_{u,a}(x)
 \end{aligned}
 $$
 
-Restando el valor candidato $-L/M^2$, se obtiene, otra vez sólo para los puntos perforados del dominio efectivo,
+Restando el valor candidato $-L/M^2$, obtenemos, para $x\in D_g$ con $0<|x-a|<r$,
 
 $$
 \left|q_{u,a}(x)+\frac{L}{M^2}\right|

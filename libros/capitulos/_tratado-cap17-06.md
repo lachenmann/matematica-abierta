@@ -1,6 +1,6 @@
 ## 17.6. Continuidad uniforme: un radio común para todo el dominio {#sec-ta-17-6}
 
-La continuidad puntual de §17.1 comienza fijando un centro $a$; sólo después se obtiene un radio, que puede cambiar si se cambia el centro. Para controlar una función sobre todo su dominio necesitaremos invertir ese orden: dada una tolerancia de salida, buscaremos un único radio que sirva para cualquier par de argumentos. No supondremos que el dominio es un intervalo, cerrado, acotado ni siquiera no vacío. El resultado que permite extraer uniformidad de continuidad sobre un compacto —Heine–Cantor— pertenece al Capítulo 18, donde se construirá la compacidad.
+La continuidad puntual de §17.1 comienza fijando un centro $a$; sólo después se obtiene un radio, que puede cambiar si se cambia el centro. Para controlar una función sobre todo su dominio necesitaremos invertir ese orden: dada una tolerancia de salida, buscaremos un radio común a todos los pares de argumentos. No supondremos que el dominio es un intervalo, cerrado, acotado ni siquiera no vacío. El resultado que permite extraer uniformidad de continuidad sobre un compacto —Heine–Cantor— pertenece al Capítulo 18, donde se construirá la compacidad.
 
 ### Definición 17.6.1 — Continuidad uniforme relativa a un dominio {#ta-i-17-6-1}
 
@@ -21,7 +21,7 @@ Si $f:D\to\mathbb R$ es uniformemente continua, entonces es continua en cada $a\
 
 **Demostración.**
 
-Fijemos $a\in D$ y $\varepsilon>0$. Sea $\delta>0$ el radio uniforme. Si $x\in D$ y $|x-a|<\delta$, aplicamos la implicación a la pareja $(x,a)$ y obtenemos $|f(x)-f(a)|<\varepsilon$. Esto es exactamente continuidad en $a$. Si $A\subseteq D$, las parejas de $A\times A$ están también en $D\times D$, de modo que el mismo radio uniforme acredita la condición para la restricción, cuyo grafo y codominio se conservan conforme a §0.6 y §17.4. Cuando $D$ o $A$ es vacío no hay centros ni parejas que verificar. ∎
+Fijemos $a\in D$ y $\varepsilon>0$. Sea $\delta>0$ el radio uniforme. Si $x\in D$ y $|x-a|<\delta$, aplicamos la implicación a la pareja $(x,a)$ y obtenemos $|f(x)-f(a)|<\varepsilon$. Esto es exactamente continuidad en $a$. Si $A\subseteq D$, las parejas de $A\times A$ están también en $D\times D$, de modo que el mismo radio uniforme acredita la condición para la restricción, que conserva el codominio y tiene por grafo la parte del grafo original contenida en $A\times\mathbb R$, conforme a §0.6 y §17.4. Cuando $D$ o $A$ es vacío no hay centros ni parejas que verificar. ∎
 
 Se siguen otras tres consecuencias. La función es secuencialmente continua en cada punto. Las preimágenes de abiertos son abiertas en el dominio y las de cerrados son cerradas en él. Para la tercera afirmación se pasa a complementos mediante el criterio clásico de cerradura. De ahí el tercero excluido en la formulación conjunta de Lean.
 
@@ -114,7 +114,7 @@ Entonces $h$ es uniformemente continua en $T$. Si $f[D]\subseteq E$, esta conclu
 
 **Demostración.**
 
-La construcción tipada del dominio y del grafo de $h$ es la de [Teorema 17.4.5](tratado-de-analisis-capitulo-17-continuidad.md#ta-i-17-4-5): $T$ existe por Separación y $f_T$ conserva el grafo restringido de $f$, pero declara codominio $E$. Fijemos $\varepsilon>0$. La uniformidad de $g$ proporciona $\eta>0$ tal que, para todos $u,v\in E$, $|u-v|<\eta$ implica $|g(u)-g(v)|<\varepsilon$. La uniformidad de $f$ para esa única tolerancia $\eta$ proporciona $\delta>0$ con
+La construcción tipada del dominio y del grafo de $h$ es la de [Teorema 17.4.5](tratado-de-analisis-capitulo-17-continuidad.md#ta-i-17-4-5): $T$ existe por Separación y $f_T$ conserva el grafo restringido de $f$, pero declara codominio $E$. Fijemos $\varepsilon>0$. La uniformidad de $g$ proporciona $\eta>0$ tal que, para todos $u,v\in E$, $|u-v|<\eta$ implica $|g(u)-g(v)|<\varepsilon$. La uniformidad de $f$ para la tolerancia $\eta$ así fijada proporciona $\delta>0$ con
 
 $$
 \forall x,y\in D:\quad |x-y|<\delta\Longrightarrow|f(x)-f(y)|<\eta.

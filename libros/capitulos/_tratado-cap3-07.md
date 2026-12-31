@@ -44,7 +44,7 @@ $$
 0_{\mathbb Z}<\iota(n).
 $$
 
-En particular, al tomar $n=1$ obtenemos $0_{\mathbb Z}<1_{\mathbb Z}$.
+Este argumento de positividad solo usa que el índice es un natural no nulo. Aplicado a $1$, da $0_{\mathbb Z}<1_{\mathbb Z}$.
 
 Si $b=\iota(n)$, la escritura inicial sirve. Si $b=-\iota(n)$, tomamos los opuestos de ambos términos. Por distributividad y conmutatividad,
 

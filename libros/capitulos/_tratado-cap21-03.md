@@ -38,6 +38,12 @@ $$
 
 La comparación cruzada [Corolario 21.2.9](tratado-de-analisis-capitulo-21-integral-de-riemann.md#ta-i-21-2-9), aplicada primero a $P,P_0$ y después a $P_0,Q$, da $L(f,P)\le U(f,P_0)$ y $L(f,P_0)\le U(f,Q)$. De aquí se obtiene exactamente (21.3.2). El primer par de extremos acota toda $\mathcal L_f$ y el segundo toda $\mathcal U_f$, en ambos sentidos. No se ha aplicado todavía la propiedad del supremo o del ínfimo. $\square$
 
+También se pueden usar rectángulos cuyas alturas sean cualesquiera cotas inferior y superior en cada celda. Se suman sus áreas con signo al concatenar segmentos contiguos. Una celda de anchura cero aporta cero a ambas sumas, de modo que podemos eliminar los nodos repetidos. Si $a<b$, queda una partición estricta $P$. Al sustituir las cotas por el ínfimo y el supremo de cada imagen obtenemos, para el par auxiliar $(l,u)$ de sumas iniciales,
+$$
+l\le L(f,P)\le U(f,P)\le u.
+$$
+Recíprocamente, las sumas de Darboux son un caso particular de esas sumas auxiliares. Ambas familias tienen, por tanto, el mismo supremo de las inferiores y el mismo ínfimo de las superiores. Si $a=b$, todos los rectángulos tienen anchura cero y los dos extremos de orden son cero.
+
 ### Definición 21.3.3 — Integrales inferior y superior de Darboux {#ta-i-21-3-3}
 
 Sean $f:[a,b]\to\mathbb R$ acotada y $a<b$. La proposición anterior garantiza que los dos conjuntos de (21.3.1) son no vacíos y están acotados. Por la propiedad del supremo del cuerpo ordenado completo $\mathbb R$ ([Definición 4.6.1](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-propiedad-supremo-cuerpo-completo), [Teorema 12.8.1](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-8-1)) y por la propiedad del ínfimo deducida en [Proposición 4.6.2](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-supremo-implica-infimo), existen únicos números reales que definimos como
@@ -127,6 +133,8 @@ $$
 $$
 
 de donde se sigue (21.3.6). La existencia de $P$ y $Q$ para una precisión fijada y la construcción de un refinamiento finito no constituyen una instancia de elección numerable. No se afirma que $D_f=0$: esa cuestión pertenece a la sección siguiente. $\square$
+
+Para ajustar dos pares auxiliares se reúnen los cortes de ambas listas. Al subdividir una celda se pueden conservar sus alturas sin cambiar las sumas. En cada nueva celda tomamos la mayor de las dos cotas inferiores y la menor de las superiores. Siguen siendo cotas válidas y el nuevo par queda dentro de los dos anteriores.
 
 **Ejemplo de control.** Si $f(t)=c$ en todo $[a,b]$, §21.2 mostró que $L(f,P)=U(f,P)=c(b-a)$ para cada partición. Ambos conjuntos de (21.3.1) son entonces el singleton $\{c(b-a)\}$ y, por (21.3.3), las dos integrales extremas valen $c(b-a)$. Esto sólo utiliza las definiciones disponibles; la futura expresión de integral sin barras todavía no está habilitada.
 

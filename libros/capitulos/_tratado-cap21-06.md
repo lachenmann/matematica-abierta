@@ -72,6 +72,8 @@ Sea $j$ el índice único de $c$ en $P=\langle n,p\rangle$ y $j+s=n$ como en el 
 
 La identidad de suma finita por bloques [Proposición 14.2.2](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-2-2) permite entonces separar los $n=j+s$ sumandos de $L(f,P)$ en los primeros $j$ y los siguientes $s$; ambos bloques contienen al menos un término. Esto demuestra (21.6.4), y el mismo cálculo con supremos demuestra (21.6.5). Restar las identidades da (21.6.6). La no negatividad de cada brecha procede de [Proposición 21.2.5](tratado-de-analisis-capitulo-21-integral-de-riemann.md#ta-i-21-2-5), pues las restricciones están acotadas y sus intervalos no son degenerados. Finalmente, toda concatenación contiene $c$ como nodo y tiene como partes las particiones de partida ([Lema 21.6.1](tratado-de-analisis-capitulo-21-integral-de-riemann.md#ta-i-21-6-1)); por eso las mismas igualdades se aplican a ella. $\square$
 
+Para las sumas auxiliares se puede cortar incluso dentro de una celda. Si conservamos las dos alturas originales a ambos lados del corte, cada área se descompone exactamente por distributividad. El argumento incluye un corte en un extremo, donde una de las anchuras es cero.
+
 **Punto de control.** Un corte que no sea nodo de una partición puede atravesar uno de sus subintervalos; no afirmamos para esa partición las identidades (21.6.4)–(21.6.5). Primero se inserta $c$, usando [Lema 21.1.4](tratado-de-analisis-capitulo-21-integral-de-riemann.md#ta-i-21-1-4), y la monotonía de las sumas bajo refinamiento controla el cambio. Esta precisión evitará cualquier uso ilegítimo de la aditividad antes de demostrarla.
 
 ### Teorema 21.6.3 — Integrabilidad y restricciones a los dos lados de un punto interior {#ta-i-21-6-3}
@@ -104,6 +106,8 @@ $$
 $$
 
 La función $f$ ya era acotada; el criterio de Darboux aplicado al intervalo completo demuestra su integrabilidad. Sólo se utilizaron dos testigos finitos para cada $\varepsilon$, no una familia numerable de elecciones. $\square$
+
+Más generalmente, restringir el dominio de una función a un conjunto que todavía contiene el segmento de integración deja intactas todas las imágenes de las celdas y, por tanto, la integral. Para integrar sobre $[u,v]$ con $a<u<v<b$, basta cortar primero en $u$ y después en $v$ la parte derecha. Si alguno coincide con un extremo se omite el corte correspondiente. El caso $u=v$ queda cubierto por la convención de 21.6.5.
 
 ### Teorema 21.6.4 — Aditividad de la integral en un punto interior {#ta-i-21-6-4}
 
@@ -187,6 +191,8 @@ $$
 $$
 
 Aplicamos la hipótesis inductiva a la primera restricción y a la lista $x_0<\cdots<x_n$. La restricción de esta función a cada $[x_i,x_{i+1}]$ coincide, por igualdad de grafos y codominio $\mathbb R$, con la restricción de $f$ al mismo subintervalo. Sustituimos en la identidad anterior y anexamos el último sumando por la regla recursiva de la suma finita [Proposición 14.2.2](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-2-2). Esto prueba la fórmula para $n+1$. Los extremos $x_i$ son los de la lista suministrada; no se elige una partición nueva para cada subintervalo. $\square$
+
+La inducción funciona asimismo en sentido inverso. Si conocemos en cada celda la integral $J_i$ de la restricción, podemos unir las celdas sucesivamente mediante 21.6.3 y 21.6.4. En cada paso se conserva la integrabilidad y se añade el valor de la celda incorporada. Así se obtiene la integral de todo el segmento con valor $\sum_{i=0}^{n-1}J_i$.
 
 La aditividad se extiende a las subdivisiones finitas y admite trozos reducidos a un punto. Seguimos escribiendo los límites de integración en orden creciente o igual. Busquemos ahora una partición que haga pequeña la brecha de Darboux de una función continua.
 

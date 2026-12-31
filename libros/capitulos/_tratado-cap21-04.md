@@ -70,6 +70,8 @@ $$
 
 **(3 $\Rightarrow$ 2).** Basta tomar $Q=P$, pues la relación de refinamiento es reflexiva ([Definición 21.1.3](tratado-de-analisis-capitulo-21-integral-de-riemann.md#ta-i-21-1-3)). Quedan demostradas las tres equivalencias. $\square$
 
+Equivalentemente, existe un valor $J$ que, para cada $\varepsilon>0$, queda encerrado entre dos sumas auxiliares de diferencia menor que $\varepsilon$. En efecto, si las integrales extremas coinciden, su valor común está entre las sumas de cualquier partición y podemos usar (2). En sentido inverso, el ajuste a ínfimos y supremos de 21.3.2 solo reduce la brecha, así que se cumple (2). El valor común de las integrales extremas y $J$ pertenecen entonces a los mismos intervalos de longitud arbitrariamente pequeña y coinciden.
+
 **Lectura de los cuantificadores.** El criterio no dice que toda partición tenga brecha pequeña. Afirma que, para cada precisión, se puede encontrar una partición suficientemente adecuada; a partir de ella, ninguna inserción ulterior de nodos empeora la estimación. La condición de acotación de $f$ forma parte de la hipótesis de todo el teorema.
 
 ### Definición 21.4.3 — Valor de la integral de Riemann–Darboux {#ta-i-21-4-3}
@@ -170,6 +172,8 @@ J-\varepsilon<L(f,P)\le I_f\le U(f,P)<J+\varepsilon,
 $$
 
 de modo que $|I_f-J|<\varepsilon$. Si $I_f\ne J$, la tolerancia positiva $\varepsilon:=|I_f-J|/2$ contradice esta última desigualdad. Luego $J=I_f$. Cualquier otro real con la misma propiedad coincide igualmente con $I_f$ y, por consiguiente, con $J$. No fue necesaria una selección simultánea de particiones para todos los valores de $\varepsilon$. $\square$
+
+De hecho, si la integral existe, basta que $J$ pertenezca a todos los intervalos determinados por los pares auxiliares. Tanto $J$ como la integral pertenecen en particular a los encierros de anchura menor que $\varepsilon$ del criterio anterior, de modo que su distancia es cero.
 
 **Primer ejemplo, ahora legítimamente integral.** Para la función constante $f(t)=c$, §21.2 probó que toda partición verifica $L(f,P)=U(f,P)=c(b-a)$. Por el criterio de Darboux, $f$ es integrable y
 

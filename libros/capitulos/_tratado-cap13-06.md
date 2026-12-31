@@ -369,7 +369,7 @@ $$
 x_n<0
 $$
 
-vale eventualmente. Todo término estrictamente negativo es distinto de cero; por estabilidad de la eventualidad bajo implicación, `TA-PRO-00176(5)`, se sigue que
+vale eventualmente. Todo término estrictamente negativo es distinto de cero; por estabilidad de la eventualidad bajo implicación, `TA-PRO-00176(2)`, se sigue que
 
 $$
 x_n\ne0
@@ -453,7 +453,7 @@ $$
 y_n\le z_n.
 $$
 
-Aplicando repetidamente `TA-PRO-00176(3)`, existe un único tramo final en el que las cuatro desigualdades valen simultáneamente. En todo índice de ese tramo,
+Aplicando repetidamente `TA-PRO-00176(3)`, existe un tramo final común en el que las cuatro desigualdades valen simultáneamente. En todo índice de ese tramo,
 
 $$
 \ell-\varepsilon
@@ -538,7 +538,7 @@ $$
 -x_n\le y_n\le x_n.
 $$
 
-La propiedad anterior vale eventualmente por `TA-PRO-00176(5)`.
+La propiedad anterior vale eventualmente por `TA-PRO-00176(2)`.
 
 De $x_n\to0$, la proposición [Proposición 13.5.2](tratado-de-analisis-capitulo-13-sucesiones-reales.md#ta-i-13-5-2) da
 

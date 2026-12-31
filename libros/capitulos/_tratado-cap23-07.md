@@ -64,7 +64,7 @@ $$
 
 Los términos de magnitudes son no negativos y, por (23.7.2), $0\le|S_m(x)-S_n(x)|\le T_m(x)-T_n(x)<\varepsilon$. El mismo $N$ verifica el criterio [Teorema 23.6.4](tratado-de-analisis-capitulo-23-sucesiones-y-series-de-funciones.md#ta-i-23-6-4) para la serie original; ésta converge uniformemente. El caso vacío satisface ambas conclusiones por las definiciones de §23.6. $\square$
 
-**Advertencia.** Ni el teorema ni la definición identifican «absoluta en cada punto» con «absoluta uniforme». La primera afirmación aplica un resultado numérico para cada $x$; la segunda necesita además un único umbral para todos los puntos.
+**Advertencia.** Ni el teorema ni la definición identifican «absoluta en cada punto» con «absoluta uniforme». La primera afirmación aplica un resultado numérico para cada $x$; la segunda necesita además, para cada tolerancia, un umbral común a todos los puntos.
 
 ### Teorema 23.7.4 — Criterio $M$ de Weierstrass y estimación del resto {#ta-i-23-7-4}
 

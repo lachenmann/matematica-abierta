@@ -219,7 +219,7 @@ s_{2(k+1)+1}&=s_{2(k+1)}+a_{2k+3}=h_{k+1}-h_{k+1}=0.
 \end{aligned}
 $$
 
-Demostremos la convergencia de toda $s$, y no sólo de la subsucesión de índices impares. Dado $\varepsilon>0$, de $h_k\to0$ obtenemos un $K\in\mathbb N$ tal que $k\ge K$ implica $0<h_k<\varepsilon$. Tomemos el único umbral natural $N:=2K+1$. Si $n\ge N$, la dicotomía de paridad escribe $n=2k$ o $n=2k+1$. En el primer caso, $2k\ge2K+1$ excluye $k\le K$ por el crecimiento del producto y, por tanto, $k\ge K$; entonces $|s_n|=h_k<\varepsilon$. En el segundo caso, $2k+1\ge2K+1$ implica $k\ge K$ por cancelación y crecimiento, y $|s_n|=0<\varepsilon$. En ambos casos, $|s_n-0|<\varepsilon$ para todo $n\ge N$; así $s_n\to0$ y
+Demostremos la convergencia de toda $s$, y no sólo de la subsucesión de índices impares. Dado $\varepsilon>0$, de $h_k\to0$ obtenemos un $K\in\mathbb N$ tal que $k\ge K$ implica $0<h_k<\varepsilon$. Tomemos un umbral común para ambas paridades, $N:=2K+1$. Si $n\ge N$, la dicotomía de paridad escribe $n=2k$ o $n=2k+1$. En el primer caso, $2k\ge2K+1$ excluye $k\le K$ por el crecimiento del producto y, por tanto, $k\ge K$; entonces $|s_n|=h_k<\varepsilon$. En el segundo caso, $2k+1\ge2K+1$ implica $k\ge K$ por cancelación y crecimiento, y $|s_n|=0<\varepsilon$. En ambos casos, $|s_n-0|<\varepsilon$ para todo $n\ge N$; así $s_n\to0$ y
 
 $$
 \boxed{\sum_{n=0}^{\infty}a_n=0.}

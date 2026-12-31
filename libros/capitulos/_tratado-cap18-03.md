@@ -88,7 +88,7 @@ $$
 \qquad \delta\le r_y\quad(y\in J),
 $$
 
-la bola $B_\delta(x)$ resulta disjunta de todos los miembros $U_y$ que forman la subcubierta finita. En efecto, si existieran $z\in B_\delta(x)\cap U_y$ para algún $y\in J$, la desigualdad triangular daría
+la bola $B_\delta(x)$ resulta disjunta de todos los miembros $U_y$ que forman la subcubierta finita. En efecto, si existiera $z\in B_\delta(x)\cap U_y$ para algún $y\in J$, la desigualdad triangular daría
 
 $$
 |x-y|\le|x-z|+|z-y|
@@ -101,7 +101,7 @@ $$
 \boxed{B_\delta(x)\cap K=\varnothing.}
 $$
 
-El punto $x$ era arbitrario en el complemento; éste es abierto y $K$ es cerrado. Se ha utilizado una única subcubierta finita para cada $x$ fijado, dentro de una demostración existencial; no se ha formado una función que elija subcubiertas o radios para todos los puntos exteriores. $\square$
+El punto $x$ era arbitrario en el complemento; éste es abierto y $K$ es cerrado. Para el punto $x$ fijado ha bastado una subcubierta finita. No se ha formado una función que elija subcubiertas o radios para todos los puntos exteriores. $\square$
 
 **Sentido geométrico.** Fuera de un compacto, cada punto está separado de él por una bola entera. La distancia al conjunto no se ha definido ni se ha supuesto que alcance un mínimo; el margen positivo resulta sólo de una cubierta canónica y de la finitud de una subcubierta.
 
@@ -124,7 +124,7 @@ $$
 
 **Compacidad $\Rightarrow$ cerradura y acotación.** Si $K$ es compacto, [Proposición 18.3.2](tratado-de-analisis-capitulo-18-compacidad-y-conexidad-en-la-recta.md#ta-i-18-3-2) proporciona cotas reales inferior y superior, y [Proposición 18.3.3](tratado-de-analisis-capitulo-18-compacidad-y-conexidad-en-la-recta.md#ta-i-18-3-3) demuestra que $K$ es cerrado en $\mathbb R$. Ambas propiedades quedan acreditadas sin ninguna equivalencia secuencial.
 
-**Cerradura y acotación $\Rightarrow$ compacidad.** Supongamos que $K$ es cerrado y acotado. Si $K=\varnothing$, es compacto por [Proposición 18.1.5](tratado-de-analisis-capitulo-18-compacidad-y-conexidad-en-la-recta.md#ta-i-18-1-5). Si $K\ne\varnothing$, la acotación proporciona reales $a,b$ tales que $a\le x\le b$ para todo $x\in K$. Fijando un único $x_0\in K$, se sigue $a\le x_0\le b$ y, por tanto, $a\le b$. De aquí,
+**Cerradura y acotación $\Rightarrow$ compacidad.** Supongamos que $K$ es cerrado y acotado. Si $K=\varnothing$, es compacto por [Proposición 18.1.5](tratado-de-analisis-capitulo-18-compacidad-y-conexidad-en-la-recta.md#ta-i-18-1-5). Si $K\ne\varnothing$, la acotación proporciona reales $a,b$ tales que $a\le x\le b$ para todo $x\in K$. Fijando un punto $x_0\in K$, se sigue $a\le x_0\le b$ y, por tanto, $a\le b$. De aquí,
 
 $$
 K\subseteq[a,b],\qquad K=[a,b]\cap K.
@@ -134,7 +134,7 @@ Por [Teorema 18.2.1](tratado-de-analisis-capitulo-18-compacidad-y-conexidad-en-l
 
 Se han demostrado ambas direcciones y los casos vacíos. El nombre *Heine–Borel* designa aquí esta caracterización obtenida como teorema, no una nueva definición de compacidad. $\square$
 
-**Consecuencias para la lectura.** El intervalo abierto $(0,1)$ es acotado pero no cerrado y, por este teorema, no es compacto; $\mathbb R$ es cerrado pero no acotado y tampoco es compacto. Un conjunto cerrado y acotado de la recta puede estar formado por varias piezas y no necesita ser un intervalo: la compacidad no implica conexidad. Estos contrastes no introducen ningún resultado de conexidad antes de su definición.
+**Consecuencias para la lectura.** El intervalo abierto $(0,1)$ es acotado pero no cerrado y, por este teorema, no es compacto; $\mathbb R$ es cerrado pero no acotado y tampoco es compacto. El mismo argumento vale para cualquier intervalo abierto $(a,b)$ con $a<b$. Por otra parte, el conjunto $\{a,b\}$ es compacto y omite todos los puntos de $(a,b)$. En §18.7 veremos por qué este ejemplo muestra que la compacidad no implica conexidad.
 
 La caracterización de Heine–Borel permite reconocer un compacto mirando sus cotas y sus puntos adherentes. Veamos ahora qué ocurre cuando elegimos en él los términos de una sucesión.
 

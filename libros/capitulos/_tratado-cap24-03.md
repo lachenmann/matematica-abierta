@@ -20,7 +20,7 @@ La serie de potencias converge absolutamente en $c+R$ si y sólo si converge abs
 
 **Demostración.**
 
-Por las evaluaciones tipadas de [Proposición 24.1.2](tratado-de-analisis-capitulo-24-series-de-potencias.md#ta-i-24-1-2), los términos en el extremo derecho son $a_n((c+R)-c)^n=a_nR^n=b_n$. En el izquierdo son $a_n(-R)^n=(-1)^na_nR^n=(-1)^nb_n$. La segunda identidad se demuestra por inducción sobre $n$ usando $(-R)=(-1)R$, la recursión de potencias y las leyes del cuerpo; para $n=0$ ambos miembros valen $1$. Las equivalencias (24.3.1)–(24.3.2) siguen exactamente de [Definición 24.1.3](tratado-de-analisis-capitulo-24-series-de-potencias.md#ta-i-24-1-3) y [Definición 14.1.4](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-1-4).
+Por las evaluaciones tipadas de [Proposición 24.1.2](tratado-de-analisis-capitulo-24-series-de-potencias.md#ta-i-24-1-2), los términos en el extremo derecho son $a_n((c+R)-c)^n=a_nR^n=b_n$. En el izquierdo son $a_n(-R)^n=(-1)^na_nR^n=(-1)^nb_n$. La identidad $(-R)^n=(-1)^nR^n$ se sigue de (24.1.13) con factores $-1$ y $R$. Para $n=0$ ambos miembros valen $1$, y al multiplicar por $a_0$ obtenemos el término $a_0$ en los dos extremos. Las equivalencias (24.3.1)–(24.3.2) siguen exactamente de [Definición 24.1.3](tratado-de-analisis-capitulo-24-series-de-potencias.md#ta-i-24-1-3) y [Definición 14.1.4](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-1-4).
 
 Por la multiplicatividad del valor absoluto, $|(-1)^n|=1$ y $R>0$, para todo $n$ se tiene
 
@@ -46,7 +46,7 @@ no tiende a cero. Los naturales que aparecen en el denominador se entienden medi
 
 **Demostración.**
 
-Definamos $t:=(q+1)/2$, de modo que $1<t<q$. La propiedad arquimediana [Teorema 4.6.3](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-completo-implica-arquimediano) aplicada al real positivo $q-t$ permite fijar un natural $N$ tal que
+Definamos $t:=(q+1)/2$, de modo que $1<t<q$. La propiedad arquimediana [Teorema 4.6.3](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-completo-implica-arquimediano) aplicada al real positivo $2t/(q-t)$ permite fijar un natural $N>2t/(q-t)$. Como $q-t>0$, se cumple
 
 $$
 (q-t)(N+1)\ge 2t.
@@ -95,9 +95,9 @@ q^n,\qquad\frac{q^n}{n+1},\qquad
 \frac{q^n}{n+1},\qquad\frac{q^n}{(n+1)(n+2)}.
 $$
 
-Todas son mayores o iguales que $u_n=q^n/((n+1)(n+2))>0$. Según [Lema 24.3.2](tratado-de-analisis-capitulo-24-series-de-potencias.md#ta-i-24-3-2), existe una cola sobre la cual $u_n\ge\delta$ para un real fijo $\delta>0$. Ninguna de las cuatro sucesiones de términos puede tender a cero. Por la condición necesaria [Teorema 14.2.4](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-2-4), las cuatro series divergen en todo punto con $|x-c|>r$.
+Todas son mayores o iguales que $u_n=q^n/((n+1)(n+2))>0$. Según la demostración de [Lema 24.3.2](tratado-de-analisis-capitulo-24-series-de-potencias.md#ta-i-24-3-2), existe una cola sobre la cual $u_n\ge\delta$ para un real fijo $\delta>0$. Ninguna de las cuatro sucesiones de términos puede tender a cero. Por la condición necesaria [Teorema 14.2.4](tratado-de-analisis-capitulo-14-series-numericas.md#ta-i-14-2-4), las cuatro series divergen en todo punto con $|x-c|>r$.
 
-Ya sabemos que los cuatro conjuntos de distancias admitidas contienen todo $d<r$, porque los puntos $c+d$ convergen absolutamente, y no contienen distancia alguna $d>r$. Por tanto son conjuntos no vacíos y acotados, y su supremo es $r$: si $b<r$ fuese cota superior, el punto medio de $\max\{b,0\}$ y $r$ sería una distancia admitida superior a $b$. La definición [Definición 24.2.3](tratado-de-analisis-capitulo-24-series-de-potencias.md#ta-i-24-2-3) prueba, para cada plantilla, $R(a,c)=r$, independientemente de lo que suceda en $d=r$. Así evitamos deducir circularmente el radio a partir de los ejemplos fronterizos.
+Ya sabemos que los cuatro conjuntos de distancias admitidas contienen todo $d$ con $0\le d<r$, porque las series convergen absolutamente en $c+d$, y no contienen distancia alguna $d>r$. Por tanto son conjuntos no vacíos y acotados, y su supremo es $r$: si $b<r$ fuese cota superior, el punto medio de $\max\{b,0\}$ y $r$ sería una distancia admitida superior a $b$. La definición [Definición 24.2.3](tratado-de-analisis-capitulo-24-series-de-potencias.md#ta-i-24-2-3) prueba, para cada plantilla, $R(a,c)=r$, independientemente de lo que suceda en $d=r$. Así evitamos deducir circularmente el radio a partir de los ejemplos fronterizos.
 
 **3. Evaluación de los extremos.** Por [Proposición 24.3.1](tratado-de-analisis-capitulo-24-series-de-potencias.md#ta-i-24-3-1), basta estudiar la serie de los valores $b_n=a_nr^n$ y su versión alternada.
 

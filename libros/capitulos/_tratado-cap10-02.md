@@ -559,7 +559,7 @@ $$
 
 ∎
 
-> **Elección.** La prueba usa un representante de un único $x$ fijo y un único índice $N$ para una tolerancia fija. Esto demuestra existencia de aproximantes; todavía no se ha escogido simultáneamente un aproximante para una familia de reales.
+> **Elección.** La prueba usa un representante del $x$ dado y un índice $N$ para una tolerancia fija. Esto demuestra existencia de aproximantes; todavía no se ha escogido simultáneamente un aproximante para una familia de reales.
 
 El resultado anterior establece la densidad que necesitamos en forma operativa. La siguiente definición es la que elimina el posible uso de elección cuando debamos aproximar una sucesión entera de reales de Cauchy.
 

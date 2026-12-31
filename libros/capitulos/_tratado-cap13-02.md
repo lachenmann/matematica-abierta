@@ -250,7 +250,7 @@ Las dos formulaciones en lenguaje de propiedades son traducciones directas de (2
 
 > **Elección.** En la intersección de dos propiedades eventuales sólo intervienen dos testigos concretos $N$ y $M$. La totalidad del orden decide cuál sirve como umbral común. No se selecciona simultáneamente una familia infinita de umbrales y no se usa Choice.
 
-La tercera regla es el mecanismo que más adelante permitirá combinar varias estimaciones: si una desigualdad vale desde un índice y otra desde quizá otro índice, podemos pasar a un único umbral después del cual ambas son verdaderas.
+La tercera regla es el mecanismo que más adelante permitirá combinar varias estimaciones: si una desigualdad vale desde un índice y otra desde quizá otro índice, podemos pasar a un umbral común después del cual ambas son verdaderas.
 
 ### Definición 13.2.6 — Coincidencia eventual de sucesiones reales {#ta-i-13-2-6}
 
@@ -446,7 +446,7 @@ $$
 
 La proposición expresa con exactitud la intuición que necesitábamos: dos sucesiones coinciden eventualmente si, después de eliminar un tramo inicial adecuado y reindexar, se vuelven literalmente la misma sucesión.
 
-> «Eventualmente» no significa «para muchos índices», «para infinitos índices» ni «cada vez con mayor frecuencia». Significa que existe un único umbral tras el cual ya no aparecen excepciones. Esta diferencia será decisiva cuando cuantifiquemos sobre tolerancias en la definición de convergencia.
+> «Eventualmente» no significa «para muchos índices», «para infinitos índices» ni «cada vez con mayor frecuencia». Significa que existe un umbral a partir del cual ya no aparecen excepciones. Si un índice sirve de umbral, también sirve cualquier índice posterior. Esta diferencia será decisiva cuando cuantifiquemos sobre tolerancias en la definición de convergencia.
 
 Una vez fijada una tolerancia, podemos preguntar si todos los términos de alguna cola distan del candidato a límite menos que esa tolerancia. ¿Qué cambia si pedimos que una misma cola sirva para todas las tolerancias?
 

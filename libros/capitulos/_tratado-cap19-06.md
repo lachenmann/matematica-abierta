@@ -50,6 +50,8 @@ $$
 
 Si $y\in E$ y $|y-b|<\eta$, cuando $y\ne b$ esta desigualdad es precisamente $|A_{f,b}(y)-A_{f,b}(b)|<\varepsilon$; cuando $y=b$, la diferencia vale cero y también es menor que $\varepsilon$. El mismo radio sirve en ambos casos, de modo que $A_{f,b}$ es continua en $b$ relativamente a $E$. Sólo se ha usado una instancia de la condición de derivabilidad para cada tolerancia, sin ningún axioma de elección. $\square$
 
+La factorización da también el recíproco. Si $b$ acumula en $E$ y $f(y)-f(b)=A(y)(y-b)$ para una función $A$ continua en $b$, entonces, fuera de $b$, la pendiente es $A(y)$. Su límite es $A(b)$, de modo que $f$ es derivable en $b$ con derivada $A(b)$.
+
 **Lectura de la construcción.** $A_{f,b}$ no es una nueva derivada ni convierte automáticamente al cociente incremental original en una función definida en $b$. Es otra función, cuyo valor central se ha establecido mediante la derivada ya existente. La igualdad de incrementos es válida aun cuando el incremento $y-b$ sea nulo.
 
 ### Teorema 19.6.2 — Regla de la cadena en el dominio efectivo {#ta-i-19-6-2}
@@ -143,7 +145,7 @@ Es posible que $g:D\to\mathbb R$ sea derivable en $a$, que $f:E\to\mathbb R$ sea
 
 **Demostración.**
 
-Tomemos $D=\mathbb R$, $E=\{y\in\mathbb R:y\le0\}$, $a=0$, y las funciones $g:D\to\mathbb R$, $g(x)=x^2$, y $f:E\to\mathbb R$, $f(y)=y$. El punto $0$ acumula $D$, pues $r/2\in D\setminus\{0\}$ pertenece a toda bola de radio $r>0$ suficientemente indicada por esa fórmula. También acumula $E$: el punto $-r/2\in E\setminus\{0\}$ cumple $|-r/2|<r$. Por [Proposición 19.1.6](tratado-de-analisis-capitulo-19-diferenciacion.md#ta-i-19-1-6), $g$ es derivable en $0$, con $g'(0)=0$. La identidad $\mathbb R\to\mathbb R$ es derivable en $0$ con derivada $1$ y, por [Proposición 19.5.2](tratado-de-analisis-capitulo-19-diferenciacion.md#ta-i-19-5-2), también lo es su restricción $f:E\to\mathbb R$, con $f'(0)=1$.
+Tomemos $D=\mathbb R$, $E=\{y\in\mathbb R:y\le0\}$, $a=0$, y las funciones $g:D\to\mathbb R$, $g(x)=x^2$, y $f:E\to\mathbb R$, $f(y)=y$. Para cada $r>0$, el punto $r/2$ pertenece a $D$ y dista de cero menos que $r$, sin coincidir con él. Así, $0$ es punto de acumulación de $D$. También acumula $E$: el punto $-r/2\in E\setminus\{0\}$ cumple $|-r/2|<r$. Por [Proposición 19.1.6](tratado-de-analisis-capitulo-19-diferenciacion.md#ta-i-19-1-6), $g$ es derivable en $0$, con $g'(0)=0$. La identidad $\mathbb R\to\mathbb R$ es derivable en $0$ con derivada $1$ y, por [Proposición 19.5.2](tratado-de-analisis-capitulo-19-diferenciacion.md#ta-i-19-5-2), también lo es su restricción $f:E\to\mathbb R$, con $f'(0)=1$.
 
 Sin embargo, $g(x)=x^2\ge0$ para todo real $x$, y $x^2=0$ equivale a $x=0$ por las propiedades del cuerpo ordenado. En consecuencia,
 
@@ -154,7 +156,7 @@ $$
 
 La composición $h:T\to\mathbb R$ existe y satisface $h(0)=0$, pero $0\notin\operatorname{Acc}(T)$: ninguna bola perforada contiene puntos del singleton. Por [Definición 19.1.3](tratado-de-analisis-capitulo-19-diferenciacion.md#ta-i-19-1-3), $h'(0)$ no está definida, aunque las dos derivadas de entrada existan. La condición de acumulación efectiva del teorema no puede suprimirse sin modificar nuestra definición de derivada. $\square$
 
-En el ejemplo formal se toma como función interior el cuadrado y como dominio exterior el conjunto de los reales no positivos. La condición $x^2\le0$ deja únicamente el cero. El cálculo de la derivada del cuadrado hereda las reglas de §19.4, pero la falta de acumulación se lee directamente en el dominio.
+El cálculo de la derivada del cuadrado hereda las reglas de §19.4, pero la falta de acumulación se lee directamente en el dominio.
 
 ### Corolario 19.6.5 — Derivada de una composición racional cuadrática {#ta-i-19-6-5}
 

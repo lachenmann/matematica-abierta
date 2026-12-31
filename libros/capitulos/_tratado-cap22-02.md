@@ -70,7 +70,7 @@ $$
 
 satisface $x-s_r,x+s_r\in[a,b]$ y $0<|x\pm s_r-x|=s_r<r$. Así $x\in\operatorname{Acc}([a,b])$; ambos lados acumulan en $x$. El cociente incremental de [Definición 19.1.1](tratado-de-analisis-capitulo-19-diferenciacion.md#ta-i-19-1-1) está por tanto definido en $[a,b]\setminus\{x\}$ y tiene un dominio que acumula en $x$, como exige [Definición 19.1.3](tratado-de-analisis-capitulo-19-diferenciacion.md#ta-i-19-1-3).
 
-Fijemos ahora una tolerancia arbitraria $\varepsilon>0$. La continuidad de $f$ en $x$ ([Definición 17.1.1](tratado-de-analisis-capitulo-17-continuidad.md#ta-i-17-1-1)), aplicada a $\varepsilon/2$, suministra un único radio testigo para esta tolerancia $\rho>0$ tal que
+Fijemos ahora una tolerancia arbitraria $\varepsilon>0$. La continuidad de $f$ en $x$ ([Definición 17.1.1](tratado-de-analisis-capitulo-17-continuidad.md#ta-i-17-1-1)), aplicada a $\varepsilon/2$, suministra un radio $\rho>0$ tal que
 
 $$
 t\in[a,b],\quad |t-x|<\rho
@@ -104,6 +104,8 @@ $$
 
 El mismo $\delta$ funciona para todos los argumentos admisibles, tanto por la izquierda como por la derecha. Ésta es exactamente la condición cuantificada de derivabilidad [Definición 19.1.3](tratado-de-analisis-capitulo-19-diferenciacion.md#ta-i-19-1-3) con candidato $L=f(x)$. La unicidad [Proposición 19.1.4](tratado-de-analisis-capitulo-19-diferenciacion.md#ta-i-19-1-4) legitima la notación puntual [Notación 19.1.5](tratado-de-analisis-capitulo-19-diferenciacion.md#ta-i-19-1-5) y demuestra (22.2.5). No se aplicaron Rolle, el valor medio diferencial, un teorema del valor medio integral, sucesiones de puntos escogidos ni ninguna forma de Choice. $\square$
 
+La estimación también da la derivada relativa en cada extremo en que $f$ sea continua. En efecto, basta tomar $\delta=\rho$ y considerar solo los puntos $y$ del dominio. Para cualquier radio $r>0$, los puntos $a+s$ y $b-s$, con $s=\frac12\min\{r,b-a\}$, prueban la acumulación en los extremos respectivos. El cociente tiende a $f(a)$ por la derecha y a $f(b)$ por la izquierda cuando se cumple la continuidad correspondiente.
+
 **Interpretación.** La integral recoge incrementos globales y la derivada examina el comportamiento infinitesimal de esos incrementos. La continuidad en $x$ obliga a que todos los valores de $f$ en un tramo suficientemente corto estén próximos a $f(x)$; por ello también lo está su promedio integral. La continuidad exigida es puntual, no una condición global adicional.
 
 ### Corolario 22.2.3 — Integranda continua sobre todo el intervalo {#ta-i-22-2-3}
@@ -118,6 +120,8 @@ $$
 **Demostración.**
 
 La continuidad en el intervalo cerrado implica integrabilidad por [Corolario 21.7.4](tratado-de-analisis-capitulo-21-integral-de-riemann.md#ta-i-21-7-4), de modo que [Definición 22.1.1](tratado-de-analisis-capitulo-22-teorema-fundamental-del-calculo.md#ta-i-22-1-1) construye $F_{f,a}$ con dominio y codominio explícitos. Tomemos ahora un $x\in(a,b)$ arbitrario. La hipótesis de continuidad global incluye la continuidad relativa de $f$ en ese $x$, por lo que [Teorema 22.2.2](tratado-de-analisis-capitulo-22-teorema-fundamental-del-calculo.md#ta-i-22-2-2) proporciona su derivabilidad y (22.2.9). La cuantificación universal sobre los puntos interiores concluye la prueba. No hemos afirmado una derivada bilateral en $a$ o $b$. $\square$
+
+Además, por 22.1.2 y 22.1.4, la acumulada se anula en $a$ y es continua en todo el segmento. Si el segmento consta de un solo punto, su valor es cero y no hay condición de derivación interior que comprobar.
 
 ### Proposición 22.2.4 — Necesidad de una hipótesis local: el escalón y su acumulada {#ta-i-22-2-4}
 
@@ -160,7 +164,7 @@ $$
 \tag{22.2.11}
 $$
 
-Supongamos que existe una derivada $L$ en $c$. La condición cuantificada de [Definición 19.1.3](tratado-de-analisis-capitulo-19-diferenciacion.md#ta-i-19-1-3) con tolerancia $\varepsilon=1/3$ produce $\delta>0$ tal que todo argumento distinto de $c$ a distancia menor que $\delta$ tiene su cociente a distancia estrictamente menor que $1/3$ de $L$. Pero el real
+Los cocientes son constantes en cada lado y ambos lados acumulan en $c$. Las derivadas izquierda y derecha valen, por tanto, $0$ y $1$, respectivamente. Supongamos que existe la derivada $L$ en $c$. La condición cuantificada de [Definición 19.1.3](tratado-de-analisis-capitulo-19-diferenciacion.md#ta-i-19-1-3) con tolerancia $\varepsilon=1/3$ produce $\delta>0$ tal que todo argumento distinto de $c$ a distancia menor que $\delta$ tiene su cociente a distancia estrictamente menor que $1/3$ de $L$. Pero el real
 
 $$
 r:=\frac12\min\{\delta,c-a,b-c\}>0

@@ -58,7 +58,7 @@ $$
 q_{f,a}(x)>L_-/2>0.
 $$
 
-Como la definición de derivada izquierda exige $a\in\operatorname{Acc}(D_a^-)$, existe un único testigo local $x\in D_a^-$ con $0<a-x<\min\{r,\delta_-\}$. Para él, el mínimo local da $q_{f,a}(x)\le0$, contradicción. Por tanto $L_-\le0$.
+Como la definición de derivada izquierda exige $a\in\operatorname{Acc}(D_a^-)$, existe un punto $x\in D_a^-$ con $0<a-x<\min\{r,\delta_-\}$. Para él, el mínimo local da $q_{f,a}(x)\le0$, contradicción. Por tanto $L_-\le0$.
 
 Si existe la derivada derecha $L_+:=f'_+(a)$ y fuera $L_+<0$, el mismo razonamiento con $\varepsilon=-L_+/2$ y un testigo $x\in D_a^+$ suficientemente próximo daría $q_{f,a}(x)<L_+/2<0$, en contradicción con $q_{f,a}(x)\ge0$. Por consiguiente $L_+\ge0$.
 
@@ -119,7 +119,7 @@ La interioridad y la dirección de la implicación en Fermat no pueden omitirse:
 
 **Primera afirmación.** Sea $i:\mathbb R\to\mathbb R$ la identidad e $I:=[0,1]$. El intervalo está contenido en $\mathbb R$ y la restricción $u:=i\upharpoonright I:I\to\mathbb R$ existe; tiene los valores $u(x)=x$. Para todo $x\in I$, $0\le u(x)\le1$, así que $0$ es un mínimo y $1$ un máximo globales, luego locales. Ambos extremos son puntos de acumulación de $I$: para cada radio $s>0$, los puntos $\frac12\min\{s,1\}$ y $1-\frac12\min\{s,1\}$ proporcionan testigos, respectivamente. La identidad tiene derivada $1$ en todo punto por [Proposición 19.1.6](tratado-de-analisis-capitulo-19-diferenciacion.md#ta-i-19-1-6); su restricción conserva ese valor donde el dominio acumula por [Proposición 19.5.2](tratado-de-analisis-capitulo-19-diferenciacion.md#ta-i-19-5-2). Por tanto $u'(0)=u'(1)=1$. Ni $0$ ni $1$ son interiores a $I$, pues cualquier bola centrada en uno de ellos contiene puntos exteriores a $I$.
 
-**Segunda afirmación.** Formemos por Separación en $\mathbb R\times\mathbb R$ la función $v:\mathbb R\to\mathbb R$ definida por $v(x)=x\cdot x\cdot x$. No introducimos una notación global de potencias generales. En $0$ se tiene $v(0)=0$ y, para $x\ne0$,
+**Segunda afirmación.** Formemos por Separación en $\mathbb R\times\mathbb R$ la función $v:\mathbb R\to\mathbb R$ definida por $v(x)=x\cdot x\cdot x$. La identidad es derivable en toda la recta. Dos aplicaciones de la regla del producto muestran que $v$ también lo es. En $0$ se tiene $v(0)=0$ y, para $x\ne0$,
 
 $$
 q_{v,0}(x)=\frac{x\cdot x\cdot x}{x}=x\cdot x.

@@ -50,7 +50,7 @@ m_g(I)-\eta\le m_h(I)\le m_g(I)+\eta,
 \tag{23.4.4}
 $$
 
-Para justificar también los extremos derechos sin suponer máximos o mínimos alcanzados, escribimos la comparación equivalente $h-\eta\le g\le h+\eta$ e intercambiamos los papeles de ambas funciones; ya sabemos que las dos están acotadas. Multiplicamos (23.4.4) por la anchura positiva de cada celda y sumamos sobre las celdas de $P$. La identidad finita de anchuras [Proposición 21.1.2](tratado-de-analisis-capitulo-21-integral-de-riemann.md#ta-i-21-1-2) da $\sum_k\Delta_k(P)=b-a$. Así,
+Para justificar en particular la cota superior de $m_h(I)$ y la inferior de $M_h(I)$ sin suponer máximos o mínimos alcanzados, escribimos la comparación equivalente $h-\eta\le g\le h+\eta$ e intercambiamos los papeles de ambas funciones; ya sabemos que las dos están acotadas. Multiplicamos (23.4.4) por la anchura positiva de cada celda y sumamos sobre las celdas de $P$. La identidad finita de anchuras [Proposición 21.1.2](tratado-de-analisis-capitulo-21-integral-de-riemann.md#ta-i-21-1-2) da $\sum_k\Delta_k(P)=b-a$. Así,
 
 $$
 L(g,P)-\eta(b-a)\le L(h,P)\le L(g,P)+\eta(b-a),
@@ -97,7 +97,7 @@ $$
 
 La función $f$ ya está demostrada acotada y posee, para cada $\varepsilon>0$, una partición con brecha inferior a $\varepsilon$. Por el criterio de Darboux es integrable. La prueba no forma una sucesión $P_N$ ni elige simultáneamente particiones para infinitos índices o tolerancias: fija una tolerancia, obtiene un término y encuentra una sola partición. $\square$
 
-**Interpretación.** Este resultado es más fuerte que la continuidad del límite uniforme: los términos no han de ser continuos. Basta que sus integrales de Riemann existan, incluso cuando presenten discontinuidades.
+**Interpretación.** El resultado se aplica también a términos discontinuos que sean integrables en el sentido de Riemann. Garantiza la integrabilidad del límite, que puede ser discontinuo.
 
 ### Teorema 23.4.3 — Intercambio del límite y la integral {#ta-i-23-4-3}
 
@@ -191,7 +191,7 @@ m_n^2x,&0\le x\le 1/m_n,\\
 \tag{23.4.10}
 $$
 
-Cada condición corresponde a uno de tres casos disjuntos y exhaustivos, con divisores no nulos. Por Separación en $[0,1]\times\mathbb R$ obtenemos el grafo de una función tipada $u_n$ y, mediante la fórmula conjunta en $\mathbb N\times\mathbb R^{[0,1]}$, el de la sucesión $(u_n)$. Los dos polinomios de la fórmula coinciden en $x=1/m_n$, donde valen $m_n$, y el segundo coincide con la función cero en $x=2/m_n$, donde vale $0$; si $m_n=2$, el último tramo es vacío. Cada rama es continua en su subintervalo por los resultados de continuidad de polinomios del Capítulo 17. En cada punto de unión, las continuidades relativas de las dos ramas proporcionan, para una tolerancia fija, dos radios que combinamos con un mínimo finito. Como sus valores en la unión coinciden, este radio prueba la continuidad de $u_n$ allí. Fuera de las uniones, la continuidad es la de una sola rama. Así $u_n$ es continua en $[0,1]$ y, por [Corolario 21.7.4](tratado-de-analisis-capitulo-21-integral-de-riemann.md#ta-i-21-7-4), integrable.
+Cada condición corresponde a uno de tres casos disjuntos y exhaustivos, con divisores no nulos. Por Separación en $[0,1]\times\mathbb R$ obtenemos el grafo de una función tipada $u_n$ y, mediante la fórmula conjunta en $\mathbb N\times\mathbb R^{[0,1]}$, el de la sucesión $(u_n)$. Los dos polinomios de la fórmula coinciden en $x=1/m_n$, donde valen $m_n$, y el segundo coincide con la función cero en $x=2/m_n$, donde vale $0$; si $m_n=2$, el último tramo es vacío. Cada rama es continua en su subintervalo por los resultados de continuidad de polinomios del Capítulo 17. En cada punto de unión, extendemos las dos ramas contiguas a sus intervalos cerrados. Como sus valores en la unión coinciden, para una tolerancia fija basta tomar el mínimo de los dos radios de continuidad relativa y de $1/m_n$. Así se evita alcanzar otro punto de unión. Fuera de las uniones, la continuidad es la de una sola rama. También podemos escribir $u_n(x)=m_n^2\max\{0,1/m_n-|x-1/m_n|\}$, expresión continua que reproduce los tres tramos de (23.4.10). Así $u_n$ es continua en $[0,1]$ y, por [Corolario 21.7.4](tratado-de-analisis-capitulo-21-integral-de-riemann.md#ta-i-21-7-4), integrable.
 
 Para $x=0$ tenemos $u_n(0)=0$ para todo $n$. Si $x>0$ está fijo, la propiedad arquimediana [Teorema 4.6.3](tratado-de-analisis-capitulo-4-cuerpos-ordenados-y-el-problema-de-la-completitud.md#ta-completo-implica-arquimediano) permite tomar $N$ tal que $m_n>2/x$ para $n\ge N$; entonces $x>2/m_n$ y $u_n(x)=0$. En consecuencia,
 
@@ -222,7 +222,7 @@ $$
 
 La función límite $u(x)=0$ es integrable, pero $\int_0^1u=0$ por [Proposición 21.5.1](tratado-de-analisis-capitulo-21-integral-de-riemann.md#ta-i-21-5-1). Por ello, la sucesión de integrales constante igual a $1$ no converge a la integral del límite. Más aún, la convergencia no es uniforme: en el punto determinado $x_n:=1/m_n$ se tiene $|u_n(x_n)-u(x_n)|=m_n\ge2$, lo que contradice el requisito uniforme para $\varepsilon=1$. No se ha elegido ningún punto mediante un principio de elección: $x_n$ viene dado por una fórmula. $\square$
 
-**Lectura del contraejemplo.** Los triángulos se estrechan hacia el origen, de manera que cada punto fijo termina fuera de sus soportes; al mismo tiempo, su altura crece y su área permanece igual a uno. La convergencia puntual sólo detecta lo primero. La estimación uniforme de (23.4.8) impide lo segundo cuando existe convergencia uniforme.
+**Lectura del contraejemplo.** Los triángulos se estrechan hacia el origen, de modo que cada punto fijo $x>0$ termina fuera de sus soportes. En $x=0$ todos los términos se anulan. A la vez, la altura crece y el área permanece igual a uno. La convergencia puntual a cero es compatible con ese comportamiento de las áreas. Si la convergencia fuera uniforme, la estimación (23.4.8) obligaría a las áreas a tender a cero.
 
 El error de integración se acota multiplicando el error uniforme por la longitud del intervalo. En un cociente incremental, en cambio, dividimos por una longitud que puede ser arbitrariamente pequeña. ¿Qué deberíamos controlar para pasar al límite en las derivadas?
 

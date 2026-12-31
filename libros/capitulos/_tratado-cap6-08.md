@@ -202,7 +202,7 @@ y\in\alpha\cdot_D^+\beta,\qquad
 z\in\alpha\cdot_D^+\gamma.
 $$
 
-Aquí $y$ y $z$ pueden tener cualquier signo. Puesto que $x=y+z$, obtenemos la primera inclusión.
+Para estas dos pertenencias no se exige que $y$ o $z$ sean positivos. Puesto que $x=y+z$, obtenemos la primera inclusión.
 
 **De la suma al producto.** Sea ahora
 
@@ -603,7 +603,14 @@ La primera afirmación es la implicación directa de [Proposición 6.8.1](tratad
 
 Si uno de ellos es nulo, el producto es $0_D$ por la definición 6.5.4. Si ambos son positivos, [Proposición 6.5.5](tratado-de-analisis-capitulo-6-aritmetica-de-las-cortaduras.md#ta-i-6-5-5) da $0_D<_D\alpha\cdot_D\beta$. En los dos casos se cumple $0_D\leq_D\alpha\cdot_D\beta$. ∎
 
-Las dos reglas pueden usarse por la izquierda. De $\alpha\le\beta$ se sigue $\gamma+\alpha\le\gamma+\beta$ y, para $\gamma>0$, también $\gamma\alpha\le\gamma\beta$. Basta conmutar los operandos antes y después de aplicar las reglas por la derecha.
+Por conmutatividad de la suma, de $\alpha\leq_D\beta$ se sigue $\gamma+_D\alpha\leq_D\gamma+_D\beta$. Para ver además que $\gamma\cdot_D\alpha\leq_D\gamma\cdot_D\beta$ cuando $0_D<_D\gamma$, traslademos la desigualdad inicial por $-_D\alpha$. Se obtiene $0_D\leq_D\beta-_D\alpha$. Por la segunda afirmación y la distributividad,
+
+$$
+0_D\leq_D\gamma\cdot_D(\beta-_D\alpha)
+=\gamma\cdot_D\beta-_D\gamma\cdot_D\alpha.
+$$
+
+Basta sumar $\gamma\cdot_D\alpha$ a ambos miembros para obtener la comparación buscada.
 
 ### Teorema 6.8.14 — El modelo de Dedekind es un cuerpo ordenado {#ta-i-6-8-14}
 

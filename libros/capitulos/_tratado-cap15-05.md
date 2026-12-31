@@ -133,7 +133,7 @@ Por tanto $z\in B_r(x)\setminus\{x\}$, y así $B_\delta(y)\subseteq B_r(x)\setmi
 
 Hemos hallado para cada $x\notin\operatorname{Acc}(A)$ un radio positivo $r$ con $B_r(x)\cap\operatorname{Acc}(A)=\varnothing$. El criterio de cerradura [Proposición 15.3.6](tratado-de-analisis-capitulo-15-topologia-de-la-recta-real.md#ta-i-15-3-6) completa la demostración. ∎
 
-La prueba es local: una única bola que evita a $A$ salvo, eventualmente, por su centro también evita a todos los puntos de acumulación de $A$. No se extrajeron sucesiones de puntos, por lo que tampoco se requirió elección numerable.
+Toda bola que evita a $A$ salvo quizá en su centro evita también a todos los puntos de acumulación de $A$. No se extrajeron sucesiones de puntos, por lo que tampoco se requirió elección numerable.
 
 ### Teorema 15.5.8 — El conjunto derivado conserva las uniones binarias {#ta-i-15-5-8}
 

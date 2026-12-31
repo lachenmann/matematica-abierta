@@ -50,7 +50,7 @@ $$
 }
 $$
 
-determina un único intervalo recurrente contenido en $[p,q]$, cuya anchura es la mitad de $q-p$.
+determina un intervalo recurrente contenido en $[p,q]$, cuya anchura es la mitad de $q-p$. La regla fija el resultado de manera única incluso si ambas mitades son recurrentes, pues en ese caso conserva la izquierda.
 
 **Demostración.**
 
@@ -121,7 +121,7 @@ $$
 \qquad(n\in\mathbb N).
 $$
 
-Así $I_0=[-M,M]$ es recurrente: para cada umbral $N$, el índice determinado $n=N$ pertenece a él. El par $\langle-M,M\rangle$ pertenece al producto cartesiano $\mathbb R\times\mathbb R$.
+Así $I_0=[-M,M]$ es recurrente, pues para cada umbral $N$ podemos tomar $n=N$ y tenemos $a_n\in I_0$. El par $\langle-M,M\rangle$ pertenece al producto cartesiano $\mathbb R\times\mathbb R$.
 
 Construyamos explícitamente el conjunto de estados permitidos:
 

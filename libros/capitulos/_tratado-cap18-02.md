@@ -14,7 +14,7 @@ $$
 [a,b]\subseteq\bigcup_{i\in I}U_i.
 $$
 
-Queremos encontrar un solo conjunto finito $J\subseteq I$ con $[a,b]\subseteq\bigcup_{i\in J}U_i$. Definamos por Separación dentro del conjunto $[a,b]$:
+Queremos encontrar un conjunto finito $J\subseteq I$ con $[a,b]\subseteq\bigcup_{i\in J}U_i$. Definamos por Separación dentro del conjunto $[a,b]$:
 
 $$
 S:=\left\{x\in[a,b]:\ \exists J\subseteq I\ \bigl(J\text{ finito}\ \land\ [a,x]\subseteq\bigcup_{i\in J}U_i\bigr)\right\}.
@@ -60,9 +60,9 @@ cubre $[a,d]$. Es finita por [Lema 18.1.2](tratado-de-analisis-capitulo-18-compa
 
 Al ser $c$ cota superior de $S$, obtenemos $d\le c$. Junto con $c\le d$, resulta $d=c$. Pero, si $c<b$, la construcción de $d$ daría $c<d$: contradicción. Necesariamente $c=b$. Y como $d=c=b\in S$, la propia definición de $S$ suministra una subcubierta finita de $[a,b]$, que era exactamente lo exigido.
 
-**3. Control fundacional.** La cubierta $U$ se mantuvo arbitraria durante toda la demostración. El supremo existe por completitud; la obtención de un índice que cubre un punto y de una subcubierta para un único $t$ utiliza sólo instanciación existencial finita. En ningún momento se construye una función $x\mapsto i_x$ ni una elección simultánea de subcubiertas $x\mapsto J_x$. Tampoco se ha invocado un resultado posterior. $\square$
+**3. Control fundacional.** La cubierta $U$ se mantuvo arbitraria durante toda la demostración. El supremo existe por completitud; la obtención de un índice que cubre un punto y de una subcubierta para el $t$ fijado utiliza sólo instanciación existencial finita. En ningún momento se construye una función $x\mapsto i_x$ ni una elección simultánea de subcubiertas $x\mapsto J_x$. Tampoco se ha invocado un resultado posterior. $\square$
 
-**Lectura de la prueba.** La completitud convierte una colección de segmentos que ya podemos cubrir finitamente en un punto extremo $c$. La apertura de un único miembro que contiene a $c$ impide que la cobertura finita se interrumpa allí. El argumento también comprende $a=b$: en ese caso el supremo es el único punto del intervalo y la construcción produce directamente su subcubierta finita.
+**Lectura de la prueba.** La completitud convierte una colección de segmentos que ya podemos cubrir finitamente en un punto extremo $c$. La apertura de un miembro de la cubierta que contiene a $c$ impide que la cobertura finita se interrumpa allí. El argumento también comprende $a=b$: en ese caso el supremo es el único punto del intervalo y la construcción produce directamente su subcubierta finita.
 
 ### Proposición 18.2.2 — Un cerrado relativo de un compacto es compacto {#ta-i-18-2-2}
 

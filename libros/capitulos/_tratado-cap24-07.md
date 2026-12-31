@@ -56,7 +56,7 @@ La igualdad incluye por separado los casos $R=0$, $0<R\in\mathbb R$ y $R=+\infty
 
 **Demostración.**
 
-1. De la convergencia original a la de la serie derivada, estrictamente hacia dentro. Sea $y\in C(a,c)$ con distancia $d:=|y-c|>0$. El lema [Lema 24.1.6](tratado-de-analisis-capitulo-24-series-de-potencias.md#ta-i-24-1-6) aplicado a la serie numérica convergente en $y$ proporciona un solo $M>0$ con $|a_k|d^k\le M$ para todo natural $k$. Fijemos $x$ con $h:=|x-c|<d$ y pongamos $q:=h/d\in[0,1)$. Para cada $n\ge0$, la identidad (24.7.1) y la cota en $k=n+1$ dan
+1. De la convergencia original a la de la serie derivada, estrictamente hacia dentro. Sea $y\in C(a,c)$ con distancia $d:=|y-c|>0$. El lema [Lema 24.1.6](tratado-de-analisis-capitulo-24-series-de-potencias.md#ta-i-24-1-6) aplicado a la serie numérica convergente en $y$ proporciona una cota $M>0$ con $|a_k|d^k\le M$ para todo natural $k$. Fijemos $x$ con $h:=|x-c|<d$ y pongamos $q:=h/d\in[0,1)$. Para cada $n\ge0$, la identidad (24.7.1) y la cota en $k=n+1$ dan
 
 $$
 \begin{aligned}
@@ -139,7 +139,7 @@ $$
 
 Por el teorema anterior, $R(b,c)=R(a,c)$ en los tres casos de radio. La clasificación [Teorema 24.2.4](tratado-de-analisis-capitulo-24-series-de-potencias.md#ta-i-24-2-4) garantiza, bajo las hipótesis actuales, $I\subseteq C(b,c)$; por [Proposición 24.1.5](tratado-de-analisis-capitulo-24-series-de-potencias.md#ta-i-24-1-5) está por tanto bien definida la restricción (24.7.11), con dominio y codominio exactos.
 
-Fijemos una sola vez el real $r$ del enunciado. Como en el paso 1 de [Teorema 24.5.1](tratado-de-analisis-capitulo-24-series-de-potencias.md#ta-i-24-5-1), hay una distancia $d\in D(a,c)$ con $d>r$: en el caso finito, $r<\sup D(a,c)$ y no puede ser cota superior; en el infinito, $D(a,c)$ es no acotado. La pertenencia de $d$ suministra un solo $y\in C(a,c)$ con $|y-c|=d>0$. El lema [Lema 24.1.6](tratado-de-analisis-capitulo-24-series-de-potencias.md#ta-i-24-1-6) da $M>0$ con $|a_k|d^k\le M$ para todo $k$. Definamos explícitamente
+Fijemos una sola vez el real $r$ del enunciado. Como en el paso 1 de [Teorema 24.5.1](tratado-de-analisis-capitulo-24-series-de-potencias.md#ta-i-24-5-1), hay una distancia $d\in D(a,c)$ con $d>r$: en el caso finito, $r<\sup D(a,c)$ y no puede ser cota superior; en el infinito, $D(a,c)$ es no acotado. La pertenencia de $d$ suministra un punto $y\in C(a,c)$ con $|y-c|=d>0$. El lema [Lema 24.1.6](tratado-de-analisis-capitulo-24-series-de-potencias.md#ta-i-24-1-6) da $M>0$ con $|a_k|d^k\le M$ para todo $k$. Definamos explícitamente
 
 $$
 q:=r/d,\qquad s:=(1+q)/2,

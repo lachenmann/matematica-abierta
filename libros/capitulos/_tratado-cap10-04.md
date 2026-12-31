@@ -138,7 +138,7 @@ $$
 
 Así $x_n\to_C L$. ∎
 
-> **Elección.** Para cada tolerancia real positiva se usa un único racional testigo suministrado localmente por [Lema 10.1.2](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-1-2). No se construye una función que escoja simultáneamente un racional para todas las tolerancias.
+> **Elección.** Para cada tolerancia real positiva se usa un racional positivo suministrado localmente por [Lema 10.1.2](tratado-de-analisis-capitulo-10-completitud-del-cuerpo-de-cauchy.md#ta-i-10-1-2). No se construye una función que escoja simultáneamente un racional para todas las tolerancias.
 
 ### Teorema 10.4.4 — Unicidad del límite en $\mathbb R_C$ {#ta-i-10-4-4}
 
@@ -373,7 +373,7 @@ $$
 -y<_C\iota_C(\varepsilon),
 $$
 
-mientras que la derecha da directamente $y<_C\iota_C(\varepsilon)$. Como, tras P0-C,
+mientras que la derecha da directamente $y<_C\iota_C(\varepsilon)$. Como
 
 $$
 |y|=\max\{y,-y\},
@@ -414,7 +414,7 @@ $$
 
 ∎
 
-> **Elección.** El representante $q$ forma parte de la hipótesis del lema; no se escoge dentro de una familia de clases. Para cada $\varepsilon$ se usa un único índice $N$ suministrado por la condición de Cauchy de $q$.
+> **Elección.** El representante $q$ forma parte de la hipótesis del lema; no se escoge dentro de una familia de clases. Para cada $\varepsilon$ se usa un índice $N$ suministrado por la condición de Cauchy de $q$.
 
 ### Teorema 10.4.6 — Convergencia al elemento diagonal canónico {#ta-i-10-4-6}
 

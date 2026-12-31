@@ -149,7 +149,7 @@ Hemos encontrado un mismo umbral $N$ que sirve simultáneamente para todos los p
 
 > **Idea de la prueba.** La convergencia coloca todos los términos tardíos en una misma ventana de radio $\eta$, con $\eta+\eta=\varepsilon$, alrededor de $\ell$; la desigualdad triangular convierte esa ventana común en proximidad mutua menor que $\varepsilon$.
 
-> **Hipótesis utilizadas.** No intervienen completitud, Choice ni lógica clásica sustantiva. Para la precisión fija $\eta$ se utiliza un único testigo de convergencia. Si se dispusiera además de un módulo efectivo de convergencia, esta misma prueba produciría un módulo de Cauchy mediante la transformación $\varepsilon\mapsto\varepsilon(1+1)^{-1}$.
+> **Hipótesis utilizadas.** No intervienen completitud, Choice ni lógica clásica sustantiva. Para la precisión fija $\eta$ se utiliza un umbral de convergencia. Si se dispusiera además de un módulo efectivo de convergencia, esta misma prueba produciría un módulo de Cauchy mediante la transformación $\varepsilon\mapsto\varepsilon(1+1)^{-1}$.
 
 ### Teorema 13.8.3 — Toda sucesión real de Cauchy es acotada {#ta-i-13-8-3}
 
@@ -169,7 +169,7 @@ $$
 |a_m-a_n|<1.
 $$
 
-Fijando $m=N$, obtenemos para todo $n\ge N$
+Fijando $m=N$ y usando la simetría de la distancia, obtenemos para todo $n\ge N$
 
 $$
 |a_n-a_N|<1.
@@ -212,7 +212,7 @@ La proposición [Proposición 13.4.4](tratado-de-analisis-capitulo-13-sucesiones
 > }
 > $$
 
-> **Hipótesis utilizadas.** Se extrae un único umbral para la precisión fija $1$ y se utiliza el término determinado $a_N$ como centro de la cola. No se forma ninguna familia de elecciones. Tampoco se utiliza completitud.
+> **Hipótesis utilizadas.** Se fija un umbral $N$ para la precisión fija $1$ y se utiliza el término determinado $a_N$ como centro de la cola. No se forma ninguna familia de elecciones. Tampoco se utiliza completitud.
 
 ### Definición 13.8.4 — Envolventes inferior y superior de las colas {#ta-i-13-8-4}
 

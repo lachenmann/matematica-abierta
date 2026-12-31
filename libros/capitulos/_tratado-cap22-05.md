@@ -52,6 +52,8 @@ $$
 
 La última desigualdad es válida también para $K=0$, cuando el miembro anterior es cero. Como $x$ es interior al dominio, el cociente tiene puntos admisibles arbitrariamente próximos por ambos lados. Se ha probado, directamente por la definición de derivada, que $H'(x)=0=f(\varphi(x))\varphi'(x)$. Los tres casos agotan $[c,d]$; no hemos derivado $F$ en $c$ ni en $d$, ni escogido una sucesión de puntos. $\square$
 
+Hay una prueba que reúne los tres casos. Por 22.2.2, la acumulada tiene derivada relativa $f(z)$ en cada $z\in[c,d]$, incluidos los extremos. Como todos los valores de $\varphi$ pertenecen a ese segmento, la regla de la cadena para dominios relativos da directamente $H'(x)=f(\varphi(x))\varphi'(x)$.
+
 **Lectura.** La cadena ordinaria se aplica cuando el valor intermedio es interior. Si el valor intermedio alcanza un extremo, Fermat anula la derivada interior de $\varphi$ y la condición de Lipschitz de la acumulada anula el cociente incremental de la composición. Ambos mecanismos desembocan en la misma fórmula.
 
 ### Teorema 22.5.2 — Cambio de variable con integrabilidad explícita y extremos ordenados {#ta-i-22-5-2}
@@ -133,6 +135,8 @@ La diferencia de la derecha se convierte en la integral de $f$ restringida al in
 **Demostración.**
 
 Si $r=s$, la integral del singleton es cero por [Definición 21.6.5](tratado-de-analisis-capitulo-21-integral-de-riemann.md#ta-i-21-6-5) y la diferencia de valores de la acumulada también es cero. Si $r<s$, la restricción tipada $\varphi\upharpoonright[r,s]$ es continua por [Corolario 17.4.6](tratado-de-analisis-capitulo-17-continuidad.md#ta-i-17-4-6) y derivable en $(r,s)$ con derivada $p$ allí por [Proposición 19.5.2](tratado-de-analisis-capitulo-19-diferenciacion.md#ta-i-19-5-2). La integrabilidad de $g\upharpoonright[r,s]$ proviene de [Corolario 21.6.6](tratado-de-analisis-capitulo-21-integral-de-riemann.md#ta-i-21-6-6). Los productos y las composiciones de las restricciones coinciden punto a punto con la restricción de $g$ y tienen los mismos dominio $[r,s]$ y codominio $\mathbb R$ ([Proposición 1.3.2](tratado-de-analisis-capitulo-1-los-numeros-naturales.md#ta-unicidad-restriccion)). Aplicamos [Teorema 22.5.2](tratado-de-analisis-capitulo-22-teorema-fundamental-del-calculo.md#ta-i-22-5-2) a este intervalo y obtenemos (22.5.9). Las tres alternativas para los nuevos extremos se deducen de (22.5.8). $\square$
+
+Basta incluso que $g$ sea integrable en $[r,s]$. La composición del lema 22.5.1 es una primitiva allí y su incremento determina la integral por 22.3.6.
 
 ### Proposición 22.5.5 — Dos ejemplos: retorno no monótono e inversión de extremos {#ta-i-22-5-5}
 

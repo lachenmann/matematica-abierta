@@ -295,7 +295,7 @@ $$
 
 ∎
 
-> **Elección.** Para un $q$ fijo se usan dos aplicaciones sucesivas de la densidad, cada una de las cuales proporciona un único testigo existencial local para esa demostración. No se construyen funciones $q\mapsto r_q$ ni $q\mapsto s_q$.
+> **Elección.** Para un $q$ fijo se usan dos aplicaciones sucesivas de la densidad, cada una de las cuales proporciona un racional adecuado para ese paso. No se construyen funciones $q\mapsto r_q$ ni $q\mapsto s_q$.
 
 ### Teorema 12.6.4 — El transporte preserva la suma {#ta-i-12-6-4}
 
@@ -473,7 +473,7 @@ $$
 \begin{aligned}
 q\in L_G(xy)
 \iff{}& q<0_{\mathbb Q}\\
-&\text{o bien existe }r,s\in\mathbb Q\text{ tales que}\\
+&\text{o bien existen }r,s\in\mathbb Q\text{ tales que}\\
 &0_{\mathbb Q}<r,
 \quad
 0_{\mathbb Q}<s,
@@ -758,7 +758,7 @@ $$
 q\in L_E(xy)
 $$
 
-exclusivamente mediante la relación $q<0_{\mathbb Q}$ y la existencia de racionales positivos $r,s$ pertenecientes respectivamente a $L_E(x)$ y $L_E(y)$ con $q<rs$.
+mediante una disyunción. O bien $q<0_{\mathbb Q}$, o bien existen racionales positivos $r,s$ pertenecientes respectivamente a $L_E(x)$ y $L_E(y)$ con $q<rs$.
 
 Pero [Teorema 12.4.5](tratado-de-analisis-capitulo-12-unicidad.md#ta-i-12-4-5) da
 

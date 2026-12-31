@@ -175,6 +175,8 @@ $$
 
 Si $\operatorname{mesh}(P)<\delta$, entonces $C\nu_{\mathbb R}(m)\operatorname{mesh}(P)<\varepsilon$, incluso si $C=0$. No se eligió una familia de refinamientos: $R$ se construyó para el par de particiones dado. $\square$
 
+Si $r\ge0$ acota todas las anchuras de $P$, un solo corte puede afectar a lo sumo a una celda. La brecha inicial no supera la suma de las dos brechas tras el corte más $Cr$. Cada nuevo corte conserva la cota de anchura, por lo que al introducir los $m-1$ nodos interiores de $Q$ basta en total el término de error $C\nu_{\mathbb R}(m-1)r$.
+
 **Por qué se necesitaba este lema.** El criterio de Darboux de §21.4 asegura una partición con brecha pequeña y todos sus refinamientos. Una partición con malla pequeña, sin embargo, no tiene por qué refinarla: puede omitir todos sus nodos interiores. La estimación (21.9.10) subsana precisamente esta diferencia; el posible error se concentra en las pocas celdas que atraviesan nodos de $Q$.
 
 ### Definición 21.9.7 — Criterio de integrabilidad por sumas etiquetadas {#ta-i-21-9-7}
@@ -262,6 +264,8 @@ $$
 $$
 
 La deducción vale para cada $\varepsilon>0$, y por tanto para todo $\eta>0$. Si $I_f\ne J$, tomemos $\eta=|I_f-J|/2>0$; (21.9.17) implicaría $|I_f-J|\le\eta<|I_f-J|$, contradicción. Se sigue $I_f=J$, lo que prueba también la unicidad del número que satisface (21.9.13). $\square$
+
+La unicidad del límite de las sumas etiquetadas tampoco exige acotación previa. Si dos valores distintos cumplieran el criterio, tomaríamos como tolerancia un tercio de su distancia. Una partición de malla menor que ambos radios, etiquetada por la izquierda, daría una suma a distancia menor que esa tolerancia de cada valor, en contradicción con la desigualdad triangular.
 
 Para una función acotada $f$, el criterio exige que todas las elecciones de etiquetas conduzcan a la misma aproximación una vez fijada una malla suficientemente pequeña. Una elección afortunada puede ocultar la oscilación en cada celda. Por eso importa que el umbral de la malla sirva para todas las etiquetas.
 

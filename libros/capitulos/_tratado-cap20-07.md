@@ -38,6 +38,8 @@ Como $s-v<0$, multiplicar la desigualdad positiva para el cociente por ese denom
 
 Tomemos $r:=\frac12\min\{c-u,v-c\}>0$. Si $x\in D$ y $|x-c|<r$, entonces $u<x<v$ y $h(c)\le h(x)$; por tanto, $c$ es un mínimo local de la función original $h:D\to\mathbb R$. Además $B_r(c)\subseteq D$, por lo que $c$ es interior a $D$. Como $h$ es derivable en $c$, el teorema de Fermat [Teorema 20.1.4](tratado-de-analisis-capitulo-20-teoremas-fundamentales-del-calculo-diferencial.md#ta-i-20-1-4) se aplica sin cambiar el dominio de su derivada y da $h'(c)=0$. Sólo fijamos dos argumentos explícitos y un mínimo cuya existencia ya estaba demostrada: no se elige una familia de minimizadores. $\square$
 
+Si $h'(u)>0>h'(v)$, se aplica el mismo argumento a $-h$. El mínimo interior de $-h$ es un máximo de $h$ y también en él se anula $h'$.
+
 ### Teorema 20.7.2 — Darboux: valores intermedios de una derivada {#ta-i-20-7-2}
 
 Sean $D\subseteq\mathbb R$ un intervalo, $f:D\to\mathbb R$ derivable en cada punto interior de $D$, y $u,v\in\operatorname{int}(D)$ con $u<v$. Si $\lambda\in\mathbb R$ satisface una de las desigualdades
@@ -72,6 +74,8 @@ $$
 Si $f'(u)<\lambda<f'(v)$, definimos $h:=f-A_D$. La fórmula (20.7.3) da $h'(u)<0<h'(v)$. Aplicamos [Lema 20.7.1](tratado-de-analisis-capitulo-20-teoremas-fundamentales-del-calculo-diferencial.md#ta-i-20-7-1) a esa misma función $h:D\to\mathbb R$ y al segmento $[u,v]$; resulta $c\in(u,v)$ con $0=h'(c)=f'(c)-\lambda$, de donde $f'(c)=\lambda$.
 
 Si $f'(v)<\lambda<f'(u)$, definimos en cambio $h:=A_D-f$. Entonces $h'(u)=\lambda-f'(u)<0$ y $h'(v)=\lambda-f'(v)>0$. El mismo lema proporciona $c\in(u,v)$ con $0=h'(c)=\lambda-f'(c)$, y otra vez $f'(c)=\lambda$. Los casos agotan la hipótesis. No se aplicó el teorema del valor intermedio a $f'$ ni se supuso su continuidad. $\square$
+
+El argumento solo necesita que $[u,v]\subseteq D$ y que $f$ sea derivable respecto de $D$ en cada punto de ese segmento. Con estas hipótesis se pueden formar las mismas diferencias y aplicar el lema en ambas orientaciones.
 
 **Lectura deductiva.** Los límites de pendientes que definen $f'(u)$ y $f'(v)$ excluyen determinados extremos de una función auxiliar. La continuidad necesaria para Weierstrass es la de esa función auxiliar —deducida de su derivabilidad—, no la continuidad de los valores derivados. Darboux es una propiedad de valores intermedios que puede existir sin continuidad.
 
@@ -153,6 +157,8 @@ $$
 $$
 
 Dado cualquier radio $r>0$, la propiedad arquimediana permite tomar un índice $n$ con $x_n<r$; entonces $0<y_n<x_n<r$ y $|F'(y_n)-F'(0)|=3/16>1/8$. La aplicación local $d:[-1,1]\to\mathbb R$, $d(x):=F'(x)$, existe como grafo por Separación y unicidad de cada derivada; la desigualdad anterior refuta su continuidad en $0$ con tolerancia $1/8$. Sin embargo, [Teorema 20.7.2](tratado-de-analisis-capitulo-20-teoremas-fundamentales-del-calculo-diferencial.md#ta-i-20-7-2) sigue garantizando los valores intermedios de $d$ entre puntos interiores. No hubo funciones trigonométricas, una serie ni una elección numerable de puntos. $\square$
+
+Hay otra manera de encontrar una pendiente separada de cero en cada intervalo. Entre $x_{n+1}$ y el punto medio de $I_n$, el valor de $F$ pasa de cero a $\Delta_n/16$. Por Lagrange, en algún punto de esa mitad la derivada vale $(\Delta_n/16)/(\Delta_n/2)=1/8$. En particular, supera la cota fija $1/16$ por cerca de cero que esté el intervalo.
 
 **Distinción esencial.** La propiedad de Darboux prohíbe los saltos que omiten valores intermedios, pero no fuerza continuidad. El ejemplo exhibe una función derivable en todos los puntos de $[-1,1]$ cuya derivada es discontinua en el punto interior $0$: por tanto, el teorema no puede ser una aplicación del valor intermedio basada en continuidad de la derivada.
 

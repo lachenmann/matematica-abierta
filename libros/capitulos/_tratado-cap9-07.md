@@ -217,7 +217,7 @@ $$
 
 Como $n\ge N_0$ era arbitrario, queda demostrada la separación eventual. ∎
 
-> **Elección.** La negación de la nulidad produce un único testigo $\varepsilon_0$ para la sucesión fija $a$. Después se toma un único índice $k$ correspondiente al índice fijo $N_0$. No se construye ninguna función $N\mapsto k_N$ ni se seleccionan testigos simultáneamente.
+> **Elección.** La negación de la nulidad permite obtener una tolerancia $\varepsilon_0$ para la sucesión fija $a$. Después se toma un índice $k$ correspondiente al índice fijo $N_0$. No se construye ninguna función $N\mapsto k_N$ ni se seleccionan testigos simultáneamente.
 >
 > **Frontera clásica.** El paso desde la información negativa
 > $$ a\notin\mathcal N_{\mathbb Q} $$
