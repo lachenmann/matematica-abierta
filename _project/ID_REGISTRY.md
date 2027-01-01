@@ -55,7 +55,7 @@
 | MA-ART-0010 | article | La sección áurea: de una división geométrica a la ecuación φ² = φ + 1 | `blog/seccion-aurea.qmd` | published |
 | MA-ART-0011 | article | La fórmula de Euler: historia, derivación y geometría de $e^{i\theta}$ | `blog/formula-de-euler-historia-derivacion-geometria.qmd` | published |
 | MA-ART-0012 | article | El teorema de De Moivre: potencias, rotaciones y raíces complejas | `teoria/resultados/teorema-de-moivre.qmd` | published |
-| MA-ART-0013 | article | ¿Puede cualquier teorema demostrarse con 100 operaciones? Lo que realmente dice James P. Jones | `blog/jones-100-operaciones.md` | published |
+| MA-ART-0013 | article | ¿Bastan 91 operaciones para comprobar que existe una demostración? De Jones a MOSAICO-91 | `blog/jones-100-operaciones.md` | published |
 | MA-ART-0014 | article | La propiedad arquimediana: de Eudoxo a Arquímedes y al análisis moderno | `teoria/resultados/propiedad-arquimediana.qmd` | published |
 | MA-ART-0015 | article | Cómo Newton obtuvo la serie del seno a partir del binomio | `blog/newton-serie-seno-binomio.qmd` | published; M01–M04 QA PASS |
 | MA-ART-0020 | article | Euler y el problema de Basilea: historia, derivación y consecuencias | `blog/euler-problema-de-basilea.qmd` | published; maestro Obsidian MA-ART-0020 v0.2.0; autorización 16-10-2026 |
