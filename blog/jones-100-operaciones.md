@@ -1,12 +1,12 @@
 ---
-title: "¿Puede cualquier teorema demostrarse con 100 operaciones? De Jones a MOSAICO-100"
-description: "De la cota histórica de Jones a MOSAICO-100: cien operaciones, certificados Lean, manuscritos y reproducción."
+title: "¿Bastan 91 operaciones para comprobar que existe una demostración? De Jones a MOSAICO-91"
+description: "Una lista de 38 sumas y 53 productos permite verificar un certificado numérico. ¿Dónde se ahorraron nueve operaciones y cuánto crecieron los números?"
 content-id: MA-ART-0013
 content-type: article
 status: published
 draft: false
 date-created: 2026-10-03
-date-modified: 2026-11-28
+date-modified: 2027-01-01
 areas:
   - fundamentos
   - teoria-de-numeros
@@ -19,7 +19,7 @@ prerequisites: []
 related: []
 provenance:
   type: synthesis
-  note: "Derivación de JONES_100_ARTICLE_v2.0.md, MA-ART-0013; fuente canónica Obsidian, 28 de noviembre de 2026."
+  note: "Edición 3.0 de MA-ART-0013 a partir de JONES_100_ARTICLE_v3.0.md y de la prepublicación MOSAICO-91 v0.3 del 1 de enero de 2027."
 license: GFDL-1.3-or-later
 toc: true
 toc-depth: 2
@@ -31,45 +31,46 @@ format:
       - ../assets/articles/ma-art-0013/responsive.html
 ---
 
+Supongamos que alguien acaba de demostrar un teorema y nos ofrece dos sobres. En el primero están las trescientas páginas de la demostración. En el segundo hay una lista de números. Nos asegura que, si hacemos con ellos 38 sumas y 53 multiplicaciones y comprobamos las igualdades que nos indica, sabremos que el teorema tiene una demostración.
 
-Una demostración puede ocupar cientos de páginas. ¿Cómo podría comprobarse mediante cien operaciones aritméticas? La respuesta exige distinguir el razonamiento que produce una prueba de los números que certifican su existencia. Esa distinción guio una investigación de Matemática Abierta que hoy cuenta con un sistema explícito de cien operaciones y una demostración formal comprobada en Lean.
+Yo abriría los dos. Pero antes de abrir el segundo le preguntaría quién eligió las cuentas.
 
-La primera versión de este artículo presentaba S126, una construcción de 126 operaciones. Esta actualización incorpora **MOSAICO-100**: sus ecuaciones, el recuento preciso, la verificación formal y los límites del resultado. La cota histórica de cien operaciones se atribuye a James P. Jones. Nuestro trabajo ofrece una construcción independiente con sus artefactos y fuentes de reproducción; no establece una nueva prioridad histórica ni determina el mínimo posible.
+Si las eligió nuestro interlocutor después de haber visto el teorema, tenemos buenos motivos para desconfiar. Lo extraordinario es que **podemos imprimir la hoja con las 91 cuentas antes de saber de qué teorema vamos a hablar**. Podemos incluso imprimirla antes de elegir la teoría en la que vamos a trabajar.
 
-**Lectura técnica:** [Ficha técnica y reproducción](mosaico-100-ficha-tecnica.qmd) · [paper en español — PDF](https://github.com/lachenmann/mosaico-100/blob/main/paper/mosaico-100-es.pdf) · [English paper — PDF](https://github.com/lachenmann/mosaico-100/blob/main/paper/mosaico-100-en.pdf) · [repositorio y reproducción](https://github.com/lachenmann/mosaico-100) · [PDF y fuentes LaTeX](https://github.com/lachenmann/mosaico-100/tree/main/paper).
+James P. Jones planteó esta cuestión en términos de cien operaciones. Al intentar explicar su resultado llegamos primero a una construcción de 126 operaciones y después a otra de cien. El 1 de enero de 2027 depositamos en el repositorio del proyecto la prepublicación de **MOSAICO-91**. La nueva lista ahorra nueve operaciones respecto de nuestra construcción de cien con sumas y productos. Para entender qué hemos ganado conviene mirar también el tamaño del segundo sobre.
 
-Los manuscritos son borradores previos al envío, acompañados por sus suplementos. La disponibilidad pública de una prueba formal no equivale a arbitraje académico.
+[Leer la prepublicación](https://github.com/lachenmann/mosaico-100/blob/4127cef879b417cab8ff20e092f8dceeccbe5284/mosaico-91/v0.3/MOSAICO-91-Manuscrito-v03-AMS.pdf) · [Ver las 91 cuentas](https://github.com/lachenmann/mosaico-100/blob/4127cef879b417cab8ff20e092f8dceeccbe5284/mosaico-91/v0.3/Manuscrito/Sistema91.md) · [Consultar las pruebas en Lean](https://github.com/lachenmann/mosaico-100/blob/4127cef879b417cab8ff20e092f8dceeccbe5284/mosaico-91/README.md)
 
 ## Contenido {#contenido}
 
-1. [Qué significa comprobar con cien operaciones](#seccion-01)
+1. [Qué quiere decir comprobar](#seccion-01)
 2. [De una teoría a un programa que enumera teoremas](#seccion-02)
-3. [De programas a ecuaciones](#seccion-03)
-4. [Qué cuenta como operación](#seccion-04)
+3. [Una hoja para todos los programas](#seccion-03)
+4. [Qué cuesta una operación](#seccion-04)
 5. [El antecedente de Jones](#seccion-05)
-6. [Lo que la investigación histórica deja abierto](#seccion-06)
+6. [Dos pasajes que conviene distinguir](#seccion-06)
 7. [La pregunta que dio origen al proyecto](#seccion-07)
 8. [De S126 a MOSAICO-100](#seccion-08)
 9. [Un cálculo convertido en un mosaico](#seccion-09)
-10. [Dos formas de contar exactamente cien](#seccion-10)
+10. [De cien a 91 operaciones](#seccion-10)
 11. [Qué verificó Lean](#seccion-11)
-12. [Un fallo que enseñó a conservar una condición](#seccion-12)
-13. [Qué significa reproducir la certificación](#seccion-13)
-14. [Lo que sigue abierto](#seccion-14)
-15. [Qué cambia para el lector](#seccion-15)
+12. [Una cuenta correcta puede ocultar un error](#seccion-12)
+13. [Cómo repetir la comprobación](#seccion-13)
+14. [¿Podemos bajar a 90?](#seccion-14)
+15. [Los dos sobres](#seccion-15)
 16. [Dónde leer, comprobar y reutilizar](#seccion-16)
 
-## 1. Qué significa comprobar con cien operaciones {#seccion-01}
+## 1. Qué quiere decir comprobar {#seccion-01}
 
-Pensemos en una ecuación elemental:
+Pensemos en una ecuación elemental.
 
 $$x^2+y^2=z^2.$$
 
-Si alguien propone $(x,y,z)=(3,4,5)$, comprobarla requiere tres multiplicaciones y una suma, seguidas de una comparación. Encontrar la terna y demostrar un teorema general sobre todas las ternas son otras tareas.
+Si alguien propone $(x,y,z)=(3,4,5)$, hacemos tres multiplicaciones y una suma. Al final comparamos 25 con 25. La comparación es indispensable, aunque hayamos convenido en contar solo las cuatro operaciones aritméticas.
 
-La certificación diofántica lleva esta idea mucho más lejos. Una colección de números puede satisfacer un sistema diseñado para representar la existencia de una computación o de una demostración. A esos números auxiliares los llamamos **testigos**. Comprobar el sistema proporciona evidencia sobre lo que representa porque previamente hemos demostrado la corrección de la representación.
+Ahora imaginemos que alguien nos pregunta si existen dos enteros positivos cuyos cuadrados sumen 25. Podemos responder entregándole el 3 y el 4. A esos números que permiten comprobar una afirmación de existencia los llamamos **testigos**.
 
-El presupuesto de cien operaciones pertenece a esa comprobación aritmética. No mide las inferencias de una prueba, el trabajo de descubrirla ni el tiempo que tarda una computadora en multiplicar enteros enormes. Tampoco incluye la búsqueda de los testigos.
+El segundo sobre contiene testigos. Para que su contenido nos diga algo acerca de un teorema hace falta demostrar, de una vez para siempre, que las cuentas tienen la propiedad que les atribuimos. Ahí reside la mayor parte del trabajo.
 
 ## 2. De una teoría a un programa que enumera teoremas {#seccion-02}
 
@@ -81,150 +82,197 @@ Así obtenemos un programa que emite los códigos de los teoremas de $T$. Si esc
 
 $$T\vdash\sigma\quad\Longleftrightarrow\quad\text{el enumerador de }T\text{ emite }c(\sigma).$$
 
-Aquí hablamos de **demostrabilidad en $T$**. Identificarla con la verdad requeriría hipótesis adicionales sobre la teoría. Enumerar tampoco equivale a decidir: si una prueba no existe, una búsqueda puede continuar para siempre.
+Aquí hablamos de **demostrabilidad en $T$**. Que un enunciado pueda demostrarse en una teoría y que sea verdadero en la interpretación que nos interesa son preguntas distintas. Si la prueba no existe, la búsqueda puede continuar para siempre.
 
-## 3. De programas a ecuaciones {#seccion-03}
+## 3. Una hoja para todos los programas {#seccion-03}
 
-El teorema de Davis–Putnam–Robinson–Matiyasevich establece que los conjuntos computablemente enumerables tienen representaciones diofánticas: pertenecer a uno de ellos equivale a que cierta ecuación polinómica tenga una solución en números naturales.
+El teorema de Davis, Putnam, Robinson y Matiyasevich establece que todo conjunto computablemente enumerable admite una representación diofántica. La pertenencia al conjunto se puede expresar mediante la existencia de soluciones de una ecuación polinómica en números naturales.
 
-MOSAICO-100 ofrece una representación concreta de una relación universal de emisión. Una vez fijada la numeración de programas del paper, para todo $e,p>0$ se demuestra
+En MOSAICO-91 trabajamos con una lista fija de igualdades. Reservamos dos lugares para los parámetros $e$ y $p$, y otros 104 para los testigos. Todos ellos son enteros positivos. Hay además nueve constantes fijas. Para cada máquina de cinta binaria de la clase descrita en el manuscrito elegimos una etiqueta positiva $e$. Hecha esa elección, para cualquier entero positivo $p$ se cumple la equivalencia
 
-$$\operatorname{Emite}(e,p)\quad\Longleftrightarrow\quad\exists\mathbf w\in\mathbb Z_{>0}^{45}\;\operatorname{MOSAICO}(e,p,\mathbf w).$$
+$$
+p\in W\quad\Longleftrightarrow\quad \exists\,\mathbf y\in\mathbb Z_{>0}^{104}\;\;L(e,p,\mathbf y).
+$$
 
-El predicado de la derecha significa que **las 28 igualdades del sistema se cumplen simultáneamente**, con una misma asignación de testigos. Una dirección garantiza que toda emisión admite testigos; la otra impide que una solución certifique una emisión inexistente.
+Aquí $W$ reúne los números que emite la máquina y $L$ dice que se cumplen simultáneamente las 91 igualdades. Si un testigo aparece en cinco de ellas, tiene que valer lo mismo en las cinco.
 
-Para relacionarlo con la demostrabilidad se compone esta equivalencia con el enumerador de la sección anterior. Conviene distinguir el alcance de ambas piezas: la equivalencia entre emisión y MOSAICO está formalizada en Lean; la construcción general que lleva una presentación efectiva arbitraria de una teoría a su enumerador conserva parte de su justificación en la prueba matemática escrita.
+El orden en que hemos elegido los números importa. Si la máquina enumera los teoremas de una teoría, podemos escribir su etiqueta en la hoja con tinta. Dejamos a lápiz el lugar de $p$, donde irá el código del enunciado que nos interese hoy. Mañana podremos borrarlo y escribir el de otro enunciado. La tinta permanece.
 
-## 4. Qué cuenta como operación {#seccion-04}
+## 4. Qué cuesta una operación {#seccion-04}
 
-Una cota sólo se entiende después de fijar sus reglas. En el modelo del paper, cada suma, resta o multiplicación de enteros cuesta una operación. Una multiplicación cuenta una vez aunque sus operandos tengan miles de cifras. Las comprobaciones de igualdad y del dominio positivo se exigen, pero quedan fuera de ese presupuesto aritmético.
+Cada fila de la nueva lista pide una suma o una multiplicación y una comparación. Si nos entregan los valores de $a$, $b$ y $c$, para comprobar $ab=c$ hacemos un producto y miramos si coincide con $c$.
 
-Las constantes enteras fijas son entradas gratuitas del cálculo. Algunas son enormes: una de ellas tiene **170.149 bits** y codifica información de la tabla de fichas. Su tamaño está declarado, pero no se paga una operación por cada bit. Esto limita cualquier comparación con modelos que restrinjan los coeficientes o cobren su escritura.
+En esta manera de contar, multiplicar dos números de una cifra cuesta lo mismo que multiplicar dos enteros de un millón de cifras. Las nueve constantes están disponibles de antemano. Quedan fuera de la cuenta las comparaciones, la comprobación de la positividad, la preparación de las constantes y la búsqueda de los testigos.
 
-También importa la reutilización. Si calculamos $u=a+b$ y usamos $u$ en varias igualdades, un circuito compartido paga esa suma una sola vez. Evaluar por separado todas las expresiones puede costar más. El paper distingue esas convenciones y presenta una variante que evita compartir resultados entre ecuaciones.
+Hay una consecuencia que vale la pena anticipar. Una de las constantes de MOSAICO-100 ocupa 170 149 bits. La que desempeña el papel correspondiente en MOSAICO-91 ocupa **2 122 317 737 bits**. Si guardáramos solamente los dígitos binarios de esta última, a ocho por byte, necesitaríamos algo más de 265 megabytes. Esa constante se puede guardar una sola vez y reutilizar en todas las verificaciones. El tamaño de los testigos del sobre es otra cuestión.
 
 ## 5. El antecedente de Jones {#seccion-05}
 
-En 1978, James P. Jones publicó un sistema universal al que asignó 243 operaciones. En 1980 formuló su resultado sobre la certificación aritmética de la demostrabilidad con cien sumas y multiplicaciones de enteros. El presupuesto aritmético pequeño tiene, por tanto, un antecedente publicado que este proyecto reconoce expresamente.
+En 1978, James P. Jones publicó un sistema universal al que asignó 243 operaciones. En la página 862 de su artículo de 1980 habló de comprobar una solución con cien operaciones. En 1982 volvió sobre el cálculo y explicó su aplicación a los códigos de los teoremas.
 
-El resultado no promete que una demostración larga se transforme en cien aplicaciones de las reglas originales de inferencia. La evidencia cambia de forma: se entrega un testigo numérico cuya validez se comprueba mediante un sistema aritmético universal.
+Al leer una afirmación tan breve es fácil imaginar a un matemático que sustituye una demostración de trescientas páginas por una de cien pasos. Volvamos a los sobres. La longitud de la demostración del primero puede seguir siendo de trescientas páginas. La cuenta de Jones concierne a lo que hacemos con los números del segundo.
 
-La construcción MOSAICO-100 se estudia con su propio modelo de coste y sus constantes explícitas. Alcanzar el mismo número no basta para identificar todos sus requisitos con los de la construcción histórica ni para afirmar una mejora sobre ella.
+## 6. Dos pasajes que conviene distinguir {#seccion-06}
 
-## 6. Lo que la investigación histórica deja abierto {#seccion-06}
+Al seguir las referencias de Jones encontramos dos pasajes que conviene leer por separado. En la página 553 de su artículo de 1982, Jones remite el cálculo de cien operaciones a una modificación del teorema 3 de la página anterior. Las 37 relaciones de la sección 5 pertenecen a otra construcción.
 
-La edición anterior distinguía el sistema publicado de 243 operaciones, el anuncio de una reducción a 149 y la afirmación posterior de cien. Esas distinciones documentales siguen siendo necesarias: un anuncio no proporciona por sí solo las ecuaciones ni el recuento de la construcción anunciada.
+Esta distinción importa al examinar las dificultades que encontramos en algunas de esas relaciones. Aun si una de ellas resultara defectuosa, habría que probar que el defecto alcanza también al argumento de las cien operaciones. Esa cuestión sigue abierta.
 
-El expediente consultado no permitió reconstruir todos los pasos históricos. Esto describe el alcance de nuestra investigación documental; no demuestra que una construcción no existiera o que nunca se publicara. MOSAICO-100 tampoco resuelve automáticamente esa cuestión. Sus ecuaciones y certificados constituyen otro objeto, con procedencia propia.
+Nuestra prueba de 91 operaciones es independiente de aquellas relaciones. La comparación que podemos repetir fila por fila es la que hacemos con la versión de MOSAICO-100 que utiliza únicamente sumas y productos.
 
 ## 7. La pregunta que dio origen al proyecto {#seccion-07}
 
-El trabajo comenzó intentando explicar el resultado de Jones de manera que un lector pudiera seguir sus pasos. La pregunta pedagógica se convirtió en una exigencia concreta: disponer de las ecuaciones, justificar sus dos implicaciones y exhibir las operaciones que se cuentan.
+Este trabajo comenzó al intentar explicar el resultado de Jones. Quería contar cómo se llega a cien. Para eso necesitaba poder poner las ecuaciones delante del lector y decirle dónde estaba la primera operación, dónde la segunda y dónde la centésima.
 
-En el proceso se utilizaron modelos de lenguaje para explorar argumentos, escribir código y revisar textos. Las afirmaciones se sostienen en las pruebas, los artefactos y las comprobaciones documentadas. La responsabilidad de la exposición corresponde al autor. Los informes históricos y la contribución formal de Claude se conservan con su crédito; no se presentan como arbitraje humano.
+Contarlas era solo una parte del problema. También había que demostrar que, cada vez que la máquina emite un número, existen testigos para todas las igualdades. Y había que recorrer el camino de vuelta. ¿Qué impide que unos números hábilmente escogidos satisfagan las cuentas aunque la máquina jamás haya emitido ese valor?
 
 ### Publicación, revisión y reproducibilidad {#seccion-07-1}
 
-Son comprobaciones distintas. Una lectura matemática examina los argumentos; una compilación Lean comprueba términos de prueba contra definiciones y enunciados precisos; la reproducción exige poder repetir el procedimiento con las fuentes e insumos identificados. La evaluación académica externa puede examinar además el alcance, la comparación histórica y la relevancia del resultado.
+En la investigación se utilizaron modelos de lenguaje para explorar argumentos, escribir código y revisar textos. La nueva prepublicación detalla la asistencia de OpenAI Codex. El suplemento AM-v1 de MOSAICO-100 procede de la revisión de Claude. La responsabilidad de la exposición corresponde al autor. Los créditos y la procedencia de las contribuciones se conservan en los materiales de cada versión.
+
+MOSAICO-91 está disponible como prepublicación con revisión interna. La comprobación formal permite que otra persona repita una parte precisa de la revisión. Queda pendiente la evaluación académica externa.
 
 ## 8. De S126 a MOSAICO-100 {#seccion-08}
 
-S126 fue un resultado anterior del proyecto: un sistema con un verificador de 126 operaciones bajo la convención declarada entonces. Su certificado y sus límites permanecen disponibles como registro histórico. No hay que reinterpretar sus verificaciones como si hubieran certificado anticipadamente el sistema actual.
+La primera versión de este artículo presentaba S126. Con la convención de aquella etapa podíamos comprobar una asignación en 126 operaciones. El certificado de entonces se conserva en el apéndice.
 
-La investigación posterior produjo otra construcción. MOSAICO-100 alcanza cien operaciones y añade una cadena formal que enlaza el sistema con la emisión de un programa. La edición AM muestra, además, cómo conservar ese presupuesto usando sólo sumas y productos y sin compartir resultados entre ecuaciones.
+Después llegamos a cien de dos maneras. En una de ellas calculábamos un resultado intermedio una sola vez y lo reutilizábamos donde hiciera falta. En la otra, que llamamos AM, escribíamos las relaciones mediante sumas y multiplicaciones. Esta segunda forma permite comparar las cuentas con las de MOSAICO-91.
 
-El cambio de estado es preciso: el artículo ya puede presentar una construcción explícita de cien operaciones con pruebas formales y reproducciones documentadas. El mínimo exacto sigue sin conocerse.
+Para pasar de cien a 91 cambiamos también el modo de numerar los programas. Por eso, si uno conserva el número de programa de la edición anterior y lo escribe en la hoja nueva, puede acabar formulando otra pregunta.
 
 ## 9. Un cálculo convertido en un mosaico {#seccion-09}
 
-Una computación puede representarse mediante una sucesión de configuraciones: el estado de una máquina, sus datos y la instrucción siguiente. Si disponemos esas configuraciones en filas, las reglas de transición se convierten en restricciones entre posiciones vecinas.
+Imaginemos que fotografiamos la cinta de una máquina después de cada paso y ponemos las fotografías una debajo de otra. Al recorrer una fila vemos la cinta en un instante. Al bajar a la siguiente podemos preguntar qué ha cambiado.
 
-El mosaico reúne esas restricciones. Las fichas permitidas describen pasos válidos; las fronteras fijan cómo comienza la ejecución y cómo se reconoce una emisión. Las filas se empaquetan mediante enteros grandes. La aritmética debe asegurar que la lectura de los dígitos no mezcle regiones distintas ni permita acarreos espurios.
+En un paso, la máquina lee una casilla, escribe un símbolo, cambia de estado y puede mover la cabeza. La mayor parte de la cinta queda intacta. Para saber si dos filas consecutivas son compatibles basta examinar qué ocurre en pequeñas vecindades. Las fichas del mosaico describen las combinaciones permitidas.
 
-Otra parte del sistema utiliza soluciones de ecuaciones de Pell para imponer las relaciones de tamaño y de índice necesarias. El paper desarrolla esas piezas y prueba cómo se ensamblan. La explicación mediante filas y fichas ayuda a orientarse; las condiciones exactas son las ecuaciones y los lemas de los suplementos.
+La dificultad siguiente es aritmética. Queremos expresar mediante unas pocas cuentas las condiciones que cumpliría un mosaico de tamaño desconocido. Para ello se agrupan filas enteras en los dígitos de números grandes. Quien haya sumado a mano sabe lo que ocurre cuando una columna produce un acarreo. Aquí un acarreo mal situado podría cambiar una casilla de la cinta representada. Parte de la demostración consiste en justificar por qué podemos leer cada región sin que se mezcle con las demás.
 
-## 10. Dos formas de contar exactamente cien {#seccion-10}
+## 10. De cien a 91 operaciones {#seccion-10}
 
-La presentación original tiene **45 testigos positivos y 28 igualdades**. Su circuito comparte resultados intermedios y utiliza
+MOSAICO-100, en su presentación original, empleaba 45 testigos positivos. Las 28 igualdades exigían en conjunto 28 sumas, 16 restas y 56 productos. Al pasar a la presentación AM aparecían 145 testigos y 128 igualdades. De estas últimas, 28 se limitaban a exigir que dos posiciones tuvieran el mismo valor. Se pueden identificar esas posiciones sin hacer una sola operación aritmética.
 
-$$28\text{ sumas}+16\text{ restas}+56\text{ productos}=100.$$
+Así queda la cuenta que interesa para comparar ambas listas.
 
-La presentación AM utiliza **145 testigos positivos y 128 igualdades**, con
+| Lista | Sumas | Productos | Total |
+|:---|---:|---:|---:|
+| MOSAICO-100 AM | 44 | 56 | 100 |
+| MOSAICO-91 | 38 | 53 | 91 |
+| Ahorro | 6 | 3 | 9 |
 
-$$44\text{ sumas}+56\text{ productos}=100.$$
+La lista de MOSAICO-91 se divide en un primer bloque de 33 igualdades y un bloque final de 58. Cada fila cuesta una operación. El [suplemento](https://github.com/lachenmann/mosaico-100/blob/4127cef879b417cab8ff20e092f8dceeccbe5284/mosaico-91/v0.3/MOSAICO-91-Suplemento-v03-AMS.pdf) permite seguir las 91 filas desde el artículo hasta el código.
 
-En esta segunda presentación los valores intermedios se introducen como testigos y se enlazan por igualdades. Cada relación aritmética se escribe una vez; no se vuelve a evaluar una subexpresión compartida en cada ecuación. Las restas se sustituyen por relaciones de suma adecuadas, con el tratamiento de signos y positividad que demuestra la normalización.
+### Dónde se ahorró la última operación {#ultima-operacion}
 
-El incremento de testigos e igualdades es parte de la construcción, no una contradicción con el presupuesto. El número cien cuenta operaciones aritméticas bajo las reglas expuestas; no cuenta todas las comparaciones ni todos los números que se entregan.
+Cuando ya habíamos llegado a 92, todavía empleábamos tres operaciones para reunir los dos datos de entrada en un solo número. Calculábamos $(e+p)^2+p$. Primero sumábamos, luego multiplicábamos la suma por sí misma y por fin añadíamos $p$.
 
-Ambas presentaciones representan la misma emisión. Expandir cada aparición de las expresiones originales en árboles de cálculo costaría 232 operaciones. Compartir resultados sólo dentro de cada igualdad da 191. Esas dos evaluaciones deben distinguirse del circuito global de cien y de la presentación AM.
+Miremos ahora las filas E002 y E003 de la lista publicada.
+
+$$
+p\cdot p=y_{41},\qquad e\cdot y_{41}=y_{43}.
+$$
+
+Con dos productos obtenemos $ep^2$. La dificultad se aprecia en este ejemplo.
+
+$$
+10\cdot 6^2=360=40\cdot 3^2.
+$$
+
+Quien recibe 360, ¿cómo sabe si le enviamos un 6 con la etiqueta 10 o un 3 con la etiqueta 40?
+
+La libertad que teníamos desde el principio era elegir los números de los programas. Podemos reservar el 10 y dejar el 40 fuera de esa numeración. Naturalmente, necesitamos una regla que funcione para todos los programas y todas las entradas positivas.
+
+Las etiquetas que usamos tienen la forma $2q_i$. Los números $q_i$ son coprimos dos a dos y ninguno es un cuadrado. Los dos primeros que se emplean para los programas son 5 y 101, de modo que las etiquetas correspondientes son 10 y 202.
+
+Si dividimos 360 por 2 obtenemos 180. En su descomposición $180=2^2\cdot 3^2\cdot 5$ hay una sola potencia con exponente impar. Entre las etiquetas elegidas, solo la del 5 puede producir ese exponente impar. Al dividir por 5 queda 36 y recuperamos el 6.
+
+El argumento general cabe en unas líneas. Cada $q_i$ tiene algún factor primo con exponente impar. Multiplicar por un cuadrado conserva esa imparidad. Ningún otro $q_j$ contiene ese primo, de modo que en $q_j r^2$ su exponente sería par. Así podemos distinguir dos etiquetas diferentes. Conocida la etiqueta, la positividad determina la entrada.
+
+¿Cómo se consigue una lista así? Empezamos con el 2 como auxiliar. Cada vez multiplicamos todos los números que llevamos, elevamos el producto al cuadrado y sumamos uno. Así aparecen $2^2+1=5$ y $(2\cdot 5)^2+1=101$. El número nuevo deja resto uno al dividirlo por cualquiera de los anteriores y cae estrictamente entre dos cuadrados consecutivos. Es justo lo que necesitábamos.
+
+Para que el cambio funcionara hubo que modificar además las constantes que describen cómo se lee el dato. La prueba de que la lista realiza esa lectura está en los apartados 3 a 8 del [manuscrito](https://github.com/lachenmann/mosaico-100/blob/4127cef879b417cab8ff20e092f8dceeccbe5284/mosaico-91/v0.3/MOSAICO-91-Manuscrito-v03-AMS.pdf).
 
 ## 11. Qué verificó Lean {#seccion-11}
 
-Lean es un asistente de pruebas. Sus términos formales permiten comprobar que los enunciados declarados se siguen de las definiciones y de los axiomas utilizados.
+Lean es un asistente de pruebas. Para leer el resultado nuevo se puede abrir directamente [Apendice32.lean](https://github.com/lachenmann/mosaico-100/blob/4127cef879b417cab8ff20e092f8dceeccbe5284/mosaico-91/v0.3/Certificado91/Apendice32.lean). Allí están escritas las 91 igualdades. El teorema `E32.Apendice.concreto` enlaza esa lista con las emisiones de cada máquina. En un sentido garantiza que toda emisión positiva admite testigos. En el otro garantiza que una solución en la sección elegida certifica una emisión auténtica.
 
-La cadena formal de MOSAICO-100 demuestra ambas direcciones entre emisión y existencia de testigos, verifica el coste y enlaza la presentación original con AM. El suplemento AM-v1 compone la emisión con el verificador de cien puertas y las constantes de su JSON. Ese suplemento procede de la revisión de Claude y está identificado aparte del sello histórico H100-3.
+El ejemplo de 360 deja una pregunta. Si el 40 no se ha elegido como etiqueta, ¿qué sucede cuando de todas formas lo escribimos en la hoja? El teorema `E32.Apendice.completa` describe la relación también para los índices que quedaron fuera de la numeración. En particular, las parejas $(10,6)$ y $(40,3)$ reciben la misma respuesta. También se demuestra que, si escribimos un índice impar, ninguna entrada positiva admite testigos.
 
-Las comprobaciones de los terminales documentados declaran únicamente los axiomas habituales `propext`, `Classical.choice` y `Quot.sound`. Esto describe sus dependencias formales. Para entender qué certifican hay que leer también sus enunciados y definiciones: compilar una fórmula cuyo significado se hubiera descrito mal no corregiría por sí solo la descripción.
+La aplicación a los teoremas de una teoría presupone que disponemos de un procedimiento efectivo que enumera las derivaciones válidas y sus conclusiones. La justificación general de ese paso forma parte del argumento escrito. El enunciado sobre las 91 ecuaciones parte de una máquina ya especificada.
 
-La construcción general de enumeradores de teorías no queda enteramente formalizada por esos terminales. El artículo mantiene visible esa frontera entre la prueba escrita y la verificación del kernel.
+## 12. Una cuenta correcta puede ocultar un error {#seccion-12}
 
-## 12. Un fallo que enseñó a conservar una condición {#seccion-12}
+En una etapa de MOSAICO-100 se eliminó una comprobación que parecía prescindible. El recorte permitía cambiar una salida declarada de $1$ a $4194305$ conservando una de las igualdades de ensamblaje. Los testigos compartían un bit que la condición suprimida debía excluir.
 
-Durante una reducción previa se eliminó una comprobación que parecía prescindible. El recorte permitía cambiar una salida declarada de $1$ a $4194305$ conservando una de las igualdades de ensamblaje. Los testigos compartían un bit que la condición suprimida debía excluir.
+Esa igualdad aislada dejaba pasar la alteración. MOSAICO-100 conservó la restricción necesaria. En los casos formalmente comprobados, $(501196,1)$ admite testigos y $(501196,4194305)$ no admite ninguno.
 
-Era un fallo de la construcción recortada: esa igualdad aislada no bastaba. El sistema final conservó la restricción necesaria. En los casos formalmente comprobados, $(501196,1)$ admite testigos y $(501196,4194305)$ no admite ninguno.
+En MOSAICO-91 hicimos a propósito otro ensayo. En una copia de la tercera fila cambiamos la $e$ por una $p$. Seguían siendo 38 sumas y 53 productos, aunque ahora las dos filas producían $p^3$. El programa que coteja las tablas detectó el cambio y Lean rechazó la identificación de la tabla alterada con la certificada. Se puede leer la [salida de esa prueba](https://github.com/lachenmann/mosaico-100/blob/4127cef879b417cab8ff20e092f8dceeccbe5284/mosaico-91/registro/Alteracion32.txt).
 
-Los dos ejemplos ayudan a comprender el problema; la corrección universal del sistema final se apoya en el teorema general. No se obtiene una afirmación para todos los programas a partir de una batería finita de casos.
+## 13. Cómo repetir la comprobación {#seccion-13}
 
-## 13. Qué significa reproducir la certificación {#seccion-13}
+Hay una comprobación al alcance de quien quiera leer el artículo con lápiz y papel. Abra la página 10 del PDF, siga las filas E002 y E003 y busque qué otras filas utilizan $e$ o $p$ directamente. Después puede comparar lo que encontró con la [transcripción en Lean](https://github.com/lachenmann/mosaico-100/blob/4127cef879b417cab8ff20e092f8dceeccbe5284/mosaico-91/v0.3/Certificado91/Apendice32.lean).
 
-Una reproducción debe identificar las fuentes, los JSON, la versión de Lean y los comandos. Las huellas SHA-256 permiten detectar cambios respecto de los insumos registrados; por sí solas no prueban un teorema.
+Quien prefiera repetir los controles automáticos puede descargar el [paquete completo](https://github.com/lachenmann/mosaico-100/blob/4127cef879b417cab8ff20e092f8dceeccbe5284/mosaico-91/MOSAICO-91-Prepublicacion-v03-AMS.zip). Desde la carpeta descomprimida, con Python 3.10 o posterior, ejecute lo siguiente.
 
-La reproducción fría documentada en Linux recompiló con Lean 4.36.0 los 207 módulos del núcleo y los diez adicionales, además del suplemento AM-v1. La ejecución local posterior en Windows completó también esa cadena. Los registros distinguen la compilación real de los controles editoriales y de los ensayos sintéticos que no ejecutan Lean.
+```sh
+python -X utf8 -B controles.py
+```
 
-El repositorio contiene fuentes e insumos seleccionados para repetir esa receta; no es una copia íntegra del ZIP histórico de 2.175 archivos. Su nuevo lanzador de integración está documentado, pero todavía no tiene una ejecución completa propia de Lean. Esa limitación no debe confundirse con las reproducciones anteriores de los scripts científicos.
+Este paso verifica las huellas de los archivos, las operaciones y la correspondencia entre las tablas. Para reconstruir las pruebas desde las fuentes se necesita además Lean 4.36.0 y una carpeta de destino que todavía no exista.
 
-El tiempo y la memoria pueden ser considerables. El presupuesto matemático de cien operaciones no es el coste de compilar toda la prueba ni una promesa sobre los recursos necesarios para buscar testigos.
+```sh
+python -X utf8 -B Certificado91/certificar.py --destino ../verificacion-91 -j 1
+```
 
-## 14. Lo que sigue abierto {#seccion-14}
+El [registro de la reconstrucción](https://github.com/lachenmann/mosaico-100/blob/4127cef879b417cab8ff20e092f8dceeccbe5284/mosaico-91/registro/Lean91v03.log) documenta 153 módulos y 501 consultas sobre los axiomas de los que dependen los resultados. Son consultas, algunas sobre resultados relacionados. No representan 501 teoremas distintos. El control de las fórmulas impresas en los PDF se realiza por separado, como explica la [guía de reproducción](https://github.com/lachenmann/mosaico-100/blob/4127cef879b417cab8ff20e092f8dceeccbe5284/mosaico-91/v0.3/README.md).
 
-La construcción establece cotas superiores de cien en los modelos DAG y AM especificados. Mostrar un sistema con cien operaciones no demuestra que sea imposible construir otro con noventa y nueve.
+## 14. ¿Podemos bajar a 90? {#seccion-14}
 
-También siguen abiertas la comparación histórica específica y la formalización completa del compilador general de presentaciones efectivas. La regeneración independiente de toda la tabla de fichas conserva una cuestión documental declarada en el expediente. La primera traducción inglesa está completa y cotejada; su lectura crítica separada sigue pendiente.
+¿Se podría hacer lo mismo con 90 operaciones? Para responder afirmativamente bastaría construir una lista adecuada y demostrar que funciona. Para responder negativamente habría que excluir todas las listas posibles de 90 operaciones o menos en el modelo elegido, incluidas las que utilicen otra numeración de los programas.
 
-Resolver esas tareas puede reforzar la presentación o ampliar su alcance. Ninguna autoriza a atribuir hoy al resultado una optimalidad, una prioridad o un tramo formal que no se haya establecido.
+Podemos, sin embargo, responder una pregunta más pequeña. ¿Podríamos sustituir los dos productos de la entrada por una sola suma o un solo producto de $e$ y $p$? Supongamos que el resto del sistema solo ve el resultado de esa operación. Elijamos una máquina que emite todos los enteros positivos y otra que nunca emite nada. Llamemos $a$ y $b$ a sus respectivas etiquetas.
 
-## 15. Qué cambia para el lector {#seccion-15}
+La primera máquina emite $b$. La segunda jamás emite $a$. Necesitamos, pues, respuestas distintas para $(a,b)$ y $(b,a)$. Pero tanto la suma como el producto dan el mismo resultado al intercambiar los dos números. Si solo llega ese dato, es imposible distinguir los casos.
 
-La afirmación sorprendente adquiere ahora un objeto que se puede inspeccionar: un sistema fijo, constantes explícitas, un circuito con cien operaciones y pruebas que conectan su satisfacción con una computación universal.
+El [apartado 3 del manuscrito](https://github.com/lachenmann/mosaico-100/blob/4127cef879b417cab8ff20e092f8dceeccbe5284/mosaico-91/v0.3/MOSAICO-91-Manuscrito-v03-AMS.pdf) extiende el argumento a otras formas de reunir los dos datos en un solo número. Queda la posibilidad de integrar la entrada en otras filas o de acortar otra parte de la lista.
 
-Para una teoría presentada efectivamente, el puente escrito permite trasladar esa relación a la existencia de una demostración. Los números del certificado pueden ser gigantescos y encontrarlos puede ser tan difícil como la búsqueda original. Lo que se comprime es el número de operaciones aritméticas de la comprobación, bajo una convención precisa.
+El resultado establece una **cota superior de 91**. Quedan abiertas la cuestión del mínimo y la comparación histórica exacta con Jones. Tampoco reclamamos prioridad bibliográfica.
 
-Esa precisión es parte del interés del resultado: obliga a separar existencia, búsqueda, tamaño y verificación. Cada una responde a una pregunta diferente.
+## 15. Los dos sobres {#seccion-15}
+
+Volvamos a los sobres. Si alguien nos entrega números que pasan las 91 cuentas para la etiqueta de nuestra teoría y el código del enunciado, sabemos que hay una demostración. Todavía podemos ignorar por completo la idea que la hizo posible.
+
+Hay además una asimetría. Si una de las cuentas falla, hemos aprendido que esos números concretos no sirven. Podría llegar mañana otro sobre con unos números que sí sirvan. ¿Y si nunca llega? La hoja de las 91 cuentas puede quedarse para siempre sobre la mesa sin darnos la respuesta.
+
+Por eso abriría también el primer sobre.
 
 <a id="seccion-16"></a>
+
 ## 16. Dónde leer, comprobar y reutilizar {#materiales}
 
-El [repositorio MOSAICO-100](https://github.com/lachenmann/mosaico-100) reúne los manuscritos, los JSON, las fuentes Lean y los procedimientos. El [paper español](https://github.com/lachenmann/mosaico-100/blob/main/es/v0.4/MOSAICO-100-MANUSCRITO-v0.4.md) es el texto de referencia. La [versión inglesa](https://github.com/lachenmann/mosaico-100/blob/main/en/v0.2/MOSAICO-100-MANUSCRIPT-en-v0.2.md) deriva de él. Los [PDF de lectura y la receta LaTeX](https://github.com/lachenmann/mosaico-100/tree/main/paper) ofrecen el artículo con apéndices y seis suplementos.
+Para estudiar MOSAICO-91, recomiendo comenzar por el [artículo en PDF](https://github.com/lachenmann/mosaico-100/blob/4127cef879b417cab8ff20e092f8dceeccbe5284/mosaico-91/v0.3/MOSAICO-91-Manuscrito-v03-AMS.pdf) y tener a mano el [suplemento](https://github.com/lachenmann/mosaico-100/blob/4127cef879b417cab8ff20e092f8dceeccbe5284/mosaico-91/v0.3/MOSAICO-91-Suplemento-v03-AMS.pdf). La [guía del depósito](https://github.com/lachenmann/mosaico-100/blob/4127cef879b417cab8ff20e092f8dceeccbe5284/mosaico-91/README.md) indica dónde encontrar cada enunciado, sus hipótesis y el código que lo comprueba.
 
-Quien quiera comprobar los artefactos puede comenzar por `REPRODUCIR.md`. Allí se distingue la verificación de integridad de la recompilación formal y se indican los requisitos.
+Para reconstruir el paso anterior están la [ficha técnica de MOSAICO-100](mosaico-100-ficha-tecnica.qmd), el [manuscrito español](https://github.com/lachenmann/mosaico-100/blob/main/paper/mosaico-100-es.pdf), la [traducción inglesa](https://github.com/lachenmann/mosaico-100/blob/main/paper/mosaico-100-en.pdf) y las [instrucciones de reproducción de esa versión](https://github.com/lachenmann/mosaico-100/blob/main/REPRODUCIR.md).
 
-El texto original del paper y esta divulgación se distribuyen bajo **GNU Free Documentation License 1.3 o posterior, sin secciones invariantes ni textos de cubierta**. Las fuentes bibliográficas y los componentes de terceros conservan sus derechos y procedencia. El código original Lean, Python y Lua se distribuye bajo GNU GPLv3. El repositorio especifica el alcance de las licencias por tipo de material.
+Este artículo divulgativo se distribuye bajo GNU FDL 1.3 o posterior. Para el código y los manuscritos, consulte los avisos de licencia y procedencia de cada edición.
 
-## Apéndice A. La edición anterior y su certificado {#apendice-a}
+## Apéndice A. El primer certificado {#apendice-a}
 
-El certificado S126-REPRO v1.0 pertenece a la etapa anterior y se conserva como [material histórico de MA](https://matematicaabierta.cl/assets/articles/ma-art-0013/S126_REPRO_v1.0.zip). Las versiones anteriores permanecen en la historia del artículo y en la bóveda. Este enlace no sustituye los artefactos de MOSAICO-100 ni acredita una compilación Lean de S126.
+El [certificado S126-REPRO v1.0](https://matematicaabierta.cl/assets/articles/ma-art-0013/S126_REPRO_v1.0.zip) documenta la construcción de 126 operaciones. Se conserva para que el lector pueda reconstruir el punto de partida. Las pruebas en Lean de las versiones de cien y de 91 operaciones se distribuyen por separado.
 
-## Bibliografía y fuentes de esta actualización {#bibliografia}
+## Bibliografía y fuentes {#bibliografia}
 
 - James P. Jones, «Three Universal Representations of Recursively Enumerable Sets», *The Journal of Symbolic Logic* 43(2), 1978, pp. 335–351. [DOI](https://doi.org/10.2307/2272832).
 - James P. Jones, «Undecidable Diophantine Equations», *Bulletin of the American Mathematical Society* 3(2), 1980, pp. 859–862. [DOI](https://doi.org/10.1090/S0273-0979-1980-14832-6).
 - James P. Jones, «Universal Diophantine Equation», *The Journal of Symbolic Logic* 47(3), 1982, pp. 549–571. [DOI](https://doi.org/10.2307/2273588).
 - Yuri V. Matiyasevich, «Diophantine Representation of Enumerable Predicates», *Mathematics of the USSR-Izvestiya* 5(1), 1971, pp. 1–28. [DOI](https://doi.org/10.1070/IM1971v005n01ABEH001004).
-- A. Peña, *MOSAICO-100*, manuscrito español v0.4, apéndices y suplementos S1–S6; primera traducción inglesa v0.2. [Manuscritos y código](https://github.com/lachenmann/mosaico-100).
-- [Disponibilidad de datos y código](https://github.com/lachenmann/mosaico-100/blob/main/es/v0.4/DISPONIBILIDAD-DATOS-Y-CODIGO.md) y [acta de reproducción local Windows](https://github.com/lachenmann/mosaico-100/blob/main/ACTA-REPLICA-WINDOWS-v0.4.md). La presente actualización es editorial; no documenta una nueva ejecución de Lean.
+- A. Peña, *MOSAICO-100*, manuscrito español v0.4 y traducción inglesa v0.2. [Manuscritos y código](https://github.com/lachenmann/mosaico-100) · [Reproducción en Windows](https://github.com/lachenmann/mosaico-100/blob/main/ACTA-REPLICA-WINDOWS-v0.4.md).
+- A. Peña, *Un sistema diofántico universal de 91 operaciones*, prepublicación v0.3, 1 de enero de 2027. [Texto de referencia](https://github.com/lachenmann/mosaico-100/blob/4127cef879b417cab8ff20e092f8dceeccbe5284/mosaico-91/v0.3/Manuscrito/MOSAICO-91-Manuscrito-v03.md) · [Comparación con la lista de cien operaciones](https://github.com/lachenmann/mosaico-100/blob/4127cef879b417cab8ff20e092f8dceeccbe5284/mosaico-91/v0.3/Suplemento/Comparacion29.md) · [Versión del depósito](https://github.com/lachenmann/mosaico-100/commit/4127cef879b417cab8ff20e092f8dceeccbe5284).
 
-**Historial:** v1.2, 6 de octubre de 2026: exposición de Jones y S126. v2.0, 28 de noviembre de 2026: nueva exposición centrada en MOSAICO-100, conservando `MA-ART-0013` y la dirección web del artículo. Revisión editorial de publicación: 2 de diciembre de 2026.
+**Historial de este artículo**
 
-Copyright © 2026 A. Peña. Se permite copiar, distribuir y modificar este documento bajo GNU FDL 1.3 o posterior, sin secciones invariantes, sin textos de cubierta delantera y sin textos de cubierta trasera. [Texto completo de la licencia](https://github.com/lachenmann/mosaico-100/blob/main/COPYING.FDL).
+- El 6 de octubre de 2026, la versión 1.2 presentó el trabajo de Jones y S126.
+- El 28 de noviembre de 2026, la versión 2.0 incorporó MOSAICO-100. Se publicó el 2 de diciembre.
+- El 1 de enero de 2027, la versión 3.0 incorporó MOSAICO-91, la comparación de costes y las instrucciones para comprobar las 91 ecuaciones.
+
+Copyright © 2026–2027 A. Peña. Se permite copiar, distribuir y modificar este documento bajo GNU FDL 1.3 o posterior, sin secciones invariantes, sin textos de cubierta delantera y sin textos de cubierta trasera. [Texto completo de la licencia](https://github.com/lachenmann/mosaico-100/blob/main/COPYING.FDL).
