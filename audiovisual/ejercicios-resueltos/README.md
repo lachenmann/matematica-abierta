@@ -95,7 +95,7 @@ El texto aprobado se divide en tomas, sin cambiar sus palabras.
 - Cada toma dura menos de 18 segundos y termina en una pausa natural del razonamiento.
 - La forma hablada escribe los números y los símbolos en palabras; el subtítulo conserva la notación matemática. Las dos tienen las mismas frases.
 - Pausas orientativas: de 0,5 a 1 segundo entre tomas, de 1 a 1,5 al cerrar un paso, cerca de 2 al cambiar de parte y algo más de 3 después de un enunciado.
-- La voz es el perfil sintético aprobado MA-VOICE-v1.0.
+- La [voz oficial de los ejercicios](voz/README.md) es la **17** (`MA-VOICE-EJERCICIOS-17` **v2.0.0**). Para narrar nuevos ejercicios resueltos y de prueba, usa los [parámetros del perfil](voz/perfil/perfil.json) y registra la versión junto a la toma. Las publicaciones anteriores conservan su narración original.
 
 La imagen sigue el principio MA-M01: cada fórmula entra cuando la voz la nombra, y el movimiento muestra una relación matemática.
 
