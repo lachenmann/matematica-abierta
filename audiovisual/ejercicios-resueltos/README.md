@@ -2,7 +2,7 @@
 
 Forma canónica de los guiones para los videos de ejercicios resueltos y de ejercicios de prueba.
 
-[Índice audiovisual](../README.md) · [Registro de videos](../publicaciones/README.md)
+[Prompt de producción para Codex, Claude y Gemini](PROMPT-PRODUCCION.md) · [Índice audiovisual](../README.md) · [Registro de videos](../publicaciones/README.md)
 
 Los casos de referencia son [Tres desigualdades](https://youtu.be/WIABPLciexw) (08) e [Interior, frontera y puntos de acumulación](https://youtu.be/PY2cZ8_oYv0) (09), y los guiones de los ejercicios 10, «El límite de una sucesión», y 11, «Sucesiones por recurrencia».
 
@@ -91,6 +91,8 @@ Título: Tema – Cálculo I · Ejercicios resueltos NN
 ## Del documento a la voz
 
 El texto aprobado se divide en tomas, sin cambiar sus palabras.
+
+La elección de voz ya está aprobada. Sigue el [prompt de producción](PROMPT-PRODUCCION.md) al iniciar o retomar un ejercicio. Con el guion aprobado, usa la voz 17 directamente, sin solicitar una grabación al autor.
 
 - Cada toma dura menos de 18 segundos y termina en una pausa natural del razonamiento.
 - La forma hablada escribe los números y los símbolos en palabras; el subtítulo conserva la notación matemática. Las dos tienen las mismas frases.
