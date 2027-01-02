@@ -194,6 +194,13 @@ for i,decl in enumerate(('cardinalidades','faber_schauder','serie_no_computable'
 print('Source fingerprints and graph identity checked. H11: 101 direct, 32 models. Supplement: 7 independent E2 entries.')
 
 
+pdf=manifest['publication']['pdf']
+assert pdf['file']=='tratado-funciones-2027.pdf' and pdf['pages']==280
+assert f"({pdf['file']})" in (BOOK/'index.qmd').read_text()
+payload=(BOOK/pdf['file']).read_bytes()
+assert payload.startswith(b'%PDF-') and b'drive.google.com' not in payload
+assert hashlib.sha256(payload).hexdigest()==pdf['sha256']
+
 if '--html' in sys.argv:
  class Parse(HTMLParser):
   def __init__(self):super().__init__();self.ids=[];self.links=[];self.styles=[]
@@ -206,6 +213,7 @@ if '--html' in sys.argv:
     else:self.ids.append(a['id'])
    if tag=='a' and 'href' in a:self.links.append(a['href'])
  dest=ROOT/'_site/libros/otros/tratado-funciones'
+ assert (dest/pdf['file']).read_bytes()==payload,'PDF missing or modified by render'
  parsed={}
  for page in pages:
   h=dest/(page.stem+'.html');assert h.is_file(),h
@@ -218,6 +226,7 @@ if '--html' in sys.argv:
  # root-relative paths and fragments referring to the current page.
  origin='https://tf-qa.invalid'
  book_path='/libros/otros/tratado-funciones/'
+ assert any(urljoin(origin+book_path+'index.html',href)==origin+book_path+pdf['file'] for href in parsed['index.html'].links)
  checked_links=0
  for name,p in parsed.items():
   for url in p.links:
