@@ -1,14 +1,15 @@
 """Validate the controlled public derivative before and after HTML rendering."""
 from pathlib import Path
 from html.parser import HTMLParser
-import json,re,sys
+import hashlib,json,re,sys
 from collections import Counter
+from urllib.parse import urljoin, urlsplit, unquote
 
 ROOT=Path(__file__).resolve().parents[1]
 BOOK=ROOT/'libros/otros/tratado-funciones'
 manifest=json.loads((BOOK/'source-manifest.json').read_text())
 pages=list(BOOK.glob('*.qmd'))
-assert len(pages)==35, len(pages)
+assert len(pages)==36, len(pages)
 assert len(list(BOOK.glob('capitulo-*.qmd')))==18
 assert manifest['status']=='published'
 for catalog,target in [('libros/index.qmd','otros/tratado-funciones/index.html'),('libros/tratados/index.qmd','../otros/tratado-funciones/index.html')]:
@@ -52,6 +53,10 @@ assert 'banco de problemas' not in book_text.lower()
 assert 'sin publicación web' not in book_text.lower()
 assert 'preguntas para verificar comprensión' not in book_text.lower()
 assert 'pendiente técnico:' not in book_text.lower()
+assert 'ningún capítulo del tratado está publicado en la web según el seguimiento actual' not in book_text.lower()
+assert 'no se ha formalizado en lean ni publicado en web' not in book_text.lower()
+assert 'no publicación github/quarto' not in book_text.lower()
+assert 'criterios de revisión de una desarrollo' not in book_text.lower()
 assert '### 18.6.3. Cierre editorial y continuidad formal' in (BOOK/'capitulo-18.qmd').read_text()
 assert '[Apéndice C](apendice-c.qmd)' in (BOOK/'indice-ejemplos.qmd').read_text()
 
@@ -59,7 +64,7 @@ assert '[Apéndice C](apendice-c.qmd)' in (BOOK/'indice-ejemplos.qmd').read_text
 reading_order=[
  'prefacio.qmd','introduccion.qmd','convenciones.qmd','matriz-hipotesis.qmd',
  *[f'capitulo-{n:02d}.qmd' for n in range(1,19)],
- 'apendice-a.qmd','apendice-b.qmd','apendice-c.qmd','apendice-d.qmd',
+ 'suplemento-oasis.qmd','apendice-a.qmd','apendice-b.qmd','apendice-c.qmd','apendice-d.qmd',
  'bibliografia.qmd','glosario.qmd','indice-conceptos.qmd','indice-notacion.qmd',
  'indice-resultados.qmd','indice-ejemplos.qmd','indice-contraejemplos.qmd','indice-fundamentos.qmd'
 ]
@@ -134,7 +139,7 @@ for page in pages:
  for target,anchor in re.findall(r'\]\(([^\s()]+\.qmd)(?:#([^\s()]+))?\)',page.read_text()):
   assert (page.parent/target).is_file(),(page.name,target)
   if anchor:assert anchor in anchors[Path(target).name],(page.name,target,anchor)
-assert len(manifest['sources'])==34
+assert len(manifest['sources'])==35
 assert all(re.fullmatch('[0-9a-f]{64}',s['sha256']) for s in manifest['sources'])
 for source in manifest['sources']:
  text=(BOOK/source['derived']).read_text()
@@ -142,9 +147,52 @@ for source in manifest['sources']:
  assert version_line.split(':',1)[1].strip().strip('"').strip("'")==source['version'], source['derived']
 tfkeys=re.findall(r'@\w+\{(tf-[^,]+),',(ROOT/'references.bib').read_text())
 assert len(tfkeys)==len(set(tfkeys))==37, 'TF bibliography keys'
-assert next(s for s in manifest['sources'] if s['document_id']=='TF-CAT-009')['version']=='1.0.4'
-assert next(s for s in manifest['sources'] if s['document_id']=='TF-BIB-PUBLIC-0001')['version']=='1.0.0'
-print('35 pages; 18 chapters; 269 unique anchors; 800-edge DAG; 133 synchronized theorem-atlas rows; local destinations and source versions valid; 37 unique TF bibliography keys')
+assert next(s for s in manifest['sources'] if s['document_id']=='TF-CAT-009')['version']=='1.0.7'
+assert next(s for s in manifest['sources'] if s['document_id']=='TF-BIB-PUBLIC-0001')['version']=='1.0.1'
+print('36 pages; 18 chapters; 269 unique anchors; 800-edge DAG; 133 synchronized theorem-atlas rows; local destinations and source versions valid; 37 unique TF bibliography keys')
+
+# The counts alone would not detect a reassigned node or a replaced edge.
+# Digest of sorted (ID, owner) and (dependency, result) pairs on main b4864b89.
+graph=json.dumps([sorted(node_owner.items()),sorted(edges)],separators=(',',':')).encode()
+assert hashlib.sha256(graph).hexdigest()=='877b052f76d7d46c8df106b63c00ea1c988f23515b09161167b3652a80ca653a'
+assert set(reading_order)=={source['derived'] for source in manifest['sources']}
+assert len({source['document_id'] for source in manifest['sources']})==35
+for source in manifest['sources']:
+ page=BOOK/source['derived']
+ assert hashlib.sha256(page.read_bytes()).hexdigest()==source['qmd_sha256'],page
+ assert f"document-id: {source['document_id']}\n" in page.read_text(),page
+ if 'content_id' in source:
+  assert f"content-id: {source['content_id']}\n" in page.read_text(),page
+ assert 'https://github.com/lachenmann/tratado-funciones-lean' not in page.read_text(),page
+
+# Current H11 and E2 correspondences are separate from the 2026 inventory.
+appendix=(BOOK/'apendice-d.qmd').read_text()
+current,history=appendix.split('## D.1. Qué certifica la tabla histórica')
+assert '5 C, 11 P y 117 N' in history
+rows=re.findall(r'^\| \[(TF-THM-\d{5})\]\(([^)]+)\) \| ([DM]) \|',current,re.M)
+assert len(rows)==133 and {k for k,_,_ in rows}==set(theorems)
+assert Counter(v for _,_,v in rows)=={'D':101,'M':32}
+counts=Counter()
+for k,path,kind in rows:
+ assert path==node_owner[k]+'#'+k,(k,path)
+ counts[(int(theorems[k]['locator'].split('.')[0]),kind)]+=1
+for chapter in range(1,19):
+ d,m=counts[chapter,'D'],counts[chapter,'M']
+ assert f'| {chapter} | {d} | {m} | {d+m} |' in current,chapter
+for key in ('h11','main','ci'):
+ assert str(manifest['publication']['lean'][key]) in current,key
+oasis=(BOOK/'suplemento-oasis.qmd').read_text()
+assert len(re.findall(r'^\*\*Proposición E2\.',oasis,re.M))==7
+assert '(suplemento-oasis.qmd)' in (BOOK/'index.qmd').read_text()
+for i,decl in enumerate(('cardinalidades','faber_schauder','serie_no_computable',
+                        'integral_computable','medida_invariante_nula','numerable_timido',
+                        'no_derivable_residual'),1):
+ target=f'[E2.{i}](suplemento-oasis.qmd#TF-E2-{i})'
+ assert f'| {target} | `{decl}` |' in current,decl
+ assert target in (BOOK/'indice-resultados.qmd').read_text(),target
+ assert f'<a id="TF-E2-{i}"></a>\n\n**Proposición E2.{i}' in oasis,i
+print('Source fingerprints and graph identity checked. H11: 101 direct, 32 models. Supplement: 7 independent E2 entries.')
+
 
 if '--html' in sys.argv:
  class Parse(HTMLParser):
@@ -166,8 +214,23 @@ if '--html' in sys.argv:
   assert not duplicates,(h,duplicates)
   assert anchors[page.name].issubset(set(parser.ids)),h
   assert 'drive.google.com' not in h.read_text(),h
+ # Resolve against the rendered page: Quarto can emit site-relative paths,
+ # root-relative paths and fragments referring to the current page.
+ origin='https://tf-qa.invalid'
+ book_path='/libros/otros/tratado-funciones/'
+ checked_links=0
  for name,p in parsed.items():
   for url in p.links:
-   path,_,fragment=url.partition('#')
-   if path in parsed and fragment:assert fragment in parsed[path].ids,(name,url)
- print('35 rendered pages; all result anchors retained; no private Drive URLs')
+   resolved=urlsplit(urljoin(origin+book_path+name,url))
+   if resolved.netloc!='tf-qa.invalid':continue
+   target=unquote(resolved.path)
+   if not target.startswith(book_path):continue
+   filename=target[len(book_path):] or 'index.html'
+   if not filename.endswith('.html'):continue
+   assert filename in parsed,(name,url,'missing book page')
+   if resolved.fragment:
+    fragment=unquote(resolved.fragment)
+    assert fragment in parsed[filename].ids,(name,url,'missing fragment')
+    checked_links+=1
+ assert checked_links>0,'HTML link validation did not inspect any internal fragments'
+ print(f'36 rendered pages; {checked_links} internal fragment links verified; all result anchors retained; no private Drive URLs')

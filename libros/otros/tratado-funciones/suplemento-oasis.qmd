@@ -1,0 +1,287 @@
+---
+title: El oasis y sus fronteras
+subtitle: Representación, aproximación y cálculo en los espacios de funciones
+description: "Suplemento del Tratado de funciones sobre cardinalidad, aproximación, computabilidad, medida y derivabilidad. Siete proposiciones con correspondencias en Lean."
+document-id: TF-EXPLORACION-02
+status: published
+draft: false
+toc: true
+format:
+  html:
+    css: tratado.css
+book-id: MA-BOK-0011
+editorial-project: TF
+editorial-id: TF-EXPLORACION-02
+source-version: '2027-01-02'
+date-modified: '2027-01-02'
+areas:
+- fundamentos
+level: avanzado
+topics:
+- funciones
+- analisis
+- computabilidad
+related:
+- MA-BOK-0011
+provenance:
+  type: original
+  sources:
+  - cite: TF-EXPLORACION-02
+    locator: TF-EXPLORACION-02 - El oasis y sus fronteras.md
+    role: exposition
+    note: Derivado controlado del Markdown canónico; véase la bibliografía y el manifiesto
+      de fuentes.
+license: GFDL-1.3-or-later
+---
+
+[Índice del tratado](index.qmd)
+
+La lectura de *A Short Book on Long Sums* de Fernando Q. Gouvêa dio lugar a una pregunta que desborda la teoría de las series: ¿qué parte del universo de las funciones conocemos por medio de las expresiones con las que trabajamos? Si un conjunto numerable de reglas nos permite identificar ciertos objetos, conviene averiguar qué sucede con los objetos que no comparecen bajo ninguna de esas reglas. La imagen del oasis es útil siempre que podamos precisar su extensión y el sentido en que lo que queda fuera de él es más vasto.
+
+Esta nota es el suplemento al [capítulo 18](capitulo-18.qmd) del *Tratado fundacional de la teoría de funciones*. Conserva la distinción del tratado entre determinar una función, suministrar un modo de evaluación y garantizar que ese modo sea efectivo. No presupone que toda función admitida por un fundamento tenga un nombre computable.
+
+Trabajaremos en teoría clásica de conjuntos (ZFC), con los reales usuales, y en computabilidad de Turing con codificación efectiva fijada. Las siete proposiciones de esta nota tienen correspondencias verificadas en Lean; constituyen un inventario suplementario separado del cuerpo de 133 enunciados. Tampoco se reclama prioridad científica de las construcciones.
+
+## 1. El tamaño de una familia de descripciones
+
+Escribamos $I=[0,1]$, $\mathfrak c=2^{\aleph_0}$, $X=C(I,\mathbb R)$ y $Y=\mathbb R^I$. Fijemos un lenguaje numerable y una interpretación. Las palabras finitas de su alfabeto constituyen un conjunto numerable; aun cuando no podamos determinar cuáles son descripciones correctas, cada palabra que describe un objeto único aporta a lo sumo un objeto a la familia. Así los reales descritos unívocamente sin nuevos parámetros reales forman un conjunto a lo sumo numerable. Cualquier conjunto numerable de reales tiene medida de Lebesgue cero: si sus elementos son $r_n$, se pueden cubrir por intervalos de longitud $\varepsilon 2^{-n-1}$, de suma a lo sumo $\varepsilon$.
+
+Este argumento es metateórico y relativo al lenguaje e interpretación. No permite construir una definición absoluta del primer real indefinible. Para aplicar la diagonal en [TF-THM-00088](capitulo-11.qmd#TF-THM-00088) se necesita una familia específica. Tener un conjunto numerable de textos tampoco proporciona un evaluador total computable que reconozca las descripciones válidas.
+
+<a id="TF-E2-1"></a>
+
+**Proposición E2.1 (las cardinalidades de los espacios).** Se tienen las igualdades
+
+$$
+ \lvert X\rvert=\mathfrak c,
+ \qquad
+ \lvert Y\rvert=2^{\mathfrak c}.
+$$
+
+*Demostración.* La restricción al conjunto numerable y denso $D=I\cap\mathbb Q$ es inyectiva sobre $X$, porque dos funciones continuas que coinciden en un conjunto denso coinciden en todo el intervalo. Por tanto $\lvert X\rvert\leq\lvert\mathbb R^D\rvert=\mathfrak c$; las funciones constantes dan la desigualdad contraria. Para $Y$, cada subconjunto de $I$ da una indicadora distinta; así $2^{\mathfrak c}\leq\lvert Y\rvert$. Y $\mathfrak c^{\mathfrak c}=(2^{\aleph_0})^{\mathfrak c}=2^{\mathfrak c}$. $\square$
+
+Con un número finito de parámetros reales, hay a lo sumo $\mathfrak c$ textos parametrizados, insuficientes para nombrar todos los miembros de $Y$. Incluso una sucesión numerable arbitraria de reales tiene sólo $\mathfrak c$ posibilidades. Por tanto cualquier método fijo que interprete esos datos como a lo sumo una función no puede alcanzar todos los miembros de $Y$. La misma cota vale para las funciones que sean límites puntuales de sucesiones de funciones continuas, porque $\lvert X^{\mathbb N}\rvert=\mathfrak c$. La familia de las funciones Borel también tiene cardinal $\mathfrak c$: una base topológica numerable admite códigos numerables de las operaciones Borel (árboles bien fundados numerables con etiquetas de un alfabeto numerable); una función Borel queda determinada por las preimágenes de los intervalos de extremos racionales. Las constantes aseguran la cota inferior.
+
+No estamos midiendo una fracción de $Y$. La desigualdad cardinal es estricta por Cantor ([TF-THM-00090](capitulo-11.qmd#TF-THM-00090)); para afirmar que una clase tiene medida cero se necesitaría además un espacio medible y una medida. La cardinalidad de una familia tampoco determina su densidad. Los polinomios de coeficientes racionales, por ejemplo, forman un conjunto numerable y denso en $X$ por el teorema de aproximación de Weierstrass y la aproximación racional de coeficientes.
+
+## 2. De las series de potencias a una base de funciones continuas
+
+Las series de Taylor son una clase particular de representación. Una función suave puede no ser analítica: basta tomar $g(0)=0$ y $g(x)=\exp(-1/x^2)$ para $x\ne0$. Fuera de cero, por inducción, cada derivada es un polinomio en $1/x$ multiplicado por $\exp(-1/x^2)$. Todo producto de esa forma, incluso dividido por $x$, tiende a cero cuando $x\to0$. La inducción por el cociente incremental prueba que todas las derivadas existen en cero y valen cero. La serie de Taylor centrada allí es nula, aunque $g(x)>0$ para $x\ne0$.
+
+Podemos, sin embargo, representar todas las funciones continuas usando una familia de funciones fijas mucho más sencilla. Para $j\geq0$ y $0\leq k<2^j$ sea
+
+$$
+ a=k2^{-j},\qquad b=(k+1)2^{-j},\qquad m=(a+b)/2.
+$$
+
+Definimos $\phi_{j,k}$ como la tienda triangular que vale cero fuera de $[a,b]$, uno en $m$, cero en los extremos y es afín en ambas mitades. Junto con las funciones $1$ y $x$, estas tiendas forman el sistema de Faber–Schauder (normalización por altura unitaria).
+
+Sea $P_jf$ el interpolante afín a trozos de $f$ en los nodos $k2^{-j}$, incluidos los dos extremos. Si $x=(1-\lambda)a+\lambda b$, con $0\leq\lambda\leq1$, entonces
+
+$$
+ |f(x)-P_jf(x)|
+ \leq (1-\lambda)|f(x)-f(a)|+\lambda|f(x)-f(b)|.
+$$
+
+Denotemos por $\omega_f(h)=\sup\{|f(x)-f(y)|:|x-y|\leq h\}$ el módulo usual de continuidad. Se obtiene
+
+$$
+ \|f-P_jf\|_\infty\leq\omega_f(2^{-j}).
+$$
+
+Por continuidad uniforme, el segundo miembro tiende a cero. La diferencia de dos interpolantes consecutivos se anula en todos los nodos anteriores y toma en sus puntos medios los valores
+
+$$
+ d_{j,k}=f(m)-\frac{f(a)+f(b)}{2}.
+$$
+
+Es, por tanto, la combinación $\sum_k d_{j,k}\phi_{j,k}$. Sumando las diferencias obtenemos la representación siguiente.
+
+<a id="TF-E2-2"></a>
+
+**Proposición E2.2 (desarrollo de Faber–Schauder).** Para cada $f\in X$,
+
+$$
+ f(x)=f(0)(1-x)+f(1)x+
+ \sum_{j=0}^\infty\sum_{k=0}^{2^j-1}d_{j,k}\phi_{j,k}(x),
+$$
+
+con convergencia uniforme por niveles. Los coeficientes son únicos. La fórmula anterior los recupera porque las tiendas de niveles más finos se anulan en los extremos y puntos medios de un intervalo del nivel $j$, las de nivel más bajo son afines allí y las restantes tiendas del mismo nivel se anulan en el interior correspondiente. Como en cada nivel los interiores de los soportes son disjuntos, la norma de cualquier suma parcial dentro de ese nivel es a lo sumo $\max_k |d_{j,k}|\leq\omega_f(2^{-j})$. De aquí se sigue la convergencia de la serie también al ordenar las tiendas por niveles y luego de izquierda a derecha. $\square$
+
+Este resultado amplía considerablemente el repertorio de representaciones. No modifica la desigualdad de E2.1: los datos $(f(0),f(1),d_{j,k})$ constituyen una sucesión de reales general, no necesariamente una sucesión calculable. La representación no dice cuánto tiempo necesitamos para conseguir cada decimal solicitado del resultado.
+
+## 3. Una serie cuyos coeficientes se calculan pero cuyo límite no se puede calcular
+
+Fijemos la numeración efectiva de máquinas del capítulo 9, y sea $K=\{e:\varphi_e(e)\downarrow\}$ (TF-CEX-00008). Usaremos una biyección computable $n=1+\langle e,s\rangle$ de $\mathbb N^2$ con los enteros positivos, con inversa computable. Decimos que $\varphi_e(e)$ termina por primera vez en el paso $s$ si $s$ es el menor presupuesto con el que el evaluador acotado del capítulo 9 (`evaln` en Lean) devuelve un valor. Este presupuesto no se identifica con el número de transiciones de una máquina física. Otro reloj computable que reconozca la primera parada daría otra función con las mismas propiedades.
+
+Para cada $n\geq1$ definimos $I_n=[2^{-n-1},2^{-n}]$ y llamamos $\tau_n$ a la tienda triangular de altura uno sobre $I_n$. Fijemos
+
+$$
+ h_n=
+ \begin{cases}
+  2^{-e-1}, & \text{si }\varphi_e(e)\text{ termina por primera vez en el paso }s,\\
+  0,&\text{en otro caso},
+ \end{cases}
+ \qquad(n=1+\langle e,s\rangle).
+$$
+
+El valor $h_n$ es un racional diádico y se obtiene por simulación acotada, sin consultar un decisor de $K$. Definimos $f(0)=0$ y, en todo $I$,
+
+$$
+ f(x)=\sum_{n=1}^{\infty} h_n\tau_n(x).
+$$
+
+<a id="TF-E2-3"></a>
+
+**Proposición E2.3.** La función $f$ es continua, se conoce exactamente y de manera uniforme su valor en cualquier racional diádico; tiene coeficientes de Faber–Schauder computables. No posee un módulo uniforme de continuidad computable. Tampoco posee un ritmo computable de convergencia uniforme de sus interpolantes ni es computable en el sentido usual de Tipo 2.
+
+*Demostración.* Como los interiores de los intervalos $I_n$ son disjuntos y su único punto de acumulación es cero, la suma es localmente finita fuera de cero. En cada extremo compartido las contribuciones correspondientes se anulan. Para $\varepsilon>0$ sólo hay un número finito de índices $e$ tales que $2^{-e-1}\geq\varepsilon$, y cada uno aporta a lo sumo un $s$ de primera terminación. De ahí hay un número finito de tiendas con altura mayor o igual que $\varepsilon$. Sus soportes están alejados de cero; suficientemente cerca de cero, $|f(x)|<\varepsilon$. Esto prueba la continuidad en todo $I$.
+
+Dado un diádico positivo podemos determinar por comparación racional finita si es un extremo o pertenece al interior de un $I_n$, o está fuera de todos ellos; sólo en el interior hay que simular la máquina asociada. El valor allí es producto de dos racionales calculados exactamente. En cero y en los extremos se devuelve cero. Cada $I_n$ es la segunda celda del nivel $j=n+1$ de Faber–Schauder; $\tau_n=\phi_{n+1,1}$. Por E2.2 los coeficientes son $h_n$ en esas posiciones y cero en las demás; los dos términos afines son cero. También se pueden recuperar por la fórmula del punto medio.
+
+Supongamos que existe una función computable total $m:\mathbb N\to\mathbb N$ tal que
+
+$$
+ |x-y|<2^{-m(k)}\quad\Longrightarrow\quad
+ |f(x)-f(y)|<2^{-k}.
+$$
+
+Para decidir si $e\in K$, tomemos $k=e+2$. Si la máquina $e$ termina por primera vez en el paso $s$, surge una tienda no nula de índice $n=1+\langle e,s\rangle$. Si $n\geq m(k)$, su punto medio está estrictamente a distancia menor que $2^{-m(k)}$ del cero; pero su altura es $2^{-e-1}>2^{-k}$. Esto contradice la propiedad de $m$. En consecuencia, si la máquina termina, necesariamente lo hace en un paso cuyo índice asociado satisface $n<m(k)$. Podemos examinar todos esos índices positivos, que son finitos en número, recuperar sus pares $(e',s)$ y efectuar la simulación acotada con presupuesto $s$ los que tengan $e'=e$. Si ninguno certifica primera terminación, $e\notin K$. Esto decidiría $K$, imposible.
+
+Si tuviéramos una función computable $r$ con $\|P_{r(k)}f-f\|_\infty<2^{-k-2}$, el interpolante $P_{r(k)}f$ tendría coeficientes racionales conocidos. Su constante de Lipschitz $L$ se puede calcular como el máximo de los valores absolutos de las pendientes. Basta escoger computablemente $m(k)$ con $L2^{-m(k)}\leq2^{-k-1}$; la desigualdad triangular produciría el módulo prohibido. Recíprocamente, si se dispone de un módulo $m$, escoger $j>m(k)$ asegura $\|P_jf-f\|_\infty\leq2^{-k}$ por la estimación de §2 (se aumenta $k$ si se exige error estricto). Finalmente, un realizador Tipo 2 de $f$ con la representación habitual de Cauchy de los reales se puede componer con la aplicación computable de las sucesiones binarias al intervalo $I$, que envía $(b_i)_{i\geq1}$ a $\sum_{i\geq1} b_i2^{-i}$. Fijemos una precisión de salida $2^{-k-3}$. Por la terminación sobre cada sucesión binaria, hay un prefijo finito que basta para obtener tal aproximación. Los cilindros de estos prefijos cubren el espacio compacto de sucesiones binarias. Se puede buscar eficazmente un $L$ y una cota de tiempo $T$: simular sobre todos los prefijos de longitud $L$ hasta obtener la aproximación requerida sin consultar cifras posteriores y antes de $T$. La compacidad asegura que alguna pareja sirve, mediante una subcubierta finita. Dentro de cada intervalo cerrado de la malla $2^{-L}$ hay oscilación de $f$ a lo sumo $2^{-k-2}$, porque todos sus puntos admiten una expansión con el mismo prefijo (los extremos admiten la expansión correspondiente). Dos puntos a distancia estrictamente menor que $2^{-L}$ están en uno o dos intervalos adyacentes; en el segundo caso se interpone el nodo compartido y la diferencia no excede $2^{-k-1}$. Esto daría el módulo computable requerido. Por lo probado, $f$ no tiene un realizador Tipo 2. $\square$
+
+El fracaso no es la ausencia de una regla finita. Acabamos de escribir una regla y podemos calcular con exactitud cada coeficiente de la serie. Lo que no se puede obtener por un procedimiento uniforme es el momento a partir del cual el resto está por debajo de una tolerancia prescrita. Es importante no confundir los valores sobre un denso computable y su extensión continua con un algoritmo que actúa sobre nombres arbitrarios de puntos reales.
+
+Un oráculo para $K$ cambiaría la situación: para una tolerancia basta considerar los finitos $e$ con alturas superiores a ella, decidir cuáles terminan, esperar en esos casos su primera parada y calcular el máximo de los índices correspondientes. Así se obtiene una cota de la cola en norma uniforme. Esta construcción localiza exactamente el papel de la información sobre la parada; no se afirma una identidad de grados entre todas las representaciones posibles.
+
+## 4. Una integración que recupera la efectividad
+
+El ejemplo anterior permite investigar otra operación fundamental de la teoría de funciones. Definamos
+
+$$
+ F(t)=\int_0^t f(x)\,dx.
+$$
+
+<a id="TF-E2-4"></a>
+
+**Proposición E2.4.** La función $F$ es de clase $C^1$ y computable de Tipo 2 sobre $I$, pero su derivada $F'=f$ no lo es.
+
+*Demostración.* La continuidad de $f$ y el teorema fundamental del cálculo dan la primera afirmación (en los extremos se usan derivadas unilaterales). Cada tienda tiene altura $h_n\leq1/2$ y base de longitud $2^{-n-1}$. Su área es
+
+$$
+ \int_0^1 h_n\tau_n(x)\,dx
+ =\tfrac12 h_n2^{-n-1}\leq2^{-n-3}.
+$$
+
+Si $F_N$ denota la integral de la suma de las primeras $N$ tiendas, entonces, por la no negatividad de las contribuciones,
+
+$$
+ \|F-F_N\|_\infty
+ \leq\sum_{n>N}2^{-n-3}=2^{-N-3}.
+$$
+
+Podemos calcular $F_N$ como una función continua polinómica a trozos con coeficientes racionales; sus tramos se pegan en los nodos y tienen un módulo efectivo (también $|F_N(t)-F_N(u)|\leq|t-u|/2$). Para calcular $F(t)$ con precisión prescrita, se elige primero $N$ por la cota y después se evalúa $F_N$ con el error restante a partir de un nombre de $t$. La derivada no es computable por E2.3. $\square$
+
+La diferencia entre E2.3 y E2.4 no depende de que se cambie la numeración de las máquinas ni del azar de una estimación numérica. Proviene de que la integración pondera la altura de cada tienda por el ancho de su soporte. Una tienda de altura fija y base extremadamente estrecha puede impedir que exista un ritmo efectivo en la norma uniforme de $f$ y contribuir, sin embargo, un área con cota efectiva.
+
+Esta distinción ofrece una entrada a la mecánica. Si $f$ representa una velocidad continua, $F$ representa el desplazamiento desde la posición inicial cero y con velocidad inicial cero (sin afirmar que la velocidad inicial determine por sí sola una ley física). Las trayectorias cuya posición se calcula con precisión arbitraria no tienen necesariamente una velocidad que pueda calcularse uniformemente a partir del tiempo. El ejemplo no dice que la trayectoria de un sistema particular tenga esta propiedad; muestra por qué el paso matemático de una descripción de la posición a una descripción de la velocidad exige hipótesis adicionales.
+
+## 5. ¿En qué espacio queremos medir el oasis?
+
+### 5.1. La imposibilidad de una medida de Lebesgue en $X$
+
+Con la norma uniforme, $X$ es un Banach real separable e infinitodimensional. La completitud se sigue de la continuidad del límite uniforme; la separabilidad, de los polinomios racionales densos. La existencia de infinitas tiendas con interiores disjuntos demuestra la dimensión infinita.
+
+<a id="TF-E2-5"></a>
+
+**Proposición E2.5.** Toda medida Borel no negativa, localmente finita e invariante por traslaciones sobre $X$ es la medida cero.
+
+*Demostración.* Por finitud local en cero existe una bola abierta $B(0,R)$ de medida finita. Tomemos las tiendas $\tau_n$ anteriores, cuya norma es uno y cuyas distancias mutuas en norma uniforme son uno. Las funciones $u_n=(R/2)\tau_n$ son centros de bolas abiertas $B(u_n,R/8)$ disjuntas contenidas en $B(0,R)$. Por invariancia, todas tienen la misma medida $a=\mu(B(0,R/8))$. Como su unión tiene medida finita, $a=0$. Un conjunto denso numerable de centros recubre $X$ mediante bolas de radio $R/8$; por invariancia y subaditividad numerable se obtiene $\mu(X)=0$. $\square$
+
+No se trata de una conjetura abierta. Tampoco excluye medidas de probabilidad en espacios de funciones, ni medidas invariantes bajo ciertas transformaciones restringidas, ni nociones alternativas de tamaño. Lo imposible aquí es que una medida no trivial reúna las tres propiedades enunciadas sobre el espacio normado completo.
+
+### 5.2. Un espacio distinto: funciones binarias
+
+En cambio, $G=\{0,1\}^I$ con suma coordenada a coordenada módulo dos y topología producto es un grupo compacto Hausdorff (teorema de Tychonoff). Su medida de Haar normalizada existe y la invariancia implica que un cilindro que fija $m$ coordenadas distintas tiene medida $2^{-m}$. Hay que distinguir la medida Borel regular de Haar de la mera construcción de una sigma-álgebra generada por cilindros: cuando el conjunto de índices es no numerable no necesitamos identificarlas.
+
+Cada función individual tiene medida cero, al quedar contenida en cilindros que fijan sucesivamente un número arbitrario de sus coordenadas. Todo conjunto numerable de funciones tiene medida cero. Más aún, existe un conjunto Borel de medida uno formado exclusivamente por funciones discontinuas en cada punto de $I$. Para verlo, enumeremos los intervalos abiertos relativos no vacíos de una base racional de $I$. En cada intervalo elegimos una sucesión de racionales distintos. La probabilidad de que todos los valores de esa sucesión sean cero (o todos sean uno) es cero, pues el suceso está contenido, para cada $m$, en un cilindro de medida $2^{-m}$. Tomando la intersección numerable de los sucesos de que en cada intervalo aparecen ambos valores, se obtiene un conjunto medible de medida uno. En cualquier entorno de cualquier $x$ aparecen uno y cero; la continuidad es imposible. No se precisa suponer que el conjunto de todos los mapas discontinuos sea Borel para esta conclusión.
+
+El mecanismo se limita a $G$ y a la distribución de Haar. No define una medida uniforme sobre $Y$ ni justifica una frase universal acerca de lo que ocurre con «casi todas» las funciones sin declarar el modelo. De hecho, comparar con $X$ es comparar dos espacios y dos nociones de estructura diferentes.
+
+### 5.3. La prevalencia en el espacio de las funciones continuas
+
+La propuesta de Hunt, Sauer y Yorke sustituye una medida global invariante por medidas de prueba. En $X$, un conjunto Borel $A$ se llama tímido (*shy*) si existe una probabilidad Borel de soporte compacto $\nu$ tal que $\nu(A+u)=0$ para todo $u\in X$. En general se llama tímido a un subconjunto de un Borel tímido; el complementario de un conjunto tímido se llama prevalente.
+
+<a id="TF-E2-6"></a>
+
+**Proposición E2.6.** Todo subconjunto numerable de $X$ es tímido.
+
+*Demostración.* Sea $\mathbf 1$ la función constante uno y $\nu$ la imagen de la medida uniforme de $[0,1]$ bajo $t\mapsto t\mathbf1$. La imagen está concentrada en un segmento compacto, parametrizado inyectivamente. Para cada traslado de un conjunto numerable $A$, los parámetros cuya imagen pertenece al traslado forman un conjunto a lo sumo numerable y por tanto de longitud nula. Esto prueba la condición para cada $u$. $\square$
+
+Aquí tenemos un sentido de negligibilidad en el que las funciones con descripción finita, las calculables y los polinomios racionales son pequeños, pues son familias numerables. También hemos declarado respecto de qué espacio se afirma. Una medida de prueba para las descripciones no es una distribución elegida al azar sobre todas las funciones.
+
+## 6. La topología del oasis: continuidad y derivabilidad
+
+Un subconjunto de un espacio topológico es magro si es unión numerable de conjuntos nunca densos; diremos residual a un conjunto de complementario magro. En $X$ los conjuntos residuales son densos por el teorema de Baire.
+
+<a id="TF-E2-7"></a>
+
+**Proposición E2.7.** Es residual en $X$ la familia de funciones que no tienen derivada finita en ningún punto (unilateral en los extremos).
+
+*Demostración.* Para $n\geq1$ sea
+
+$$
+ E_n=\{f\in X:\exists x\in I\;\forall y\in I,\;
+ 0<|y-x|<1/n\Rightarrow |f(y)-f(x)|\leq n|y-x|\}.
+$$
+
+Si existe una derivada finita en algún punto, el cociente incremental está acotado en un entorno de él; por tanto $f\in\bigcup_nE_n$. Cada $E_n$ es cerrado: para una sucesión $f_l\to f$ uniformemente, los puntos testigos $x_l$ poseen una subsucesión que converge a $x\in I$. Para todo $y$ con $0<|y-x|<1/n$ las correspondientes desigualdades se aplican desde cierto índice y pasan al límite por continuidad y convergencia uniforme.
+
+Además $E_n$ carece de interior. Dada una función $f$ y $\varepsilon>0$, aproximamos $f$ con un interpolante poligonal $p$ a error menor que $\varepsilon/2$. Sea $M$ la mayor magnitud de sus pendientes. Añadimos a $p$ un diente de sierra continuo de altura menor que $\varepsilon/2$, con malla uniforme suficientemente fina para que todas sus pendientes tengan valor absoluto mayor que $M+n$. El resultado $q$ dista menos de $\varepsilon$ de $f$. Refinando por los nodos de ambas funciones, cada tramo de $q$ tiene pendiente de magnitud mayor que $n$. Desde cualquier punto $x$, incluso si es un nodo o extremo, podemos elegir otro $y$ en uno de los tramos adyacentes a distancia menor que $1/n$ y obtener un cociente incremental de magnitud mayor que $n$. Así $q\notin E_n$.
+
+Entonces $\bigcup_n E_n$ es magro. Su complementario denso está incluido en la clase de funciones sin derivada finita en ningún punto, cuyo complementario es por ello magro. $\square$
+
+Los polinomios son densos, y al mismo tiempo es residual el conjunto de funciones continuas no derivables en punto alguno. La densidad sirve para aproximar; no sirve por sí sola para describir el carácter típico de lo aproximado. En el sentido diferente de prevalencia, Brian R. Hunt demostró en 1994 un resultado del mismo alcance para la falta de derivabilidad de las funciones continuas. No deducimos la segunda afirmación de Baire: son dos resultados de distinta naturaleza, y la prueba del autor se reserva para una lectura posterior.
+
+## 7. Comparar las fronteras
+
+::: {.tf-table role="region" tabindex="0" aria-label="Tabla matemática desplazable"}
+
+| Familia o fenómeno | Tamaño o propiedad precisa | Alcance |
+|---|---|---|
+| Reales descritos por textos finitos sin nuevos parámetros | A lo sumo numerables; Lebesgue nulos | Lenguaje e interpretación fijos |
+| Funciones descritas por textos finitos | A lo sumo numerables, tímidas y magras cuando se restringen a $X$ | No prueba una medida global en $Y$ |
+| Funciones continuas | Cardinal $\mathfrak c$ | Frente a $2^{\mathfrak c}$ de todas las funciones |
+| Polinomios racionales | Densos, tímidos y magros en $X$ | Aproximabilidad y tamaño son distintos |
+| Funciones continuas con serie Faber–Schauder | Todo $X$ | Los coeficientes pueden no ser computables |
+| Coeficientes calculables y límite continuo | No implica computabilidad del límite (E2.3) | Falta un ritmo uniforme efectivo |
+| Posición computable de una trayectoria $C^1$ | No implica velocidad computable (E2.4) | Derivada sobre nombres reales |
+| Funciones continuas sin derivada finita | Residuales en $X$ | También hay resultado externo de prevalencia |
+| Funciones binarias discontinuas en todos los puntos | Contienen un Borel de Haar medida uno en $G$ | No afirma probabilidad sobre $Y$ |
+
+:::
+
+En la práctica matemática, un pequeño conjunto de expresiones puede servir para caracterizar una clase de objetos de cardinal mucho mayor. Cuando decimos que toda función de $X$ admite una expansión, no estamos enumerando sus elementos ni calculándolos; hemos suministrado un sistema de representación. La pregunta sobre las funciones que no podemos representar se descompone así en problemas distintos, y la separación entre esos problemas es una parte de la teoría.
+
+## 8. Lectura en el tratado
+
+El punto de partida está en los [nombres y realizadores del capítulo 9](capitulo-09.qmd), la [diagonalización del capítulo 11](capitulo-11.qmd) y la [distinción entre definir y computar del capítulo 18](capitulo-18.qmd). La discusión de cardinalidades amplía la lectura de [TF-THM-00090](capitulo-11.qmd#TF-THM-00090). El desarrollo de Faber–Schauder en E2.2 prepara el contraste entre la función de E2.3 y su primitiva de E2.4.
+
+Los 133 teoremas del tratado conservan su numeración. Los identificadores E2.1–E2.7 pertenecen al suplemento. Véase la [concordancia suplementaria del apéndice D](apendice-d.qmd#TF-D-OASIS).
+
+**Para profundizar.** La lectura puede continuar con la densidad de las combinaciones racionales finitas de Faber–Schauder, la contribución de cada mitad de una tienda a $F_N$, la diferencia entre suavidad y analiticidad en §2, el papel de la invariancia por traslaciones en E2.5 y el vínculo entre el módulo efectivo y el contrato de realización del capítulo 9.
+
+## Referencias y alcance de la consulta
+
+- Fernando Q. Gouvêa, *A Short Book on Long Sums: Infinite Series for Calculus Students*, Springer, 2023. [Ficha y tabla de contenidos de la editorial](https://link.springer.com/book/10.1007/978-3-031-37557-6): «Distant Mountains», pp. 111–127. Se consultaron la presentación y el índice, no el texto íntegro del capítulo. La pregunta es de Alevi Peña, surgida de su lectura; no se atribuyen las proposiciones de esta nota a Gouvêa.
+- Sistema de Faber–Schauder. [Referencia de consulta terminológica e histórica](https://encyclopediaofmath.org/wiki/Faber-Schauder_system), no fuente de la prueba aquí desarrollada. La demostración de E2.2 se ha dado mediante interpolación y no requiere asumir el teorema de base de Schauder.
+- Jeremy Avigad, *Proof Theory and Proof Mining I: Computability and Analysis*, [diapositiva 21](https://www.contrib.andrew.cmu.edu/~avigad/Talks/helsinki/helsinki1.pdf#page=21). Localización del criterio de módulo uniforme computable en compacto mediante texto indexado; la descarga directa no fue comprobada. [Curso del autor](https://www.andrew.cmu.edu/user/avigad/Talks/helsinki/proofmining.html).
+- Vasco Brattka, «A Galois connection between Turing jumps and limits», *Logical Methods in Computer Science* 14(3), 2018, [arXiv:1802.01355v3](https://arxiv.org/abs/1802.01355v3). Se consultaron el resumen y §6, Proposición 6.2 y Teorema 6.3 (p. 26 impresa; [PDF, p. 26 del archivo](https://arxiv.org/pdf/1802.01355#page=26)), acerca de módulos y computabilidad relativa; no se atribuye al artículo la construcción particular E2.3.
+- Brian R. Hunt, Tim Sauer y James A. Yorke, «Prevalence: a Translation-Invariant “Almost Every” on Infinite-Dimensional Spaces», *Bulletin of the AMS* 27 (1992), 217–238; adenda 28 (1993), 306–307. [Resumen y referencia del autor](https://terpconnect.umd.edu/~bhunt/papers/prev.html). La prueba E2.6 usa explícitamente la medida de prueba, sin asumir un axioma general sobre cocientes o traslaciones.
+- Brian R. Hunt, «The Prevalence of Continuous Nowhere Differentiable Functions», *Proceedings of the AMS* 122 (1994), 711–717. [Resumen y referencia del autor](https://user.eng.umd.edu/~bhunt/papers/prevnd.html). Se localizó el enunciado externo, no se presenta como prueba leída ni revalidada.
+- Andreas Seeger, *Math 522 notes*, University of Wisconsin–Madison, [p. 117, funciones continuas no diferenciables](https://people.math.wisc.edu/~aseeger/Math522-notes.pdf#page=117). Consulta del pasaje indexado para el resultado de Baire; E2.7 incluye una demostración completa.
+- *Tratado fundacional de la teoría de funciones*, capítulos [9](capitulo-09.qmd), [11](capitulo-11.qmd) y [18](capitulo-18.qmd). Las 101 correspondencias directas y 32 en modelos explícitos se documentan en el [apéndice D](apendice-d.qmd#TF-D-ID).
+
+::: {.tf-navigation}
+[← Anterior](capitulo-18.qmd) · [Índice del tratado](index.qmd) · [Siguiente →](apendice-a.qmd)
+:::

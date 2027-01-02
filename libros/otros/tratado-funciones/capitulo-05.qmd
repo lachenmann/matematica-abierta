@@ -10,8 +10,8 @@ format:
 book-id: MA-BOK-0011
 editorial-project: TF
 editorial-id: TF-CAT-005
-source-version: 1.0.1
-date-modified: '2026-10-02'
+source-version: 1.0.5
+date-modified: '2027-01-02'
 areas:
 - fundamentos
 level: avanzado
@@ -44,13 +44,9 @@ choice-use: none en teoremas 5.1–5.2 y elección única; TF-AX-00009 asumido s
 
 [Índice del tratado](index.qmd)
 
-::: {.callout-note}
-## Pregunta rectora
-¿En qué condiciones un enunciado «para cada argumento existe un valor» determina una aplicación, y cuándo sería necesario elegir simultáneamente uno entre varios valores? Separaremos cobertura del dominio, unicidad, existencia de sección, existencia efectiva y principios de elección. La existencia de una relación no equivale a la de su selector.
-:::
+Una relación total contesta una pregunta de existencia: para cada argumento hay algún valor permitido. Si sólo hay uno, la relación determina una función. Si hay varios, formar una función exige disponer de una manera de escoger uno en cada fibra. Estudiaremos primero la unicidad, después las condiciones para que exista una selección y, por último, la diferencia entre tener una función y poder calcularla.
 
-
-**Contrato fundacional.** Usamos las aplicaciones y gráficas de [capítulo 1](capitulo-01.qmd), la extensionalidad y sus restricciones del [capítulo 2](capitulo-02.qmd), los subobjetos y productos fibrados de [capítulo 3](capitulo-03.qmd), y las imágenes, epimorfismos regulares y composición relacional de [capítulo 4](capitulo-04.qmd). El marco categórico es **regular**, conforme a `TF-AX-00008`. No introducimos elección en silencio. La propiedad `TF-AX-00009` sólo se admite como hipótesis en los resultados que la mencionan. Los ejemplos en conjuntos se desarrollan en **ZF clásico**, sin presuponer AC salvo donde se afirma explícitamente.
+Usaremos las aplicaciones y gráficas de [capítulo 1](capitulo-01.qmd), la extensionalidad y sus restricciones del [capítulo 2](capitulo-02.qmd), los subobjetos y productos fibrados de [capítulo 3](capitulo-03.qmd), y las imágenes, epimorfismos regulares y composición relacional de [capítulo 4](capitulo-04.qmd). El marco categórico es **regular**, conforme a `TF-AX-00008`. No introducimos elección en silencio. La propiedad `TF-AX-00009` sólo se admite como hipótesis en los resultados que la mencionan. Los ejemplos en conjuntos se desarrollan en **ZF clásico**, sin presuponer AC salvo donde se afirma explícitamente.
 
 ## 5.1. Tres propiedades que no deben confundirse
 
@@ -76,7 +72,7 @@ Para una relación $r:R\rightarrowtail A\times B$ son equivalentes: (i) es total
 
 *Demostración.* Si (i), $p$ es regular epi y mono; `TF-THM-00024(c)` lo hace isomorfismo, y por tanto (ii). Si (ii), por `TF-THM-00005` el mono $r$ representa la gráfica de $f=q p^{-1}$, demostrando (iii). Si (iii), la primera proyección de $\gamma_f=\langle1_A,f\rangle$ es $1_A$; como $r$ difiere de ella sólo por un isomorfismo de representantes, $p$ también es isomorfismo. Por último, la unicidad de $f$ procede de la fidelidad de gráficas `TF-THM-00029`. $\square$
 
-Este teorema recupera `TF-THM-00030` en forma de equivalencias, sin cambiarlo ni duplicar su número: ofrece una caracterización y una lectura pedagógica nuevas.
+Este teorema recupera `TF-THM-00030` en forma de equivalencias. La unicidad del valor se traduce en monicidad; la totalidad, en epimorfía regular. Por eso el inverso de la proyección determina la aplicación.
 
 <a id="TF-EXA-00005"></a>
 
@@ -85,6 +81,8 @@ Este teorema recupera `TF-THM-00030` en forma de equivalencias, sin cambiarlo ni
 En conjuntos, sean $A=\{0\}$, $B=\{a,b\}$ y $R=\{(0,a),(0,b)\}\subseteq A\times B$. La primera proyección $p:R\to A$ es sobreyectiva y por tanto epi regular; no es inyectiva, de modo que no es mono. Podemos escoger $a$ o $b$, pero **la relación todavía no determina una única aplicación**. La sola totalidad nunca debe describirse como «una función multivaluada» sin aclarar que estamos usando una relación, no una flecha $A\to B$ del núcleo.
 
 ## 5.2. De una relación total a una función: una sección
+
+Si en una fibra hay dos elementos, ambos son compatibles con la relación, pero sólo uno puede ser el valor de un selector. Para formular esa selección en la categoría necesitaremos una flecha que recorra el dominio escogiendo un representante de cada fibra. La noción de sección expresa precisamente esa condición.
 
 <a id="TF-DEF-00019"></a>
 
@@ -154,6 +152,8 @@ En la categoría $\mathbf{Grp}$ de grupos y homomorfismos, la proyección $e:\ma
 
 ## 5.3. Elección única frente a elección arbitraria
 
+El selector de una relación univaluada no depende de una decisión entre alternativas. Esta circunstancia tiene una consecuencia sobre los cambios de dominio: al llevar una relación de vuelta por una flecha, sus valores quedan ya determinados.
+
 <a id="TF-THM-00037"></a>
 
 **Teorema 5.3.1 — Elección única y naturalidad por cambio de base** <!-- result-id: TF-THM-00037; depends-on: TF-THM-00033, TF-THM-00016, TF-AX-00006 -->
@@ -192,11 +192,7 @@ $$F=\{(a,b)\in A\times B:\varphi(a,b,\vec z)\}.$$
 
 La existencia en (5.2) hace sobreyectiva la primera proyección $F\to A$; la unicidad la hace inyectiva. Por tanto es biyectiva (y, categóricamente, epi regular y mono), de modo que el Teorema 5.1.3 identifica $F$ con la gráfica de una función $A\to B$. Otra gráfica con exactamente las mismas parejas sería igual a $F$ por extensionalidad de conjuntos. No hay selección entre alternativas: cada fibra contiene un solo elemento. $\square$
 
-::: {.callout-warning}
-## Alcance de la especificación
 Una regla en lenguaje natural no es automáticamente una fórmula de ZF; una expresión $f(x)=1/x$ no define función total $\mathbb R\to\mathbb R$ sin tratar $x=0$; y la prueba (5.2) no ofrece en general un procedimiento para calcular $b$ a partir de $a$. Dominio y codominio son parte de la especificación.
-:::
-
 
 <a id="TF-EXA-00006"></a>
 
@@ -205,6 +201,8 @@ Una regla en lenguaje natural no es automáticamente una fórmula de ZF; una exp
 En el contexto usual de los reales, $A=\mathbb R_{\ge0}$, $B=\mathbb R$ y $R(x,y)\iff y^2=x$ definen una relación total. Para $x>0$ hay dos valores $y$, así que $R$ no es univaluada. La función $s(x)=\sqrt{x}$, definida como la única raíz **no negativa**, es un selector explícito. El teorema de existencia y unicidad de raíces no negativas depende de la teoría adoptada de los reales, pero **esta selección particular no invoca AC**: poseemos una regla adicional que elimina la ambigüedad. Conviene comparar con la elección arbitraria simultánea exigida por todas las familias de fibras.
 
 ## 5.4. Estabilidad, límites y efectividad
+
+La naturalidad de la elección única invita a preguntar si una selección que no sea única se conserva al cambiar de dominio. Basta disponer de una sección concreta; no necesitamos garantizar la existencia de secciones para otras relaciones.
 
 <a id="TF-THM-00040"></a>
 
@@ -228,30 +226,13 @@ En $\mathbf{Set}$, para $A=\varnothing$ y cualquier $B$ existe una única funci�
 
 ## 5.5. Auditoría fundacional y pedagógica
 
-::: {.tf-table role="region" tabindex="0" aria-label="Tabla matemática desplazable"}
-
-| Dimensión de control | Resultado de esta redacción |
-|---|---|
-| Marco | Categoría regular de `TF-AX-00008`. El clasificador `TF-AX-00007`, los exponenciales `TF-AX-00005` y un objeto de números naturales no se usan en las equivalencias categóricas. |
-| Qué se construye | Un selector $s$ equivale a una sección concreta $t$ de la primera proyección; el teorema de existencia de selector exige que tal sección exista. |
-| Existencia y testigos | Totalidad = epi regular, no sección. Univaluación adicional da inversa canónica; una sección de un epi no univaluado es dato adicional. |
-| Elección | En §5.2 se enuncia `TF-AX-00009` como principio opcional. Ninguna demostración anterior lo presupone. En §5.3 se prueban equivalencias en ZF, no se afirma que ZF demuestre AC. |
-| Lógica | Las pruebas categóricas se formulan sin tercero excluido. El ejemplo de halting usa lógica clásica explícita para definir una función característica total. |
-| Efectividad | Una sección abstracta no equivale a algoritmo; el ejemplo `TF-EXA-00007` muestra una función clásica total y univaluada no computable. |
-| Igualdad/decidibilidad | Ninguna afirmación de decidibilidad de la igualdad de flechas o de pertenencia a subobjetos. |
-| Tamaño e infinitud | Las colecciones de objetos y flechas requieren precauciones metateóricas; familias arbitrarias y naturales se invocan sólo donde se declaran. |
-| Verificación | Demostraciones revisadas manualmente; no se atribuye formalización Lean a los resultados de este capítulo. La edición web del tratado está publicada. |
-
-:::
-
-
-
+La existencia de un selector depende de la primera proyección de la relación: el Teorema 5.2.2 la identifica con una sección de esa proyección. Cuando ésta es además monomórfica, la sección viene determinada por su inversa; en el caso general, garantizar tales secciones para toda cobertura regular exige la hipótesis adicional de §5.2. La equivalencia conjuntista de §5.3 se demuestra sobre ZF y no demuestra AC a partir de ZF. Incluso cuando la selección existe y es única, como en el ejemplo de detención, puede carecer de realización computable. Ninguna de estas afirmaciones establece que sea decidible la igualdad de flechas.
 
 ## 5.6. Referencias y originalidad
 
-Las equivalencias del axioma de elección y las nociones de relación total y proyectividad son resultados clásicos; **no se reivindica originalidad de los teoremas**. La aportación editorial de este capítulo es separar sus contratos axiomáticos, presentar pruebas verificables y conservar un grafo de dependencias explícito. Se cotejaron: F. W. Lawvere y R. Rosebrugh, *Sets for Mathematics* (2003), capítulo 4, especialmente §§4.2–4.3, pp. 80–84, copia de la biblioteca Drive (referencia privada; véase la bibliografía pública) y [edición Cambridge](https://www.cambridge.org/core/books/abs/sets-for-mathematics/colimits-epimorphisms-and-the-axiom-of-choice/CEC84E7960DC4C3B629F36ABC0D4FAAB); Stanford Encyclopedia of Philosophy, [*The Axiom of Choice*](https://plato.stanford.edu/archives/sum2025/entries/axiom-choice/), equivalencias AC1–AC4; [nLab, *choice object*](https://ncatlab.org/nlab/show/choice%2Bobject) y [*axiom of choice*](https://ncatlab.org/nlab/show/axiom%2Bof%2Bchoice), para el vocabulario categórico y sus variantes; [*Notes on regular, exact and additive categories*](https://sites.uclouvain.be/ctat2014/RegularCategories.pdf), para la distinción epi/epi regular y sus propiedades.
+Las equivalencias del axioma de elección y las nociones de relación total y proyectividad son resultados clásicos; **no se reivindica originalidad de los teoremas**. La aportación editorial de este capítulo es separar sus contratos axiomáticos, presentar pruebas verificables y conservar un grafo de dependencias explícito. Se cotejaron: F. W. Lawvere y R. Rosebrugh, *Sets for Mathematics* (2003), capítulo 4, especialmente §§4.2–4.3, pp. 80–84, [edición Cambridge](https://www.cambridge.org/core/books/abs/sets-for-mathematics/colimits-epimorphisms-and-the-axiom-of-choice/CEC84E7960DC4C3B629F36ABC0D4FAAB); Stanford Encyclopedia of Philosophy, [*The Axiom of Choice*](https://plato.stanford.edu/archives/sum2025/entries/axiom-choice/), equivalencias AC1–AC4; [nLab, *choice object*](https://ncatlab.org/nlab/show/choice%2Bobject) y [*axiom of choice*](https://ncatlab.org/nlab/show/axiom%2Bof%2Bchoice), para el vocabulario categórico y sus variantes; [*Notes on regular, exact and additive categories*](https://sites.uclouvain.be/ctat2014/RegularCategories.pdf), para la distinción epi/epi regular y sus propiedades.
 
-**Síntesis.** Queda establecido que la existencia única de valores recupera una función por un isomorfismo canónico, mientras que la existencia de múltiples valores requiere un selector adicional, cuya disponibilidad universal equivale a un principio de elección.
+La situación cambia cuando dejamos de exigir existencia de valor para todo argumento. En el capítulo 6 será el propio dominio de definición el que forme parte de la estructura de una aplicación parcial.
 
 ::: {.tf-navigation}
 [← Anterior](capitulo-04.qmd) · [Índice del tratado](index.qmd) · [Siguiente →](capitulo-06.qmd)

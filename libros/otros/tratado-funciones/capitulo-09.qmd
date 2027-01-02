@@ -10,8 +10,8 @@ format:
 book-id: MA-BOK-0011
 editorial-project: TF
 editorial-id: TF-CAT-009
-source-version: 1.0.4
-date-modified: '2026-10-02'
+source-version: 1.0.7
+date-modified: '2027-01-02'
 areas:
 - fundamentos
 level: avanzado
@@ -44,15 +44,13 @@ choice-use: none
 
 [Índice del tratado](index.qmd)
 
-::: {.callout-note}
-## Problema rector
-Un objeto categórico puede representar cada función parcial sin ofrecer un procedimiento para evaluar su valor o reconocer si existe. ¿Qué estructura computacional adicional permite hablar con rigor de algoritmos? ¿Cómo cambian las afirmaciones sobre el dominio cuando sustituimos una máquina que se detiene exactamente en él por un realizador que sólo debe comportarse correctamente sobre entradas prometidas?
-:::
+Los clasificadores estudiados hasta ahora expresan matemáticamente el dominio y los valores de una aplicación parcial. Para evaluar esos valores mediante un procedimiento necesitamos precisar qué cuenta como cálculo y de qué datos dispone el procedimiento. Comenzaremos con programas que terminan exactamente en el dominio efectivo. Más adelante consideraremos realizadores que reciben nombres de los argumentos: en ellos la obligación de producir una salida puede limitarse a las entradas prometidas.
 
-
-**Contrato de continuidad.** El [capítulo 6](capitulo-06.qmd) definió las aplicaciones parciales y sus extensiones; el [capítulo 7](capitulo-07.qmd) distinguió las características lógicas de los procedimientos de decisión; el [capítulo 8](capitulo-08.qmd) construyó clasificadores y explicó por qué la flecha total hacia $L(B)$ no es necesariamente computable. No repetimos estos resultados ni cambiamos el significado de sus IDs. Aquí se añaden **datos efectivos**: primero una numeración convencional de máquinas sobre $\mathbb N$; luego representaciones y realizadores sobre $\mathbb N^{\mathbb N}$. El puente entre ambas capas será un teorema bajo representaciones concretas, **no** una identificación silenciosa de definiciones.
+El [capítulo 6](capitulo-06.qmd) definió las aplicaciones parciales y sus extensiones; el [capítulo 7](capitulo-07.qmd) distinguió las características lógicas de los procedimientos de decisión; el [capítulo 8](capitulo-08.qmd) construyó clasificadores y explicó por qué la flecha total hacia $L(B)$ no es necesariamente computable. Sobre estas construcciones añadiremos datos efectivos: primero una numeración convencional de máquinas sobre $\mathbb N$; luego representaciones y realizadores sobre $\mathbb N^{\mathbb N}$. El puente entre ambas capas será un teorema bajo representaciones concretas, **no** una identificación silenciosa de definiciones.
 
 ## 9.1. Qué significa computar una función parcial
+
+Para un programa sobre los naturales, el hecho de terminar puede servir como reconocimiento de un argumento definido. Adoptaremos un modelo en el que esa relación entre terminación y pertenencia al dominio es exacta.
 
 <a id="TF-DEF-00035"></a>
 
@@ -105,13 +103,11 @@ $$d\in K\iff Q(d)\downarrow\iff d\notin K,$$
 
 contradicción. Por tanto $K$ es c.e. e indecidible. Su complemento no es c.e.: si $K$ y su complemento fueran c.e., simularíamos sus dos reconocedores en paralelo hasta que uno terminara y decidiríamos $K$. Esta prueba es una diagonalización sobre la numeración de programas, no una apelación a «cálculos muy largos». $\square$
 
-::: {.callout-note}
-## Dónde entra la divergencia exacta
-El contrato de divergencia fuera del dominio se usa en el Teorema 9.1.3 cuando el reconocedor se detiene **si y sólo si** la entrada pertenece a $\operatorname{dom}(f)$, y en el Teorema 9.1.4, en sentido inverso, cuando la búsqueda de un par $(n,m)$ en la gráfica no termina si tal par no existe. Un realizador bajo promesa no posee este contrato: fuera de los nombres válidos de argumentos del dominio puede terminar, divergir o producir datos irrelevantes. Esta diferencia será decisiva en §9.5.
-:::
-
+¿En qué línea de las pruebas anteriores usamos una *máquina que diverge fuera del dominio*, y no sólo una función que promete devolver el resultado correcto cuando el argumento pertenece al dominio? La diferencia será decisiva en el Contraejemplo 9.4.6 y reaparecerá en §9.5.
 
 ## 9.2. Extensión computable y decisión del dominio son problemas distintos
+
+La extensión conjuntista del capítulo 6 asignaba un valor fijo fuera del dominio. Al intentar convertirla en un programa surge la dificultad de reconocer cuándo debe aplicarse esa asignación. No siempre es necesario resolverla para obtener alguna extensión.
 
 <a id="TF-DEF-00037"></a>
 
@@ -154,6 +150,8 @@ Este teorema no contradice $L(\mathbb N)\cong\mathbb N\sqcup1$ en $\mathbf{Set}$
 
 ## 9.3. Composición y cierre efectivo
 
+La composición estudiada en los capítulos anteriores tiene una lectura operacional: iniciar el segundo cálculo sólo cuando el primero haya terminado. Veremos que este procedimiento reproduce el dominio obtenido por producto fibrado.
+
 <a id="TF-THM-00074"></a>
 
 **Teorema 9.3.1 — Composición de funciones parciales computables** <!-- result-id: TF-THM-00074; depends-on: TF-DEF-00035, TF-DEF-00023, TF-THM-00054, TF-THM-00069 -->
@@ -165,6 +163,8 @@ $$\operatorname{dom}(g\circ_{\mathrm{par}}f)=\{n:n\in\operatorname{dom}(f)\ \tex
 *Demostración.* Sobre entrada $n$, simulamos el programa de $f(n)$. Si termina con $m$, iniciamos el programa de $g(m)$ y devolvemos su resultado si termina. La ejecución conjunta termina exactamente cuando terminan ambas etapas, lo que da (9.3). Por el Teorema 9.1.3 su dominio es c.e. La ecuación de dominios es el caso concreto del pullback del Teorema 7.2.3, no una evaluación ilegal de $g$ cuando $f$ carece de valor. $\square$
 
 ## 9.4. Los códigos importan: de objetos a nombres
+
+En el modelo anterior los argumentos y valores eran naturales que una máquina podía recibir y devolver directamente. Si los objetos se presentan mediante sucesiones infinitas, el comportamiento correcto de una máquina debe juzgarse por el objeto que nombra su salida y no por la identidad literal de las secuencias.
 
 <a id="TF-DEF-00038"></a>
 
@@ -226,7 +226,7 @@ Con un único objeto $\mathbb N$ (o con objetos discretos efectivamente codifica
 
 *Demostración.* La identidad $n\mapsto n$ se calcula y termina en toda entrada. El Teorema 9.3.1 asegura que la composición de flechas parciales computables permanece en la colección. Las igualdades asociativa y de unidad son igualdades de aplicaciones parciales: sus dominios y valores se identifican mediante las leyes del Teorema 6.2.2 (o por el orden de terminación de las máquinas). Al considerar flechas como funciones, no como programas sintácticos, la composición es independiente del índice elegido. Existen flechas conjuntistas fuera de esta subcategoría, como la característica total de $K$: si fuera computable, decidiríamos $K$, contradiciendo 9.1.6. $\square$
 
-**Advertencia de tamaño y presentación.** La colección de programas es enumerable, aunque la de funciones $\mathbb N\to\mathbb N$ no lo es en la metateoría clásica: dada cualquier sucesión de funciones totales $g_0,g_1,\dots$, la función $d(n)=g_n(n)+1$ no aparece en ella. Esto aporta otro motivo por el cual el exponencial conjuntista $\mathbb N^{\mathbb N}$ no puede identificarse con la colección de programas efectivos. La subcategoría efectiva no hereda automáticamente los clasificadores de subobjetos ni los exponenciales del ambiente: exigir que sus objetos/flechas permanezcan dentro de ella requiere demostraciones independientes.
+La colección de programas es enumerable, aunque la de funciones $\mathbb N\to\mathbb N$ no lo es en la metateoría clásica: dada cualquier sucesión de funciones totales $g_0,g_1,\dots$, la función $d(n)=g_n(n)+1$ no aparece en ella. Esto aporta otro motivo por el cual el exponencial conjuntista $\mathbb N^{\mathbb N}$ no puede identificarse con la colección de programas efectivos. La subcategoría efectiva no hereda automáticamente los clasificadores de subobjetos ni los exponenciales del ambiente: exigir que sus objetos/flechas permanezcan dentro de ella requiere demostraciones independientes.
 
 ## 9.5. Ejemplos trabajados y lectura inversa
 
@@ -240,7 +240,7 @@ La función $f_K(n)=0$ si $\varphi_n(n)\downarrow$ y sin valor en otro caso es p
 
 **Ejemplo 9.5.2 — Un dominio decidible que sí admite etiqueta efectiva** <!-- result-id: TF-EXA-00016; depends-on: TF-THM-00072, TF-THM-00073, TF-DEF-00036 -->
 
-Sea $h:\mathbb N\rightharpoonup\mathbb N$, $h(2k)=k$ e indefinida en los impares. Su dominio es decidible por la paridad. El algoritmo etiquetado calcula $\mathsf{valor}(n/2)$ si $n$ es par y $\bot$ si es impar. La extensión total $g(n)=\lfloor n/2\rfloor$ coincide con $h$ en los pares; también existirían otras extensiones. La diferencia informativa es exacta: la salida etiquetada conserva la frontera del dominio —distingue valor de indefinición—, mientras que la extensión $g$ sólo conserva los valores sobre el dominio original y no permite recuperar por sí sola dónde $h$ estaba definida.
+Sea $h:\mathbb N\rightharpoonup\mathbb N$, $h(2k)=k$ e indefinida en los impares. Su dominio es decidible por la paridad. El algoritmo etiquetado calcula $\mathsf{valor}(n/2)$ si $n$ es par y $\bot$ si es impar. La extensión total $g(n)=\lfloor n/2\rfloor$ coincide con $h$ en los pares; también existirían otras extensiones. ¿Qué información conserva el algoritmo etiquetado que pierde la extensión $g$?
 
 ::: {.callout-note}
 ## Cinco comprobaciones desarrolladas
@@ -249,34 +249,19 @@ La implicación «gráfica c.e. $\Rightarrow$ función parcial computable» se r
 En (9.2), primero termina siempre el decisor de pertenencia al dominio. Si responde negativamente, se devuelve $\bot$ de inmediato; si responde afirmativamente, se ejecuta $f(n)$, que termina precisamente porque ya se estableció $n\in D$. Para la representación $\delta_{\mathbb N}(p)=p(0)$, dos secuencias distintas pueden nombrar el mismo natural: por ejemplo, la secuencia constante $3,3,3,\ldots$ y otra con primer término $3$ y términos posteriores diferentes tienen el mismo valor representado sin ser la misma secuencia. Finalmente, el realizador total constante de 9.4.6 termina también fuera del dominio semántico prometido; su conjunto de terminación no coincide con el dominio de la función representada y, por ello, el Teorema 9.1.3 no puede aplicarse para concluir que ese dominio sea c.e.
 :::
 
+En el suplemento, [E2.3](suplemento-oasis.qmd#TF-E2-3) y [E2.4](suplemento-oasis.qmd#TF-E2-4) distinguen la evaluación en racionales, la existencia de un módulo efectivo y el cálculo de Tipo 2.
 
 ## 9.6. Auditoría matemática, fundacional y pedagógica
 
-::: {.tf-table role="region" tabindex="0" aria-label="Tabla matemática desplazable"}
-
-| Dimensión | Control explícito |
-|---|---|
-| Identidad | IDs `TF-DEF-00035…00039`, `TF-THM-00069…00078`, `TF-CEX-00008…00010` y `TF-EXA-00015…00016`, no rótulos `TF-CAT-*` como resultados. |
-| Capas | Funciones matemáticas: spans/Set; algoritmos sobre naturales: máquina con parada exacta; espacios representados: realizadores bajo promesa. No se permutan definiciones. |
-| Hipótesis | Numeración efectiva y simulación universal explícitas. Totalización etiquetada: codificación de suma distinguible y, para el sentido inverso, programa de valores de $f$. |
-| Elección | No se usa AC; simulación, enumeración y valor alternativo $0$ son operaciones explícitas. |
-| Clásica | Modelo usual de máquinas y diagonalización. Ninguna ley categórica adquiere computabilidad por ser demostrable. |
-| Semidecisión | Dominio c.e. se demuestra sólo para función parcial con parada exacta; falla para realizadores de dominio prometido. |
-| Extensión | Totalizar sin etiqueta y totalizar indicando definición son problemas diferentes; ni siquiera una extensión total computable determina el dominio de la función original. |
-| Igualdad | Números y etiquetas tienen igualdad computable; no se afirma decisión de equivalencia extensional de programas ni igualdad de objetos representados generales. |
-| Tamaño | $\mathbb N^{\mathbb N}$ y conjuntos de funciones son totalidades de la metateoría, no colecciones enumeradas de algoritmos. |
-| QA | Auditoría de dependencias e IDs; revisión manual de demostraciones; sin Lean ni web. |
-
-:::
-
+En los naturales, el modelo de parada exacta vincula la pertenencia al dominio con la terminación de una ejecución. Por eso el dominio de cada una de esas funciones es c.e. Una extensión total puede ignorar el dominio inicial; una totalización etiquetada lo conserva y exige poder decidirlo, además de calcular los valores definidos. Con representaciones por nombres debemos distinguir el objeto de su código y exigir la corrección del realizador en todas las entradas válidas del dominio. El realizador constante del Contraejemplo 9.4.6 muestra por qué esa promesa no garantiza la semidecidibilidad del dominio. La numeración de programas y los traductores efectivos entre representaciones son parte de las hipótesis, no consecuencias de la igualdad matemática.
 
 ## 9.7. Fuentes de control y aportación editorial
 
 La definición clásica de funciones parciales computables, dominios c.e. y diagonalización se coteja con Herbert B. Enderton, [*Computability Theory: An Introduction to Recursion Theory* (Academic Press, 2011)](https://www.sciencedirect.com/book/monograph/9780123849588/computability-theory), en particular los capítulos 1–4; el antiguo checklist docente de CS363 de Shanghai Jiao Tong University se retira como referencia primaria porque su enlace directo ya no es estable. Para la teoría de computabilidad sobre nombres, [Klaus Weihrauch, *Computable Analysis: An Introduction* (Springer, 2000)](https://link.springer.com/book/10.1007/978-3-642-56999-9) y Arno Pauly y Florian Steinberg, [*Comparing Representations for Function Spaces in Computable Analysis*](https://link.springer.com/article/10.1007/s00224-016-9745-6), *Theory of Computing Systems* 62 (2018), pp. 557–582, DOI 10.1007/s00224-016-9745-6 fijan las definiciones de representaciones y realizadores. Las pruebas de este capítulo son reconstrucciones explícitas bajo convenciones declaradas; no reclamamos originalidad de los teoremas de computabilidad. La distinción entre semidecisión por parada exacta y realizabilidad parcial bajo promesa es un límite de **definiciones**, no una contradicción matemática.
 
-**Cierre.** Una función parcial computable en el modelo de parada tiene dominio c.e., pero éste puede ser indecidible; una extensión total computable no remedia esa indecidibilidad. Si además exigimos una etiqueta computable de definición, el dominio debe ser decidible y basta que lo sea cuando ya sabemos computar los valores en él. En espacios representados, la computabilidad requiere datos de nombres y realizadores; su convención para dominios parciales es distinta y puede computar bajo promesa sobre dominios no c.e.
+El capítulo 10 estudiará qué sucede cuando se pide comparar dos programas que representan aplicaciones, y trasladará la pregunta a los nombres efectivos de números reales.
 
-**Alcance bibliográfico de la edición de cierre (30-09-2026).** Los capítulos 1–4 de Enderton y 3–4 de Weihrauch son referencias de contexto; no se acredita aquí una nueva colación fina de esos capítulos. Para el contrato de representación/realizador se cotejó Pauly–Steinberg §1.2, Def. 1 (pp. 3–4 del PDF anticipado). Las definiciones y pruebas anteriores son explícitas; véase [la bibliografía del tratado](bibliografia.qmd) para los pasajes efectivamente consultados. Esta precisión no cambia resultados, hipótesis ni cobertura Lean.
+**Alcance bibliográfico de la edición de cierre (30-09-2026).** Los capítulos 1–4 de Enderton y 3–4 de Weihrauch son referencias de contexto; no se acredita aquí una nueva colación fina de esos capítulos. Para el contrato de representación/realizador se cotejó Pauly–Steinberg §1.2, Def. 1 (pp. 3–4 del PDF anticipado). Las definiciones y pruebas anteriores son explícitas; véase [la bibliografía](bibliografia.qmd) para los pasajes efectivamente consultados. Esta precisión no cambia resultados, hipótesis ni cobertura Lean.
 
 ::: {.tf-navigation}
 [← Anterior](capitulo-08.qmd) · [Índice del tratado](index.qmd) · [Siguiente →](capitulo-10.qmd)
