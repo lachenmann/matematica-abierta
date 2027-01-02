@@ -10,8 +10,8 @@ format:
 book-id: MA-BOK-0011
 editorial-project: TF
 editorial-id: TF-CAT-016
-source-version: 1.0.3
-date-modified: '2026-10-02'
+source-version: 1.0.6
+date-modified: '2027-01-02'
 areas:
 - fundamentos
 level: avanzado
@@ -42,15 +42,11 @@ choice-use: none
 
 [Índice del tratado](index.qmd)
 
-::: {.callout-note}
-## Pregunta rectora
-El capítulo [15](capitulo-15.qmd) recuperó una flecha a partir de una transformación entre *representables*. ¿Se puede recuperar ahora **cualquier prehaz** a partir de los representables? ¿Qué información adicional exige el ensamblaje de sus elementos?
-:::
-
-
-La respuesta no consiste en escoger una «base» ni en afirmar que todos los funtores son representables. Consiste en un diagrama determinado por los elementos del prehaz y en una propiedad universal de su cocono. Fijaremos cuidadosamente las direcciones de las flechas: una inversión inadvertida destruye la construcción.
+El capítulo [15](capitulo-15.qmd) recuperó las flechas entre representables mediante las transformaciones naturales. Estudiaremos ahora un prehaz cualquiera. Cada uno de sus elementos da una transformación desde un representable; las restricciones del prehaz indican qué relaciones debemos imponer entre esas transformaciones para reconstruirlo a partir de un diagrama. La propiedad universal de un colímite nos permitirá demostrar que esa reconstrucción es canónica.
 
 ## 16.1. El marco y su control de tamaño
+
+Para reunir los representables necesitamos una categoría en la que todos ellos sean objetos y en la que sus colímites existan. La pequeñez de la base permitirá construir estos colímites con conjuntos ordinarios; las operaciones de restricción determinarán cómo se relacionan los cocientes obtenidos en cada objeto.
 
 <a id="TF-DEF-00070"></a>
 
@@ -89,15 +85,11 @@ $\operatorname{El}(F)$ es una categoría pequeña y $\pi_F$ es un funtor.
 
 *Demostración.* La identidad de $(c,x)$ satisface $F(1_c)(x)=x$. Si $u:(c,x)\to(c',x')$ y $v:(c',x')\to(c'',x'')$, entonces $F(vu)(x'')=F(u)F(v)(x'')=F(u)(x')=x$, de modo que la composición está definida. Sus leyes se heredan de $\mathcal C$ y la proyección las conserva. El conjunto de objetos es la unión disjunta $\coprod_cF(c)$; las flechas son un subconjunto de $\coprod_{c,c'}F(c)\times\operatorname{Hom}_{\mathcal C}(c,c')\times F(c')$, definido por separación. Pequeñez y ausencia de selección son explícitas. $\square$
 
-
-<!-- editorial-crossref: TF-XREF-0001; route: R1 -->
-::: {.callout-note}
-## Qué añade la densidad a las sondas
-[TF-CAT-013](capitulo-13.qmd) recupera flechas entre representables (`TF-THM-00105`), y [TF-CAT-015](capitulo-15.qmd) prueba Yoneda (`TF-THM-00117`, `TF-THM-00120`). El paso presente **ensambla un prehaz arbitrario** mediante su categoría de elementos y un colímite de representables (`TF-DEF-00071`, `TF-THM-00127`): no afirma que el prehaz mismo sea representable, como muestra `TF-CEX-00022`. La construcción es matemática, no una codificación efectiva. Mapa del recorrido.
-:::
-
+[TF-CAT-013](capitulo-13.qmd) recupera flechas entre representables (`TF-THM-00105`), y [TF-CAT-015](capitulo-15.qmd) prueba Yoneda (`TF-THM-00117`, `TF-THM-00120`). El paso presente **ensambla un prehaz arbitrario** mediante su categoría de elementos y un colímite de representables (`TF-DEF-00071`, `TF-THM-00127`): no afirma que el prehaz mismo sea representable, como muestra `TF-CEX-00022`. La construcción es matemática, no una codificación efectiva. [Mapa del recorrido](apendice-b.qmd).
 
 ## 16.2. El cocono canónico y el teorema de densidad
+
+Cada elemento de un prehaz determina, mediante Yoneda, una transformación cuyo dominio es representable. Dos de estos elementos pueden proceder uno del otro al restringir a lo largo de una flecha. La categoría de elementos reúne precisamente esas relaciones; el cocono que construiremos habrá de respetarlas todas.
 
 <a id="TF-DEF-00072"></a>
 
@@ -158,6 +150,8 @@ Todo elemento $z\in F(d)$ tiene una presentación **canónica** $((d,z),1_d)$; n
 
 ## 16.3. Co-Yoneda: la misma construcción como cociente explícito
 
+La construcción universal puede releerse como una operación entre elementos. Una presentación de un elemento por medio de una flecha y un elemento de otro componente admite otra presentación cuando se compone esa flecha con una restricción compatible. El coextremo identifica las presentaciones relacionadas de ese modo.
+
 <a id="TF-DEF-00073"></a>
 
 **Definición 16.3.1 — Presentación por coextremo conjuntista** <!-- result-id: TF-DEF-00073; depends-on: TF-DEF-00070, TF-THM-00124, TF-DEF-00068 -->
@@ -183,6 +177,8 @@ $$\int^{c\in\mathcal C}F(c)\times\mathcal C(-,c)\ \cong\ F.\tag{16.7}$$
 *Demostración.* Si $(F(u)x',f)\approx(x',uf)$, entonces $F(f)F(u)x'=F(uf)x'$; la aplicación está bien definida. Para $z\in F(d)$ su inversa manda $z$ a $[z,1_d]$. Componer primero inversa y luego evaluación da $F(1_d)z=z$. Para cualquier $[x,f]$, la relación (16.6) aplicada a $u=f:d\to c$, $x'=x$ y $1_d:d\to d$ identifica $[F(f)x,1_d]=[x,f]$. Si $v:e\to d$, la acción contravariante de $Q_F$ es $[x,f]\mapsto[x,fv]$; la evaluación satisface $F(fv)x=F(v)F(f)x$. La inversa también es natural porque $[z,v]=[F(v)z,1_e]$. La correspondencia es un isomorfismo natural explícito. Su presentación (16.6) reorganiza la del teorema anterior; no reemplaza los coconos universales por una elección de representantes. $\square$
 
 ## 16.4. Reconstrucción de flechas y representabilidad
+
+El colímite se construyó a partir de todos los elementos y sus flechas. Si cambiamos de prehaz mediante una transformación natural, cada elemento se transporta a otro y las relaciones entre ellos se conservan. La reconstrucción también deberá transportar esa transformación.
 
 <a id="TF-THM-00130"></a>
 
@@ -216,12 +212,14 @@ Recíprocamente, para $F=yc$ la categoría de elementos tiene objetos $(d,f:d\to
 
 Para prehaces $F,G$ hay una biyección natural
 
-$$\operatorname{Nat}(F,G)\cong\left\{(b_{(c,x)})\in\prod_{(c,x)\in\operatorname{El}(F)}G(c):\ 
+$$\operatorname{Nat}(F,G)\cong\left\{(b_{(c,x)})\in\prod_{(c,x)\in\operatorname{El}(F)}G(c):\
 G(u)(b_{(c',x')})=b_{(c,x)}\ \text{para cada }u:(c,x)\to(c',x')\right\}.\tag{16.8}$$
 
 *Demostración.* Enviemos $\eta:F\Rightarrow G$ a la familia $b_{(c,x)}=\eta_c(x)$. Si $u$ es flecha de elementos, $G(u)\eta_{c'}(x')=\eta_c F(u)(x')=\eta_c(x)$, luego la familia es compatible. Para una familia compatible dada definamos $\eta_c(x)=b_{(c,x)}$. La flecha $u:(d,F(u)x)\to(c,x)$ impone $\eta_d(F(u)x)=G(u)\eta_c(x)$, que es exactamente la naturalidad de $\eta$. Ambas operaciones son inversas por definición, y su naturalidad en el codominio $G$ consiste en componer cada componente con una transformación $G\Rightarrow H$. Esta prueba es también la propiedad universal (16.3) traducida por Yoneda; adviértase que una familia sin la condición escrita en (16.8) **no** define una transformación natural. $\square$
 
 ## 16.5. Ejemplos y fronteras del resultado
+
+Podemos calcular el diagrama de representables en tres casos muy pequeños. El primero separa densidad de representabilidad; el segundo muestra por qué importa la dirección de las flechas; el tercero prueba que la construcción también admite un prehaz sin elementos.
 
 <a id="TF-CEX-00022"></a>
 
@@ -243,13 +241,15 @@ Si $F(c)=\varnothing$ para todo $c$, la categoría $\operatorname{El}(F)$ no tie
 
 ## 16.6. Auditoría fundacional, lectura guiada y continuidad
 
-**Lectura de la prueba principal.** El paso decisivo en 16.2.3 no es calcular un colímite «por analogía»: dados coconos $\beta$, construimos $\eta_c(x)$ evaluando en $1_c$ y probamos que la condición sobre todas las flechas de $\operatorname{El}(F)$ equivale a la naturalidad de $\eta$. La misma igualdad se hace visible como relación generadora en (16.6). Las fórmulas (16.4), (16.5) y (16.7) permiten recorrer ambas direcciones: universalidad $\leftrightarrow$ presentación por clases.
+El paso decisivo en 16.2.3 no es calcular un colímite «por analogía»: dados coconos $\beta$, construimos $\eta_c(x)$ evaluando en $1_c$ y probamos que la condición sobre todas las flechas de $\operatorname{El}(F)$ equivale a la naturalidad de $\eta$. La misma igualdad se hace visible como relación generadora en (16.6). Las fórmulas (16.4), (16.5) y (16.7) permiten recorrer ambas direcciones: universalidad $\leftrightarrow$ presentación por clases.
 
 **Lectura de control.** En $F(u)(x')=x$, el elemento $x'$ pertenece a $F(c')$ porque $u:c\to c'$ y la contravarianza da $F(u):F(c')\to F(c)$. Si $z=F(f)(x)$, la presentación canónica $((d,z),1_d)$ se compara con $((c,x),f)$ mediante la propia flecha $f:(d,z)\to(c,x)$ de $\operatorname{El}(F)$. En la categoría terminal, un prehaz de dos elementos no es representable porque el único representable tiene un solo elemento, pero sí es el colímite de dos copias de ese representable, de modo que la densidad permanece intacta. Finalmente, la pequeñez se usa al asegurar que $\operatorname{El}(F)$ y el diagrama de representables sean pequeños; si $\mathcal C$ fuese una clase propia, los coproductos y colímites empleados podrían quedar fuera del universo fijado.
 
 **Hipótesis y límites.** (i) Pequeñez de $\mathcal C$ y de los diagramas garantiza que coproductos, productos y relaciones usados en las pruebas se formen a partir de **conjuntos**, no de clases propias. (ii) Los colímites de conjuntos y los cocientes se construyen en ZF; no se introdujo AC ni se escogieron simultáneamente representantes. (iii) Las pruebas se formulan mediante transformaciones suministradas y muestran existencia y unicidad **estructurales**. (iv) Ninguna fórmula presupone que exista una codificación finita de $\mathcal C$ o un procedimiento que decida la equivalencia (16.6), la naturalidad (16.8) o la igualdad extensional. (v) El teorema no afirma que la categoría $\mathcal C$ tenga por sí misma todos los colímites: los construimos en la categoría de prehaces.
 
-**Nota bibliográfica de control externo.** La formulación de densidad/co-Yoneda puede cotejarse con [nLab, *co-Yoneda lemma*](https://ncatlab.org/nlab/show/co-Yoneda%2Blemma) y la [biblioteca Mathlib, colímites de prehaces](https://math.iisc.ac.in/~gadgil/proofs-and-programs-2023/doc/Mathlib/CategoryTheory/Limits/Presheaf.html). Los argumentos y la distribución de dependencias anteriores están desarrollados aquí, no se atribuyen a una formalización Lean del capítulo completo.
+La construcción de densidad y co-Yoneda puede compararse con [nLab, *co-Yoneda lemma*](https://ncatlab.org/nlab/show/co-Yoneda%2Blemma) y la [biblioteca Mathlib, colímites de prehaces](https://math.iisc.ac.in/~gadgil/proofs-and-programs-2023/doc/Mathlib/CategoryTheory/Limits/Presheaf.html). Los argumentos y la distribución de dependencias anteriores están desarrollados aquí, no se atribuyen a una formalización Lean del capítulo completo.
+
+El teorema de densidad permite reconstruir un prehaz mediante representables y comprobar qué transformaciones se obtienen a partir de familias compatibles. La existencia del colímite no exige una elección de representantes, pero tampoco produce por sí misma un procedimiento que decida la igualdad de sus clases. En el capítulo 17 compararemos ésta y las demás recuperaciones, haciendo explícitas las hipótesis y los datos que cada una requiere.
 
 ::: {.tf-navigation}
 [← Anterior](capitulo-15.qmd) · [Índice del tratado](index.qmd) · [Siguiente →](capitulo-17.qmd)

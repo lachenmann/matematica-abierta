@@ -10,8 +10,8 @@ format:
 book-id: MA-BOK-0011
 editorial-project: TF
 editorial-id: TF-CAT-008
-source-version: 1.0.3
-date-modified: '2026-10-02'
+source-version: 1.0.7
+date-modified: '2027-01-02'
 areas:
 - fundamentos
 level: avanzado
@@ -43,15 +43,13 @@ choice-use: none
 
 [Índice del tratado](index.qmd)
 
-::: {.callout-note}
-## Problema rector
-En Set una aplicación parcial $A\rightharpoonup B$ equivale a una aplicación total $A\to B\sqcup\{\bot\}$. ¿Qué parte de esa representación procede de la estructura categórica y qué parte depende de la lógica clásica? No confundiremos un objeto que representa mapas parciales con un programa que los evalúa.
-:::
+En los conjuntos podemos representar una aplicación parcial $A\rightharpoonup B$ mediante una aplicación total $A\to B\sqcup\{\bot\}$, en la que el valor adicional señala la indefinición. En el capítulo anterior vimos, sin embargo, que no todos los dominios poseen un complemento en una categoría con clasificador. Interesa reconocer qué propiedad de esta representación podemos formular independientemente del modelo de conjuntos, y qué estructura permite realizarla.
 
-
-**Contrato fundacional.** Usamos la noción de aplicación parcial como clase de spans con mono de [capítulo 6](capitulo-06.qmd), y la distinción entre característica del dominio y valor de [capítulo 7](capitulo-07.qmd). Para definir una propiedad universal bastan límites finitos; para demostrar que se satisface suponemos **un topos elemental** $\mathcal E$: límites finitos (`TF-THM-00023`), exponenciales (`TF-AX-00005`) y clasificador de subobjetos (`TF-AX-00007`). La lógica de Heyting de los subobjetos es la estructura ya delimitada en 7.5. La categoría de aplicaciones parciales $\mathbf{Par}(\mathcal E)$ está construida en el Teorema 6.2.2. No se adopta el principio opcional de elección regular. Las convenciones de tamaño se interpretan en una metateoría adecuada; $\operatorname{Par}(A,B)$ designa la colección de clases de spans.
+Usamos la noción de aplicación parcial como clase de spans con mono de [capítulo 6](capitulo-06.qmd), y la distinción entre característica del dominio y valor de [capítulo 7](capitulo-07.qmd). Para definir una propiedad universal bastan límites finitos; para demostrar que se satisface suponemos **un topos elemental** $\mathcal E$: límites finitos (`TF-THM-00023`), exponenciales (`TF-AX-00005`) y clasificador de subobjetos (`TF-AX-00007`). La lógica de Heyting de los subobjetos es la estructura ya delimitada en 7.5. La categoría de aplicaciones parciales $\mathbf{Par}(\mathcal E)$ está construida en el Teorema 6.2.2. No se adopta el principio opcional de elección regular. Las convenciones de tamaño se interpretan en una metateoría adecuada; $\operatorname{Par}(A,B)$ designa la colección de clases de spans.
 
 ## 8.1. El clasificador: una propiedad universal, no una notación
+
+Buscamos un objeto en el que el valor de una flecha total determine tanto el dominio efectivo como la evaluación de la aplicación parcial. Exigiremos que el span original pueda recuperarse por producto fibrado de una inclusión universal.
 
 <a id="TF-DEF-00032"></a>
 
@@ -73,7 +71,7 @@ es un producto fibrado (incluida la conmutatividad $\widehat\alpha m=\eta_Bu$). 
 
 $$\operatorname{Par}_{\mathcal C}(A,B)\cong\operatorname{Hom}_{\mathcal C}(A,L(B)).\tag{8.2}$$
 
-*Por qué no basta clasificar el dominio.* Dos aplicaciones totales distintas tienen el mismo mono de dominio $1_A$ y la misma característica $\mathsf{true}\,!_A$, pero sus correspondientes mapas a $L(B)$ deben ser diferentes: el pullback (8.1) conserva el brazo de valores $u$, no sólo $m$.
+Dos aplicaciones totales distintas tienen el mismo mono de dominio $1_A$ y la misma característica $\mathsf{true}\,!_A$, pero sus correspondientes mapas a $L(B)$ deben ser diferentes: el pullback (8.1) conserva el brazo de valores $u$, no sólo $m$.
 
 <a id="TF-THM-00061"></a>
 
@@ -121,13 +119,9 @@ La proyección $p:E_B\to L(B)$ es monomorfismo. Existe un isomorfismo canónico 
 
 **(iii) Clasificación.** Para $\alpha=[m:D\rightarrowtail A,u:D\to B]$ construyamos su gráfica $r=\langle m,u\rangle:D\rightarrowtail A\times B$. Su característica se transpone a $h_0:A\to P(B)$. Como $m$ es mono, dos miembros de la misma fibra de $r$ coinciden: para testigos $d,d'$ con $md=md'$, tenemos $d=d'$ y $ud=ud'$. Esto establece la igualdad (8.3) para $h_0$, por lo que factoriza de manera única como $h:A\to L(B)$. El pullback $A\times_{L(B)}E_B$ de $p$ por $h$ es exactamente el subobjeto de $A\times B$ clasificado por la gráfica $r$, luego se identifica con $D$ respetando su flecha a $A$ y su valor a $B$. Mediante $q:E_B\cong B$ obtenemos el cuadrado (8.1).
 
-**(iv) Unicidad.** Si $h':A\to L(B)$ produce (8.1), la pertenencia universal pulled back por $h'$ tiene la misma gráfica $r$. Sus características $A\times B\to\Omega$ coinciden; por transposición y monicidad de $i_B$, $h'=h$. La construcción por preimágenes también demuestra la naturalidad respecto de flechas $A'\to A$. $\square$
+**(iv) Unicidad.** Si $h':A\to L(B)$ produce (8.1), la preimagen de la relación de pertenencia universal por $h'$ tiene la misma gráfica $r$. Sus características $A\times B\to\Omega$ coinciden; por transposición y monicidad de $i_B$, $h'=h$. La construcción por preimágenes también demuestra la naturalidad respecto de flechas $A'\to A$. $\square$
 
-::: {.callout-note}
-## Lectura del argumento
 El paso decisivo no afirma que un subsingleton sea necesariamente vacío o singleton. Afirma la implicación **condicional**: si posee un miembro $b$, entonces coincide con el singleton de $b$. Por ello la demostración funciona en la lógica intuicionista de un topos y no emplea tercero excluido.
-:::
-
 
 <a id="TF-THM-00063"></a>
 
@@ -138,6 +132,8 @@ Existe un isomorfismo canónico de clasificadores $L(1)\cong\Omega$ que identifi
 *Demostración.* Dar una aplicación parcial $A\rightharpoonup1$ es dar un mono $m:D\rightarrowtail A$ y la única flecha $D\to1$: los isomorfismos de spans son exactamente las equivalencias de subobjetos. Así $\operatorname{Par}(A,1)\cong\operatorname{Sub}(A)\cong\operatorname{Hom}(A,\Omega)$, naturalmente en $A$. Más concretamente, $\mathsf{true}:1\to\Omega$ clasifica todo span $D\rightarrowtail A\to1$ mediante su característica $\chi_m$, formando el cuadrado universal exigido. La unicidad esencial del Teorema 8.1.2 produce el isomorfismo compatible con los monos universales. $\square$
 
 ## 8.3. Conjuntos: el valor adicional de indefinición
+
+La construcción por subsingletons permite identificar el objeto clasificador en el caso de los conjuntos. Allí cada subsingleton es vacío o contiene un único elemento. La lógica clásica autoriza una definición por casos que registra cuál de esas situaciones se da.
 
 <a id="TF-THM-00064"></a>
 
@@ -150,6 +146,8 @@ $$\widehat\alpha(a)=\begin{cases}\operatorname{inl}(u(a)),&a\in D,\\\operatornam
 *Demostración.* Por el Teorema 6.6.1, (8.5) da una biyección natural $\operatorname{Par}(A,B)\cong\operatorname{Hom}(A,B\sqcup1)$. El mono $\operatorname{inl}:B\hookrightarrow B\sqcup1$ tiene como preimagen por $\widehat\alpha$ precisamente $D$, y sobre ella $\widehat\alpha=\operatorname{inl}\,u$; así cumple (8.1), incluida su unicidad. El Teorema 8.1.2 proporciona el isomorfismo con el clasificador construido en 8.2. En el caso $B=\varnothing$, $L(B)\cong1$: toda aplicación parcial hacia el vacío tiene dominio inicial, y hay una sola por objeto de partida. No se usa AC. $\square$
 
 ## 8.4. Cuándo funciona la suma $B\sqcup1$
+
+El modo de recuperar la aplicación a partir de la suma disjunta pone en evidencia la condición que necesitamos: las preimágenes de sus inclusiones deben descomponer el dominio declarado en dos partes complementarias.
 
 <a id="TF-DEF-00034"></a>
 
@@ -183,21 +181,13 @@ Para un topos elemental son equivalentes: (i) todo subobjeto está complementado
 
 Recuperemos la categoría de flechas $\mathcal E=\mathbf{Set}^{\mathbf 2}$ del Contraejemplo 7.5.2. Su terminal $T$ tiene exactamente **tres subobjetos**: $\bot<U<\top$. Por el Teorema 8.2.3, $\operatorname{Hom}(T,L(T))\cong\operatorname{Sub}(T)$ tiene tres elementos. En cambio, $T\sqcup T$ es el diagrama $\{0,1\}\xrightarrow{1}\{0,1\}$; una transformación natural $T\to T\sqcup T$ ha de escoger el mismo valor en los dos componentes, y sólo existen dos. Por tanto $L(T)\not\cong T\sqcup T$. En particular, $c_T$ no es iso. El subobjeto intermedio $U$ produce una aplicación parcial a $T$ que ninguna flecha $T\to T\sqcup T$ clasifica. $\square$
 
-::: {.callout-warning}
-## Frontera axiomática
-Tener coproductos y un clasificador de subobjetos **no autoriza** reemplazar $L(B)$ por $B\sqcup1$. La construcción $L(B)$ existe en todo topos elemental; la descripción por un valor adicional es válida globalmente en topoi booleanos (y en Set clásico). El impedimento no es ausencia de un valor de $B$: es la falta de un complemento del dominio.
-:::
+La sola existencia de coproductos y de un clasificador de subobjetos no permite reemplazar $L(B)$ por $B\sqcup1$. La construcción $L(B)$ existe en todo topos elemental; la descripción por un valor adicional es válida globalmente en topoi booleanos (y en Set clásico). El impedimento no es ausencia de un valor de $B$: es la falta de un complemento del dominio.
 
-
-
-<!-- editorial-crossref: TF-XREF-0001; route: R2 -->
-::: {.callout-note}
-## Codificación, universalidad y ley de composición
-[El capítulo 6](capitulo-06.qmd) demuestra en **Set clásico** la codificación $A\rightharpoonup B\leftrightarrow A\to B\sqcup\{\bot\}$ (`TF-THM-00051`); las secciones 8.1–8.4 introducen la condición universal de $L(B)$ y sus restricciones lógicas (`TF-THM-00062`, `TF-CEX-00007`). La sección siguiente estudia la composición levantada (`TF-THM-00068`); [el capítulo 14](capitulo-14.qmd) explicita su presentación de Kleisli en Set (`TF-THM-00110`). Mapa del recorrido.
-:::
-
+[El capítulo 6](capitulo-06.qmd) demuestra en **Set clásico** la codificación $A\rightharpoonup B\leftrightarrow A\to B\sqcup\{\bot\}$ (`TF-THM-00051`); las secciones 8.1–8.4 introducen la condición universal de $L(B)$ y sus restricciones lógicas (`TF-THM-00062`, `TF-CEX-00007`). La sección siguiente estudia la composición levantada (`TF-THM-00068`); [el capítulo 14](capitulo-14.qmd) explicita su presentación de Kleisli en Set (`TF-THM-00110`). [Mapa del recorrido](apendice-b.qmd).
 
 ## 8.5. Cambio de codominio y composición
+
+Un cambio en el codominio debe conservar la información de definición y transformar sólo los valores existentes. Una vez establecido ese cambio, podemos recuperar también la composición de aplicaciones parciales en términos de las flechas totales que las clasifican.
 
 <a id="TF-THM-00067"></a>
 
@@ -233,32 +223,15 @@ En Set, $L(\varnothing)\cong1$. Para todo conjunto $A$ existe exactamente un map
 
 En Set, la función parcialmente computable diagonal del Contraejemplo 6.5.2 posee un único clasificador $\widehat d:\mathbb N\to\mathbb N\sqcup1$. Si existiera un algoritmo que calculara $\widehat d(e)$ como valor etiquetado «definido/indefinido», podríamos decidir si $e$ pertenece al dominio de $d$ mirando su etiqueta. Como ese dominio no es decidible, tal algoritmo no existe. Sí existe la **flecha conjuntista** $\widehat d$. El objeto $L(\mathbb N)$ proporciona una representación matemática, no una capacidad de cómputo adicional.
 
-
-
 ## 8.7. Auditoría fundacional y deductiva
 
-::: {.tf-table role="region" tabindex="0" aria-label="Tabla matemática desplazable"}
-
-| Pregunta | Resultado |
-|---|---|
-| Paquetes | Definición universal: límites finitos; existencia y subsingletons: topos elemental; fórmula $B\sqcup1$: Booleanidad y extensividad. |
-| Hipótesis no introducidas | No se emplea elección regular, ni «$1$ es generador», ni bivalencia general. |
-| Existencia | $L(B)$ se construye como igualador en $\Omega^B$; el clasificador se obtiene por transposición de una gráfica, no por selección de valores. |
-| Igualdad | Igualdad de clasificadores proviene de sus gráficas y unicidad universal; no afirma igualdad decidible. |
-| Elementos | Todas las argumentaciones con $(s,b)$ representan elementos generalizados y se traducen a flechas/pullbacks; no se usa extensionalidad por puntos globales. |
-| Lógica | La regla «subsingleton habitado implica singleton» es intuicionista; separar vacío/habitado por casos sólo se usa en Set clásico. |
-| Efectividad | No se deduce algoritmo de un clasificador abstracto; el ejemplo diagonal lo desmiente en una representación concreta. |
-| Tamaño | La representación es una biyección de colecciones de mapas parciales con hom-colecciones cuando existen; tamaño dependiente del universo categórico. |
-| QA | Demostraciones revisadas manualmente; registro y grafo auditados y sincronizados. No se atribuye formalización Lean a resultados no acreditados en el Apéndice D. La edición web del tratado está publicada. |
-
-:::
-
+La construcción universal de $L(B)$ utiliza un objeto potencia y un igualador. Su argumento de unicidad se refiere a elementos generalizados: la clasificación se determina por la gráfica, no por una elección de representantes ni por una enumeración de puntos. La característica del dominio de un mapa parcial hacia el terminal recupera $\Omega$. Solamente bajo la hipótesis de complementación de los dominios y las propiedades de los coproductos descritas en §8.4 obtenemos la representación global por $B\sqcup1$. En particular, el mapa total que clasifica una aplicación parcial no proporciona por ello un programa que la evalúe.
 
 ## 8.8. Referencias y originalidad
 
 Referencias de control: [nLab, *partial map classifier*](https://ncatlab.org/nlab/show/partial%2Bmap%2Bclassifier), que registra existencia en topoi elementales y $B\sqcup1$ bajo hipótesis booleanas y extensivas; Sori Lee, [*Subtoposes of the Effective Topos* (tesis de maestría, Utrecht University, 2011), §1.2.4, Def. 1.2.21 y Prop. 1.2.22](https://arxiv.org/abs/1112.5325), para clasificadores de aplicaciones parciales y su construcción mediante objetos potencia; [Andrea Asperti y Giuseppe Longo, *Categories, Types and Structures: An Introduction to Category Theory for the Working Computer Scientist* (MIT Press, 1991), §2.7, Defs. 2.7.2–2.7.3 y Prop. 2.7.4, pp. 36–37, sobre topoi y objetos potencia](https://www.di.ens.fr/users/longo/files/CategTypesStructures/book.pdf). Nuestra contribución editorial es la reconstrucción axiomática, la separación de hipótesis y la continuidad deductiva con los siete capítulos precedentes; no se reivindica originalidad de los resultados categóricos establecidos.
 
-**Cierre.** La propiedad universal distingue al clasificador de una mera suma con un símbolo. En todo topos elemental se construye $L(B)$ a partir de subsingletons y se obtiene $L(1)\cong\Omega$; en los topoi booleanos $L(B)\cong B\sqcup1$, mientras que el topos de flechas demuestra que esta identificación falla en general. La estructura levantada organiza también la composición parcial mediante una mónada, sin garantizar decisiones o programas.
+En el capítulo 9 no bastará saber que una aplicación parcial posee un clasificador $L(B)$. Estudiaremos las condiciones que hacen computable su evaluación y las que permiten reconocer efectivamente el dominio.
 
 ::: {.tf-navigation}
 [← Anterior](capitulo-07.qmd) · [Índice del tratado](index.qmd) · [Siguiente →](capitulo-09.qmd)

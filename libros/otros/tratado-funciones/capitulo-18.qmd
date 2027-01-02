@@ -10,8 +10,8 @@ format:
 book-id: MA-BOK-0011
 editorial-project: TF
 editorial-id: TF-CAT-018
-source-version: 1.0.0
-date-modified: '2026-10-02'
+source-version: 1.0.4
+date-modified: '2027-01-02'
 areas:
 - fundamentos
 level: avanzado
@@ -76,10 +76,11 @@ En computación, una especificación sólo se convierte en procedimiento cuando 
 
 :::
 
-
 La tabla es una pauta de lectura, no una axiomatización nueva. Sus obligaciones se justifican por las construcciones y contraejemplos del corpus. La [matriz argumentada del capítulo 17](capitulo-17.qmd) permite localizar las hipótesis para cada paso.
 
 ## 18.2. Un ejemplo común: la raíz cuadrada exacta
+
+La raíz cuadrada exacta de un natural ofrece un caso en el que todas las comparaciones pueden hacerse con los mismos datos aritméticos. Primero determinaremos el dominio donde existe raíz natural; luego veremos cómo cambia la presentación cuando consideramos también los números que quedan fuera de ese dominio.
 
 ### 18.2.1. La función total sobre su dominio
 
@@ -195,7 +196,6 @@ Un programa con contrato de **parada exacta** para $\rho$ se obtiene ejecutando 
 
 :::
 
-
 La prueba de terminación y corrección cubre todos los naturales. Comprobar estas entradas o un rango finito sirve para detectar errores de implementación, no para reemplazar esa prueba.
 
 ### 18.2.6. Balance de las traducciones
@@ -214,10 +214,11 @@ La prueba de terminación y corrección cubre todos los naturales. Comprobar est
 
 :::
 
-
 El predecesor parcial de la introducción mostraba la primera distinción entre indefinición, etiqueta y prolongación. La raíz exacta añade una búsqueda y una prueba de terminación; conserva la misma disciplina de comparación.
 
 ## 18.3. Qué se recupera y con qué datos
+
+El ejemplo proporciona un dominio decidible y una forma explícita de recuperar los valores. Para determinar qué partes del argumento son generales, separemos las recuperaciones estructurales de las propiedades computacionales que dependen de la aritmética elegida.
 
 ### 18.3.1. Extensionalidad, características y unicidad
 
@@ -249,6 +250,8 @@ Lo mismo vale para representaciones. Un cambio de nombres que sea biyectivo pued
 
 ## 18.4. Cinco obstáculos que el cierre debe conservar
 
+La raíz exacta satisface varias condiciones favorables a la vez. Conviene recordar los ejemplos anteriores en que esas condiciones no se cumplen y localizar la conclusión que deja de estar justificada en cada uno.
+
 ::: {.tf-table role="region" tabindex="0" aria-label="Tabla matemática desplazable"}
 
 | Obstáculo | Resultado que lo delimita | Consecuencia para una definición |
@@ -261,17 +264,29 @@ Lo mismo vale para representaciones. Un cambio de nombres que sea biyectivo pued
 
 :::
 
-
 El ejemplo resuelve algunas exigencias por datos particulares: raíz única, dominio decidible, conjuntos y numerales habituales. No elimina las fronteras del cuadro. Que podamos etiquetar aquí la indefinición no implica que todos los programas parciales admitan esa totalización computable.
 
 Tampoco las fronteras dicen que toda comparación deba fallar. Indican la obligación que falta cuando una conclusión se intenta trasladar fuera de su marco. En grupos, la falta de una sección homomorfa no niega que existan representantes como conjuntos; en un topos no booleano, el fallo de la etiqueta binaria no elimina el clasificador parcial adecuado.
 
 ## 18.5. Lectura integradora
 
-No hace falta agregar un teorema que repita las equivalencias anteriores. La síntesis consiste en encadenar correctamente los resultados existentes y señalar dónde cada cadena deja de ser válida.
+Los casos que siguen vuelven sobre la raíz exacta para comparar la información recuperable de cada una de sus presentaciones. Las diferencias entre prolongar una función, componerla y calcularla permitirán reconocer qué ocurre cuando se suprime alguno de sus datos.
 
 El recorrido del ejemplo puede verificarse así: TF-THM-00039 justifica $r$ por unicidad; TF-THM-00005 permite recuperarla desde la gráfica con extremos $D,\mathbb N$; TF-DEF-00021 y TF-THM-00056 registran el paso a parcialidad sobre $\mathbb N$; TF-THM-00110 explica la codificación etiquetada; TF-THM-00073 exige la decidibilidad que hemos demostrado; TF-THM-00120 recupera la flecha desde su familia natural. Ningún eslabón deduce computabilidad de la sola existencia del anterior.
 
+**Igualdad tras prolongar.** Compare $\rho$ con la aplicación parcial $\tau$ de dominio $D\cup\{2\}$ que vale $r$ en $D$ y $0$ en $2$. Prolongue ambas por cero fuera de su dominio. ¿Son iguales las prolongaciones? ¿Y las aplicaciones parciales?
+
+*Desarrollo.* Las prolongaciones coinciden en todo natural. En $D$ dan $r$ y fuera de $D$ dan cero. Sin embargo, $\rho$ y $\tau$ tienen dominios distintos; sus gráficas difieren por $(2,0)$. Por TF-THM-00056 no son iguales. Esto prueba concretamente la pérdida de información de la prolongación, sin introducir un resultado general nuevo.
+
+**Composición y etiqueta.** Calcule $\rho\circ\rho$ en $0$, $4$ y $16$, y determine su dominio. Después describa cómo componer las codificaciones.
+
+*Desarrollo.* La composición está definida cuando $n=k^2$ y $k=\ell^2$, es decir, cuando $n=\ell^4$. Devuelve entonces $\ell$. En $0$ devuelve $0$; en $4$ la primera raíz es $2$, que no pertenece a $D$, por lo que queda indefinida; en $16$ devuelve $2$. Las codificaciones se componen propagando None y aplicando $\widehat\rho$ al valor contenido en Some. La composición ordinaria $\widehat\rho\circ\widehat\rho$ no está tipada. Es el contrato de TF-THM-00110 y §17.2.3.
+
+**Qué demuestra una prueba de programa.** Dos implementaciones pasan las entradas $0$ a $1000$. ¿Queda demostrada su igualdad extensional sobre los naturales?
+
+*Desarrollo.* No. Una implementación puede coincidir en esas entradas y cambiar la salida en $1001$. TF-THM-00081 impide convertir una batería finita de pruebas en certificación universal para la clase general considerada. Para el algoritmo de §18.2.5, la garantía universal procede del invariante, la terminación y la caracterización de la salida.
+
+Estos casos hacen intervenir dominio, igualdad, composición y efectividad en una misma lectura. Sus soluciones reutilizan los criterios del tratado; no reciben nuevos identificadores matemáticos.
 
 ## 18.6. Cierre y límites de la obra
 
@@ -291,18 +306,16 @@ Para trabajos sobre el continuo o el análisis, el paso adicional relevante ser�
 
 ### 18.6.3. Cierre editorial y continuidad formal
 
-Con esta edición quedan cerrados la redacción de los dieciocho capítulos, los cuatro preliminares, los Apéndices A–D, los índices, la bibliografía pública, el grafo de dependencias, la revisión transversal, el montaje web y la publicación. Los capítulos 17 y 18 sintetizan el corpus sin aumentar los 269 nodos matemáticos.
+La determinación de una función exige en cada marco una forma de reconocer sus datos y las condiciones que los relacionan. El recorrido termina allí donde comienza una nueva investigación: dado un objeto matemático bien determinado, ¿qué representaciones hacen posible conocerlo y operar con él? En el análisis de funciones reales esta pregunta obliga, entre otras cosas, a distinguir la existencia de una función de sus posibles descripciones y de los procedimientos con los que podemos aproximar sus valores. Partimos ya de criterios para examinar esas diferencias.
 
-El cierre editorial no equivale a completitud formal. El [Apéndice D](apendice-d.qmd) registra con precisión qué declaraciones poseen cobertura Lean completa o parcial y qué objetivos de formalización permanecen abiertos. Esos objetivos son líneas de trabajo posteriores y no bloquean la edición publicada; tampoco se presenta el tratado como formalización total del corpus.
-
-Toda modificación matemática sustantiva futura deberá reabrir de manera documentada el nodo afectado, revisar sus dependientes y producir una nueva versión. La presente edición queda, por tanto, cerrada como unidad editorial, con sus límites de formalización explícitamente registrados.
+El suplemento [El oasis y sus fronteras](suplemento-oasis.qmd) desarrolla esta cuestión en los espacios de funciones reales. Sus siete proposiciones tienen una [concordancia propia](apendice-d.qmd#TF-D-OASIS), separada de los 133 teoremas de H11.
 
 ### Fuentes y control del tramo
 
-- [Prefacio](prefacio.qmd), [introducción](introduccion.qmd), [convenciones](convenciones.qmd) y [el mapa del tratado](index.qmd).
-- Resultados internos identificados en las seis secciones: registro y grafo. Las demostraciones generales permanecen en sus capítulos de origen.
-- [Capítulo 17](capitulo-17.qmd) como mapa de hipótesis y alcance. El capítulo 18 no agrega remisiones externas; la bibliografía pública de esta edición se consolida en [Bibliografía](bibliografia.qmd).
+- [Prefacio](prefacio.qmd), [introducción](introduccion.qmd), [convenciones](convenciones.qmd) y [estructura del tratado](index.qmd).
+- Resultados internos identificados en las seis secciones: [registro](indice-resultados.qmd) y [grafo](apendice-b.qmd). Las demostraciones generales permanecen en sus capítulos de origen.
+- [Capítulo 17](capitulo-17.qmd) como mapa de hipótesis y alcance. Véanse también la [bibliografía](bibliografia.qmd) y el [apéndice D](apendice-d.qmd).
 
 ::: {.tf-navigation}
-[← Anterior](capitulo-17.qmd) · [Índice del tratado](index.qmd) · [Siguiente →](apendice-a.qmd)
+[← Anterior](capitulo-17.qmd) · [Índice del tratado](index.qmd) · [Siguiente →](suplemento-oasis.qmd)
 :::

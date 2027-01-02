@@ -10,8 +10,8 @@ format:
 book-id: MA-BOK-0011
 editorial-project: TF
 editorial-id: TF-CAT-012
-source-version: 1.0.4
-date-modified: '2026-10-02'
+source-version: 1.0.7
+date-modified: '2027-01-02'
 areas:
 - fundamentos
 level: avanzado
@@ -43,15 +43,13 @@ choice-use: none
 
 [Índice del tratado](index.qmd)
 
-::: {.callout-note}
-## Pregunta rectora
-¿En qué condiciones puede una función recibir como argumento una representación de sí misma? ¿Por qué la diagonalización admite una formulación bien tipada, la igualdad de comportamientos no iguala programas y la comprensión irrestricta produce una contradicción?
-:::
+La diagonalización del capítulo anterior utilizaba el mismo natural como código de un programa y como argumento de su ejecución. Conviene examinar con cuidado esta operación antes de hablar de autorreferencia. La sintaxis de tipos simples permite precisar qué expresiones tienen sentido; el tratamiento de programas por índices permite, en cambio, construir comportamientos que se refieren a su propia representación.
 
-
-**Contrato de continuidad.** Una flecha $A\to B$ y la evaluación $B^A\times A\to B$ pertenecen a [TF-CAT-001](capitulo-01.qmd); la separación mediante elementos generalizados, a [TF-CAT-002](capitulo-02.qmd); los programas parciales, a [TF-CAT-009](capitulo-09.qmd); la equivalencia de índices, a [TF-CAT-010](capitulo-10.qmd). La diagonal total y la universalidad parcial están demostradas en [TF-CAT-011](capitulo-11.qmd). Este capítulo añade un **sistema de tipos simples como modelo de comparación**, no como supuesto retrospectivo de todos los capítulos, y enuncia expresamente la hipótesis efectiva adicional necesaria para la autorreferencia programática.
+Una flecha $A\to B$ y la evaluación $B^A\times A\to B$ pertenecen a [TF-CAT-001](capitulo-01.qmd); la separación mediante elementos generalizados, a [TF-CAT-002](capitulo-02.qmd); los programas parciales, a [TF-CAT-009](capitulo-09.qmd); la equivalencia de índices, a [TF-CAT-010](capitulo-10.qmd). La diagonal total y la universalidad parcial están demostradas en [TF-CAT-011](capitulo-11.qmd). Este capítulo añade un **sistema de tipos simples como modelo de comparación**, no como supuesto retrospectivo de todos los capítulos, y enuncia expresamente la hipótesis efectiva adicional necesaria para la autorreferencia programática.
 
 ## 12.1. Lo que las reglas de tipos permiten escribir
+
+Empecemos por las reglas de formación de las expresiones. La gramática que estudiaremos admite tipos de funciones como tipos de pleno derecho, pero exige que el argumento de una aplicación tenga el tipo indicado por la función. La dificultad de la autoaplicación reside en esa exigencia.
 
 <a id="TF-DEF-00048"></a>
 
@@ -76,7 +74,7 @@ No existen un contexto $\Gamma$, una variable $x$ y un tipo $\tau$ tales que $\G
 
 **Ejemplo 12.1.3 — Una diagonal válida no es la expresión $f(f)$** <!-- result-id: TF-EXA-00022; depends-on: TF-DEF-00048, TF-THM-00096, TF-THM-00088 -->
 
-Supongamos $U:A\times A\to B$ y $a:A$. La expresión $U(a,a)$ abrevia $U((a,a))$ y está bien tipada porque $(a,a):A\times A$. No dice que $U:A$ ni que la función $U_a:A\to B$ tenga tipo $A$. En cambio, escribir $U_a(U_a)$ exigiría a la vez $U_a:A\to B$ y $U_a:A$; la segunda premisa no viene dada. En el lema diagonal del capítulo 11 lo que se repite es el **índice** $a:A$, usado también como entrada; no una función aplicada a sí misma.
+Supongamos $U:A\times A\to B$ y $a:A$. La expresión $U(a,a)$ abrevia $U((a,a))$ y está bien tipada porque $(a,a):A\times A$. No dice que $U:A$ ni que la función $U_a:A\to B$ tenga tipo $A$. En cambio, escribir $U_a(U_a)$ exigiría a la vez $U_a:A\to B$ y $U_a:A$; la segunda premisa no viene dada. En el lema diagonal del capítulo 11, ¿qué se repite: una función como argumento de sí misma o un *índice* usado también como entrada? Se repite el índice $a:A$.
 
 <a id="TF-DEF-00049"></a>
 
@@ -96,15 +94,11 @@ Si, además, $U=\operatorname{ev}_{A,B}\circ(\widehat U\times\mathrm{id}_A)$ par
 
 *Demostración.* La propiedad universal del producto da $\Delta_A:A\to A\times A$. Por compatibilidad de dominios y codominios, $U\circ\Delta_A:A\to B$ y su composición con $s:B\to B$ es $d:A\to B$. Para la segunda afirmación, $\widehat U\times\mathrm{id}_A:A\times A\to B^A\times A$ es una flecha y la evaluación da $U$. Ningún paso aplica una flecha a sí misma como argumento. $\square$
 
-
-<!-- editorial-crossref: TF-XREF-0001; route: R4 -->
-::: {.callout-note}
-## Alcance exacto del refuerzo diagonal
-La prueba de [TF-CAT-011](capitulo-11.qmd) (`TF-THM-00088`) corresponde al caso de índices y argumentos del mismo tipo. Aquí el mapa $q:A\to P$ permite cambiar de tipo, y **su sobreyectividad es necesaria para el enunciado** de `TF-THM-00098`, como muestra `TF-CEX-00014`. Este cambio no convierte al evaluador universal parcial de `TF-THM-00092` en una función total. Mapa del recorrido.
-:::
-
+La prueba de [TF-CAT-011](capitulo-11.qmd) (`TF-THM-00088`) corresponde al caso de índices y argumentos del mismo tipo. Aquí el mapa $q:A\to P$ permite cambiar de tipo, y **su sobreyectividad es necesaria para el enunciado** de `TF-THM-00098`, como muestra `TF-CEX-00014`. Este cambio no convierte al evaluador universal parcial de `TF-THM-00092` en una función total. [Mapa del recorrido](apendice-b.qmd).
 
 ## 12.2. La diagonal reindexada: dónde importa la sobreyectividad
+
+El índice de la familia y el argumento de sus funciones pueden pertenecer a conjuntos distintos. Para aplicar el razonamiento diagonal en tal situación debemos disponer de una correspondencia de los argumentos hacia los índices. La cobertura de esa correspondencia determinará qué miembros de la familia quedan excluidos.
 
 <a id="TF-DEF-00050"></a>
 
@@ -134,15 +128,11 @@ Luego $d_q\ne U_p$; como $p$ era arbitrario, ninguna sección es $d_q$. En ning�
 
 Tomemos $A=\{*\}$, $P=\{0,1\}$, $B=\{0,1\}$, $q(*)=0$ y $s(b)=1-b$. Definamos $U(0,*)=0$ y $U(1,*)=1$. Entonces $d_q(*)=1$, que **sí es** la sección $U_1$. La familia $p\mapsto U_p$ es sobreyectiva sobre $B^A$, porque sus dos secciones agotan todas las funciones del singleton a $B$. La diagonal difiere de $U_0$, la única sección indexada por la imagen de $q$, pero no de la familia entera. El teorema anterior no admite suprimir la hipótesis de sobreyectividad.
 
-
-<!-- editorial-crossref: TF-XREF-0001; route: R3 -->
-::: {.callout-note}
-## Códigos, secciones totales y representaciones
-[El capítulo 10](capitulo-10.qmd) distingue igualdad de índices de equivalencia extensional para programas parciales (`TF-DEF-00040`), mientras que esta sección utiliza secciones de una familia **total** (`TF-DEF-00051`). [El capítulo 14](capitulo-14.qmd) exigirá traductores computables, y no meras biyecciones, al comparar representaciones (`TF-DEF-00063`). El punto fijo de programas de §12.4 pertenece a un modelo de numeración con especialización explícita y no modifica ninguno de esos criterios de igualdad. Mapa del recorrido.
-:::
-
+[El capítulo 10](capitulo-10.qmd) distingue igualdad de índices de equivalencia extensional para programas parciales (`TF-DEF-00040`), mientras que esta sección utiliza secciones de una familia **total** (`TF-DEF-00051`). [El capítulo 14](capitulo-14.qmd) exigirá traductores computables, y no meras biyecciones, al comparar representaciones (`TF-DEF-00063`). El punto fijo de programas de §12.4 pertenece a un modelo de numeración con especialización explícita y no modifica ninguno de esos criterios de igualdad. [Mapa del recorrido](apendice-b.qmd).
 
 ## 12.3. Extensionalidad: un código y la función que denota
+
+Una familia indexada puede contener varias veces la misma función. La relación de equivalencia que identifica las secciones repetidas permite recuperar exactamente la familia de funciones sin conservar la multiplicidad de sus nombres.
 
 <a id="TF-DEF-00051"></a>
 
@@ -174,6 +164,8 @@ La segunda flecha es inyectiva y su imagen es exactamente $\mathcal F_U=\{U_p:p\
 Sean $P=\{0,1\}$ y $A=B=\{*\}$. Definamos $U(0,*)=U(1,*)=*$. Entonces $0\ne1$, pero $0\sim_U1$: ambas secciones son la única aplicación $A\to B$. La función semántica de denominación no es inyectiva. En programas reales pueden producirse duplicidades mucho menos triviales, como los dos programas de identidad del capítulo 10. Un teorema de punto fijo de *comportamientos* no debe anunciarse como igualdad literal de cadenas de código.
 
 ## 12.4. La autorreferencia efectiva usa códigos, no $f(f)$
+
+En la sección anterior, agrupar los códigos por su comportamiento era una construcción conjuntista. Ahora buscamos un código concreto que tenga el comportamiento de otro programa obtenido a partir de él. Para construirlo sin probar igualdad de programas, necesitaremos una forma efectiva de incorporar argumentos a un programa.
 
 <a id="TF-DEF-00052"></a>
 
@@ -213,6 +205,8 @@ Por la codificación efectiva, para cada $n$ puede construirse computablemente u
 
 ## 12.5. Estratificación y alcance de la comprensión
 
+La imposibilidad de tipar la autoaplicación en una gramática finita no demuestra que la autorreferencia sea contradictoria. En teoría de conjuntos el problema aparece al combinar cierto predicado de pertenencia con la suposición de que puede formarse un conjunto que contenga todos los conjuntos.
+
 <a id="TF-DEF-00053"></a>
 
 **Definición 12.5.1 — Comprensión relativa frente a comprensión irrestricta** <!-- result-id: TF-DEF-00053; depends-on: TF-DEF-00012, TF-THM-00090, TF-DEF-00048 -->
@@ -245,14 +239,11 @@ En el cálculo $\lambda$ **sin tipos**, $\omega=(\lambda x.xx)$ es un término y
 3. **Extensionalidad:** $p\sim_U r$ clasifica *resultados*, no iguala cadenas de programa ni decide su equivalencia.
 4. **Autorreferencia:** el teorema de recursión da un índice $e$ cuyo comportamiento coincide con el de $F(e)$; el teorema diagonal impide una **enumeración total computable exhaustiva** bajo sus propias hipótesis. No son negaciones mutuas.
 
-
 ### Auditoría fundacional y alcance formal
 
-- **Hipótesis por sección:** §12.1 adopta una gramática concreta de tipos simples; §12.2 es un teorema en Set sobre $q$ sobreyectiva; §12.3 usa cocientes en ZF; §12.4 añade **explícitamente** $s$-$m$-$n$ y universalidad computable; §12.5 usa separación en ZF y una comparación sintáctica independiente con tipos simples. No se trasladan estas hipótesis inadvertidamente entre fundamentos.
-- **No elección:** 12.2.2 escoge un testigo *local* para cada parámetro de una demostración; el cociente extensional es canónico; el especialista $S$ es un algoritmo supuesto con ley (12.3), no una elección arbitraria de programas.
-- **Límites:** no se presenta una solución general del problema de parada, un normalizador de programas o una identificación universal entre tipos y sus exponenciales. No se postula autoevaluación de un objeto de programas sin proporcionar una codificación adecuada.
-- **Referencias para cotejo externo:** F. W. Lawvere, *Diagonal Arguments and Cartesian Closed Categories* (1969; reimpresión en *Reprints in Theory and Applications of Categories*, n.º 15 (2006), pp. 1–13, Teorema 1.1 y Corolario 1.2, p. 5), <https://lawverearchives.com/work/>; G. A. Kavvos, [*On the Semantics of Intensionality and Intensional Recursion* (DPhil, University of Oxford, 2017), §2.1.2, Teorema 6](https://ora.ox.ac.uk/objects/uuid:f89b46d8-b514-42fd-9321-e2803452681f), para una exposición y prueba del segundo teorema de recursión con especialización $s$-$m$-$n$. Estas fuentes contextualizan, no suplen las pruebas explícitas del capítulo.
-- **Lean, estado independiente verificado:** [PR #108](https://github.com/lachenmann/matematica-abierta/pull/108), fusionada en `main` tras CI Lean y Quarto satisfactorio para cabeza `b53bc45772e5347e97eade49091aa3c659e387b1`. En el módulo `Reindexacion.lean`, dos declaraciones demuestran `TF-THM-00098` y una verifica el criterio extensional de `TF-DEF-00051`; las otras cinco proposiciones teoremáticas del capítulo, incluido Kleene `TF-THM-00100`, no han sido formalizadas. Reporte preciso: LEAN_VERIFICATION_REPORT_012; estados: PROGRESS.
+Las reglas de tipos simples impiden derivar el juicio de autoaplicación de una variable, pero permiten repetir un argumento en una diagonal. Para excluir todas las secciones mediante reindexación, el teorema 12.2.2 exige que $q$ sea sobreyectiva y que la transformación del codominio carezca de puntos fijos. La relación extensional identifica comportamientos, y el teorema de recursión construye un índice cuyo comportamiento coincide con el de su transformación, usando universalidad y especialización. La paradoja de Russell, en cambio, contradice la existencia de un conjunto universal mediante separación relativa. Las hipótesis de cada argumento han de permanecer explícitas. El próximo capítulo estudia qué aspectos de una función pueden recuperarse al pasar entre distintos sistemas fundacionales.
+
+**Referencias para cotejo externo:** F. W. Lawvere, *Diagonal Arguments and Cartesian Closed Categories* (1969; reimpresión en *Reprints in Theory and Applications of Categories*, n.º 15 (2006), pp. 1–13, Teorema 1.1 y Corolario 1.2, p. 5), <https://lawverearchives.com/work/>; G. A. Kavvos, [*On the Semantics of Intensionality and Intensional Recursion* (DPhil, University of Oxford, 2017), §2.1.2, Teorema 6](https://ora.ox.ac.uk/objects/uuid:f89b46d8-b514-42fd-9321-e2803452681f), para una exposición y prueba del segundo teorema de recursión con especialización $s$-$m$-$n$. Estas fuentes contextualizan, no suplen las pruebas explícitas del capítulo.
 
 ::: {.tf-navigation}
 [← Anterior](capitulo-11.qmd) · [Índice del tratado](index.qmd) · [Siguiente →](capitulo-13.qmd)

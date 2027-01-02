@@ -10,8 +10,8 @@ format:
 book-id: MA-BOK-0011
 editorial-project: TF
 editorial-id: TF-CAT-010
-source-version: 1.0.2
-date-modified: '2026-10-02'
+source-version: 1.0.6
+date-modified: '2027-01-02'
 areas:
 - fundamentos
 level: avanzado
@@ -44,15 +44,13 @@ choice-use: none
 
 [Índice del tratado](index.qmd)
 
-::: {.callout-note}
-## Pregunta rectora
-¿Qué significa demostrar que dos funciones son iguales si sólo contamos con sus programas, descripciones o nombres? ¿Cuándo puede un algoritmo decidir esa igualdad y por qué la extensionalidad matemática no equivale a la existencia de un decisor?
-:::
+Dos programas pueden contener instrucciones diferentes y producir, sin embargo, exactamente los mismos resultados. Conocer sus códigos permite comparar sus índices, pero no determina cómo comparar de manera efectiva todas sus posibles ejecuciones. Estudiaremos cuándo una discrepancia se detecta en tiempo finito y cuándo la igualdad, aunque posea un sentido matemático preciso, no admite un procedimiento uniforme de decisión.
 
-
-**Contrato de continuidad.** La igualdad de flechas y su contraste con igualdad sobre puntos se establecieron en [el capítulo 2](capitulo-02.qmd). Las aplicaciones parciales como spans y la igualdad de dominio y valor se fijaron en [el capítulo 6](capitulo-06.qmd) y [el capítulo 7](capitulo-07.qmd). [El capítulo 9](capitulo-09.qmd) definió el modelo de programas con parada exacta, el conjunto de parada $K$, las funciones realizables bajo promesa y las representaciones. Aquí **no se cambia ninguna de esas definiciones**: añadimos problemas de decisión para códigos de máquinas, para funciones totales bajo promesa y para nombres de objetos representados. Los tres son problemas formalmente distintos.
+La igualdad de flechas y su contraste con igualdad sobre puntos se establecieron en [el capítulo 2](capitulo-02.qmd). Las aplicaciones parciales como spans y la igualdad de dominio y valor se fijaron en [el capítulo 6](capitulo-06.qmd) y [el capítulo 7](capitulo-07.qmd). [El capítulo 9](capitulo-09.qmd) definió el modelo de programas con parada exacta, el conjunto de parada $K$, las funciones realizables bajo promesa y las representaciones. Conservaremos esas definiciones al plantear problemas de decisión para códigos de máquinas, para funciones totales bajo promesa y para nombres de objetos representados. Los tres son problemas formalmente distintos.
 
 ## 10.1. Igualdad de códigos e igualdad de aplicaciones
+
+Conviene formular primero la relación que deseamos decidir. Dos índices serán equivalentes si representan la misma aplicación parcial; la posibilidad de distinguirlos como naturales no ofrece aún un criterio de igualdad de las funciones.
 
 <a id="TF-DEF-00040"></a>
 
@@ -86,13 +84,11 @@ En consecuencia, la composición del capítulo 9 se define inequívocamente sobr
 
 Considérense dos códigos de programas distintos, uno que devuelve su entrada inmediatamente y otro que ejecuta primero una instrucción redundante y después la devuelve. En una codificación de textos de programas que distingue ambos textos, los índices son distintos, pero ambos programas calculan $\operatorname{id}_{\mathbb N}$. Esto muestra por qué el cociente extensional no es una mera corrección de formato del código. En una numeración que repita códigos incluso podría haber otros motivos de multiplicidad; la prueba sólo necesita esta pareja explícita de programas distintos.
 
-::: {.callout-note}
-## Lectura efectiva de (10.1)
-La fórmula (10.1) define una relación matemática, no un algoritmo. Cuantifica sobre infinitas entradas y exige comparar tanto valores como comportamiento de terminación; el capítulo 9 mostró que esa información no es decidible uniformemente a partir de índices de programas. La extensionalidad especifica qué significa igualdad, pero no proporciona un procedimiento para reconocerla.
-:::
-
+¿La fórmula (10.1) constituye un algoritmo? Observe que contiene un cuantificador sobre infinitas entradas y una comparación de terminación que el capítulo 9 mostró indecidible.
 
 ## 10.2. La equivalencia de programas no es decidible
+
+Si queremos demostrar que ni la igualdad ni la desigualdad poseen un reconocedor general, basta encontrar programas cuya comparación permita reconocer el complemento del problema de parada. La construcción siguiente transforma una ejecución desconocida en una función vacía o en una constante total.
 
 <a id="TF-DEF-00041"></a>
 
@@ -131,6 +127,8 @@ Para todo conjunto finito $S\subseteq\mathbb N$ existen dos funciones totales co
 
 ## 10.3. Promesa de totalidad, observación y teorema de Rice
 
+En la sección anterior, una ejecución que nunca termina impide reconocer ciertas discrepancias en tiempo finito. La promesa de totalidad permite reconocer discrepancias mediante una búsqueda de entradas, pero subsiste la dificultad de certificar igualdad sobre infinitas entradas.
+
 <a id="TF-THM-00082"></a>
 
 **Teorema 10.3.1 — Igualdad de programas totales bajo promesa** <!-- result-id: TF-THM-00082; depends-on: TF-DEF-00041, TF-CEX-00008, TF-THM-00081 -->
@@ -148,6 +146,8 @@ El cálculo sólo simula un número finito de pasos, por lo que $g_e$ es total, 
 **Definición 10.3.2 — Propiedad extensional de índices** <!-- result-id: TF-DEF-00042; depends-on: TF-DEF-00040, TF-DEF-00041 -->
 
 Un conjunto $P\subseteq\mathbb N$ de índices es *extensional* si $\varphi_e=\varphi_d$ implica $(e\in P\leftrightarrow d\in P)$. Es *no trivial* si $P\neq\varnothing$ y $P\neq\mathbb N$. Se trata de una propiedad de la función calculada, no de la longitud, el texto, el tiempo de ejecución ni el nombre de un programa.
+
+En la Definición 10.3.2, $P$ es un conjunto de índices. Por extensionalidad, determina un conjunto de funciones parciales computables $Q=\{\varphi_e:e\in P\}$ y se cumple $e\in P$ si y sólo si $\varphi_e\in Q$. En la prueba siguiente, expresiones como $\bot\in P$ y $u\in P$ se leen como pertenencia a $Q$; el decisor, en cambio, actúa sobre los índices de $P$. Esta convención permite distinguir la propiedad semántica del conjunto de códigos que la representa.
 
 <a id="TF-THM-00083"></a>
 
@@ -167,6 +167,8 @@ En una codificación efectiva de textos de programas, «el texto empieza por una
 
 ## 10.4. Igualdad decidible bajo certificados explícitos
 
+La prueba por reducción no impide comparar funciones dentro de clases que poseen información efectiva adicional. Si conocemos todos los argumentos posibles y sabemos reconocer cuáles admiten valor, la comparación exhaustiva adquiere una justificación que las pruebas por muestras no tienen.
+
 <a id="TF-DEF-00043"></a>
 
 **Definición 10.4.1 — Presentación finita certificada** <!-- result-id: TF-DEF-00043; depends-on: TF-DEF-00036, TF-THM-00073, TF-DEF-00041 -->
@@ -181,21 +183,13 @@ En una presentación finita certificada, la igualdad de $f$ y $g$ es decidible.
 
 *Demostración.* Recorremos la lista finita y exhaustiva de $A$. En cada $a$ ejecutamos los dos decisores de dominio. Si difieren, devolvemos «distintas». Si ambos responden «indefinido», continuamos. Si ambos responden «definido», ejecutamos los procedimientos de valores, que terminan por la hipótesis (iii), y comparamos los naturales obtenidos. Una discrepancia da «distintas»; al terminar la lista sin discrepancias, devolvemos «iguales». El algoritmo acaba porque hay un número finito de entradas y todos los subprocedimientos utilizados en ellas terminan. La corrección es exactamente la igualdad de dominios y valores del Teorema 7.3.2. $\square$
 
-::: {.callout-note}
-## Alcance del resultado
-**No** hemos demostrado que «la equivalencia de programas sobre un conjunto finito sea siempre decidible». Si no se suministra información de terminación, decidir incluso si un único programa está definido en la única entrada de $A=\{0\}$ puede codificar el problema de parada. El certificado no es un detalle decorativo: es la hipótesis que hace terminar el algoritmo.
-:::
+**No** hemos demostrado que «la equivalencia de programas sobre un conjunto finito sea siempre decidible». Si no se suministra información de terminación, decidir incluso si un único programa está definido en la única entrada de $A=\{0\}$ puede codificar el problema de parada. El certificado garantiza la terminación de la comparación.
 
-
-
-<!-- editorial-crossref: TF-XREF-0001; route: R3 -->
-::: {.callout-note}
-## Tres usos distintos de «equivalencia extensional»
-`TF-DEF-00040` compara índices de **programas parciales** y `TF-THM-00080` establece límites de semidecisión en ese modelo. [El capítulo 12](capitulo-12.qmd) introduce $p\sim_U r$ para una familia de **secciones totales** (`TF-DEF-00051`) y distingue cociente semántico de códigos; [el capítulo 14](capitulo-14.qmd) compara **representaciones** mediante traductores y realizadores computables (`TF-DEF-00063`, `TF-THM-00111`). Ni una igualdad matemática ni una biyección de nombres constituyen, sin datos efectivos, un decisor o un traductor computable. Mapa del recorrido.
-:::
-
+`TF-DEF-00040` compara índices de **programas parciales** y `TF-THM-00080` establece límites de semidecisión en ese modelo. [El capítulo 12](capitulo-12.qmd) introduce $p\sim_U r$ para una familia de **secciones totales** (`TF-DEF-00051`) y distingue cociente semántico de códigos; [el capítulo 14](capitulo-14.qmd) compara **representaciones** mediante traductores y realizadores computables (`TF-DEF-00063`, `TF-THM-00111`). Ni una igualdad matemática ni una biyección de nombres constituyen, sin datos efectivos, un decisor o un traductor computable. [Mapa del recorrido](apendice-b.qmd).
 
 ## 10.5. De los códigos de programas a los nombres de números reales
+
+Comparar límites mediante aproximaciones presenta un problema semejante. Cada aproximación racional es accesible y se puede comparar con exactitud. El nombre completo representa un número cuya igualdad con otro puede no obtenerse a partir de ningún examen finito uniforme.
 
 <a id="TF-DEF-00044"></a>
 
@@ -253,6 +247,8 @@ Sean $A=\{0,1,2\}$, $f(0)=7$, $f(2)=4$ e indefinida en $1$, y $g(0)=7$, $g(2)=5$
 
 ## 10.6. Límite de las construcciones categóricas
 
+Volvamos ahora a las características de igualadores y a los clasificadores. Las imposibilidades anteriores se refieren a determinadas presentaciones efectivas y pueden coexistir con la existencia de esos objetos en la categoría ambiente.
+
 <a id="TF-THM-00087"></a>
 
 **Teorema 10.6.1 — Clasificar igualdad no equivale a decidirla** <!-- result-id: TF-THM-00087; depends-on: TF-THM-00018, TF-DEF-00029, TF-THM-00062, TF-THM-00080, TF-THM-00085 -->
@@ -270,32 +266,15 @@ En la prueba de Rice, la función vacía $\bot$ es el comportamiento de referenc
 Para el nombre $x_e$, mientras el programa aún no ha sido observado detenerse en la etapa $n$, si termina después en el paso $t>n$ el error es $2^{-t}\le2^{-n}$; una vez observado el paso $t$, el nombre emite el valor $2^{-t}$ y el error es cero. Por último, un igualador matemático especifica un subobjeto mediante una propiedad universal; no incluye, por esa sola estructura, un procedimiento que decida si una representación concreta pertenece a dicho subobjeto.
 :::
 
-
 ## 10.7. Auditoría matemática, fundacional y pedagógica
 
-::: {.tf-table role="region" tabindex="0" aria-label="Tabla matemática desplazable"}
-
-| Dimensión | Control explícito |
-|---|---|
-| Identificadores | Nuevos `TF-DEF-00040…00044`, `TF-THM-00079…00087`, `TF-CEX-00011…00012` y `TF-EXA-00017…00018`; el ID de capítulo no es ID de resultado. |
-| Supuestos | Numeración efectiva y compilación de plantillas; $K$ y su complemento del capítulo 9; nombre rápido de Cauchy con error uniforme. |
-| Capa de igualdad | Código numérico, función parcial en Set, par de índices prometidos totales y dos nombres reales no se confunden. |
-| Lógica | Las pruebas de imposibilidad usan contradicción clásica sobre máquinas concretas; no se incorpora axioma de elección. |
-| Extensionalidad | Es igualdad matemática definida en §10.1, no un algoritmo ni una normalización efectiva. |
-| Semidecisión | $E$ ni c.e. ni co-c.e.; funciones totales sólo bajo promesa: inequivalencia c.e.; desigualdad real con nombres válidos: c.e. |
-| Casos positivos | Igualdad sintáctica y comparación finita certificada, sin aseverar resultados para programas arbitrarios sobre dominio finito. |
-| Representaciones | Los nombres válidos y sus valores son distintos; no se decide la validez de códigos arbitrarios por hipótesis. |
-| Tamaño | $\mathbb N$, códigos, funciones, sucesiones y $\mathbb R$ se interpretan en la metateoría declarada; no se identifican función y código. |
-| QA | Revisión matemática manual y registro deductivo; no formalización Lean; no publicación GitHub/Quarto. |
-
-:::
-
+La relación $E$ entre índices de programas parciales no es c.e. ni co-c.e. Al prometer totalidad, una discrepancia entre las funciones sí puede reconocerse mediante la búsqueda de una entrada en que difieran. Para números reales representados por nombres rápidos, una diferencia positiva puede certificarse a partir de una separación entre racionales que supere la cota del error. Las reducciones desde el complemento del conjunto de parada demuestran la imposibilidad de un reconocedor general de igualdad en ambos casos. Esto no impide comparar casos con certificados de exhaustividad y terminación ni definir cocientes extensionales como objetos matemáticos.
 
 ## 10.8. Fuentes de control y originalidad
 
 Las pruebas de diagonalización y el marco de programas se contrastan con la [*Stanford Encyclopedia of Philosophy*, «Recursive Functions»](https://plato.stanford.edu/entries/recursive-functions/), especialmente su tratamiento de conjuntos de índices y el teorema de Rice, y [«Computability and Complexity»](https://plato.stanford.edu/entries/computability/). Para la igualdad en espacios representados, véase [Weihrauch, Wu y Ding, «Absolutely non-computable predicates and functions in analysis»](https://www.cambridge.org/core/journals/mathematical-structures-in-computer-science/article/abs/absolutely-noncomputable-predicates-and-functions-in-analysis/635322003116C1575614BB2D36B777B4), además del *Computable Analysis* de Weihrauch citado en el capítulo 9. Son referencias de contraste; las reducciones (10.3)–(10.9) se desarrollan en detalle aquí. No se reclama originalidad de los teoremas clásicos.
 
-**Síntesis.** La igualdad extensional del tratado es plenamente significativa incluso cuando resulta indecidible o no semidecidible para códigos efectivos. Lo decisivo es declarar el contrato: algoritmos sobre todos los programas, algoritmos bajo promesa o comparación dentro de una subclase acompañada de certificados.
+La existencia matemática de un criterio de igualdad y la decidibilidad efectiva de ese criterio plantean preguntas diferentes. En el capítulo 11 estudiaremos familias de funciones y evaluadores universales, así como la operación diagonal que muestra sus límites.
 
 ::: {.tf-navigation}
 [← Anterior](capitulo-09.qmd) · [Índice del tratado](index.qmd) · [Siguiente →](capitulo-11.qmd)

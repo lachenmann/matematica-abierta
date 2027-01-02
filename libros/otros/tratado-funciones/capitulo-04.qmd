@@ -10,8 +10,8 @@ format:
 book-id: MA-BOK-0011
 editorial-project: TF
 editorial-id: TF-CAT-004
-source-version: 1.0.4
-date-modified: '2026-10-02'
+source-version: 1.0.7
+date-modified: '2027-01-02'
 areas:
 - fundamentos
 level: avanzado
@@ -43,13 +43,9 @@ choice-use: none
 
 [Índice del tratado](index.qmd)
 
-::: {.callout-note}
-## Problema rector
-Dados dos subobjetos relacionales $R\rightarrowtail A\times B$ y $S\rightarrowtail B\times C$, el producto fibrado $R\times_B S$ reúne testigos de una composición, pero su flecha inducida hacia $A\times C$ puede no ser monomórfica. ¿Qué axiomas permiten reemplazarla por su imagen y demostrar que esta operación es asociativa, tiene identidades y prolonga la composición de aplicaciones?
-:::
+Cuando componemos dos relaciones, el objeto de testigos puede tener más información que la relación resultante. Dados dos subobjetos relacionales $R\rightarrowtail A\times B$ y $S\rightarrowtail B\times C$, el producto fibrado $R\times_B S$ reúne los testigos, pero su flecha inducida hacia $A\times C$ puede no ser monomórfica. Queremos descartar la multiplicidad de los testigos sin perder las parejas que éstos permiten relacionar. La construcción de imágenes nos dará los medios para hacerlo y para comprobar que la composición así obtenida es asociativa.
 
-
-**Contrato de lectura.** Usamos [capítulo 1](capitulo-01.qmd) para productos, gráficas y monomorfismos; [capítulo 2](capitulo-02.qmd) para separar puntos globales de igualdad de flechas; [capítulo 3](capitulo-03.qmd) para subobjetos, relaciones y productos fibrados. No presupongamos el clasificador $\Omega$ para demostrar la composición: el axioma `TF-AX-00007` es innecesario aquí. Los símbolos $\operatorname{Sub}(X)$ y $\operatorname{Rel}(A,B)$ pueden denotar colecciones en la metateoría; sólo escribimos hom-conjuntos cuando se ha fijado una hipótesis de tamaño.
+Usaremos [capítulo 1](capitulo-01.qmd) para productos, gráficas y monomorfismos; [capítulo 2](capitulo-02.qmd) para separar puntos globales de igualdad de flechas; [capítulo 3](capitulo-03.qmd) para subobjetos, relaciones y productos fibrados. No presupongamos el clasificador $\Omega$ para demostrar la composición: el axioma `TF-AX-00007` es innecesario aquí. Los símbolos $\operatorname{Sub}(X)$ y $\operatorname{Rel}(A,B)$ pueden denotar colecciones en la metateoría; sólo escribimos hom-conjuntos cuando se ha fijado una hipótesis de tamaño.
 
 ## 4.1. ¿Dónde se detuvo exactamente la construcción anterior?
 
@@ -60,7 +56,7 @@ t=\langle r_Ap,s_Cq\rangle:P\longrightarrow A\times C
 \tag{4.1}
 $$
 
-no es necesariamente mono. En $\mathbf{Set}$, si $A=\{a\}$, $B=\{b_0,b_1\}$ y $C=\{c\}$, y $R=A\times B$, $S=B\times C$, entonces $P$ tiene dos elementos, ambos enviados por $t$ al único par $(a,c)$. La relación compuesta es la **imagen** $\{(a,c)\}$, no el conjunto de sus dos testigos. Esta frontera quedó registrada al final del capítulo 3; ahora vamos a cruzarla.
+no es necesariamente mono. En $\mathbf{Set}$, si $A=\{a\}$, $B=\{b_0,b_1\}$ y $C=\{c\}$, y $R=A\times B$, $S=B\times C$, entonces $P$ tiene dos elementos, ambos enviados por $t$ al único par $(a,c)$. La relación compuesta es la **imagen** $\{(a,c)\}$, no el conjunto de sus dos testigos. La multiplicidad de testigos explica por qué el producto fibrado no representa todavía un subobjeto de la forma que establecimos en el capítulo 3.
 
 <a id="TF-THM-00023"></a>
 
@@ -76,13 +72,11 @@ Una categoría con objeto terminal, productos binarios y productos fibrados pose
 
 Una flecha $e:X\to Y$ es *epimorfismo regular* si es un coigualador de algún par paralelo $u,v:T\rightrightarrows X$: $eu=ev$ y, para toda $h:X\to Z$ con $hu=hv$, existe una única $\bar h:Y\to Z$ con $\bar h e=h$. Un coigualador es epi: si $ae=be$, las flechas $a,b$ satisfacen la misma factorización universal de $ae$, luego coinciden. Denotamos por $X\twoheadrightarrow Y$ un epimorfismo regular, no un epimorfismo arbitrario.
 
-::: {.callout-warning}
-## Distinción necesaria
 La definición de epimorfismo (cancelación por la derecha) no garantiza que sea coigualador ni que sobreviva al cambio de base. Tampoco estamos postulando coigualadores de **todas** las relaciones de equivalencia: esa exigencia es más fuerte que la regularidad.
-:::
-
 
 ## 4.2. Introducción explícita de la regularidad
+
+La imagen que necesitamos ha de identificar todas las llegadas al mismo par. Su construcción debe ser compatible con los productos fibrados, pues al componer una tercera relación necesitaremos volver a restringir el objeto de testigos. Estas dos exigencias motivan el paquete de regularidad.
 
 <a id="TF-AX-00008"></a>
 
@@ -90,11 +84,7 @@ La definición de epimorfismo (cancelación por la derecha) no garantiza que sea
 
 Como **contrato suficiente de trabajo sobre la base débil de límites finitos**, añadimos estas dos exigencias: (i) toda $f:X\to Y$ admite una factorización $f=me$ con $e:X\twoheadrightarrow I$ epimorfismo regular y $m:I\rightarrowtail Y$ monomorfismo; (ii) todo cambio de base de un epimorfismo regular mediante un producto fibrado vuelve a ser epimorfismo regular. Llamamos *categoría regular* a una categoría que satisface este paquete y los límites finitos ya demostrados. La composición de epimorfismos regulares y la unicidad de las factorizaciones se demostrarán, no se añaden como axiomas independientes. El rótulo «axioma» en `TF-AX-00008` señala una **hipótesis explícita para esta vía de demostración**, no independencia lógica respecto de todos los axiomas de los capítulos precedentes.
 
-::: {.callout-note}
-## Dos rutas fundacionales, sin confundir sus dependencias
-**Ruta regular mínima:** límites finitos (`TF-THM-00023`) y el paquete `TF-AX-00008`; las pruebas de este capítulo sólo usan esta ruta y no recurren a exponenciales ni al clasificador de subobjetos. **Ruta acumulada del topos:** si también se mantienen los exponenciales (`TF-AX-00005`) y el clasificador (`TF-AX-00007`) de los capítulos 1–3, se está en un topos elemental, y todo topos elemental es regular. Esta última implicación es un **resultado externo citado, no demostrado ni incorporado como nuevo teorema del tratado**; su prueba completa y su eventual formalización quedan fuera del alcance de esta corrección. Véase Todd Trimble, [*An elementary approach to elementary topos theory*, «A topos is a regular category»](https://ncatlab.org/toddtrimble/published/An%2Belementary%2Bapproach%2Bto%2Belementary%2Btopos%2Btheory).
-:::
-
+En la ruta regular mínima usamos límites finitos (`TF-THM-00023`) y el paquete `TF-AX-00008`; las pruebas de este capítulo sólo usan esta ruta y no recurren a exponenciales ni al clasificador de subobjetos. Si en cambio seguimos la ruta acumulada del topos y mantenemos los exponenciales (`TF-AX-00005`) y el clasificador (`TF-AX-00007`) de los capítulos 1–3, estamos en un topos elemental. Todo topos elemental es regular. Esta última implicación es un **resultado externo citado, no demostrado ni incorporado como nuevo teorema del tratado**; su prueba completa y su eventual formalización quedan fuera del alcance de esta corrección. Véase Todd Trimble, [*An elementary approach to elementary topos theory*, «A topos is a regular category»](https://ncatlab.org/toddtrimble/published/An%2Belementary%2Bapproach%2Bto%2Belementary%2Btopos%2Btheory).
 
 <a id="TF-THM-00024"></a>
 
@@ -118,13 +108,11 @@ La parte monomórfica de una factorización regular-epi/mono de $f:X\to Y$ deter
 
 Si $f=nh$ factoriza por cualquier mono $n:N\rightarrowtail Y$, la misma ortogonalidad, ahora de $e$ frente a $n$, produce $u:I\to N$ con $nu=m$. Esto prueba $[m]\le[n]$ y su minimalidad. Para $fq= m(e q)$, el teorema anterior dice que $eq$ vuelve a ser regular epi; por unicidad, su imagen sigue siendo $[m]$. Finalmente, el pullback de $f=me$ por $g$ se descompone, por pegado de cuadrados, como el pullback de $e$ seguido del de $m$. La primera flecha sigue siendo regular epi por estabilidad y la segunda sigue siendo mono por el Teorema 3.2.3. Es una factorización imagen de $g^*f$, que por unicidad coincide con $g^*[m]$. $\square$
 
-::: {.callout-note}
-## ¿Por qué no basta con «tomar el codominio»?
 El codominio $Y$ está declarado incluso cuando la imagen es un subobjeto propio. La imagen es una construcción con una propiedad mínima y estabilidad por cambio de base; ninguno de esos rasgos es una consecuencia de la sola declaración del codominio.
-:::
-
 
 ## 4.3. La categoría de relaciones
+
+La propiedad mínima de la imagen permite pasar del objeto de testigos al subobjeto compuesto. La estabilidad por cambio de base es la que hará compatible esa eliminación de testigos con composiciones sucesivas.
 
 <a id="TF-DEF-00015"></a>
 
@@ -200,13 +188,11 @@ Sea $r:R\rightarrowtail A\times B$ una relación y $p=r_A:R\to A$ su primera pro
 
 *Demostración.* El Teorema 4.2.2(c) hace invertible a $p$; el Teorema 1.3.4 caracteriza entonces a $r$ como gráfica y proporciona $f=r_Bp^{-1}$. Si otra $g$ tuviese esa misma gráfica, la fidelidad probada en el Teorema 4.3.5 daría $f=g$. $\square$
 
-::: {.callout-note}
-## Existencia, unicidad y elección
 «$p$ es epi regular» formaliza una noción de cobertura del dominio; «$p$ es mono» formaliza la unicidad del testigo relacional sobre cada argumento. Ambas condiciones juntas dan una inversa única **sin axioma de elección**. Si omitimos la monicidad, una cobertura regular no tiene por qué disponer de sección. No se infiere una elección global de la mera totalidad.
-:::
-
 
 ## 4.4. Imagen directa y cuantificación existencial
+
+La misma construcción permite transportar un subobjeto a través de una aplicación. La cuestión que conduce a la adjunción es cómo reconocer si la imagen del subobjeto queda incluida en otro subobjeto del codominio.
 
 <a id="TF-DEF-00016"></a>
 
@@ -268,34 +254,17 @@ No se requiere elegir una función $A\times C\to B$: la imagen registra sólo la
 
 ## 4.5. Auditoría fundacional y pedagógica
 
-::: {.tf-table role="region" tabindex="0" aria-label="Tabla matemática desplazable"}
+Los representantes monomórficos y sus objetos de testigos se determinan sólo salvo isomorfismo compatible. Su construcción por universalidad no afirma que podamos enumerar las imágenes ni decidir pertenencia a ellas. Conviene conservar la distinción entre esta construcción y las hipótesis adicionales que podrían hacerla efectiva.
 
-| Pregunta | Resultado |
-|---|---|
-| Marco de existencia | En la **ruta mínima usada aquí**, límites finitos más factorización imagen y estabilidad postuladas explícitamente en `TF-AX-00008`. Con **todos** los axiomas acumulados de los capítulos 1–3 (topos elemental), la regularidad sí se deduce por un resultado conocido, citado en §4.2 pero no demostrado en este tratado. |
-| Elección | Ninguna: los objetos y sus factorizaciones se caracterizan por universalidad y unicidad salvo isomorfismo; no se seleccionan representantes ni se escogen testigos para cada argumento. |
-| Lógica clásica | Ninguna en las pruebas categóricas adoptadas; el ejemplo de correspondencia epi regular/sobreyectividad se declara en Set clásico. |
-| Igualdad | Igualdad de subobjetos = isomorfismo sobre un mismo objeto; no se afirma decidibilidad de esta igualdad. |
-| Efectividad | Ninguna: una imagen y un epi regular son construcciones formales, no procedimientos computables. |
-| Infinito y tamaño | No se requiere objeto de números naturales ni clasificador ni exponenciales; las colecciones de subobjetos pueden requerir precauciones de tamaño. |
-| Comprobación | Demostraciones revisadas manualmente; Lean no ejecutado. |
+En la prueba de asociatividad, la estabilidad por cambio de base se usa precisamente al construir $\widetilde e:W\twoheadrightarrow Q$. Si no supiéramos que esa flecha sigue siendo un epimorfismo regular, no podríamos aplicar el Teorema 4.2.3 para identificar las imágenes correspondientes.
 
-:::
-
-
-::: {.callout-warning}
-## Hipótesis que no deben introducirse por silencio
 La regularidad **no** incluye que toda relación de equivalencia interna sea el par núcleo de un cociente (exactitud de Barr); tampoco exige un clasificador de subobjetos, un objeto de números naturales o el axioma de elección. En particular, las nuevas demostraciones no dependen de `TF-AX-00005` ni de `TF-AX-00007`, **aunque tales axiomas, si están disponibles junto con los restantes del topos, proporcionen una vía alternativa hacia la regularidad**.
-:::
-
-
-
 
 ## 4.6. Fuentes y originalidad de la exposición
 
-La composición por productos fibrados e imágenes y su asociatividad en categorías regulares son resultados **clásicos**, no nuevos. Esta exposición reconstruye paso a paso su dependencia de los axiomas y los inserta en el proyecto fundacional de las funciones. Controles externos consultados: Daniel Naylor, *Regular Categories*, §7 (<https://danielnaylor.uk/notes/III/Michaelmas/CT/HTML/CTse7.html>); Chris Heunen y Sean Tull, *Categories of Relations as Models of Quantum Theory* (2015, §2, DOI [10.4204/EPTCS.195.18](https://doi.org/10.4204/EPTCS.195.18)), sobre composición de relaciones; Alexander Kurz, *Regular and Exact Categories* (<https://alexhkurz.github.io/topics-in-category-theory/contents/regular-and-exact-categories.html>), **notas en construcción: lectura auxiliar, no autoridad única para la definición**; W. P. Stekelenburg, *Realizability Categories* (tesis doctoral, Universidad de Utrecht, 2013, [ficha institucional](https://research-portal.uu.nl/en/publications/realizability-categories/)), como contexto para realizabilidad. Para las nociones de gráfica, relación y subobjeto prevalecen los capítulos 1–3 del maestro y el cotejo de Lawvere–Rosebrugh, *Sets for Mathematics*, §§1.1, 3.3 y 4.
+La composición por productos fibrados e imágenes y su asociatividad en categorías regulares son resultados **clásicos**, no nuevos. Esta exposición reconstruye paso a paso su dependencia de los axiomas y los inserta en el proyecto fundacional de las funciones. Controles externos consultados: Daniel Naylor, *Regular Categories*, §7 (https://danielnaylor.uk/notes/III/Michaelmas/CT/HTML/CTse7.html); Chris Heunen y Sean Tull, *Categories of Relations as Models of Quantum Theory* (2015, §2, DOI [10.4204/EPTCS.195.18](https://doi.org/10.4204/EPTCS.195.18)), sobre composición de relaciones; Alexander Kurz, *Regular and Exact Categories* (https://alexhkurz.github.io/topics-in-category-theory/contents/regular-and-exact-categories.html), **notas en construcción: lectura auxiliar, no autoridad única para la definición**; W. P. Stekelenburg, *Realizability Categories* (tesis doctoral, Universidad de Utrecht, 2013, [ficha institucional](https://research-portal.uu.nl/en/publications/realizability-categories/)), como contexto para realizabilidad. Para las nociones de gráfica, relación y subobjeto prevalecen los capítulos 1–3 del maestro y el cotejo de Lawvere–Rosebrugh, *Sets for Mathematics*, §§1.1, 3.3 y 4.
 
-**Síntesis.** Este capítulo registra el paso de relaciones definidas como subobjetos a una categoría de relaciones.
+Hemos recuperado la composición de relaciones y, dentro de ella, las aplicaciones ordinarias como gráficas. En el capítulo 5 examinaremos en qué condiciones una relación total determina una aplicación y cuándo la elección de valores requiere una hipótesis adicional.
 
 ::: {.tf-navigation}
 [← Anterior](capitulo-03.qmd) · [Índice del tratado](index.qmd) · [Siguiente →](capitulo-05.qmd)
