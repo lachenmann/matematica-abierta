@@ -24,6 +24,10 @@ El caso de referencia es la proposición 4.2 de *Análisis in extenso*, volumen 
 
 **[Ejercicios resueltos](ejercicios-resueltos/README.md)** · Forma canónica de los guiones de ejercicios. Un texto corrido desarrolla una sola idea a través de tres ejercicios, desde un motivo matemático hasta un desafío. La [voz oficial de los ejercicios es la 17, v2.0.0](ejercicios-resueltos/voz/README.md).
 
+## Colecciones audiovisuales
+
+**[Leyendo a los maestros](leyendo-a-los-maestros/README.md)** · Una lista por autor. Cada episodio nace de un pasaje matemático que merece una segunda lectura, un dibujo o una demostración. La colección se inicia con [Leyendo a Tristan Needham](leyendo-a-los-maestros/tristan-needham/README.md).
+
 ## Publicación
 
 El [registro de videos](publicaciones/README.md) guarda los metadatos de cada video publicado y describe el procedimiento, desde la ficha en PDF hasta el comentario fijado. Los MP4 no se guardan en el repositorio.
